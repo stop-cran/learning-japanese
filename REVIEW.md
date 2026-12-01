@@ -35,6 +35,37 @@ entries and preserve spelling/reading restrictions. See the [authoring checks](.
 and [JLPT policy](docs/jlpt-levels.md). These additions address the observed YAML/parser gap, incomplete word metadata, and the requested
 N4 cross-model review (2026-10-08); the older review records below remain historical rather than guarantees for new content.
 
+## さっぱり: complete-forgetting usage (2026-12-01)
+
+**Snapshot:** `5503c38d91a1a9fd4341ad302751dc79cfdb6d76` plus the uncommitted
+changes to `words/さっぱり.md`, `.gitattributes`, the second-batch source record,
+the confusable-word notes, the scene plan and the regenerated manifest.
+The reviewed card's LF-byte SHA-256 is
+`98f8c70cb7ac3722b14cc8b1dcfddc86e405c82e317c04f650f8b321a8101bc4`.
+
+**Scope and reviewer:** A bounded author self-review of this existing-card edit,
+not an independent or multi-model review. Auto mode did not expose a concrete model ID.
+The full card and the changed supporting records were checked for correctness,
+scoped coverage, comprehensibility and integration.
+
+**Verdicts:** correctness **CLEAN**; scoped coverage **CLEAN**; comprehensibility **CLEAN**.
+Digital Daijisen's さっぱり adverb sense 3 and きれいさっぱり adverb sense 1
+support the affirmative forgetting constructions and optional と. The retained JMdict
+entry 1005210 separates completeness (sense 4) from negative degree (sense 5).
+The [source record](docs/onomatopoeia-batch2-sources.json) identifies the inspected entries.
+
+**Findings and reconciliation:** No actionable linguistic defect remains in the reviewed
+delta. The comparison with すっかり is limited to complete forgetting, without a frequency
+ranking or unrestricted substitution rule. Its overlapping quiz label is protected by a
+direct exclusion. The scene-plan pin and LF checkout rule agree with the revised card;
+the coverage note now accurately distinguishes the two eligible scenes from the two
+article-only scenes. These integration concerns are **resolved**; images, captions,
+eligibility flags and exercise packages are unchanged. No optional expansion was adopted.
+
+**Limits:** Dictionary evidence does not establish relative frequency, native-speaker
+acceptance or learning effectiveness. Existing illustrations were not re-reviewed visually,
+and no phone test or whole-corpus quiz-ambiguity audit is claimed.
+
 ## ひやひや: new word card and apprehension illustration (2026-11-24)
 
 Three blind reviewers read the complete [ひやひや card](words/ひやひや.md) on uncommitted
