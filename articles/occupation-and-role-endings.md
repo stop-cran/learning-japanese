@@ -188,6 +188,9 @@ Suffix patterns are therefore especially useful for **recognizing and rememberin
 
 **Learn the ending as a clue, the whole word as vocabulary, and the context as the guide to attitude.**
 
+For names of disciplines, arts and teaching traditions rather than people, see
+[Ways, arts, and teachings](ways-arts-and-teachings.md).
+
 Other noun endings, such as 的, 型, 同士, たち and 向け, are practised at N3 in
 [Tendency, state and noun-forming suffixes](tendency-and-noun-suffixes.md).
 

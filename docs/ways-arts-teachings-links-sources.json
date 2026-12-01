@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "batch": "ways-arts-teachings-references",
+  "inspection_date": "2026-12-01",
+  "base_commit": "7efdce1e1e2d2f5cbd674eead6591606557f8dd3",
+  "guide": "articles/ways-arts-and-teachings.md",
+  "guide_commit": "2d8f1b1a7ea0c077959f3a68fd55d5bb6697c14a",
+  "guide_sha256_lf_utf8": "04aa9d66da141773f0be226be0ac3ebb5d3a1f4f1e04286265b7e66697703219",
+  "scope": {
+    "kanji": ["道", "術", "教", "流", "派", "宗"],
+    "words": ["柔道", "書道", "医学", "儒教"],
+    "articles": ["articles/occupation-and-role-endings.md"],
+    "changes": "One short contextual guide reference in each of ten existing cards and one reciprocal article link. Add only the brief 医術 comparison and 自己流 style example needed to introduce those references.",
+    "preservation": "No front matter, readings, levels, titles, quiz settings, examples already on the cards, or guide text is changed.",
+    "deferred": "No blanket backlinks from incidental mentions; 主義, 学術, 芸術, 途 and 路 remain unchanged."
+  },
+  "placements": [
+    {
+      "files": ["kanji/道.md", "kanji/術.md", "kanji/教.md"],
+      "section": "Meaning and origin",
+      "purpose": "Connect the existing way, skill and teaching senses to the guide's overlapping naming patterns."
+    },
+    {
+      "files": ["words/柔道.md", "words/書道.md"],
+      "section": "How the kanji combine",
+      "purpose": "Offer cultural context for the already explained discipline sense of 道."
+    },
+    {
+      "files": ["words/医学.md", "words/儒教.md"],
+      "section": "Synonyms and antonyms",
+      "purpose": "Expand the field-versus-skill and tradition-versus-study comparisons without treating the perspectives as mutually exclusive."
+    },
+    {
+      "files": ["kanji/流.md", "kanji/派.md", "kanji/宗.md"],
+      "section": "Meaning and origin for 流; Notes for 派 and 宗",
+      "purpose": "Connect style and school senses to the guide; 自己流 makes the nonliteral use visible on 流."
+    },
+    {
+      "files": ["articles/occupation-and-role-endings.md"],
+      "section": "Related reading before References",
+      "purpose": "Link from names for people to names for practices and traditions."
+    }
+  ],
+  "evidence": {
+    "reused_source_record": "docs/ways-arts-teachings-sources.json",
+    "guide_review_record": "docs/ways-arts-teachings-review.json",
+    "reuse_scope": "The published guide and all eleven edited files were read at the batch baseline. Existing contextual descriptions are retained, not expanded into new historical or religious classification claims.",
+    "entries_reinspected": [
+      {
+        "word": "流",
+        "url": "https://www.kanjipedia.jp/kanji/0007120200",
+        "selected_sense": 8,
+        "supports": "Method, manner and school/tradition sense; no character-origin account is reused."
+      },
+      {
+        "word": "自己流",
+        "reading": "じこりゅう",
+        "url": "https://jisho.org/api/v1/search/words?keyword=%E8%87%AA%E5%B7%B1%E6%B5%81",
+        "provider": "JMdict-attributed Jisho API entry",
+        "selected_sense": 1,
+        "gloss": "one's own style; self-taught manner"
+      },
+      {
+        "word": "医術",
+        "reading": "いじゅつ",
+        "url": "https://jisho.org/api/v1/search/words?keyword=%E5%8C%BB%E8%A1%93",
+        "provider": "JMdict-attributed Jisho API entry",
+        "selected_sense": 1,
+        "gloss": "medicine; medical art; medical skills"
+      }
+    ],
+    "unlinked_words": "医術 and 自己流 have no word cards at the batch baseline, so their mentions remain plain text with kana and English glosses."
+  },
+  "review": {
+    "mode": "Direct, proportional review of short edits to existing cards and one existing article; no new learner-facing file.",
+    "snapshot": "The batch base commit plus the eleven learner-facing edits listed in scope.",
+    "content_digest_sha256": "c07021c1be38804298044d60f50192246aeabb8561046e384fd859c72f4b7e0d",
+    "digest_definition": "SHA256 of UTF-8 records sorted by repository-relative path: path + NUL + normalized-content SHA256 + LF, for the eleven edited learner pages.",
+    "status": "Complete.",
+    "verdicts_for_all_edited_pages": {
+      "correctness": "CLEAN",
+      "scoped_coverage": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "consistency_and_quiz_safety": "CLEAN"
+    },
+    "findings": [],
+    "optional": [],
+    "checks": [
+      "The complete learner-facing diff was read against the existing cards and published guide; new 医術 and 自己流 mentions have verified readings and glosses.",
+      "Exactly eleven existing runtime content hashes change, with no imported files added or removed.",
+      "Each edited page adds exactly one resolving relative link to the unchanged published guide.",
+      "All ten card headers are unchanged after LF normalization, including titles, readings, levels and quiz settings; existing CRLF on 派 and 儒教 is preserved.",
+      "Content validation and the archive budget pass; the manifest reproduces in memory; the whitespace check accounts for the two existing CRLF files."
+    ],
+    "limits": "Not a re-audit of unchanged card history, metadata or etymologies. No native phone-rendering check."
+  }
+}
