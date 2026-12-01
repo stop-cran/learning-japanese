@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "batch": "kanji-kage-everyday-expressions",
+  "inspection_date": "2026-12-01",
+  "base_commit": "3928f407940dfaadea158200456a35d40ca327c9",
+  "exact_kanji_set": ["陰"],
+  "scope": "Add linked お陰 and お陰様で examples and distinguish figurative 陰で from literal shade on the existing 陰 kanji card.",
+  "metadata": {
+    "kanji": "陰",
+    "onyomi": ["イン"],
+    "kunyomi": ["かげ", "かげ.る"],
+    "status": "Existing front matter, quiz selections, exclusions and distractors are unchanged. No new word card or level assignment."
+  },
+  "sources": [
+    {
+      "url": "https://jisho.org/search/%E3%81%8A%E9%99%B0",
+      "entries": [
+        {"id": 1001640, "spelling": "お陰", "reading": "おかげ", "senses": [2, 3]},
+        {"id": 1270210, "spelling": "お陰で", "reading": "おかげで", "senses": [1]},
+        {"id": 1270220, "spelling": "お陰様で", "reading": "おかげさまで", "senses": [1, 2]}
+      ],
+      "inspected_evidence": "Actual JMdict-backed entries show help/influence, thanks-to attribution and polite grateful acknowledgment respectively. All selected senses carry the usually-kana flag; the displayed entry links identify the JMdict IDs.",
+      "supports": "Spellings, readings, bounded glosses, usual-kana guidance and the politeness label; not a corpus-frequency ranking."
+    },
+    {
+      "url": "https://kotobank.jp/word/%E5%BE%A1%E8%94%AD%E6%A7%98-451208",
+      "entry": "御蔭様 / おかげさま, Digital Daijisen sense 1; Seisenban Nihon Kokugo Daijiten sense 1",
+      "inspected_evidence": "Daijisen describes grateful acknowledgment of others' assistance or kindness, generally in the form おかげさまで. The second dictionary also identifies its use as a grateful greeting.",
+      "supports": "Polite acknowledgment and conventional-response explanation, without requiring the listener to have personally helped."
+    },
+    {
+      "url": "https://www.weblio.jp/content/%E9%99%B0",
+      "entry": "陰・蔭・翳 / かげ, Digital Daijisen senses 1-3",
+      "inspected_evidence": "Sense 1 covers physical shelter from light or weather; sense 2 covers a screened place. Sense 3 concerns somewhere outside a person's presence or sight and illustrates both speaking ill and supporting someone.",
+      "supports": "The literal/figurative distinction and the attested 陰で悪口を言う / 陰で支える contrast. The examples do not imply that every use means secrecy or malice."
+    }
+  ],
+  "existing_support": [
+    "words/おかげ.md: noun + のおかげで and an appreciative passing-an-exam example.",
+    "words/おかげさまで.md: kana spelling, kanji variants and the conventional well-being response.",
+    "words/陰.md: physical shade and the helpful/unkind behind-the-scenes contrast."
+  ],
+  "review": {
+    "snapshot": {
+      "base_commit": "3928f407940dfaadea158200456a35d40ca327c9",
+      "card": "kanji/陰.md",
+      "card_sha256_lf": "a1eeb54449df50a36bc00f156674e7b0bf04fed39082a650cc95129b6278afcf",
+      "state": "Uncommitted usage addition over the stated base."
+    },
+    "scope": "New common-word links, usage notes, examples, citations and this source record; comparison with the three existing support cards.",
+    "reviewer": "Author's direct, source-backed review; no independent reviewer or multi-model comparison.",
+    "verdicts": {
+      "correctness": "CLEAN",
+      "scoped_coverage": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "consistency_and_quiz_safety": "CLEAN"
+    },
+    "findings": [],
+    "optional": "None required within this bounded addition.",
+    "reconciliation": "No actionable defect or consequential unresolved claim was established. The final text retains the usual-kana and conventional-response qualifications, contrasts helpful and unkind figurative uses, and explicitly preserves the literal shade interpretation. Existing quiz metadata and companion cards remain unchanged.",
+    "limits": "CLEAN is scoped to the addition, not certification of the whole card. No native-speaker panel, corpus-frequency study or Android device review was performed."
+  },
+  "editorial_limits": [
+    "This is a usage addition, not a fresh audit of the existing historical, metadata or quiz-exclusion claims.",
+    "The new examples are teaching examples, not quotations or evidence of corpus frequency.",
+    "Ironical おかげ usage remains covered in the linked word card rather than expanding this short kanji note."
+  ]
+}
