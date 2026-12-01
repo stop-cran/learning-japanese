@@ -1,0 +1,105 @@
+        for row in (r for r in decisions if r["kanji"] == c):
+
+            require(type(row["selected"]) is bool and row["reason"].strip()
+
+                    and set(row["entryIds"]) <= families.keys(), f"Invalid reading decision: {c}")
+
+            lines = [line for line in table.splitlines()
+
+                     if line.startswith(f"| {row['reading']} |")]
+
+            require(len(lines) == 1, f"Missing/duplicate reading row: {c} {row['reading']}")
+
+            if row.get("sourceOnly"):
+
+                require(not row["selected"] and "source-only" in lines[0],
+
+                        f"Source-only reading unqualified/offered: {c}")
+
+            if row["selected"]:
+
+                require(row["entryIds"] and (c, row["article"]) in pairs
+
+                        and f"(../{row['article']})" in lines[0],
+
+                        f"Selected reading lacks mapped table support: {c}")
+
+        for kind, field, key in (("on", "onyomi", "onKeys"), ("kun", "kunyomi", "kunKeys")):
+
+            selected = quiz_readings(meta, field)
+
+            quiz_field = "quiz" + field[0].upper() + field[1:]
+
+            require(meta[quiz_field] == projection[quiz_field]
+
+                    == [r["reading"] for r in decisions
+
+                        if r["kanji"] == c and r["kind"] == kind and r["selected"]],
+
+                    f"Curated subset differs from decisions: {c}")
+
+            keys = offered_keys(selected)
+
+            require(keys == projection[key], f"Offered key ledger mismatch: {c}")
+
+            offered += len(keys)
+
+        quiz = ledger["quizAudit"][c]
+
+        require(meta["title"] == quiz["title"] and meta["distractors"] == quiz["distractors"]
+
+                and len(set(meta["distractors"])) == 3
+
+                and quiz["labels"] == [metadata(root, f"kanji/{d}.md")["title"]
+
+                                       for d in meta["distractors"]], f"Quiz labels differ: {c}")
+
+    for row in ledger["wordQuizAudit"]["directExclusions"]:
+
+        require(metadata(root, f"words/{row['word']}.md")["quiz_exclusions"] == row["exclude"],
+
+                "Word exclusion ledger mismatch")
+
+    for row in kanji_exclusions:
+
+        require(metadata(root, f"kanji/{row['kanji']}.md")["quiz_exclusions"] == row["exclude"],
+
+                "Kanji exclusion ledger mismatch")
+
+    return {"batch": batch, "baseCommit": commit, "draftKanji": len(members),
+
+            "newWords": len(new_words), "changedReusedArticles": len(changes),
+
+            "requiredReciprocalPairs": len(pairs), "activatedBaselinePairs": len(activated),
+
+            "readingDispositions": len(decisions), "curatedOfferedKeys": offered,
+
+            "sourceOnlyOfferedKeys": 0, "dictionaryFamilies": len(families),
+
+            "exactBaseRuntimePreservedOutsideRecordedChanges": True,
+
+            "manifestFresh": True, "contentVersion": current["contentVersion"],
+
+            "limits": "Mechanical draft audit, not lexical-allocation/naturalness verification, independent review, native/phone acceptance or publication."}
+
+
+
+
+
+def main():
+
+    parser = argparse.ArgumentParser(description=__doc__)
+
+    parser.add_argument("--batch", required=True)
+
+    args = parser.parse_args()
+
+    print(json.dumps(audit(ROOT, args.batch), ensure_ascii=False, indent=2))
+
+
+
+
+
+if __name__ == "__main__":
+
+    main()

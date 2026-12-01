@@ -42,7 +42,7 @@
     "朽"
   ],
   "runtimePublished": false,
-  "status": "review corrections; confirmations pending",
+  "status": "review closed; publication pending",
   "selectionReason": "First ten absent Joyo rows after the verified B174 publication. No name-use or out-of-scope constituents added.",
   "supportMappings": [
     {
@@ -1646,16 +1646,20 @@
     "publishedN1Additions": 762,
     "n2Placements": 6,
     "undelivered": 460,
-    "localUnreviewedDrafts": 10,
+    "localUnreviewedDrafts": 0,
     "notStarted": 450,
-    "overallN1TaskComplete": false
+    "overallN1TaskComplete": false,
+    "reviewClosedPendingRecordsWithCards": 778
   },
   "exceptionalSupport": {
     "朕": "Row 517: no spelling containing 朕 has a qualifying priority tag in the pinned source, and the existing-family search supplies no suitable article. JMdict 1431650 has unrestricted 朕/ちん with no spelling or reading flags; sense 1 is explicitly dated. Actual Daijisen and Kanjipedia entries support the emperor's first-person pronoun. The row-specific untagged route in issue #60 comment 7058679348 is proposed for historical recognition, not present-day self-reference. A dated sense is disclosed, not misrepresented as modern use or confused with an outdated orthography/reading flag. Independent review is required."
   },
   "limits": [
-    "Unpublished, unreviewed draft; not native-speaker, phone or Android acceptance.",
-    "Android #147's existing rare-glyph compatibility gap remains separate."
+    "Blind facet reviews and bounded confirmations with supplied source evidence; no native-speaker, phone, Android or whole-set acceptance.",
+    "Eleven pre-existing scoped legacy-lint errors, 41 surviving baseline warnings and two explained new kana-headword warnings remain explicit.",
+    "The older reading-options superset reports one unreachable 朴/ハク candidate; bounded exact-pool proofs and sampled partial-pool word regressions are not native or arbitrary-pool execution.",
+    "Reviewer public fetch restrictions are preserved; the author's precise source rechecks are not relabeled as reviewers' independent fresh inspections.",
+    "Android #147's existing rare-glyph compatibility gap remains separate; no checked RareHan codepoints occur in the twenty new articles."
   ],
   "authorChecks": {
     "readingCorrection": "Initial retained exposure reproduced 朴/ハク as a wrong option in a Starter padded session. 外/休/本, all existing Starter look-alikes with distinct usable on readings, now fill the three curated slots without changing frozen metadata. Corrected exact exposure reports zero production, padded and one-holder hits. The older reading_options superset still flags ハク because it includes fallback tiers even when curated slots are full; retain that output and the exact before/after proof.",
@@ -1690,5 +1694,42 @@
       "reason": "The preserved initial reverse proof reproduced a new そう wrong option when 曹 enters a Starter-plus-target pool. Three Starter look-alikes with distinct usable on readings prevent the fallback without changing frozen or existing readings/curation. Complete JMdict families qualify 候/そう as archaic and 姓/そう as outdated; neither is a new practice target."
     }
   },
-  "initialSnapshot": "5aa25308b8f16e25c5e719fcb3f166ffd3d8f49c"
+  "initialSnapshot": "5aa25308b8f16e25c5e719fcb3f166ffd3d8f49c",
+  "integration": {
+    "merged": false,
+    "upstream": "e4246b5ffb6119aecc764f92f82bb7f021c392e7",
+    "reviewedSnapshot": "194355689b35709ee854fb4a2f0fa1d80bc52114",
+    "selectionBase": "e4246b5ffb6119aecc764f92f82bb7f021c392e7",
+    "reviewedRuntimeBlobsPreserved": 45,
+    "allIncomingBlobsPreservedExceptRebuiltManifest": true,
+    "incomingRuntimePaths": [],
+    "frozenEvidenceUnchanged": true,
+    "publishedAdditionsBeforeB175": 768,
+    "unpublishedCombinedTreeAdditions": 778,
+    "packagingPolicy": "Indexed packages remain the hard delivery gate; legacy aggregate ZIP thresholds warn. No B175 guard increase."
+  },
+  "reviewedSnapshot": "194355689b35709ee854fb4a2f0fa1d80bc52114",
+  "integratedSnapshot": "194355689b35709ee854fb4a2f0fa1d80bc52114",
+  "reviewClosure": "../n1-reviews/batch-175-closure/provenance.json",
+  "finalCandidateChecks": {
+    "snapshot": "194355689b35709ee854fb4a2f0fa1d80bc52114",
+    "contentVersion": "1c86ab3c8371ddab",
+    "contentValidatorErrors": 0,
+    "newArticleLintErrors": 0,
+    "newArticleLintWarnings": 2,
+    "explainedKanaWarnings": [
+      "kanji/是.md: ゼ example ぜひ does not declare 是 in kanji:",
+      "kanji/暫.md: しばら.く example しばらく does not declare 暫 in kanji:"
+    ],
+    "batchAudit": "passed",
+    "toolTestsPassed": 488,
+    "legacyLint": "Eleven pre-existing reading-row omissions and 41 surviving pre-existing warnings; two additional explained kana-reuse warnings. Exact-base comparison and committed integrated rerun retained.",
+    "staticReadingOptions": "One 朴/ハク superset flag; exact tested pools have no free fallback slot.",
+    "readingExposure": "Zero production, Starter-only or ordinary/non-name one-holder hits; 14 latent nondrawable inventory collisions retained.",
+    "integratedQuizOutputsEqualReviewedOutputs": true,
+    "indexedPackageCheckPassed": true,
+    "localLegacyZipWarnings": [],
+    "exactCommittedRuntimeHashesVerified": 10339,
+    "evidence": "docs/n1-reviews/batch-175-closure/author"
+  }
 }

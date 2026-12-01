@@ -1,0 +1,73 @@
+        new = old.replace("- 戊\n", "- 己\n")
+
+        self.assertNotEqual(old, new)
+
+        (self.root / name).write_text(new, encoding="utf-8", newline="\n")
+
+        path = self.file("progress")
+
+        ledger = json.loads(path.read_text(encoding="utf-8"))
+
+        ledger["changedReusedPassages"] = [{"article": name, "before": old, "after": new}]
+
+        ledger["reusedDistractorChanges"] = {
+
+            name: {"before": ["丙", "丁", "戊"], "after": ["丙", "丁", "己"], "reason": "Bounded safeguard."}}
+
+        self.write_json(path, ledger)
+
+        self.write_json(self.root / "manifest.json", build_manifest(self.root, publish_reading=True))
+
+        baseline = json.loads(self.base_files["manifest.json"])
+
+        baseline["files"][name] = hashlib.sha256(old.encode("utf-8")).hexdigest()
+
+        self.base_files["manifest.json"] = json.dumps(baseline)
+
+        self.run_audit()
+
+        ledger["reusedDistractorChanges"]["kanji/丙.md"] = ledger["reusedDistractorChanges"][name]
+
+        self.write_json(path, ledger)
+
+        with self.assertRaisesRegex(ValueError, "must name recorded existing kanji edits"):
+
+            self.run_audit()
+
+        del ledger["reusedDistractorChanges"]["kanji/丙.md"]
+
+        decision = ledger["reusedDistractorChanges"][name]
+
+        ledger["reusedDistractorChanges"][name] = None
+
+        self.write_json(path, ledger)
+
+        with self.assertRaisesRegex(ValueError, "must name recorded existing kanji edits"):
+
+            self.run_audit()
+
+        ledger["reusedDistractorChanges"][name] = decision
+
+        missing = new.replace("- 己\n", "- 庚\n")
+
+        (self.root / name).write_text(missing, encoding="utf-8", newline="\n")
+
+        ledger["changedReusedPassages"][0]["after"] = missing
+
+        ledger["reusedDistractorChanges"][name]["after"] = ["丙", "丁", "庚"]
+
+        self.write_json(path, ledger)
+
+        self.write_json(self.root / "manifest.json", build_manifest(self.root, publish_reading=True))
+
+        with self.assertRaisesRegex(ValueError, "Reused distractor card missing"):
+
+            self.run_audit()
+
+
+
+
+
+if __name__ == "__main__":
+
+    unittest.main()

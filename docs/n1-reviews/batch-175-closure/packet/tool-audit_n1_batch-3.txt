@@ -1,0 +1,503 @@
+    require("## Readings\n" in body and "## Common words" in body, f"Missing reading sections: {c}")
+
+    table = body.split("## Readings\n", 1)[1].split("## Common words", 1)[0]
+
+    decisions = []
+
+    for kind, row in reading_rows:
+
+        required_fields(row, {"reading", "type"} if variant == "teaching" else
+
+                        {"raw", "kind", "selected"}, "Reading decision")
+
+        raw = row["reading"] if variant == "teaching" else row["raw"]
+
+        require(isinstance(kind, str) and kind in {"on", "kun"} and isinstance(raw, str) and raw
+
+                and (row["type"] == kind if variant == "teaching" else type(row["selected"]) is bool),
+
+                f"Invalid reading decision: {c}")
+
+        selected = (raw in kanji_plan["quizOnyomi" if kind == "on" else "quizKunyomi"]
+
+                    if variant == "teaching" else row["selected"])
+
+        reason = row.get("usefulness") if selected else row.get("disposition")
+
+        require(isinstance(reason, str) and reason.strip(), f"Reading decision lacks a reason: {c} {raw}")
+
+        lines = [line for line in table.splitlines() if line.startswith(f"| {raw} |")]
+
+        require(len(lines) == 1, f"Missing/duplicate reading row: {c} {raw}")
+
+        if selected:
+
+            required_fields(row, {"example", "link"} | ({"kana"} if variant == "teaching" else {"reading"}),
+
+                            "Selected reading")
+
+            example_reading = row["kana"] if variant == "teaching" else row["reading"]
+
+            require(row["example"] == word_meta["word"] and example_reading == word_meta["reading"]
+
+                    and row["link"] == f"../{word_article}" and (c, word_article) in pairs
+
+                    and f"({row['link']})" in lines[0] and row["example"] in lines[0]
+
+                    and example_reading in lines[0],
+
+                    f"Selected reading lacks mapped table support: {c}")
+
+        if variant == "teaching" and "search-only" in row.get("qualification", "").lower():
+
+            require(not selected and "search-only" in lines[0].lower()
+
+                    and any(any(k.findtext("keb") == row.get("word")
+
+                                and any("search-only" in (v.text or "").lower()
+
+                                        for v in k.findall("ke_inf"))
+
+                                for k in entry.findall("k_ele"))
+
+                            and lexical_pair(entry, row.get("word"), row.get("kana"))
+
+                            for entry in families.values()),
+
+                    f"Search-only reading unqualified/offered: {c}")
+
+        decisions.append((kind, raw, selected))
+
+    expected = [(kind, raw) for kind, field in (("on", "onyomi"), ("kun", "kunyomi"))
+
+                for raw in source[c]["metadata"][field]]
+
+    require([(kind, raw) for kind, raw, _ in decisions] == expected,
+
+            "Full reading dispositions/order differ from source")
+
+    required_fields(offered_plan, {"on", "kun"}, "Offered reading keys")
+
+    offered = 0
+
+    for kind, field in (("on", "onyomi"), ("kun", "kunyomi")):
+
+        quiz_field = "quiz" + field[0].upper() + field[1:]
+
+        selected = quiz_readings(meta, field)
+
+        require(selected == kanji_plan[quiz_field] == draft[quiz_field]
+
+                == [raw for row_kind, raw, included in decisions if row_kind == kind and included],
+
+                f"Curated subset differs from decisions: {c}")
+
+        draft_key = ("offeredOnKeys" if kind == "on" else "offeredKunKeys") + (
+
+            "MirrorNotAppExecution" if variant == "current" else "")
+
+        require(draft_key in draft and offered_keys(selected) == offered_plan[kind] == draft[draft_key],
+
+                f"Offered key ledger mismatch: {c}")
+
+        offered += len(offered_keys(selected))
+
+
+
+    distractors = kanji_plan["curatedDistractors"]
+
+    require(isinstance(distractors, list) and len(distractors) == 3,
+
+            "Invalid curated distractor plan")
+
+    for row in distractors:
+
+        required_fields(row, {"kanji", "displayedTitle" if variant == "teaching" else "actualTitle"},
+
+                        "Curated distractor")
+
+    distractor_ids = [row["kanji"] for row in distractors]
+
+    distractor_titles = [row["displayedTitle" if variant == "teaching" else "actualTitle"]
+
+                         for row in distractors]
+
+    require(meta["distractors"] == draft["curatedWrongChoices"] == distractor_ids
+
+            and all(safe_identifier(item) and len(item) == 1 for item in distractor_ids)
+
+            and len(set(distractor_ids)) == 3 and c not in distractor_ids
+
+            and meta["quiz_exclusions"] == kanji_plan["quizExclusions"] == draft["directKanjiGuards"],
+
+            f"Quiz labels or direct exclusions differ: {c}")
+
+    choices = [c] + distractor_ids
+
+    choice_metadata = {item: metadata(root, f"kanji/{item}.md") for item in choices}
+
+    labels = [choice_metadata[item].get("title") for item in choices]
+
+    require(all(choice_metadata[item].get("kanji") == item for item in choices)
+
+            and all(isinstance(label, str) and label.strip() for label in labels)
+
+            and len(labels) == len({label.strip().casefold() for label in labels})
+
+            and distractor_titles == labels[1:],
+
+            f"Quiz labels differ: {c}")
+
+    for choice in choices:
+
+        exclusions = choice_metadata[choice].get("quiz_exclusions", [])
+
+        require(isinstance(exclusions, list) and all(isinstance(item, str) for item in exclusions)
+
+                and len(exclusions) == len(set(exclusions))
+
+                and choice not in exclusions, f"Invalid direct kanji exclusions: {choice}")
+
+    for i, first in enumerate(choices):
+
+        exclusions = choice_metadata[first].get("quiz_exclusions", [])
+
+        for second in choices[i + 1:]:
+
+            require(second not in exclusions
+
+                    and first not in choice_metadata[second].get("quiz_exclusions", []),
+
+                    f"Curated choices contain a directly excluded pair: {first} / {second}")
+
+    for kind, target, exclusions in (("kanji", c, meta["quiz_exclusions"]),
+
+                                     ("words", word_meta["word"], word_meta["quiz_exclusions"])):
+
+        require(isinstance(exclusions, list) and all(isinstance(item, str) for item in exclusions)
+
+                and len(exclusions) == len(set(exclusions))
+
+                and target not in exclusions, f"Invalid direct {kind} exclusions")
+
+        for excluded in exclusions:
+
+            require(safe_identifier(excluded)
+
+                    and (root / f"{kind}/{excluded}.md").is_file(),
+
+                    f"Missing direct {kind} exclusion: {excluded}")
+
+            id_field = "kanji" if kind == "kanji" else "word"
+
+            require(metadata(root, f"{kind}/{excluded}.md").get(id_field) == excluded,
+
+                    f"Direct {kind} exclusion identity differs: {excluded}")
+
+    snapshot_name = "docs/n1-source-snapshot.json"
+
+    snapshot_text = (root / snapshot_name).read_text(encoding="utf-8")
+
+    require(snapshot_text == base_file(root, commit, snapshot_name).replace("\r\n", "\n"),
+
+            "Immutable source snapshot changed")
+
+    audit_pinned_strokes(root, folder, batch, c, meta, source[c], json.loads(snapshot_text),
+
+                         plan, draft, variant, commit)
+
+    return {"batch": batch, "baseCommit": commit, "draftKanji": 1,
+
+            "newWords": len(new_words), "changedReusedArticles": len(changes),
+
+            "requiredReciprocalPairs": len(pairs), "activatedBaselinePairs": len(activated),
+
+            "readingDispositions": len(decisions), "curatedOfferedKeys": offered,
+
+            "sourceOnlyOfferedKeys": 0, "dictionaryFamilies": len(families),
+
+            "exactBaseRuntimePreservedOutsideRecordedChanges": True,
+
+            "manifestFresh": True, "contentVersion": current["contentVersion"],
+
+            "limits": "Mechanical source-plan draft audit, not independent source extraction, "
+
+                      "lexical-allocation/naturalness verification, independent review, "
+
+                      "native/phone acceptance or publication."}
+
+
+
+
+
+def audit(root, batch):
+
+    require(isinstance(batch, str) and len(batch) == 3 and batch.isascii() and batch.isdigit(),
+
+            "Batch must be a three-digit number")
+
+    folder = root / "docs" / "n1-sources"
+
+    ledger = json.loads((folder / f"batch-{batch}-progress.json").read_text(encoding="utf-8"))
+
+    frozen = json.loads((folder / f"batch-{batch}-membership.json").read_text(encoding="utf-8"))
+
+    required_fields(ledger, {"batch", "membership", "baseCommit", "drafted"}, "Batch ledger")
+
+    required_fields(frozen, {"batch", "membership", "baseCommit", "members"},
+
+                    "Frozen membership")
+
+    if "supportMappings" in ledger:
+
+        required_fields(ledger, {"requiredReciprocalPairs", "changedReusedPassages", "wordQuizAudit",
+
+                                 "dictionaryPackets", "readingDispositions", "curatedProjection", "quizAudit"},
+
+                        "Legacy batch ledger")
+
+        if "kanjiQuizAudit" in ledger:
+
+            required_fields(ledger["kanjiQuizAudit"], {"directExclusions"}, "Kanji quiz audit")
+
+            kanji_exclusions = ledger["kanjiQuizAudit"]["directExclusions"]
+
+        else:
+
+            kanji_exclusions = []
+
+    else:
+
+        required_fields(ledger, {"sourceCompletionPlan", "sourceCompletionAudit", "draftAudit"},
+
+                        "Unsupported or incomplete batch ledger")
+
+    members, commit = ledger["membership"], ledger["baseCommit"]
+
+    require(isinstance(commit, str) and ledger["batch"] == frozen["batch"] == batch
+
+            and commit == frozen["baseCommit"]
+
+            and len(commit) == 40 and all(c in "0123456789abcdef" for c in commit),
+
+            "Invalid batch/base identity")
+
+    require(isinstance(members, list) and all(isinstance(c, str) and c for c in members)
+
+            and isinstance(frozen["members"], list)
+
+            and all(isinstance(row, dict) and {"kanji", "sourceRow"} <= row.keys()
+
+                    for row in frozen["members"])
+
+            and 0 < len(members) <= 15 and len(set(members)) == len(members)
+
+            and members == frozen["membership"]
+
+            and members == [row["kanji"] for row in frozen["members"]]
+
+            and ledger["drafted"] == members, "Incomplete or changed frozen membership")
+
+    source_name = "docs/n1-sources/source-index.json"
+
+    require((root / source_name).read_text(encoding="utf-8")
+
+            == base_file(root, commit, source_name).replace("\r\n", "\n"),
+
+            "Immutable source index changed")
+
+    source = {r["kanji"]: r for r in json.loads((root / source_name).read_text(encoding="utf-8"))}
+
+    for row in frozen["members"]:
+
+        require(source[row["kanji"]]["sourceRow"] == row["sourceRow"],
+
+                "Frozen source-row identity changed")
+
+    candidates_name = "docs/n1-sources/baseline-word-candidates.json"
+
+    candidates_text = (root / candidates_name).read_text(encoding="utf-8")
+
+    require(candidates_text == base_file(root, commit, candidates_name).replace("\r\n", "\n"),
+
+            "Immutable baseline word candidates changed")
+
+    candidates = json.loads(candidates_text)
+
+    current = build_manifest(root, publish_reading=True)
+
+    require(json.loads((root / "manifest.json").read_text(encoding="utf-8")) == current,
+
+            "Manifest is stale")
+
+    before = json.loads(base_file(root, commit, "manifest.json"))
+
+    if "supportMappings" not in ledger:
+
+        return audit_source_plan(root, batch, ledger, frozen, members, commit, source, before, current,
+
+                                 candidates)
+
+    all_mappings, pairs = support_mapping_rows(
+
+        ledger["supportMappings"], ledger.get("supplementaryMappings", []),
+
+        set(members), before["files"])
+
+    recorded_pairs = [tuple(p) for p in ledger["requiredReciprocalPairs"]]
+
+    require(len(all_mappings) == len(pairs) == len(recorded_pairs)
+
+            and pairs == set(recorded_pairs), "Reciprocal mappings differ")
+
+    new_words = {r["article"] for r in all_mappings if r["newArticle"]}
+
+    additions = {f"{kind}/{c}.{suffix}" for c in members
+
+                 for kind, suffix in (("kanji", "md"), ("strokes", "json"))} | new_words
+
+    changes = {r["article"] for r in ledger["changedReusedPassages"]}
+
+    runtime_delta(before, current, additions, changes)
+
+    distractor_changes = ledger.get("reusedDistractorChanges", {})
+
+    require(isinstance(distractor_changes, dict)
+
+            and all(name in changes and name.startswith("kanji/") and isinstance(row, dict)
+
+                    for name, row in distractor_changes.items()),
+
+            "Reused distractor changes must name recorded existing kanji edits")
+
+    for name in changes:
+
+        rows = [r for r in ledger["changedReusedPassages"] if r["article"] == name]
+
+        exclusion_rows = [
+
+            r for r in ledger["wordQuizAudit"]["directExclusions"]
+
+            if f"words/{r['word']}.md" == name
+
+        ] + [
+
+            r for r in kanji_exclusions
+
+            if f"kanji/{r['kanji']}.md" == name
+
+        ]
+
+        require(len(exclusion_rows) <= 1, "Duplicate reused exclusion decision")
+
+        reused_changes(base_file(root, commit, name),
+
+                       (root / name).read_text(encoding="utf-8"), rows,
+
+                       exclusion_rows[0]["exclude"] if exclusion_rows else None,
+
+                       distractor_changes.get(name))
+
+        if name in distractor_changes:
+
+            choices = [name] + [f"kanji/{c}.md" for c in distractor_changes[name]["after"]]
+
+            require(all(choice in current["files"] for choice in choices),
+
+                    "Reused distractor card missing from manifest")
+
+            require(len({metadata(root, choice)["title"] for choice in choices}) == 4,
+
+                    "Reused distractor titles must be distinct")
+
+    families = {}
+
+    for packet in ledger["dictionaryPackets"]:
+
+        selection = json.loads((folder / packet["selection"]).read_text(encoding="utf-8"))
+
+        entries = ET.parse(folder / packet["xml"]).getroot().findall("entry")
+
+        ids = [e.findtext("ent_seq") for e in entries]
+
+        require(ids == selection["entryIds"] and len(ids) == len(set(ids)),
+
+                "Dictionary packet membership/order differs")
+
+        families.update(zip(ids, entries))
+
+    for row in all_mappings:
+
+        c, name = row["kanji"], row["article"]
+
+        meta = metadata(root, name)
+
+        text = (root / name).read_text(encoding="utf-8")
+
+        spelling = support_spelling(row, meta, text, c,
+
+                                    (families[i] for i in row["entryIds"] if i in families))
+
+        require(meta["reading"] == row["primaryReading"]
+
+                and bool(row["newArticle"]) == (name in new_words)
+
+                and row["entryIds"] and set(row["entryIds"]) <= families.keys()
+
+                and any(lexical_pair(families[i], spelling, meta["reading"])
+
+                        for i in row["entryIds"]), f"Support identity/restrictions mismatch: {name}")
+
+        require(f"(../kanji/{c}.md)" in text
+
+                and f"(../{name})" in (root / f"kanji/{c}.md").read_text(encoding="utf-8"),
+
+                f"Missing reciprocal link: {c} / {name}")
+
+    activated = activated_baseline_pairs(before, members, candidates)
+
+    require(activated <= pairs, "Activated baseline pair missing from mappings")
+
+    decisions = ledger["readingDispositions"]
+
+    identities = [(r["kanji"], r["kind"], r["reading"]) for r in decisions]
+
+    expected = [(c, kind, reading) for c in members
+
+                for kind, field in (("on", "onyomi"), ("kun", "kunyomi"))
+
+                for reading in source[c]["metadata"][field]]
+
+    require(identities == expected, "Full reading dispositions/order differ from source")
+
+    projections = ledger["curatedProjection"]
+
+    require([r["kanji"] for r in projections] == members, "Curated membership/order differs")
+
+    offered = 0
+
+    for c, projection in zip(members, projections):
+
+        meta = metadata(root, f"kanji/{c}.md")
+
+        for field in ("kanji", "strokes", "radical", "radicalNumber", "onyomi", "kunyomi"):
+
+            require(meta[field] == source[c]["metadata"][field], f"Source metadata changed: {c}")
+
+        require(meta["jlpt"] == 1 and "jlpt-n1" in meta["tags"]
+
+                and f"grade-{source[c]['metadata']['grade']}" in meta["tags"],
+
+                f"Level/grade changed: {c}")
+
+        strokes = json.loads((root / f"strokes/{c}.json").read_text(encoding="utf-8"))
+
+        require(strokes["kanji"] == c and strokes["sourceRevision"] == KVG_REVISION
+
+                and strokes["strokeCount"] == len(strokes["strokes"]) == meta["strokes"],
+
+                f"Stroke identity/count/revision mismatch: {c}")
+
+        body = (root / f"kanji/{c}.md").read_text(encoding="utf-8")
+
+        table = body.split("## Readings\n", 1)[1].split("## Common words", 1)[0]

@@ -1,0 +1,191 @@
+{
+  "snapshot": "194355689b35709ee854fb4a2f0fa1d80bc52114",
+  "nativeRevision": "7b547e97af1ed611681a2ae58f92f34ddc352f8e",
+  "nativeFile": "core/src/main/kotlin/io/github/stopcran/kanji/core/words/Words.kt",
+  "nativeFileSha256": "bc809b348125c56d88ee454965ac316c76d2091e35cd25631d082569fb36c311",
+  "algorithm": "Enumerate all initial generated pairs. For each, remove used strings before counting distinct corpus strings; a duplicated reading is ranked by its highest-scoring provider. Include every tie at the actual last needed score. Assert sufficient corpus. Crosscheck with 100 native-order Python-port samples per new target.",
+  "newTargets": [
+    {
+      "word": "不朽",
+      "attestedReadings": [
+        "ふきゅう"
+      ],
+      "reachableWrongKeys": [
+        "ふきゅ",
+        "ふぎゅう",
+        "ふこう",
+        "ふじゆう",
+        "ふっきゅう",
+        "ふつう",
+        "ぶきゅう",
+        "ぷきゅう"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 10
+    },
+    {
+      "word": "御曹司",
+      "attestedReadings": [
+        "おんぞうし"
+      ],
+      "reachableWrongKeys": [
+        "おうんぞうし",
+        "おんそうし",
+        "おんぞうじ",
+        "おんぞし",
+        "おんちゅう",
+        "みたらし"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 6
+    },
+    {
+      "word": "昭和",
+      "attestedReadings": [
+        "しょうわ"
+      ],
+      "reachableWrongKeys": [
+        "えいわ",
+        "かんわ",
+        "しょわ",
+        "じょうわ",
+        "へいわ"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 1
+    },
+    {
+      "word": "暁",
+      "attestedReadings": [
+        "あかつき",
+        "あかとき"
+      ],
+      "reachableWrongKeys": [
+        "あかずき",
+        "あかっつき",
+        "あかつぎ",
+        "あがつき",
+        "あっかつき",
+        "あんき"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 10
+    },
+    {
+      "word": "暫定",
+      "attestedReadings": [
+        "ざんてい"
+      ],
+      "reachableWrongKeys": [
+        "あんてい",
+        "いってい",
+        "かてい",
+        "けってい",
+        "こうてい",
+        "さんてい",
+        "ざんってい",
+        "ざんでい",
+        "してい",
+        "すいてい",
+        "そくてい",
+        "だんてい",
+        "とくてい",
+        "ひてい",
+        "よてい"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 3
+    },
+    {
+      "word": "朕",
+      "attestedReadings": [
+        "ちん"
+      ],
+      "reachableWrongKeys": [
+        "じん",
+        "ちじん",
+        "ちてん"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 1,
+      "exactOutcomes": [
+        {
+          "initialGenerated": [
+            "じん"
+          ],
+          "corpusNeeded": 2,
+          "lastScore": 4,
+          "corpusKeys": [
+            "ちじん",
+            "ちてん"
+          ]
+        }
+      ]
+    },
+    {
+      "word": "朱印",
+      "attestedReadings": [
+        "しゅいん"
+      ],
+      "reachableWrongKeys": [
+        "いんさつ",
+        "いんしょう",
+        "しるし",
+        "じゅいん",
+        "めじるし",
+        "やじるし"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 1
+    },
+    {
+      "word": "素朴",
+      "attestedReadings": [
+        "そぼく"
+      ],
+      "reachableWrongKeys": [
+        "そうぼく",
+        "そしつ",
+        "そほく",
+        "そぼうく",
+        "そぼぐ",
+        "ぞぼく"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 10
+    },
+    {
+      "word": "結晶",
+      "attestedReadings": [
+        "けっしょう"
+      ],
+      "reachableWrongKeys": [
+        "けしょう",
+        "けっこう",
+        "けっしょ",
+        "けっじょう",
+        "げっしょう"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 6
+    },
+    {
+      "word": "軍曹",
+      "attestedReadings": [
+        "ぐんそう"
+      ],
+      "reachableWrongKeys": [
+        "くんそう",
+        "ぐんそ",
+        "ぐんぞう",
+        "ぐんたい",
+        "ぐんっそう"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 6
+    }
+  ],
+  "reverseAttestedChecks": [],
+  "problems": [],
+  "limits": "Bounded Python model, not native execution. Reuses retained mutation, closeness, pool-predicate and pinned JMdict inventory functions. Exact-string handling corrects the retained printed cutoff; does not certify every future stack, arbitrary pool or word-meaning pair."
+}

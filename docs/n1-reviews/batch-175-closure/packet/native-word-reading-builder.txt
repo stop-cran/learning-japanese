@@ -1,0 +1,17 @@
+SOURCE stop-cran/kanji-cards-android@7b547e97af1ed611681a2ae58f92f34ddc352f8e
+core/src/main/kotlin/io/github/stopcran/kanji/core/words/Words.kt
+256:     fun build(target: WordCard, all: List<WordCard>, random: Random, count: Int = 4): List<WordOption> {
+257:         val used = hashSetOf(target.reading)
+258:         val chosen = ArrayList<String>()
+259:         fun add(r: String) {
+260:             if (chosen.size < count - 1 && used.add(r)) chosen += r
+261:         }
+262:         val generated = mutations(target.reading).shuffled(random)
+263:         generated.take(2).forEach(::add)
+264:         all.filter { it.word != target.word && hasReadingToLearn(it.word, it.reading) && it.reading.isNotEmpty() }
+265:             .shuffled(random).sortedByDescending { closeness(target, it) }.forEach { add(it.reading) }
+266:         generated.drop(2).forEach(::add)
+267:         return (chosen + target.reading).map { WordOption(it, it) }.shuffled(random)
+268:     }
+269: }
+Exact native-source evidence, not execution on an Android device. The retained word port also supplies candidate ranking and reading alternatives.
