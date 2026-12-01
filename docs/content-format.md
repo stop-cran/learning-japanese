@@ -19,6 +19,9 @@ reading/<id>.json      reading packages (separate manifest reading map)
 reading-images/<name>.webp  optional question images; raw-hashed only when reading is published
 ```
 
+The manifested files can also ship as commit-bound [content packages](content-packages.md). Adding a manifest section
+requires classifying it in `SECTIONS` in `tools/content_packages.py`; `content_packages.py check` fails until then.
+
 ## Repository teaching language
 
 `content-language.json` declares exactly `{"baseLanguage":"en","targetLanguage":"ja"}` for this edition,

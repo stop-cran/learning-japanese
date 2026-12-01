@@ -230,6 +230,11 @@ remain explicitly outstanding. [Native acceptance](docs/n1-reviews/pilot-native-
 is bounded API35 emulator evidence for owner testing, not phone certification.
 Before publication, check the exact GitHub ZIP and every manifested file/hash as well as local budgets.
 
+The same manifested content can also be delivered as bounded, commit-bound **content packages** (release
+assets: `index.json` plus core/images/audio archives) that clients verify against `manifest.json` at the
+pinned commit. They are transport only and do not change the manifest or this ZIP; see
+[docs/content-packages.md](docs/content-packages.md). `python tools/content_packages.py check` builds and verifies them.
+
 ### Content package releases
 
 The legacy source ZIP above stays the supported path for existing app versions; the package
