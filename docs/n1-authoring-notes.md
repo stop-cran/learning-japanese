@@ -215,18 +215,28 @@ practice):
   GitHub's `verified: true` and a successful CI run on that exact SHA. On
   2026-11-25 `main` had no branch protection or rulesets. Fetch first,
   fast-forward only, and never rewrite pushed history.
-- Budget: the retained guard is 62 MiB. `f072122b` (2026-11-22) raised it from
-  56 MiB, and its message says to keep headroom under Android's 64 MiB import
-  cap, so going past 64 MiB needs an updated importer to reach users first.
-  Suggested practice, not a recorded owner rule: tell the owner before raising
-  any guard again, and do it in a separate, disclosed commit before the guard
-  is hit. CI printed 57,070,495 retained bytes for
+- **Budget — owner decision, 2026-12-01:** the
+  [N1 instructions' Budget bullet](../.github/copilot-instructions.md#n1-kanji-batches)
+  supersedes the old single-archive constraint. Indexed packages have hard
+  [40 MiB per-package and 512 MiB / 100,000-entry set limits](content-packages.md#limits).
+  Legacy ZIP aggregate guards only warn; the old 62/64 MiB retained thresholds
+  are not a stop condition or an owner gate. Do not use `--strict-legacy` for N1.
+  The former suggestion to seek an owner decision before crossing a legacy guard
+  is withdrawn. Per-file limits, the 20 MiB task-media budget and export-ignore
+  safety remain hard gates. Each publication needs exact-SHA CI, a successful
+  `content_packages.py check`, a verified `publish-packages` release bound to that
+  SHA's manifest, and its publication receipt. Keep the immutable ZIP name/hash
+  integrity comparison and record any legacy warnings without blocking delivery.
+
+  Historical B170 capacity figures: `f072122b` (2026-11-22) raised the retained
+  guard from 56 to 62 MiB, then below the legacy Android 64 MiB cap.
+  CI printed 57,070,495 retained bytes for
   `97282e43`, which leaves 7,941,217 bytes (about 7.57 MiB), and the real
   zipball (`zip-receipt.json`, 37,599,206 bytes) leaves 6,440,986 bytes (about
   6.14 MiB) under the 42 MiB compressed guard. B161 to B170 added 71,971
   retained bytes per batch on average (about 44 KB compressed), with peaks of
-  130,105 (B169) and 92,984 (B170). If the next ~50 batches grow like that, they
-  would use roughly 3.6 MB at the mean, 5.6 MB at the last two batches' mean or
+  130,105 (B169) and 92,984 (B170). The contemporary forecast for the next ~50
+  batches was roughly 3.6 MB at the mean, 5.6 MB at the last two batches' mean or
   6.5 MB at B169's rate; the peak is an observation, not a bound, and the 195
   name-use rows may grow differently. Read headroom from CI or the receipt: a
   Windows run with `core.autocrlf=true` counts CRLF and printed 57,686,579

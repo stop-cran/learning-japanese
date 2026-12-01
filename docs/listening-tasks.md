@@ -470,22 +470,33 @@ learner exposure/cooldown/accessibility and the exact captured selection.
 
 ## Full-tree budget and rollout
 
-The following records the historical contract-1 adjustment. [N4 B](listening-n4.md#media-budgets-and-publication-gates)
-supersedes its capacities: app download/retained caps 48/64 MiB; publishing compressed/retained/
-combined-task-media guards 42/56/20 MiB. Inflation and per-file limits are unchanged.
+**Owner decision, 2026-12-01:** follow the
+[instructions' N1 Budget bullet](../.github/copilot-instructions.md#n1-kanji-batches)
+and [indexed-package limits](content-packages.md#limits). The hard gates are 40 MiB per package,
+512 MiB / 100,000 entries per set, existing per-file limits, the 20 MiB task-media budget
+and export-ignore safety. Legacy ZIP aggregate warnings are not stop conditions or owner gates;
+do not use `--strict-legacy` for indexed publication. Require exact-SHA CI,
+`content_packages.py check`, the `publish-packages` release verified against that SHA's manifest,
+and the publication receipt. Preserve the immutable ZIP name/hash integrity comparison and
+record legacy warnings without blocking delivery. Capacity still does not authorize spending.
+
+The following records historical single-archive adjustments, not current package limits.
+[N4 B](listening-n4.md#media-budgets-and-publication-gates) superseded contract 1's capacities:
+app download/retained caps 48/64 MiB; publishing compressed/retained/
+combined-task-media guards 42/56/20 MiB. Inflation and per-file limits were unchanged.
 The later [archive packaging and N1 capacity adjustment](../README.md#app-archive-packaging) excludes
 contributor-only folders and sets entry limits to 18,000 publishing / 20,000 app. The retained
-publishing guard is now 62 MiB, below the app's 64 MiB cap; the other byte guards are unchanged.
+publishing guard later became 62 MiB, below the legacy app's 64 MiB cap.
 An older 8,000-entry or 30-MiB app cannot fetch an oversized new archive and keeps its last accepted offline
-content; deliver the upgraded APK before that publication. Capacity does not authorize spending.
+content. Those old clients need a package-capable APK to continue syncing, but supporting
+them is no longer a prerequisite to indexed publication.
 
 The pulled `73bde0f` tree's local ZIP is 22,665,639 bytes, already close to the current 24-MiB
-conservative publishing guard. Adopted contract 1 raises only that conservative guard to 28 MiB
+conservative publishing guard at that time. Adopted contract 1 raised only that conservative guard to 28 MiB
 in B, **not** the app's 30-MiB download / 50-MiB retained / 100-MiB inflated / 8,000-entry limits.
-Retain the 40-MiB / 80-MiB / 7,000-entry publication guards. All new unique audio/images together
-must fit 6 MiB; test the complete archive, including ignored documentation and existing media.
-Update budget accounting for curriculum and the new folders in B. If real approved output cannot
-fit, stop for a reviewed adjustment; do not lower quality or raise hard limits automatically.
+The other publication guards were then 40 MiB / 80 MiB / 7,000 entries, with a 6 MiB
+new-media allocation. These historical aggregate guards no longer constrain indexed publication;
+the unchanged hard per-file/media checks and current package-set limits still apply.
 
 `python -B tools/validate.py` includes task validation, while `python -B tools/build_manifest.py`
 adds the three separate maps only when populated. `tools/test_listening_tasks.py` pins the same four

@@ -178,26 +178,37 @@ publication readiness. Normal runtime/app checks remain exact-approval gated.
 
 ## Media budgets and publication gates
 
-B set app limits of **48 MiB downloaded ZIP / 64 MiB retained** and publishing guards
+**Owner decision, 2026-12-01:** the
+[instructions' N1 Budget bullet](../.github/copilot-instructions.md#n1-kanji-batches)
+and [indexed-package limits](content-packages.md#limits) supersede the aggregate
+single-archive constraints below. Hard limits are **40 MiB per package** and
+**512 MiB / 100,000 entries per set**, plus existing per-file limits, the
+**20 MiB combined task-media budget** and export-ignore safety.
+Legacy ZIP size/entry warnings do not block publication or require owner approval.
+Do not use `--strict-legacy` for the indexed-delivery publication gate.
+Require exact-SHA CI, `content_packages.py check`, the `publish-packages` release
+verified against that SHA's manifest, and the publication receipt. Retain the immutable
+ZIP name/hash comparison as an integrity check and record any legacy warnings.
+
+**Historical single-archive capacities:** B set app limits of **48 MiB downloaded ZIP / 64 MiB retained** and publishing guards
 of **42 MiB compressed / 56 MiB retained / 20 MiB combined task media**.
-The current retained publishing guard is **62 MiB**; the app cap and other byte guards are unchanged.
-Inflation stays at 80 MiB publishing / 100 MiB app. The
+The retained legacy guard later became **62 MiB**.
+Inflation was 80 MiB publishing / 100 MiB app. The
 [archive packaging and N1 capacity adjustment](../README.md#app-archive-packaging) excludes contributor-only
 folders and sets entry limits to 18,000 publishing / 20,000 app, including directories and skipped files.
 Per-file audio/image limits, codec/path checks and hash/approval bindings are unchanged.
 
-The last baseline public archive was 28,426,795 bytes, with 4,841,326 bytes of task media.
+That baseline public archive was 28,426,795 bytes, with 4,841,326 bytes of task media.
 A preliminary 9-13 MiB new-media estimate is not measured output or spending authorization.
-The upper estimate leaves about 1.89 MiB below the 42-MiB publishing guard for additional
-package/document overhead. Check the complete candidate tree and exact immutable public
-archive; retain headroom and stop for reviewed adjustment rather than reducing quality
-or raising caps automatically.
+The upper estimate left about 1.89 MiB below the former 42-MiB publishing guard for additional
+package/document overhead. These figures are historical capacity estimates, not current
+publication limits or permission to spend.
 
 An enlarged archive may exceed older apps' **8,000-entry or 30-MiB download cap**. Skipping schema 2 does
 not make such an archive downloadable. Old clients retain their last-known-good offline
-collection and report an update failure; continuing sync requires the new release APK.
-Deliver the upgrade before a runtime publication exceeds that cap. A copied APK is not
-an installed app. Excluding authoring documentation alone does not fund this whole pool.
+collection and report an update failure; continuing sync on those devices requires a
+package-capable APK. Supporting those old clients is not a gate on indexed publication
+under the dated owner decision. A copied APK is not an installed app.
 
 Follow this sequence, which is not a learner prerequisite graph:
 

@@ -283,24 +283,33 @@ These come from reading the preserved scripts in `code/writer/` and checkpoint 1
   no local Android build or device test was run for it, so no Android test has run with the larger subsets.
 - **Eleven blocked name-use rows:** 崚 彪 晟 燿 舜 赳 have no usable pinned spelling; 侑 嵯 怜 滉 瑚 need out-of-scope
   constituents. Recheck each at its turn and never fabricate support. 瑠/璃, 芙/蓉 and 袈/裟 depend on each other.
-- **Budget.** CI's `tools/check_content_budget.py` passed on `97282e43` and printed 10,180 files, 10,196 entries,
+- **Budget — superseded by owner decision, 2026-12-01.** Follow the
+  [N1 instructions' Budget bullet](../../../.github/copilot-instructions.md#n1-kanji-batches) and
+  [indexed-package limits](../../content-packages.md#limits): 40 MiB per package and 512 MiB / 100,000 entries
+  per set are hard gates. The legacy ZIP's aggregate guards only warn; neither its 62 MiB retained guard nor the old
+  Android 64 MiB retained cap blocks N1 authoring or publication. Do not use `--strict-legacy` for these batches.
+  Per-file limits, the 20 MiB task-media budget and export-ignore safety remain hard gates. Verify exact-SHA CI,
+  `content_packages.py check`, the `publish-packages` release against that SHA's manifest, and the publication receipt.
+  Keep the immutable ZIP name/hash comparison for integrity, recording legacy warnings rather than treating them as failures.
+  The former suggestion to seek an owner decision before crossing a legacy guard is withdrawn.
+
+  **Historical B170 measurements:** CI's `tools/check_content_budget.py` passed on `97282e43` and printed 10,180 files, 10,196 entries,
   57,070,495 retained bytes and `localZipBytes` 36,911,540. The real zipball in
   `docs/n1-reviews/batch-170-publication/zip-receipt.json` is 37,599,206 compressed bytes, and the exported tree is
   identical in paths and bytes to B170's content commit `bb6d668` (compared as `git archive` name-to-sha256 maps), so that
-  receipt applies. That leaves 7,941,217 bytes under the 62 MiB
+  receipt applies. That left 7,941,217 bytes under the then-enforced 62 MiB
   retained guard and 6,440,986 under the 42 MiB compressed guard by the zipball (7,128,652 by `localZipBytes`); MB figures
   here are decimal and the guards are MiB (about 7.57 and 6.14 MiB of headroom). B161–B170 added 71,971 retained bytes per
   batch on average (about 44 KB compressed), with peaks of 130,105 (B169) and 92,984 (B170). If growth continues like these
-  batches, the remaining ~50 batches would use about 3.6 MB retained at the mean, 5.6 MB at the last two batches' mean and
+  batches, the then-remaining ~50 batches were projected to use about 3.6 MB retained at the mean, 5.6 MB at the last two batches' mean and
   6.5 MB at B169's rate, all inside the headroom (compressed: about 2.2 MB at the mean, 4.9 MB at B169's 98,881 per batch).
   The peak is an observation, not a bound, and the 195 name-use rows may grow differently. Take headroom from CI or the
   receipt, not from a local run: a Windows checkout with `core.autocrlf=true` counts CRLF, and the same tree printed
   57,686,579 retained and 36,998,290 `localZipBytes` there (the committed blob sizes sum to CI's retained and inflated
   figures). The retained guard was raised from 56 to 62 MiB in `f072122b` (2026-11-22), whose message says to keep headroom
-  under the 64 MiB Android import cap; it now sits 2 MiB below that limit, and the root `README.md` ("App archive
-  packaging") says raising it above the limit requires an updated importer to reach users first. Suggested practice (the
-  author's, not a recorded owner rule): tell the owner before raising any guard again, and do it in a separate, disclosed
-  commit before the guard is hit. Documents and handoff folders are export-ignored and never count.
+  under the legacy 64 MiB Android import cap; it sat 2 MiB below that limit. The older importer prerequisite and
+  headroom-planning practice are superseded by the dated decision above. Documents and handoff folders are export-ignored
+  and do not count toward the delivered package set.
 - **Limits stay in force.** Daijisen, Kanjipedia, standard-table and KanjiVG checks are author records, quiz checks are
   static simulations, and there is no native-speaker, Android, device or whole-set acceptance claim.
 
