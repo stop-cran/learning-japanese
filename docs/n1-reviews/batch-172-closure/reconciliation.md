@@ -18,13 +18,13 @@ comprehension or fresh dictionary verification.
 
 | Report item | Disposition | Evidence and correction |
 |---|---|---|
-| Grok: 拘's two native readings and spelling restriction are hard to distinguish (moderate) | Corrected; confirmation pending | Separate こだわる and かかわる in two bullets. Complete JMdict 1004480 marks senses 1–2 usually kana; 1589880 has no spelling restriction on senses 1–3 and restricts only sense 4 to 拘る. Do not adopt the suggested unsupported frequency claim that written 拘る is usually read こだわる. |
-| Grok: 拳's look-alikes have no gloss or concrete shape cue (minor) | Corrected; confirmation pending | Add the three meanings and visible top/bottom differences for 挙, 奉 and 奏. These are modern-shape comparisons, not etymology. |
-| Grok: 拙 introduces humble use without an example (minor) | Corrected; confirmation pending | Remove that unillustrated aside; retain the selected skill/quality teaching and all frozen readings. |
-| Grok: 拷's "supposedly impossible コウ" clause is confusing (minor) | Corrected; confirmation pending | Remove the clause. The preceding explicit recognition-only コウ and うつ statement remains. |
-| Grok: 据's "excluded readings" sentence lacks an identified referent (minor) | Corrected; confirmation pending | Remove it. The reading rows still distinguish selected す.える from source-only キョ and す.わる. |
-| GPT: generated manifest integration unverified | Evidence supplied; confirmation pending | Exact committed Git-archive evidence checks every runtime hash and gives all added/modified manifest entries. Remote immutable ZIP and package verification still belong to publication. |
-| GPT: possible duplicate displayed すすめる choices for 据える unverified | Evidence supplied; confirmation pending | Actual Android `ReadingOptions.build` at `7b547e97af1ed611681a2ae58f92f34ddc352f8e`, lines 256–269, routes every option through `used.add(r)` and uses that string as both key and label. Two provider words cannot add the same reading twice. This is native-source inspection, not an Android execution. |
+| Grok: 拘's two native readings and spelling restriction are hard to distinguish (moderate) | Resolved | Separate こだわる and かかわる in two bullets. Complete JMdict 1004480 marks senses 1–2 usually kana; 1589880 has no spelling restriction on senses 1–3 and restricts only sense 4 to 拘る. Do not adopt the suggested unsupported frequency claim that written 拘る is usually read こだわる. |
+| Grok: 拳's look-alikes have no gloss or concrete shape cue (minor) | Resolved | Add the three meanings and visible top/bottom differences for 挙, 奉 and 奏. These are modern-shape comparisons, not etymology. |
+| Grok: 拙 introduces humble use without an example (minor) | Resolved | Remove that unillustrated aside; retain the selected skill/quality teaching and all frozen readings. |
+| Grok: 拷's "supposedly impossible コウ" clause is confusing (minor) | Resolved | Remove the clause. The preceding explicit recognition-only コウ and うつ statement remains. |
+| Grok: 据's "excluded readings" sentence lacks an identified referent (minor) | Resolved | Remove it. The reading rows still distinguish selected す.える from source-only キョ and す.わる. |
+| GPT: generated manifest integration unverified | Resolved within the local-archive scope | Exact committed Git-archive evidence checks every runtime hash and gives all added/modified manifest entries. Remote immutable ZIP and package verification still belong to publication. |
+| GPT: possible duplicate displayed すすめる choices for 据える unverified | Resolved; no duplicate-option defect established | Actual Android `ReadingOptions.build` at `7b547e97af1ed611681a2ae58f92f34ddc352f8e`, lines 256–269, routes every option through `used.add(r)` and uses that string as both key and label. Two provider words cannot add the same reading twice. This is native-source inspection, not an Android execution. |
 
 Claude established no correctness defect. Its optional observations are retained:
 
@@ -53,9 +53,27 @@ reports. Different facet assignments do not support ranking the models.
 
 ## Confirmation and limits
 
-Bounded confirmations are pending on the five complete changed cards, their
-actual diff and supplemental evidence. No word, metadata reading, selected quiz
+All three original reviewers confirmed
+`bafbe30366e0e3dea36b2098f793faa47d9f8a31`, reading the five complete changed
+cards, their actual diff and supplemental evidence. Their assigned facets and
+scoped coverage are CLEAN; no actionable defect or consequential unresolved
+claim remains in this bounded review. No word, metadata reading, selected quiz
 key, title, exclusion or support mapping changed.
+
+The retained trace checker initially rejected GPT's manifest coverage because
+it required a single full-file return. The original trace is preserved. The
+separate exact-range proof verifies successful returns of lines 1–150 and
+151–309 against every byte of the immutable 309-line manifest evidence; no lines
+were omitted and no reviewer was rerun to manufacture a receipt.
+
+Integration at `81e441ec808a744fd0b273bae709fe031d8d486e` preserves all 49
+reviewed runtime blobs and all unrelated upstream blobs except the regenerated
+manifest. Forward meaning, word-option and reading-reachability outputs are
+byte-identical to the reviewed candidate's outputs. The pre-commit legacy lint
+also inspected staged upstream cards because `changed_paths` unions `git status`
+into its target set, reporting two additional old omissions on 世 and 路.
+After the integration commit its scoped rerun returns the original ten omissions;
+both outputs are preserved. No unrelated upstream prose is certified by this review.
 
 Fresh source fetches failed for some reviewers; their reports distinguish the
 supplied pinned families and inspected-entry observations from personal fresh
