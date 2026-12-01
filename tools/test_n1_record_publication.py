@@ -30,6 +30,16 @@ class RecordPublicationTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             rec.check_zip({**good, "commit": "b" * 40}, COMMIT)
 
+    def test_package_record_is_optional_but_must_verify_the_commit(self):
+        self.assertIsNone(rec.check_packages({"commit": COMMIT}, COMMIT))
+        packages = {"commit": COMMIT, "status": "published-verified", "tag": "content-" + COMMIT,
+                    "releaseId": 1, "releaseUrl": "u", "indexAsset": "i", "indexSha256": "s",
+                    "assets": [], **{k: True for k in rec.PACKAGE_TRUE_KEYS}}
+        self.assertEqual("content-" + COMMIT, rec.check_packages({"packages": packages}, COMMIT)["tag"])
+        for bad in ({"commit": "b" * 40}, {"status": "failed"}, {"verifiedPublicDownload": False}):
+            with self.assertRaises(SystemExit):
+                rec.check_packages({"packages": {**packages, **bad}}, COMMIT)
+
 
 if __name__ == "__main__":
     unittest.main()
