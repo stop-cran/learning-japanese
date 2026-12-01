@@ -50,12 +50,22 @@ class LegacyZipTest(unittest.TestCase):
                     "contributorEvidenceExcluded", "perFileLimitsAndSafePathsPassed"):
             self.assertIs(True, receipt[key])
 
-    def test_rejects_archive_over_the_existing_guards(self):
+    def test_legacy_guards_warn_without_failing_publication(self):
         path = self.zipball(self.exported())
-        for guard in ("MAX_COMPRESSED", "MAX_ENTRIES", "MAX_RETAINED"):
+        for guard in ("MAX_COMPRESSED", "MAX_ENTRIES", "MAX_INFLATED", "MAX_RETAINED"):
             with self.subTest(guard), mock.patch.object(check_content_budget, guard, 1):
-                with self.assertRaises(AssertionError):
-                    legacy.verify_archive(self.root, self.commit, path, self.manifest)
+                receipt = legacy.verify_archive(self.root, self.commit, path, self.manifest)
+                self.assertIs(False, receipt["legacyZipWithinOldClientLimits"])
+                self.assertEqual(1, len(receipt["legacyZipWarnings"]))
+                self.assertIs(True, receipt["allPublishingBudgetsPassed"])
+        receipt = legacy.verify_archive(self.root, self.commit, path, self.manifest)
+        self.assertEqual((True, []), (receipt["legacyZipWithinOldClientLimits"], receipt["legacyZipWarnings"]))
+
+    def test_rejects_task_media_over_the_hard_budget(self):
+        files = {**self.exported(), "task-audio/a.ogg": b"12"}
+        with mock.patch.object(check_content_budget, "MAX_TASK_MEDIA", 1):
+            with self.assertRaisesRegex(AssertionError, "task-media"):
+                legacy.verify_archive(self.root, self.commit, self.zipball(files), self.manifest)
 
     def test_rejects_contributor_files_and_hash_mismatch(self):
         with self.assertRaises(AssertionError):

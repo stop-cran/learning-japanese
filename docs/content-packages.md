@@ -127,8 +127,9 @@ verifier rejects.
 
 Only individual packages and the whole snapshot are bounded. The set totals (512 MiB compressed, 512 MiB inflated,
 100,000 entries) deliberately exceed the legacy single-archive ceilings (64 MiB retained, 48 MiB compressed,
-20,000 entries in the Android importer), so content can grow past them by adding shards. The legacy ZIP keeps its own
-guard (`tools/check_content_budget.py`), which these packages do not change.
+20,000 entries in the Android importer), so content can grow past them by adding shards. The legacy ZIP's guard
+(`tools/check_content_budget.py`) only warns when content outgrows it: APKs older than Android `7b547e9` and the
+commit-ZIP fallback then keep their last accepted content. These package limits are the hard gate.
 
 ## Paths
 

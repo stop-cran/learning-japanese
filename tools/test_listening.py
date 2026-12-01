@@ -149,8 +149,10 @@ class ListeningTests(unittest.TestCase):
             with patch.object(budget_tool, "MAX_ENTRIES", 2):
                 self.assertEqual(2, check(root, ["manifest.json"])["entries"])
             with patch.object(budget_tool, "MAX_ENTRIES", 1):
+                self.assertEqual(["content exceeds archive entry headroom"],
+                                 check(root, ["manifest.json"])["legacyZipWarnings"])
                 with self.assertRaisesRegex(ValueError, "entry"):
-                    check(root, ["manifest.json"])
+                    check(root, ["manifest.json"], strict_legacy=True)
 
     def test_default_entry_budget_accepts_18000_and_rejects_18001(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -158,10 +160,10 @@ class ListeningTests(unittest.TestCase):
             names = [f"ignored-{index}.txt" for index in range(17_999)]
             for name in names:
                 (root / name).touch()
-            self.assertEqual(18_000, check(root, names)["entries"])
+            self.assertEqual(18_000, check(root, names, strict_legacy=True)["entries"])
             (root / "extra.txt").touch()
             with self.assertRaisesRegex(ValueError, "entry"):
-                check(root, names + ["extra.txt"])
+                check(root, names + ["extra.txt"], strict_legacy=True)
 
 
 if __name__ == "__main__":
