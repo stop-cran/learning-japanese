@@ -42,7 +42,7 @@
     "沿"
   ],
   "runtimePublished": false,
-  "status": "unreviewed draft",
+  "status": "review corrections; confirmations pending",
   "selectionReason": "First ten absent Joyo rows after the verified B176 publication. No name-use or out-of-scope constituents added.",
   "supportMappings": [
     {
@@ -777,9 +777,10 @@
       "reading": "コウ",
       "selected": false,
       "entryIds": [
-        "1623070"
+        "1623070",
+        "2229860"
       ],
-      "reason": "長江 ちょうこう — the Yangtze; 江 supplies コウ. The same spelling also has a long-river sense in the dictionary. Recognition-only here.",
+      "reason": "長江 1623070 has Yangtze and generic long-river senses. Standalone 江/こう 2229860 is archaic; that lexical flag is not assigned to the character in every compound.",
       "sourceOnly": true
     },
     {
@@ -1291,7 +1292,7 @@
         "url": "https://www.kanjipedia.jp/kanji/0000443500"
       }
     },
-    "dictionaryChecks": "All 120 complete adopted packet families were read (106 scoped initial families plus 14 additional families), including the actual support spellings, selected senses, restrictions, homographs and related comparison families. Older unchanged constituent-card citations are preserved, not represented as a fresh review of every historical claim.",
+    "dictionaryChecks": "All 121 complete adopted families were read: 120 author-stage families and the complete 1463790 sunrise family added for the reviewed comparison link. No readings, senses or restrictions are transferred across separate lexical identities. Unchanged historical constituent-card citations are not represented as a fresh review.",
     "externalEvidence": "batch-177-external-evidence.json",
     "strokeEvidence": "batch-177-stroke-evidence.json",
     "priorityDecision": "news2/spec2 qualify under issue #60 comment 7112026459; 約款 and 殉職 use them. Existing 増える and なぐる are reused through the qualifying 殖える and 殴る spellings. No untagged support exception. The そう demonstrative is not the 沿う verb despite matching kana. New support articles have no JLPT level."
@@ -1309,5 +1310,42 @@
   "limits": [
     "Unpublished, unreviewed draft; not native-speaker, phone or Android acceptance.",
     "Android #147's existing rare-glyph compatibility gap remains separate."
-  ]
+  ],
+  "sourceOnlyReadingExceptions": {
+    "scope": "Qualified source-only explanations under the existing Large card expansions rule, not exceptions for selected support.",
+    "rows": [
+      {
+        "kanji": "没",
+        "reading": "おぼ.れる",
+        "entryId": "1437560",
+        "reason": "Frozen and Kanjipedia character reading retained; the ordinary modern word family does not license a 没 spelling. The learner row identifies the ordinary spelling and explicitly limits this reading to recognition."
+      },
+      {
+        "kanji": "没",
+        "reading": "しず.む",
+        "entryId": "1431670",
+        "reason": "Frozen and Kanjipedia character reading retained; the ordinary modern word family does not license a 没 spelling. The learner row identifies the ordinary spelling and explicitly limits this reading to recognition."
+      },
+      {
+        "kanji": "没",
+        "reading": "ない",
+        "entryId": "1529520",
+        "reason": "Frozen and Kanjipedia character reading retained; the ordinary modern word family does not license a 没 spelling. The learner row identifies the ordinary spelling and explicitly limits this reading to recognition."
+      }
+    ]
+  },
+  "initialSnapshot": "dc3e6fc52425675cde4a7d0988366d3dfa035d3a",
+  "reviewCorrections": {
+    "changedArticles": [
+      "kanji/江.md",
+      "kanji/没.md",
+      "kanji/沿.md",
+      "words/日没.md",
+      "words/欺く.md",
+      "words/沿う.md"
+    ],
+    "runtimeMetadataUnchanged": true,
+    "source": "121 complete families and named author source rechecks",
+    "limits": "Original author templates remain initial-draft inputs. The actual committed review diff is the correction record; never rerender the initial templates over it."
+  }
 }

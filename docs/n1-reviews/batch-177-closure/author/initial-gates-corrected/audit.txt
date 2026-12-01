@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\audit_n1_batch.py", line 856, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\audit_n1_batch.py", line 852, in main
+    print(json.dumps(audit(ROOT, args.batch), ensure_ascii=False, indent=2))
+                     ~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\audit_n1_batch.py", line 828, in audit
+    require(meta["title"] == quiz["title"] and meta["distractors"] == quiz["distractors"]
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            and len(set(meta["distractors"])) == 3
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            and quiz["labels"] == [metadata(root, f"kanji/{d}.md")["title"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   for d in meta["distractors"]], f"Quiz labels differ: {c}")
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\freeze_n1_sources.py", line 65, in require
+    raise ValueError(message)
+ValueError: Quiz labels differ: 沼

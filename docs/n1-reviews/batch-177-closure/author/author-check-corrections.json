@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-01",
+  "events": [
+    {
+      "check": "First B177 gates adapter",
+      "outcome": "Incorrectly retained literal batch-176 and numeric 176 selectors from its predecessor, so it audited B176 against a tree containing the new B177 draft. Its runtime-additions failure is not a B177 content result.",
+      "action": "Stopped this own read-only check after its metadata stage; preserve b177-gates-initial outputs. Corrected the literal selectors and use a distinct b177-gates-author output directory for the actual B177 run.",
+      "limit": "No claim that the first run covered B177 or completed."
+    },
+    {
+      "check": "Initial new-article lint proof",
+      "outcome": "Zero errors and two warnings because the retained helper expects the selected kanji in the linked article's kanji array. 増える correctly declares only 増 and kana-headed なぐる correctly declares an empty array.",
+      "action": "Retain and expose both warnings. Qualify only those exact two verified spelling-reuse cases; assert unchanged existing front matter, the exact selected spelling and its own kanji link. Do not change runtime metadata to placate a helper that lacks alternative-spelling mappings.",
+      "limit": "These are qualified legacy-helper warnings, not a claim of warning-free lint."
+    },
+    {
+      "check": "First correctly scoped B177 audit",
+      "outcome": "The alternate-spelling mapping recorded senseNumbers but omitted the auditor's singular senseNumber; the selected 増える/殖える family itself was unchanged.",
+      "action": "Add the already-selected senseNumber 1 to both spelling reuses and synchronize the renderer. Preserve the stricter shared-spelling/reading/sense check.",
+      "limit": "The earlier failure is retained, not described as an unsupported dictionary spelling."
+    },
+    {
+      "check": "B177 curated meaning options",
+      "outcome": "沼's proposed choices included the already-excluded 昭/照 pair.",
+      "action": "Replace 照 with the visually relevant 治 (govern; heal), update the comparison note and rerun exact quiz reachability.",
+      "limit": "Thirty note-mention warnings remain separately observable; the new pair defect is not dismissed as a warning."
+    },
+    {
+      "check": "Direct invocation of word-reading proof",
+      "outcome": "The retained helper import could not find n1lib outside its bootstrap.",
+      "action": "Run it through b171_legacy_check.py, as the other retained helpers do. The reading, meaning and reverse-kanji proofs then completed.",
+      "limit": "The failed direct invocation supplied no quiz result."
+    }
+  ]
+}
