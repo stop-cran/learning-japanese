@@ -42,7 +42,7 @@
     "浸"
   ],
   "runtimePublished": false,
-  "status": "unreviewed draft",
+  "status": "review corrections; confirmations pending",
   "selectionReason": "First ten absent Joyo rows after the verified B177 publication. No name-use or out-of-scope constituents added.",
   "supportMappings": [
     {
@@ -658,18 +658,20 @@
         "word": "浸す",
         "exclude": [
           "浸る",
-          "漬ける"
+          "漬ける",
+          "沈める"
         ]
       },
       {
         "word": "浸る",
         "exclude": [
           "浸す",
-          "漬ける"
+          "漬ける",
+          "凝る"
         ]
       }
     ],
-    "evidence": "Draft proposals; actual options and independent editorial review pending."
+    "evidence": "29 direct pairs, including reviewed 浸る/凝る and 浸す/沈める. Exact full-pool and four-word partial-pool regressions are retained in the closure; the two review additions are also compared with the actual initial snapshot, not only a counterfactual."
   },
   "kanjiQuizAudit": {
     "directExclusions": [
@@ -782,8 +784,7 @@
       "selected": false,
       "entryIds": [
         "1583810",
-        "1602070",
-        "1391120"
+        "1602070"
       ],
       "reason": "[分泌](../words/分泌.md) ぶんぴ — secretion, an attested alternative to the article's primary ぶんぴつ. 泌尿器 ひにょうき — urinary organs, supplies unmodified ヒ. Both are recognition examples; this batch selects only the ヒツ key.",
       "sourceOnly": true
@@ -816,9 +817,7 @@
       "reading": "ほら",
       "selected": false,
       "entryIds": [
-        "1453850",
-        "2036320",
-        "1453890"
+        "1453850"
       ],
       "reason": "洞 ほら — a hollow or cave, as in 木の洞 (きのほら), a hollow in a tree. The noun is source-verified but has no separate declaring word article in this bounded batch; recognition-only does not mean it is an invalid reading.",
       "sourceOnly": true
@@ -829,8 +828,7 @@
       "reading": "シン",
       "selected": false,
       "entryIds": [
-        "1591690",
-        "2609820"
+        "1591690"
       ],
       "reason": "興味津々 きょうみしんしん — full of curiosity or keen interest; 津々 is しんしん. This verified compound illustrates シン, but no declaring word article is added here. Recognition-only.",
       "sourceOnly": true
@@ -894,8 +892,7 @@
       "reading": "きよ.い",
       "selected": false,
       "entryIds": [
-        "1378140",
-        "1378270"
+        "1378140"
       ],
       "reason": "浄い きよい — clean or pure; a rare spelling in the [清い](../words/清い.md) family. 浄 writes きよ and い is the adjective ending. Recognition-only, not a new spelling priority claim.",
       "sourceOnly": true
@@ -961,9 +958,7 @@
       "reading": "シン",
       "selected": false,
       "entryIds": [
-        "1362630",
-        "1433680",
-        "1391120"
+        "1362630"
       ],
       "reason": "浸透 しんとう — permeation, and figurative spread; 浸 supplies シン. This source-verified compound is illustrated for recognition without a separate declaring article here.",
       "sourceOnly": true
@@ -1394,7 +1389,7 @@
         "url": "https://www.kanjipedia.jp/kanji/0003618000"
       }
     },
-    "dictionaryChecks": "All 133 complete packet families were read, including the actual support spellings, selected senses, restrictions, homographs and related comparison families. Older unchanged constituent-card citations are preserved, not represented as a fresh review of every historical claim.",
+    "dictionaryChecks": "All 137 complete adopted families were read: 133 author-stage families and four review-added 凝る/沈める families, including all readings, spelling restrictions and senses. Only 凝る/こる 1239070 sense 2 and 沈める/しずめる 1431680 sense 1 support the new comparisons. Unchanged historical constituent-card citations are not represented as a fresh review.",
     "externalEvidence": "batch-178-external-evidence.json",
     "strokeEvidence": "batch-178-stroke-evidence.json",
     "priorityDecision": "news2/spec2 qualify under issue #60 comment 7112026459; 安泰, 浸す and 浸る use news2. All selected principal spellings have qualifying tags; no untagged support exception. Eleven selected raw reading rows yield ten prompts under the native distinct-stem cap because 浸す and 浸る share ひた. Other verified readings remain illustrated without a declaring support article; source-only does not mean inherently rare. New support articles have no JLPT level."
@@ -1412,7 +1407,11 @@
       "errorsUnchanged": 9,
       "warningsBefore": 42,
       "warningsAfter": 39,
-      "removedMissingMetadataWarnings": ["安", "空", "費"],
+      "removedMissingMetadataWarnings": [
+        "安",
+        "空",
+        "費"
+      ],
       "failedAssumption": "The first proof expected four removed warnings. Actual exact-base comparison established three; the failed assertion is preserved, and no content or audit rule was weakened to change the result."
     },
     "wordReading": "The printed 香水/こうずい flag is already drawable in the pre-addition pool, not newly introduced by 洪水. All eleven new word targets have no attested wrong key in the exact-string model, including 分泌/ぶんぴ and classical 浸す/かす.",
@@ -1431,5 +1430,33 @@
   "limits": [
     "Unpublished, unreviewed draft; not native-speaker, phone or Android acceptance.",
     "Android #147's existing rare-glyph compatibility gap remains separate."
-  ]
+  ],
+  "initialSnapshot": "bede5541a12b65bc63977b382b0395fb8dbcce37",
+  "reviewCorrections": {
+    "changedArticles": [
+      "kanji/浜.md",
+      "kanji/浪.md",
+      "words/浜.md",
+      "words/浦.md",
+      "words/浄化.md",
+      "words/浸す.md",
+      "words/浸る.md"
+    ],
+    "metadataChanges": {
+      "words/浸る.md": {
+        "quiz_exclusionsAdded": [
+          "凝る"
+        ]
+      },
+      "words/浸す.md": {
+        "quiz_exclusionsAdded": [
+          "沈める"
+        ]
+      }
+    },
+    "unchangedMetadata": "All identities, titles, readings, levels, tags, kanji arrays and kanji quiz metadata; all prior direct exclusions retained.",
+    "source": "137 complete families and six named author Daijisen rechecks with bounded short clauses.",
+    "preciseEvidenceScope": "Five source-only disposition rows now list only entries supporting that reading, not other whole-card notes. Complete families and whole-card citations are retained.",
+    "limits": "Initial author templates remain draft inputs; the actual review diff records corrections. Never rerender the initial templates over it. Author fresh accesses do not erase reviewer access failures."
+  }
 }
