@@ -146,6 +146,10 @@ It is not a substitute for the head noun 本. Compare:
 | 私はこの本が好きです。 | this book |
 | 私は本を読むのが好きです。 | the activity of reading books |
 
+In 本を読むの, の lets you talk about the act of reading books. In この漢字の読み (このかんじのよみ),
+“this kanji's reading,” 読み is already a [noun formed from a verb stem](nouns-from-verbs-and-adjectives.md#1-some-verb-ます-stems-are-nouns):
+it names the pronunciation, not the activity.
+
 English "like" does not make 好き a Japanese verb requiring を.
 [好き](../words/好き.md) (すき), [嫌い](../words/嫌い.md) (きらい),
 [上手](../words/上手.md) (じょうず) and [下手](../words/下手.md) (へた) are な-adjectives in these patterns:
