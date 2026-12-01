@@ -133,6 +133,20 @@ The fuller form **ような気がする** is also common; ような is optional 
 before it, not ように. For the forms that come before よう, see the table in
 [Likeness and impressions](appearance-resemblance-and-impressions.md#3-read-the-evidence-and-the-intended-claim).
 
+### 気のせい: "just my imagination"
+
+**気のせい（きのせい）** is a noun expression meaning "(just) one's imagination." **気がする** reports
+an impression without deciding whether it is true; **気のせいだ** attributes that impression to imagination
+rather than something actually happening.
+
+> 名前を呼ばれた気がしたけど、気のせいだった。  
+> なまえを よばれた きが したけど、きのせいだった。  
+> I thought I heard someone call my name, but I was imagining it.
+
+**気のせいかな** means "Am I imagining it?" and **気のせいかもしれない** means "Maybe I'm imagining it."
+These leave room for doubt rather than declaring the impression mistaken. Said to someone else,
+**気のせいだよ** ("You're imagining it") can sound dismissive, depending on the context.
+
 ## A few more useful 気 expressions
 
 Use these as additional whole phrases. Their components can suggest a memory image, but the complete expression
@@ -147,6 +161,7 @@ sets the meaning.
 | **人と気が合う**（ひとと きが あう） | click with someone; get along |
 | **人に気を遣う**（ひとにきをつかう） | be considerate of someone; be tactful |
 | **気を配る**（きをくばる） | pay attention to details or to other people's needs |
+| **気まずい**（きまずい） | socially awkward or uncomfortable |
 
 These expressions are related but not identical. **人に気を遣う**（ひとにきをつかう） is to be considerate
 or tactful toward someone. **安否を気遣う**（あんぴをきづかう） is to worry about someone's safety.
@@ -156,6 +171,14 @@ The dictionary entries for [気を遣う](https://kotobank.jp/word/%E6%B0%97%E3%
 [気遣う](https://kotobank.jp/word/%E6%B0%97%E9%81%A3%E3%81%86-474647), and
 [気に掛ける](https://kotobank.jp/word/%E6%B0%97%E3%81%AB%E6%8E%9B%E3%81%91%E3%82%8B-471889) describe their
 overlapping senses.
+
+**気まずい** is an **い-adjective** describing social discomfort, such as a tense interaction or an awkward
+silence. It does not mean physically clumsy. For example, **気まずい雰囲気**（きまずいふんいき） means
+"an awkward atmosphere."
+
+> けんかの後、顔を合わせるのが気まずい。  
+> けんかの あと、かおを あわせるのが きまずい。  
+> After our argument, it feels awkward to see each other.
 
 ## Nouns and compounds: use the other kanji as a clue
 
@@ -213,6 +236,8 @@ Choose a phrase to fit each situation. Suggested answers follow; they are exampl
 - [Jisho / JMdict: 気になる](https://jisho.org/search/%E6%B0%97%E3%81%AB%E3%81%AA%E3%82%8B) and [気にする](https://jisho.org/search/%E6%B0%97%E3%81%AB%E3%81%99%E3%82%8B), separate worry/concern and interest/curiosity senses, including 気になる after a verb for "feel like doing."
 - [Kotobank / Digital Daijisen: 気に入る](https://kotobank.jp/word/%E6%B0%97%E3%81%AB%E5%85%A5%E3%82%8B-471887), liking or pleasing someone.
 - [Kotobank / Nihon Kokugo Daijiten: 気が付く](https://kotobank.jp/word/%E6%B0%97%E3%81%8C%E4%BB%98%E3%81%8F-471861), noticing and related senses.
+- [Kotobank / Digital Daijisen: 気の所為](https://kotobank.jp/word/%E6%B0%97%E3%81%AE%E6%89%80%E7%82%BA-242259), an impression attributed to one's state of mind rather than reality.
+- [Jisho / JMdict: 気のせい](https://jisho.org/search/%E6%B0%97%E3%81%AE%E3%81%9B%E3%81%84) and [気まずい](https://jisho.org/search/%E6%B0%97%E3%81%BE%E3%81%9A%E3%81%84), the noun expression "one's imagination" and the adjective for awkwardness or unease.
 - [Kotobank / Digital Daijisen: 気を遣う](https://kotobank.jp/word/%E6%B0%97%E3%82%92%E9%81%A3%E3%81%86-3227653) and [気を配る](https://kotobank.jp/word/%E6%B0%97%E3%82%92%E9%85%8D%E3%82%8B-471906), consideration and attentiveness.
 - [Kotobank: 気が散る](https://kotobank.jp/word/%E6%B0%97%E3%81%8C%E6%95%A3%E3%82%8B-471859), [気が向く](https://kotobank.jp/word/%E6%B0%97%E3%81%8C%E5%90%91%E3%81%8F-471881), [気が乗る](https://kotobank.jp/word/%E6%B0%97%E3%81%8C%E4%B9%97%E3%82%8B-471870), [気が済む](https://kotobank.jp/word/%E6%B0%97%E3%81%8C%E6%B8%88%E3%82%80-471852), and [気が合う](https://kotobank.jp/word/%E6%B0%97%E3%81%8C%E5%90%88%E3%81%86-471837), common set expressions.
 - [Kotobank / Digital Daijisen: 本気](https://kotobank.jp/word/%E6%9C%AC%E6%B0%97-632041), serious intent and the collocation 本気を出す.
