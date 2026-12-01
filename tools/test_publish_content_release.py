@@ -190,5 +190,54 @@ class PublishTest(unittest.TestCase):
                 pub.tag_for(bad)
 
 
+class RealBuilderTest(unittest.TestCase):
+    """The #68 builder's output through the publisher, against the fake API."""
+
+    def setUp(self):
+        import tempfile
+        from pathlib import Path
+
+        import content_packages as cp
+        import test_content_packages as fixture
+
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        fixture.write_files(root, fixture.FIXTURE_FILES)
+        self.commit = fixture.commit_manifest(root)
+        index, archives = cp.build_from_git(root, "HEAD", fixture.REPO)
+        cp.write_output(root / "out", index, archives)
+        self.local = pub.load_local(root / "out")
+        self.manifest = (root / "manifest.json").read_bytes()
+        self.api = pub.package_api(fixture.REPO)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def publish(self, gh, local):
+        verify, namer, index_name = self.api
+        return pub.publish(gh, self.commit, local, index_name, self.manifest, verify, namer,
+                           log=lambda *_: None)
+
+    def test_publishes_builder_output_bound_to_its_commit(self):
+        gh = FakeGitHub()
+        receipt = self.publish(gh, self.local)
+        self.assertEqual("published-verified", receipt["status"])
+        self.assertEqual(set(self.local), {a["name"] for a in receipt["assets"]})
+        self.assertEqual(receipt["packageSummary"]["packages"], len(self.local) - 1)
+
+    def test_rejects_tampered_archive_or_other_commit_before_upload(self):
+        verify, namer, index_name = self.api
+        archive = next(n for n in self.local if n != index_name)
+        data = bytearray(self.local[archive])
+        data[len(data) // 2] ^= 0xFF
+        for local, commit in (({**self.local, archive: bytes(data)}, self.commit),
+                              (self.local, "d" * 40)):
+            gh = FakeGitHub()
+            with self.assertRaisesRegex(pub.PublishError, "local build"):
+                pub.publish(gh, commit, local, index_name, self.manifest, verify, namer,
+                            log=lambda *_: None)
+            self.assertEqual([], gh.calls)
+
+
 if __name__ == "__main__":
     unittest.main()

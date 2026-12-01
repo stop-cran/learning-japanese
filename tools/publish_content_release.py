@@ -277,9 +277,28 @@ def committed_manifest(commit: str) -> bytes:
     return subprocess.check_output(["git", "show", f"{commit}:manifest.json"], cwd=ROOT)
 
 
-def package_api() -> tuple[Verifier, Namer, str]:
-    """Adapter to the #68 builder; the only place that knows its API."""
-    raise PublishError("the #68 package builder is not integrated yet")
+def package_api(repository: str = REPO) -> tuple[Verifier, Namer, str]:
+    """Adapter to the #68 builder (tools/content_packages.py); the only place that knows its API."""
+    import content_packages as cp
+
+    def namer(index_bytes: bytes) -> tuple[str, list]:
+        return cp.INDEX_FILE, [p["archive"] for p in cp.parse_index(index_bytes)["packages"]]
+
+    def verify(index_bytes: bytes, archives: dict, manifest: bytes, commit: str) -> dict:
+        def read_archive(name: str) -> bytes:
+            if name not in archives:
+                raise PublishError(f"archive {name} is missing")
+            return archives[name]
+
+        files = cp.verify_package_set(index_bytes, commit=commit, manifest_bytes=manifest,
+                                      read_archive=read_archive, repository=repository)
+        index = cp.parse_index(index_bytes)
+        return {"contentVersion": index["source"]["contentVersion"],
+                "packages": len(index["packages"]), "files": len(files),
+                "compressedBytes": sum(p["compressedBytes"] for p in index["packages"]),
+                "inflatedBytes": sum(p["inflatedBytes"] for p in index["packages"])}
+
+    return verify, namer, cp.INDEX_FILE
 
 
 def main() -> int:
@@ -300,7 +319,7 @@ def main() -> int:
         if legacy.get("commit") != commit:
             print("legacy ZIP receipt is for another commit", file=sys.stderr)
             return 1
-    verify, namer, index_name = package_api()
+    verify, namer, index_name = package_api(args.repo)
     local = load_local(args.assets)
     gh = GitHub(args.repo, os.environ.get("GH_TOKEN"))
     try:

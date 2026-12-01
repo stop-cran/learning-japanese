@@ -230,6 +230,41 @@ remain explicitly outstanding. [Native acceptance](docs/n1-reviews/pilot-native-
 is bounded API35 emulator evidence for owner testing, not phone certification.
 Before publication, check the exact GitHub ZIP and every manifested file/hash as well as local budgets.
 
+### Content package releases
+
+The legacy source ZIP above stays the supported path for existing app versions; the package
+releases are additive. After the `validate` job passes on a push to `main`, the `publish-packages`
+job of [`validate.yml`](.github/workflows/validate.yml) does the following for that exact commit `C`:
+
+1. Downloads GitHub's zipball of `C` and checks it with `tools/verify_legacy_zip.py`, the maintained copy of the
+   batch-112 verifier. The legacy guards and receipt keys are unchanged, and a failure stops publication.
+2. Builds the [#68](https://github.com/stop-cran/learning-japanese/issues/68) package index and archives
+   from the Git blobs of `C` (`tools/content_packages.py build`).
+3. Runs `tools/publish_content_release.py`. It uploads the assets to a **draft** release tagged `content-C`,
+   downloads them back through the API and verifies them, publishes the release, checks that the tag resolves to `C`,
+   then downloads the public assets anonymously and verifies them again. If that last check fails it returns the
+   release to draft and fails the run. Clients therefore never see a release with missing or unverified assets.
+4. Uploads `publication-receipt.json`, which holds the legacy ZIP receipt keys plus a `packages` record (tag, release,
+   index digest and every asset's name, SHA-256, size and ID), as the workflow artifact
+   `publication-receipt-C`. `tools/n1_record_publication.py` accepts it and still accepts legacy ZIP-only receipts.
+
+Release assets are untrusted transport and the index is not committed. The trust anchor is `manifest.json` at `C`,
+fetched commit-pinned. The index must name `C`, that manifest's SHA-256 and its content version, and each archive must
+match the index and every extracted file must match the manifest. A changed or replaced asset can therefore only be
+rejected. A rerun for a commit whose release is already published downloads and verifies the existing assets and never
+modifies them. A rebuild with different bytes is reported (`bytesEqualLocalBuild: false`) but not uploaded, and an
+invalid published release fails the run for manual repair. A leftover draft from a failed run is deleted and rebuilt.
+
+Only the publishing job has `contents: write`. Its checkout does not keep the token, and pull requests run only the
+read-only `tools/content_packages.py check` (two identical rebuilds, then verification). Every push to `main`, including
+documentation-only commits, gets its own `content-C` release, so a client resolving `main` to `C` always finds
+`releases/download/content-C/index.json`. That release appears only after CI finishes (minutes after the push) and
+not at all if publication fails, so a client must treat a missing release as "not yet available" and keep its current
+content or use the legacy ZIP. Releases are created by `github-actions[bot]` from the owner-signed commit on `main`; nobody
+creates `content-*` tags or releases by hand. Repository settings can additionally enable GitHub's immutable releases.
+Do not retire the legacy ZIP guards until the indexed Android client has shipped and the minimum
+supported client policy says so.
+
 ### Content inventory
 
 - `kanji/` – one card per kanji (997): meaning, radical, readings, common words, and origin notes or explicitly labelled modern-shape mnemonics.
