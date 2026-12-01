@@ -1,0 +1,11 @@
+{
+  "type": "targeted final confirmation (does not replace yasuragi-correctness-review.json)",
+  "reviewer": {"modelFamily": "Claude (Anthropic)", "model": "claude-opus-5.5", "evidence": "Runtime model_information only."},
+  "Snapshot": "Base a112475 + uncommitted changes; words/安らぎ.md SHA256 8D9D16F44A73337A35F5587FD1D6749F6B5C54FFFA4081A5D29B4839A5328944 (confirmed, unchanged); kanji/安.md SHA256 AEAEB430B3CE4C01C8FF5964FC87A00561F605EC4DF310CD954FBD0098FFDA36 (confirmed). Manifest integration pending and not checked.",
+  "Scope": "kanji/安.md line 46 revision ('ます-stem (連用形)' -> 'ます-stem (the form before ます)'), read in context of lines 30, 38, 45-49.",
+  "Verdicts": {"kanji/安.md (scoped edits)": {"correctness": "CLEAN", "scopedCoverage": "CLEAN"}, "words/安らぎ.md": {"correctness": "CLEAN (unchanged)", "scopedCoverage": "CLEAN (unchanged)"}},
+  "Findings": [],
+  "Rationale": "The inline gloss is accurate: 安らぎ is the form preceding ます in 安らぎます, and it matches the word card's own wording ('Its ます-stem, the form before ます'). Removing the 連用形 label loses no information needed for this card's scope; the derivation and the no-general-rule qualification remain intact.",
+  "Optional": "Out of scope per request.",
+  "Limits": "Targeted re-check only; no re-fetch of sources (unchanged claims rely on the initial review). Manifest not checked."
+}

@@ -1,0 +1,57 @@
+{
+  "reviewType": "independent_readonly_comprehensibility_recheck_final",
+  "date": "2026-12-01",
+  "initialReportPath": "C:\\Users\\stop-\\.copilot\\session-state\\c6b204d7-6b62-4320-a54b-49dee6b3c215\\files\\yasuragi-comprehension-review.json",
+  "reviewer": {
+    "sessionId": "e45f0e94-ed07-468b-99b1-18d99a2a32d8",
+    "facet": ["comprehensibility", "scoped_coverage"],
+    "model": {
+      "runtimeDeclaredName": "Gemini 4 Neon",
+      "runtimeDeclaredId": "gemini-4-neon",
+      "verificationNote": "Reported from in-session runtime model_information; no external dispatch/response API log was inspected."
+    }
+  },
+  "snapshot": {
+    "baseCommit": "a112475de1ebf82d0857d6f7fe19f0ccb6092adf",
+    "uncommittedChangesIncluded": true,
+    "manifestNote": "Manifest pending final latest-main integration; not part of this language recheck.",
+    "sampleHashes": {
+      "repo\\kanji\\安.md": {
+        "expectedSha256": "AEAEB430B3CE4C01C8FF5964FC87A00561F605EC4DF310CD954FBD0098FFDA36",
+        "actualSha256": "AEAEB430B3CE4C01C8FF5964FC87A00561F605EC4DF310CD954FBD0098FFDA36",
+        "match": true
+      },
+      "repo\\words\\安らぎ.md": {
+        "expectedSha256": "8D9D16F44A73337A35F5587FD1D6749F6B5C54FFFA4081A5D29B4839A5328944",
+        "actualSha256": "8D9D16F44A73337A35F5587FD1D6749F6B5C54FFFA4081A5D29B4839A5328944",
+        "match": true,
+        "unchangedFromInitialReview": true
+      }
+    }
+  },
+  "reconciliation": [
+    {
+      "id": "COMP-1",
+      "status": "resolved",
+      "file": "repo\\kanji\\安.md",
+      "lines": "46",
+      "observedText": "安らぎ is an established noun from the verb's ます-stem (the form before ます): 安らぐ → 安らぎます → 安らぎ.",
+      "regressionCheck": "No regressions in nearby lines (30, 38, 45-49); no other learner text changed."
+    }
+  ],
+  "verdicts": {
+    "repo\\words\\安らぎ.md": {
+      "comprehensibility": "CLEAN",
+      "scoped_coverage": "CLEAN"
+    },
+    "repo\\kanji\\安.md (changed sections)": {
+      "comprehensibility": "CLEAN",
+      "scoped_coverage": "CLEAN"
+    }
+  },
+  "optional": "Deferred as requested (no blocking findings remain).",
+  "limits": [
+    "Read-only comprehensibility and scoped-coverage recheck only; manifest integration and other facets are outside this confirmation.",
+    "Model identity reflects in-session runtime declaration (Gemini 4 Neon / gemini-4-neon), not an external dispatch log."
+  ]
+}

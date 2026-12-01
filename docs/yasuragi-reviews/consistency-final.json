@@ -1,0 +1,86 @@
+{
+  "Snapshot": {
+    "workspace": "C:\\Users\\stop-\\source\\Learning Japanese\\publish-yasuragi",
+    "headCommit": "6a083e07c1407f24539409209f0a8d829b12a653",
+    "baseMainForIntegration": "24790bd68d88ac9a7aaa8dfefefefe85762c92a9",
+    "providedRawHashesConfirmed": {
+      "kanji/安.md": "AEAEB430B3CE4C01C8FF5964FC87A00561F605EC4DF310CD954FBD0098FFDA36",
+      "words/安らぎ.md": "8D9D16F44A73337A35F5587FD1D6749F6B5C54FFFA4081A5D29B4839A5328944",
+      "articles/nouns-from-verbs-and-adjectives.md": "8761BEFA87F7157DBC6D389A11A542D8FD4EAFBFC20E3E764595BF29E4273F07",
+      "manifest.json": "E30929A290846FEC87E0B686B82EAE978F044F62AF9B3305EF8855F92E58745F"
+    },
+    "manifestContentVersion": "2f2a3108e9de3b40"
+  },
+  "Scope": {
+    "mode": "read-only final consistency/integration confirmation",
+    "focus": [
+      "deterministic manifest/hash integration on combined tree",
+      "README totals and level-count consistency",
+      "navigation/link integration for 安/安らぎ/companion article",
+      "preservation of prior review/source artifacts",
+      "new overlap risk relevant to 安らぎ from B171 ten added words"
+    ],
+    "outOfScope": "full unrelated N1 linguistic review"
+  },
+  "Verdicts": {
+    "consistency_and_quiz_safety": "CLEAN",
+    "scoped_coverage": "CLEAN"
+  },
+  "Findings": [],
+  "Checks": {
+    "validator": "python -B tools/validate.py -> 0 error(s)",
+    "manifestIntegration": {
+      "rawManifestHashMatchesProvided": true,
+      "contentVersionMatchesProvided": true,
+      "note": "Manifest file entries for text content use CRLF-normalized hashing (tools/build_manifest.py sha256()).",
+      "normalizedEntryMatch": {
+        "kanji/安.md": true,
+        "words/安らぎ.md": true,
+        "articles/nouns-from-verbs-and-adjectives.md": true
+      }
+    },
+    "navigation": {
+      "wordToKanji": true,
+      "wordToArticle": true,
+      "kanjiToWord": true,
+      "kanjiToArticle": true
+    },
+    "readmeCounts": {
+      "wordsTotalReadme": 5339,
+      "wordsWithoutJlptReadme": 664,
+      "wordsTotalActual": 5339,
+      "wordsWithoutJlptActual": 664,
+      "jlptBreakdownActual": {
+        "N5": 672,
+        "N4": 636,
+        "N3": 1625,
+        "N2": 1739,
+        "N1": 3
+      },
+      "jlptBreakdownReadmeMatches": true
+    },
+    "retainedReviewArtifacts": [
+      "docs/yasuragi-reviews/correctness.json",
+      "docs/yasuragi-reviews/correctness-final.json",
+      "docs/yasuragi-reviews/consistency.json",
+      "docs/yasuragi-reviews/comprehension.json",
+      "docs/yasuragi-reviews/comprehension-final.json",
+      "docs/yasuragi-reviews/noun-derivation.md"
+    ],
+    "b171OverlapCheck": {
+      "checkedNewWordCards": ["警戒", "戯曲", "扉", "扶養", "抄本", "把握", "抑制", "披露", "抹茶", "暴露"],
+      "result": "No new title-level overlap requiring additional 安らぎ quiz exclusions identified."
+    }
+  },
+  "Optional": [
+    "None"
+  ],
+  "Limits": [
+    "This confirmation evaluates the current workspace snapshot and integration consistency; it does not assert publication completion outside this tree.",
+    "Raw-file SHA-256 and manifest entry SHA-256 differ for CRLF text unless normalized per build_manifest contract."
+  ],
+  "Reviewer": {
+    "runtimeModel": "GPT-5.3-Codex",
+    "runtimeModelId": "gpt-5.3-codex"
+  }
+}

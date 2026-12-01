@@ -40,6 +40,7 @@ This repository starts as a collection of standalone articles prompted by specif
 | Grammar | [は, が, and も: topic, contrast, and inclusion](articles/wa-ga-mo-topic-and-inclusion.md) | How do topic and grammatical role differ, what does も add, and when are several framings or an omitted participant natural? |
 | Grammar | [Only, even, and unexpected inclusion](articles/only-and-unexpected-inclusion.md) | How do だけ and しか differ under negation, what makes an included example unexpected, and when do さえ, でも, まで, or も overlap? |
 | Grammar | [About, towards, and from someone's perspective](articles/about-targets-and-perspectives.md) | How do について, に対して, にとって, and に関して differ, and how do they connect to こと, ため, 場合, and nominalized clauses? |
+| Grammar | [Making nouns from Japanese verbs and adjectives](articles/nouns-from-verbs-and-adjectives.md) | How do verb stems, adjective suffixes and clause nominalizers form different kinds of nouns? |
 | Vocabulary | [Strange, suspicious, and rare: ayashii and related words](articles/ayashii-and-related-words.md) | How do 怪しい, 妖しい, 疑わしい, いかがわしい, 変な, and 珍しい differ? |
 | Vocabulary | [Kaeru: change, replace, exchange, and return](articles/kaeru-change-replace-and-return.md) | How do 変える, 替える, 換える, 代える, 帰る, 返る, 還る, and 孵る differ, and why is 交える not read かえる? |
 | Vocabulary | [気 expressions: attention, concern, liking, and feelings](articles/ki-expressions-attention-and-feelings.md) | How do 気になる, 気にする, 気に入る, 気づく, and related 気 expressions differ, and what do common 気 compounds mean? |
@@ -280,7 +281,7 @@ supported client policy says so.
   All 25 batches have independent GPT/Claude review and reconciled reports, including changed-passage confirmations.
   These community level sets are not official JLPT kanji lists.
   The `starter` tag identifies the original 118-card cohort, not the later expansions.
-- `words/` – one article per written word form (4,951): native words, Sino-Japanese compounds and loanwords, including kana-only spellings.
+- `words/` – one article per written word form (5,339): native words, Sino-Japanese compounds and loanwords, including kana-only spellings.
   Articles explain meaning, spelling or formation, synonyms, antonyms and usage distinctions.
   The selected community vocabulary list's 684 N5 and 640 additional N4 rows are covered by 1,308 articles:
   924 new articles and 384 reused ones. Multiple source readings can share an article.
@@ -517,7 +518,7 @@ The [article-subject snapshot](docs/article-subjects-source-snapshot.json) recor
 作家 is shared with the N3 vocabulary expansion, so merging these additions adds 16 distinct word cards to that collection.
 
 Source-covered word articles carry their own `jlpt` metadata: 672 N5, 636 N4, 1,625 N3, 1,739 N2 and three N1 articles, independently of the kanji they contain.
-This article-level label does not assign every subsidiary sense or reading to that level. The remaining 277 articles have no
+This article-level label does not assign every subsidiary sense or reading to that level. The remaining 664 articles have no
 sourced word-level label. In particular, the pinned list's N1 labels for くらい and だけ are not recommendations to postpone these basic particles.
 Vocabulary-aware app versions use explicit levels first and retain kanji-based inference only when the
 field is absent; older versions ignore word-level metadata. N4 study includes N5; N3 study includes both.

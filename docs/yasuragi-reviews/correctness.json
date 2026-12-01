@@ -1,0 +1,28 @@
+{
+  "facet": "correctness (with separate scoped-coverage verdict)",
+  "reviewer": {"modelFamily": "Claude (Anthropic)", "model": "claude-opus-5.5", "evidence": "Runtime model_information for this session; no separate dispatch log inspected."},
+  "Snapshot": "Base a112475de1ebf82d0857d6f7fe19f0ccb6092adf plus uncommitted working-tree changes: untracked words/安らぎ.md (SHA256 8D9D16F44A73337A35F5587FD1D6749F6B5C54FFFA4081A5D29B4839A5328944, confirmed) and modified kanji/安.md (SHA256 8F765CDCFB1D7CD9B43D8F9BF880EF940C5FDB88D7AA9F760CE414A5158CA79D, confirmed); manifest.json contentVersion 25068530b0430416 confirmed. python tools/validate.py: 0 errors (run with PYTHONDONTWRITEBYTECODE=1; git status unchanged).",
+  "Scope": "words/安らぎ.md in full; kanji/安.md diff only (line 30 やす reading row, line 38 common-word link, lines 45-49 word-family Notes). Context only: docs/yasuragi-sources.json, articles/nouns-from-verbs-and-adjectives.md lines 27, 47-48, 136, 148 (consistency of 安らぎ claims), titles of linked 安心/平和/不安 cards. Not reviewed: README counts, tendency-and-noun-suffixes edit, rest of the new article, legacy kanji-card text, quiz safety.",
+  "Verdicts": {
+    "words/安らぎ.md": {"correctness": "CLEAN", "scopedCoverage": "CLEAN", "comprehensibility": "not assigned; no defect noticed incidentally"},
+    "kanji/安.md (scoped edits)": {"correctness": "CLEAN", "scopedCoverage": "CLEAN", "comprehensibility": "not assigned; no defect noticed incidentally"}
+  },
+  "Findings": [],
+  "verifiedClaims": [
+    "Reading やすらぎ, noun / no-adjective, is_common, no JLPT: Jisho API (JMdict) 安らぎ entry. Supports front matter, 安らぎの場所 and the 'not a な-adjective' statement; omitting jlpt matches the empty jlpt field.",
+    "Meaning: Daijisen 安らぎ = 穏やかなゆったりとした気分; JMdict peace (of mind), tranquillity, serenity. Card title and gloss match.",
+    "安らぐ: JMdict godan-gu, intransitive, 'to feel at ease'; Daijisen ［動ガ五（四）］ 安らかな／穏やかな気持ちになる, example 気分が安らぐ. Card's verb classification, gloss and 心が安らぎます (correct ぐ→ぎ polite form) are supported.",
+    "Formation as 連用形 of 安らぐ: Wiktionary etymology confirmed, citing Shogakukan 国語大辞典 (1988); print source not inspected. Card's ます-stem explanation and 'not every verb stem is a noun' qualification are accurate.",
+    "安らか: Daijisen ［形動］ (na-adjective), 穏やか／心配もないさま. Kanji Notes and word card are correct; the explicit denial of a general ～らか→～らぎ rule is a well-qualified claim.",
+    "Okurigana: 安 = やす; らぎ/らぐ/らか in kana. Consistent with kanjiapi kun readings [やす.い, やす.まる, やす, やす.らか] and Wiktionary's 安(やす)らぎ ruby. Placing 安らぐ/安らぎ under the bare やす row is defensible because KANJIDIC has no やす.らぐ entry; the allocation itself is the same either way.",
+    "Examples: この音楽を聞くと、安らぎを感じます / ここは安らぎの場所です / 家に帰ると、心が安らぎます and collocations 心の安らぎ, 安らぎを感じる, 安らぎのある場所 are ordinary, natural constructions; translations accurate. They are original examples, not corpus quotations.",
+    "Synonym/contrast claims (安心, 平和, 不安) are hedged as tendencies and consistent with the linked cards' titles; the 安らぎ vs 安心 distinction is explicitly qualified as non-exclusive.",
+    "Kanji card common-words addition is supported by JMdict is_common; the new article's 安らぎ statements agree with both cards."
+  ],
+  "Optional": [
+    "kanji/安.md:30 — the bare やす row could additionally show a non-らぐ word such as 安物 (やすもの, cheap goods) or 安売り (やすうり), since learners may otherwise associate bare やす only with 安らぐ. Editorial; not a defect.",
+    "words/安らぎ.md Meaning — Daijisen's own example pattern (busy life → finding a moment of 安らぎ, e.g. 忙しい毎日の中で安らぎを見つける) could be added as a further natural collocation. Optional.",
+    "Pitch accent (heiban [0] per Wiktionary/Daijirin, Shin Meikai) is not covered; out of scope for this card format."
+  ],
+  "Limits": "Shogakukan 国語大辞典 print entry not independently inspected (relied on Wiktionary citation). Example naturalness is reviewer judgement, not corpus verification. Bunpro frequency figures and Joyo PDF in the source record were not re-fetched; the card makes no frequency claim. Quiz-exclusion safety, README counts and comprehensibility belong to other facets and were not assessed. Review was blind to other reviewers and author rationale (the sources JSON was read as evidence only)."
+}

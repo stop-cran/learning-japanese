@@ -1,0 +1,127 @@
+{
+  "contract": {
+    "Snapshot": {
+      "baseCommit": "a112475de1ebf82d0857d6f7fe19f0ccb6092adf",
+      "headCommit": "a112475de1ebf82d0857d6f7fe19f0ccb6092adf",
+      "workspace": "C:\\Users\\stop-\\source\\Learning Japanese\\repo",
+      "sampleHashes": {
+        "words/安らぎ.md": "8D9D16F44A73337A35F5587FD1D6749F6B5C54FFFA4081A5D29B4839A5328944",
+        "kanji/安.md": "8F765CDCFB1D7CD9B43D8F9BF880EF940C5FDB88D7AA9F760CE414A5158CA79D"
+      },
+      "manifest": {
+        "contentVersion": "25068530b0430416",
+        "sha256": "F8DE511EA7B20EB61029A03F4EA6EFA073DD92187E6EDBD408634181AA1AFC3E"
+      }
+    },
+    "Scope": {
+      "mode": "independent blind read-only",
+      "facet": "consistency and quiz safety",
+      "separateScopedCoverageVerdictRequired": true,
+      "reviewedFiles": [
+        "words/安らぎ.md",
+        "kanji/安.md",
+        "README.md",
+        "docs/yasuragi-sources.json",
+        "manifest.json",
+        "docs/confusable-words.md",
+        "articles/nouns-from-verbs-and-adjectives.md",
+        "docs/content-format.md",
+        ".github/copilot-instructions.md",
+        ".github/instructions/content-structure.instructions.md",
+        "docs/jlpt-levels.md",
+        "words/安心.md",
+        "words/平和.md",
+        "words/楽.md",
+        "words/佚.md",
+        "words/穏やか.md",
+        "words/冷静.md",
+        "words/ほっと.md"
+      ],
+      "dictionaryEvidenceInspected": [
+        "https://jisho.org/search/安らぎ",
+        "https://jisho.org/search/安心",
+        "https://jisho.org/search/平和",
+        "https://jisho.org/search/穏やか",
+        "https://jisho.org/search/冷静",
+        "https://jisho.org/search/ほっと",
+        "https://kotobank.jp/word/佚-433903"
+      ],
+      "reviewerModel": {
+        "runtimeModel": "GPT-5.3-Codex",
+        "runtimeModelId": "gpt-5.3-codex",
+        "note": "No separate requested review-model label was provided in this assignment."
+      }
+    },
+    "Verdicts": {
+      "consistency_and_quiz_safety": "CLEAN",
+      "scoped_coverage": "CLEAN"
+    },
+    "Findings": [],
+    "Optional": [
+      {
+        "severity": "minor",
+        "facet": "maintainability",
+        "suggestion": "Optionally add an 安らぎ cluster mention in docs/confusable-words.md so future exclusion audits have a direct inventory anchor.",
+        "evidence": [
+          "words/安らぎ.md:8",
+          "README.md:174",
+          "docs/confusable-words.md:1"
+        ],
+        "confidence": "medium"
+      }
+    ],
+    "Limits": [
+      "No corpus-frequency or native-speaker elicitation checks were run; semantic overlap assessment is dictionary/title based.",
+      "The separately authored noun-formation article received navigation/path verification only (README/card/kanji/manifest linkage), not a full language-quality re-review.",
+      "No repository edits/regeneration/commit/push performed by scope constraint."
+    ]
+  },
+  "evidence": {
+    "integrity": {
+      "hashVerification": "matched provided hashes for words/安らぎ.md, kanji/安.md, and manifest.json",
+      "baseCommitMatch": true
+    },
+    "manifestIntegration": [
+      "manifest.json:41",
+      "manifest.json:89",
+      "manifest.json:866",
+      "manifest.json:6259",
+      "manifest.json:10199"
+    ],
+    "navigation": [
+      "words/安らぎ.md:53",
+      "kanji/安.md:49",
+      "README.md:43"
+    ],
+    "levelPolicyAndCounts": [
+      "docs/jlpt-levels.md:1",
+      "words/安らぎ.md:1",
+      "README.md:244",
+      "README.md:481",
+      "docs/yasuragi-sources.json:98",
+      "docs/yasuragi-sources.json:99"
+    ],
+    "quizSafetyPairwise": [
+      "words/安らぎ.md:8",
+      "docs/content-format.md:120",
+      "docs/content-format.md:121",
+      "docs/content-format.md:122",
+      "words/安心.md:4",
+      "words/平和.md:4",
+      "words/楽.md:4",
+      "words/佚.md:4",
+      "words/穏やか.md:4",
+      "words/冷静.md:4",
+      "words/ほっと.md:4"
+    ],
+    "dictionaryChecks": {
+      "安らぎ": "Jisho sense includes peace of mind/tranquility; noun and no-adnominal usage shown.",
+      "安心": "Jisho sense includes peace of mind/relief/security.",
+      "平和": "Jisho sense includes peace/harmony.",
+      "穏やか": "Jisho sense includes calm/gentle/peaceful.",
+      "冷静": "Jisho sense includes calmness/composure/serenity/presence of mind.",
+      "ほっと": "Jisho sense includes feeling relief/with a sigh of relief.",
+      "佚": "Kotobank (Digital Daijisen kanji entry) includes ease/relaxed sense under usage examples."
+    }
+  }
+}

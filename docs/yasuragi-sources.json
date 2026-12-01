@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-01",
+  "baseCommit": "a112475de1ebf82d0857d6f7fe19f0ccb6092adf",
+  "scope": {
+    "updatedKanji": "安",
+    "newWord": "安らぎ",
+    "relatedDocumentation": "README vocabulary totals",
+    "excluded": ["new 安らぐ word card", "和 and 柔 card changes"]
+  },
+  "sources": [
+    {
+      "url": "https://kanjiapi.dev/v1/kanji/安",
+      "observed": {
+        "kun_readings": ["やす.い", "やす.まる", "やす", "やす.らか"],
+        "on_readings": ["アン"],
+        "jlpt": 4
+      },
+      "use": "Preserve the kanji's KANJIDIC-derived readings and community level. Explain the existing やす entry without adding metadata readings."
+    },
+    {
+      "url": "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/kokugo/kokugo_45/pdf/jouyoukanjihyou_h22.pdf",
+      "location": "PDF page 11, 安",
+      "use": "The Joyo entry lists アン and やすい, with 安らかだ as an example under やすい. It does not separately list やすらぐ or やすらぎ."
+    },
+    {
+      "url": "https://jisho.org/api/v1/search/words?keyword=安らぎ",
+      "attribution": "JMdict",
+      "observed": {
+        "word": "安らぎ",
+        "reading": "やすらぎ",
+        "partsOfSpeech": ["noun", "noun taking の"],
+        "is_common": true,
+        "jlpt": []
+      },
+      "use": "Established noun for peace of mind or tranquillity; no vocabulary JLPT level inferred."
+    },
+    {
+      "url": "https://jisho.org/api/v1/search/words?keyword=安らぐ",
+      "attribution": "JMdict",
+      "observed": {
+        "word": "安らぐ",
+        "reading": "やすらぐ",
+        "partsOfSpeech": ["godan verb ending in ぐ", "intransitive verb"],
+        "is_common": true,
+        "jlpt": []
+      },
+      "use": "Related verb meaning feel at ease; distinguish its polite form from the noun."
+    },
+    {
+      "urls": [
+        "https://kotobank.jp/word/安らか-648394",
+        "https://kotobank.jp/word/安らぐ-648396",
+        "https://kotobank.jp/word/安らぎ-648395"
+      ],
+      "dictionary": "Digital Daijisen",
+      "use": "Check the adjective, verb and noun entries separately; paraphrase senses rather than reproduce entries."
+    },
+    {
+      "url": "https://en.wiktionary.org/wiki/安らぎ#Etymology",
+      "use": "Identifies 安らぎ as the verb's continuative form, citing Shogakukan's 国語大辞典. The cited print source was not independently inspected."
+    },
+    {
+      "url": "https://imabi.org/the-verbal-affix-%EF%BD%9E%E3%81%90-%EF%BD%9E%E3%82%89%E3%81%90%E3%83%BB%E3%82%84%E3%81%90/",
+      "location": "安らぐ section",
+      "use": "Qualitative support for prioritizing the noun; restricted word-family relationship, not productive adjective-to-noun conversion."
+    }
+  ],
+  "levelAndFrequencyLimits": {
+    "vocabularyLevel": "No JLPT label in the checked Jisho entries; neither word matched the repository vocabulary TSV indexes. The new word omits jlpt.",
+    "bunpro": {
+      "noun": {
+        "url": "https://bunpro.jp/vocabs/安らぎ",
+        "display": "General Top 9,400"
+      },
+      "verb": {
+        "url": "https://bunpro.jp/vocabs/安らぐ",
+        "display": "Netflix Top 16,300"
+      },
+      "limit": "Different corpora; do not compare these numbers as a relative-frequency measurement."
+    }
+  },
+  "examples": {
+    "status": "Original teaching examples using dictionary-supported senses and ordinary constructions; not corpus quotations or native-speaker certification.",
+    "noun": ["安らぎを感じる", "安らぎの場所", "安らぎのある場所"],
+    "verb": "心が安らぎます"
+  },
+  "quizExclusions": {
+    "安心": "Its peace of mind label directly overlaps.",
+    "平和": "Its broad peace label can also translate the new noun.",
+    "楽": "Its ease label overlaps the noun's inner comfort.",
+    "佚": "Its ease and relaxation labels overlap despite its different register.",
+    "穏やか": "Its calm label overlaps an ordinary translation of 安らぎ.",
+    "冷静": "Its calm label overlaps, although the card distinguishes clear-headed composure.",
+    "ほっと": "Its feeling relief label overlaps the peaceful feeling taught here.",
+    "limit": "Direct pairwise English-label protections, not claims of unrestricted Japanese substitution; no transitive exclusions inferred."
+  },
+  "counts": {
+    "before": {"words": 5328, "withoutJlpt": 653},
+    "after": {"words": 5329, "withoutJlpt": 654},
+    "note": "README totals were already stale; recount the actual word files rather than increment the stale numbers."
+  },
+  "publicationIntegration": {
+    "baseCommit": "f4d1ac907bba6f80f426ef0b73556c74bc08143e",
+    "reviewedBaseCommit": "6a083e07c1407f24539409209f0a8d829b12a653",
+    "reviewedManifestContentVersion": "2f2a3108e9de3b40",
+    "manifestContentVersion": "80f07aa3f9b6ceb0",
+    "rawManifestSha256": "AE4CE32CDE4275A99528BB04B5F3C20C1DA9B55520043C4AFA357C4795CAC808",
+    "words": 5339,
+    "withoutJlpt": 664,
+    "note": "Upstream package-publishing changes, the 嫌 reading update and N1 batch 171 were preserved. The latter adds ten words beyond the authoring snapshot. The final consistency reviewer confirmed the combined N1 tree. A later unrelated upstream 広-card update and its generated manifest were then integrated; the coordinator regenerated the final manifest and reran validation. Reviewed 安, 安らぎ and companion-article bytes remain unchanged.",
+    "lineEndings": "Review hashes identify local files; manifest text hashes and the staged-content comparison normalize CRLF to LF.",
+    "status": "review reconciled and final combined content validated"
+  },
+  "review": {
+    "status": "reconciled; no actionable findings remain in scope",
+    "reportDirectory": "yasuragi-reviews",
+    "sharedInitialSnapshot": {
+      "kanjiSha256": "8F765CDCFB1D7CD9B43D8F9BF880EF940C5FDB88D7AA9F760CE414A5158CA79D",
+      "wordSha256": "8D9D16F44A73337A35F5587FD1D6749F6B5C54FFFA4081A5D29B4839A5328944",
+      "manifestContentVersion": "25068530b0430416"
+    },
+    "finalLanguageSnapshot": {
+      "kanjiSha256": "AEAEB430B3CE4C01C8FF5964FC87A00561F605EC4DF310CD954FBD0098FFDA36",
+      "wordSha256": "8D9D16F44A73337A35F5587FD1D6749F6B5C54FFFA4081A5D29B4839A5328944"
+    },
+    "reviewers": [
+      {
+        "facet": "correctness",
+        "model": "claude-opus-5.5",
+        "initialVerdict": "CLEAN",
+        "finalLanguageVerdict": "CLEAN",
+        "scopedCoverage": "CLEAN",
+        "reports": ["correctness.json", "correctness-final.json"]
+      },
+      {
+        "facet": "consistency and quiz safety",
+        "model": "gpt-5.3-codex",
+        "initialVerdict": "CLEAN",
+        "finalVerdict": "CLEAN",
+        "scopedCoverage": "CLEAN",
+        "reports": ["consistency.json", "consistency-final.json"]
+      },
+      {
+        "facet": "comprehensibility",
+        "model": "gemini-4-neon",
+        "initialWordVerdict": "CLEAN",
+        "initialKanjiVerdict": "NEEDS FIX",
+        "finalLanguageVerdict": "CLEAN",
+        "scopedCoverage": "CLEAN",
+        "reports": ["comprehension.json", "comprehension-final.json"]
+      }
+    ],
+    "modelEvidence": "The coordinator queried completed assistant_usage_events for the three reviewer sessions on 2026-12-01. The model fields were respectively claude-opus-5.5, gpt-5.3-codex and gemini-4-neon, with no alternate model rows. copilot_usage_model was null, so no separate provider-returned model identifier is claimed.",
+    "reconciliation": [
+      {
+        "id": "COMP-1",
+        "status": "resolved",
+        "change": "Replaced the unexplained 連用形 label on the kanji card with 'the form before ます'.",
+        "confirmation": "The original comprehension and correctness reviewers confirmed the revised hash, CLEAN scoped verdicts and no regressions."
+      },
+      {
+        "status": "optional",
+        "disposition": "Deferred extra examples, pitch accent, a longer 安心 contrast, style alignment and a confusable-inventory anchor; none was an actionable defect in the approved scope."
+      }
+    ],
+    "companionArticle": {
+      "path": "articles/nouns-from-verbs-and-adjectives.md",
+      "sha256": "8761BEFA87F7157DBC6D389A11A542D8FD4EAFBFC20E3E764595BF29E4273F07",
+      "report": "yasuragi-reviews/noun-derivation.md",
+      "handoff": "Separately authored and independently reviewed by three model families; final correctness, consistency, comprehensibility and scoped coverage CLEAN after reconciliation. Its initial and follow-up reports are retained separately from the card reviews."
+    }
+  }
+}

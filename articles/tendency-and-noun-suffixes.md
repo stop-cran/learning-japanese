@@ -108,6 +108,9 @@ with a limited set of adjectives: 楽しみ (something to look forward to), 痛�
 (a tinge of red), 深み (depth felt in flavour or character, or a deep spot in water), 重み (felt weight,
 importance).
 
+These are tendencies rather than a strict measurable-versus-subjective rule. For a wider comparison with verb-stem
+nouns and clause nominalization, see [making nouns from verbs and adjectives](nouns-from-verbs-and-adjectives.md).
+
 > 来月の旅行が今から楽しみです。  
 > らいげつの りょこうが いまから たのしみです。  
 > I'm already looking forward to next month's trip.
@@ -231,6 +234,7 @@ happens to an object, にくい is the natural choice. In writing, がたい is 
 - [Ease, methods and descriptive forms](ease-methods-and-descriptive-forms.md): やすい and にくい with verb stems.
 - [Describing nouns and talking about activities](noun-descriptions-and-activities.md): describing nouns with
   adjectives and の.
+- [Making nouns from Japanese verbs and adjectives](nouns-from-verbs-and-adjectives.md): verb-stem nouns, adjective-derived nouns and clause nominalization.
 - [Japanese occupation and role endings](occupation-and-role-endings.md): more endings that attach to nouns.
 - [Degree, excess and addition](degree-excess-and-addition.md): ばかり "nothing but", beside だらけ.
 - [Change, phases and trends](change-phases-and-trends.md): 一方だ and ～かけ／～たて.

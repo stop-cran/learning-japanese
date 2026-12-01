@@ -1,0 +1,105 @@
+{
+  "reviewType": "independent_blind_readonly_comprehensibility",
+  "date": "2026-12-01",
+  "reviewer": {
+    "sessionId": "e45f0e94-ed07-468b-99b1-18d99a2a32d8",
+    "facet": ["comprehensibility", "scoped_coverage"],
+    "model": {
+      "runtimeDeclaredName": "Gemini 4 Neon",
+      "runtimeDeclaredId": "gemini-4-neon",
+      "verificationNote": "Reported from in-session runtime model_information; no external dispatch/response API log was inspected."
+    }
+  },
+  "snapshot": {
+    "baseCommit": "a112475de1ebf82d0857d6f7fe19f0ccb6092adf",
+    "manifestContentVersion": "25068530b0430416",
+    "manifestContentVersionConfirmed": true,
+    "uncommittedChangesIncluded": true,
+    "sampleHashes": {
+      "repo\\words\\安らぎ.md": {
+        "expectedSha256": "8D9D16F44A73337A35F5587FD1D6749F6B5C54FFFA4081A5D29B4839A5328944",
+        "actualSha256": "8D9D16F44A73337A35F5587FD1D6749F6B5C54FFFA4081A5D29B4839A5328944",
+        "match": true
+      },
+      "repo\\kanji\\安.md": {
+        "expectedSha256": "8F765CDCFB1D7CD9B43D8F9BF880EF940C5FDB88D7AA9F760CE414A5158CA79D",
+        "actualSha256": "8F765CDCFB1D7CD9B43D8F9BF880EF940C5FDB88D7AA9F760CE414A5158CA79D",
+        "match": true
+      }
+    }
+  },
+  "scope": {
+    "reviewed": [
+      "repo\\words\\安らぎ.md (full file, lines 1-57)",
+      "repo\\kanji\\安.md (changed sections relative to a112475de1ebf82d0857d6f7fe19f0ccb6092adf: Readings やす row line 30, Common words link line 38, word-family Notes lines 45-49)"
+    ],
+    "contextChecked": [
+      "repo\\.github\\copilot-instructions.md",
+      "repo\\.github\\instructions\\content-structure.instructions.md",
+      "repo\\.github\\agents\\kanji-comprehension-reviewer.agent.md",
+      "repo\\articles\\nouns-from-verbs-and-adjectives.md",
+      "repo\\words\\安心.md",
+      "repo\\words\\平和.md",
+      "repo\\words\\不安.md",
+      "repo\\docs\\yasuragi-sources.json"
+    ],
+    "externalSourcesVerified": [
+      "https://jisho.org/api/v1/search/words?keyword=%E5%AE%89%E3%82%89%E3%81%8E",
+      "https://jisho.org/api/v1/search/words?keyword=%E5%AE%89%E3%82%89%E3%81%90",
+      "https://kotobank.jp/word/%E5%AE%89%E3%82%89%E3%81%8E-648395",
+      "https://kotobank.jp/word/%E5%AE%89%E3%82%89%E3%81%90-648396",
+      "https://kotobank.jp/word/%E5%AE%89%E3%82%89%E3%81%8B-648394",
+      "https://en.wiktionary.org/wiki/%E5%AE%89%E3%82%89%E3%81%8E#Etymology",
+      "https://imabi.org/the-verbal-affix-%EF%BD%9E%E3%81%90-%EF%BD%9E%E3%82%89%E3%81%90%E3%83%BB%E3%82%84%E3%81%90/",
+      "https://kanjiapi.dev/v1/kanji/%E5%AE%89"
+    ],
+    "excluded": "Unchanged pre-existing text in repo\\kanji\\安.md; full correctness and consistency/quiz-safety audits."
+  },
+  "verdicts": {
+    "repo\\words\\安らぎ.md": {
+      "comprehensibility": "CLEAN",
+      "scoped_coverage": "CLEAN"
+    },
+    "repo\\kanji\\安.md (changed sections)": {
+      "comprehensibility": "NEEDS FIX",
+      "scoped_coverage": "CLEAN"
+    }
+  },
+  "findings": [
+    {
+      "id": "COMP-1",
+      "severity": "minor",
+      "facet": "comprehensibility",
+      "file": "repo\\kanji\\安.md",
+      "lines": "46",
+      "claim": "Line 46 introduces the grammatical term 連用形 without a kana reading or gloss, and uses ます-stem without the brief inline explanation ('the form before ます') used on the linked word card.",
+      "impact": "An English-speaking learner studying the N4 kanji 安 encounters an unfamiliar three-kanji grammatical term (連用形) with no reading (れんようけい) on the card itself, creating avoidable friction on a phone-first N4 card.",
+      "remedy": "Either omit (連用形) and gloss ます-stem inline to match repo\\words\\安らぎ.md — e.g., '安らぎ is an established noun from the verb's ます-stem (the form before ます): 安らぐ → 安らぎます → 安らぎ.' — or add its kana reading: 'ます-stem (連用形, れんようけい; the form before ます)'.",
+      "evidence": [
+        "repo\\kanji\\安.md:46 ('安らぎ is an established noun from the verb's ます-stem (連用形): 安らぐ → 安らぎます → 安らぎ.')",
+        "repo\\words\\安らぎ.md:31 ('Its ます-stem, the form before ます, is 安らぎ: 安らぐ → 安らぎます → 安らぎ.')",
+        "repo\\articles\\nouns-from-verbs-and-adjectives.md:18 ('The **連用形（れんようけい）**, often introduced as the verb's **ます-stem**, is the form before ます:')",
+        "Repo-wide grep across repo\\kanji and repo\\words shows repo\\kanji\\安.md:46 is the only card using 連用形.",
+        "repo\\.github\\copilot-instructions.md ('Supply selective kana readings for unfamiliar words, ambiguous spellings, and classical forms; explain technical terms when needed.') and repo\\.github\\agents\\kanji-comprehension-reviewer.agent.md (checks 1-2)."
+      ],
+      "confidence": "high"
+    }
+  ],
+  "optional": [
+    {
+      "file": "repo\\words\\安らぎ.md",
+      "lines": "48-50",
+      "suggestion": "Optionally add a brief contrastive clause or example for 安心 (e.g., feeling relieved after hearing someone arrived safely) so the 安らぎ vs 安心 nuance is concrete without clicking through to 安心.md."
+    },
+    {
+      "file": "repo\\kanji\\安.md",
+      "lines": "45",
+      "suggestion": "Optional style alignment: 安.md writes 'na-adjective' (line 45) while 安らぎ.md writes 'な-adjective' (lines 23, 37); either is clear, so aligning is purely cosmetic."
+    }
+  ],
+  "limits": [
+    "Assigned facets are comprehensibility and scoped coverage only; correctness and consistency/quiz-safety were not audited as primary facets beyond verifying consequential language claims in the reviewed passages.",
+    "Independent source checks covered Jisho/JMdict API (安らぎ, 安らぐ), Digital Daijisen via Kotobank (安らぎ, 安らぐ, 安らか), KanjiAPI (安), English Wiktionary (安らぎ#Etymology), and Imabi (～ぐ: ～らぐ・やぐ); Wiktionary's cited print source (Shogakukan's Kokugo Daijiten, 1988) and the Bunka-cho Joyo PDF were not directly inspected.",
+    "Runtime model identity is reported from the in-session model_information declaration (Gemini 4 Neon / gemini-4-neon); no separate execution dispatch/response telemetry log is accessible from inside this session."
+  ]
+}
