@@ -45,11 +45,17 @@ def git(root: Path, *args: str) -> bytes:
 
 
 def verify_archive(root: Path, commit: str, archive_path: Path, expected: dict) -> dict:
-    """Check an already-downloaded zipball; raise AssertionError on any failed guard."""
+    """Check an already-downloaded zipball; raise AssertionError on any failed hard check.
+
+    The aggregate single-archive guards protect only pre-indexed APKs and the commit-ZIP fallback,
+    so exceeding them is recorded in ``legacyZipWarnings`` instead of failing publication.
+    """
     from check_content_budget import (
         CONTENT_FOLDERS, MAX_COMPRESSED, MAX_ENTRIES, MAX_INFLATED, MAX_RETAINED, MAX_TASK_MEDIA)
 
-    assert archive_path.stat().st_size <= MAX_COMPRESSED, "compressed archive exceeds the guard"
+    warnings = []
+    if archive_path.stat().st_size > MAX_COMPRESSED:
+        warnings.append("compressed archive exceeds the guard")
     tree = git(root, "ls-tree", "-r", "-z", "--name-only", commit).decode("utf-8")
     tree_names = {n for n in tree.split("\0") if n and n.split("/")[0] not in EXPORT_IGNORED}
 
@@ -57,7 +63,8 @@ def verify_archive(root: Path, commit: str, archive_path: Path, expected: dict) 
         rows = archive.infolist()
         names = [row.filename for row in rows]
         assert len(names) == len(set(names)), "duplicate archive entries"
-        assert len(names) <= MAX_ENTRIES, "archive exceeds the entry guard"
+        if len(names) > MAX_ENTRIES:
+            warnings.append("archive exceeds the entry guard")
         roots = {name.split("/")[0] for name in names}
         assert len(roots) == 1, roots
         prefix = roots.pop() + "/"
@@ -79,7 +86,6 @@ def verify_archive(root: Path, commit: str, archive_path: Path, expected: dict) 
             data = archive.read(row)
             assert len(data) == row.file_size
             inflated += len(data)
-            assert inflated <= MAX_INFLATED, "archive exceeds the inflated guard"
             payload[name] = data
             pieces = name.split("/")
             wanted = name == "manifest.json" or len(pieces) == 2 and (
@@ -91,10 +97,13 @@ def verify_archive(root: Path, commit: str, archive_path: Path, expected: dict) 
                 assert len(data) <= limit, name
                 if pieces[0] in {"task-audio", "task-images"}:
                     task_media += len(data)
-            assert retained <= MAX_RETAINED, "archive exceeds the retained guard"
             assert task_media <= MAX_TASK_MEDIA, "archive exceeds the task-media guard"
         assert set(payload) == tree_names, (
             sorted(set(payload) ^ tree_names)[:10], len(set(payload) ^ tree_names))
+        if inflated > MAX_INFLATED:
+            warnings.append("archive exceeds the inflated guard")
+        if retained > MAX_RETAINED:
+            warnings.append("archive exceeds the retained guard")
         manifest_bytes = payload["manifest.json"]
         assert json.loads(manifest_bytes) == expected, "archive manifest differs from the rebuild"
         verified = 0
@@ -122,6 +131,8 @@ def verify_archive(root: Path, commit: str, archive_path: Path, expected: dict) 
         "listeningTaskMediaBytes": task_media,
         "zipNamesEqualExportedTree": True,
         "allPublishingBudgetsPassed": True,
+        "legacyZipWithinOldClientLimits": not warnings,
+        "legacyZipWarnings": warnings,
         "contributorEvidenceExcluded": True,
         "perFileLimitsAndSafePathsPassed": True,
     }

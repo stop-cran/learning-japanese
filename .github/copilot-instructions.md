@@ -187,13 +187,17 @@ These apply to the JLPT N1 kanji expansion (issue 60). The current state and nex
   (its 2026-11-25 entry below). Fetch first, push fast-forward only, and never rewrite pushed history.
 - **Word tags and levels.** JMdict `news2` and `spec2` count as qualifying tags (owner decision, issue 60 comment
   7112026459, applied since B160); name them in the ledger note, as B170 did for 慶弔. New words carry no JLPT level.
-- **Budget.** The retained-content guard is 62 MiB (`f072122b`, 2026-11-22, raised it from 56 MiB), 2 MiB under Android's
-  64 MiB importer limit, so raising it past 64 MiB needs an updated importer to reach users first. Suggested practice (not
-  a recorded owner rule): tell the owner before raising any guard, in a separate, disclosed commit made before the guard is
-  hit. At B170 CI printed 57,070,495 retained bytes, 7,941,217 under the guard; B161 to B170 added 71,971
-  per batch on average and 130,105 at most (B169), an observation rather than a bound. Read headroom from CI's
-  `check_content_budget.py` output or the batch's `zip-receipt.json`: a Windows checkout with `core.autocrlf=true` counts
-  CRLF, so a local run over-read by 616,084 bytes at B170.
+- **Budget.** Indexed content packages (`docs/content-packages.md`, Android `7b547e9` and later) are the supported delivery
+  path; their limits (40 MiB per package, 512 MiB per set) are hard gates in `content_packages.py check`. The legacy
+  single-archive guards in `check_content_budget.py` (62 MiB retained, 80 MiB inflated, 42 MiB compressed, 18,000 entries)
+  now only warn (`::warning::` in CI, `legacyZipWarnings` in its output and in the legacy ZIP receipt): past them, APKs
+  older than `7b547e9` and the commit-ZIP fallback keep their last accepted content instead of syncing. Owner decision
+  (2026-12-01): only the owner's devices run the app, so old APKs need not be supported. Per-file limits, the 20 MiB
+  task-media budget and export-ignore safety remain hard errors; `--strict-legacy` restores the old failing behaviour.
+  At B170 CI printed 57,070,495 retained bytes; B161 to B170 added 71,971 per batch on average and 130,105 at most
+  (B169), an observation rather than a bound. Read the figures from CI's `check_content_budget.py` output or the batch's
+  `zip-receipt.json`: a Windows checkout with `core.autocrlf=true` counts CRLF, so a local run over-read by 616,084 bytes
+  at B170.
 
 ## Worked example: an attachment rule left implicit
 

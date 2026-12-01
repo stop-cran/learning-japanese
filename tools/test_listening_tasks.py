@@ -613,10 +613,13 @@ class TaskFilesTests(unittest.TestCase):
         for constant, limit, message in (("MAX_RETAINED", 19, "retained/inflated"),
                                          ("MAX_INFLATED", 24, "retained/inflated"),
                                          ("MAX_ENTRIES", 10, "entry"),
-                                         ("MAX_COMPRESSED", result["localZipBytes"] - 1, "compressed"),
-                                         ("MAX_TASK_MEDIA", 9, "20 MiB")):
-            with self.subTest(guard=constant), patch.object(budget, constant, limit), self.assertRaisesRegex(ValueError, message):
-                budget.check(self.root, names)
+                                         ("MAX_COMPRESSED", result["localZipBytes"] - 1, "compressed")):
+            with self.subTest(guard=constant), patch.object(budget, constant, limit):
+                self.assertRegex(" ".join(budget.check(self.root, names)["legacyZipWarnings"]), message)
+                with self.assertRaisesRegex(ValueError, message):
+                    budget.check(self.root, names, strict_legacy=True)
+        with patch.object(budget, "MAX_TASK_MEDIA", 9), self.assertRaisesRegex(ValueError, "20 MiB"):
+            budget.check(self.root, names)
 
     def test_combined_new_media_budget_counts_files_once_not_references(self):
         document = self.media_document()
