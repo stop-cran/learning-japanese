@@ -42,7 +42,7 @@
     "浸"
   ],
   "runtimePublished": false,
-  "status": "review corrections; confirmations pending",
+  "status": "review closed; publication pending",
   "selectionReason": "First ten absent Joyo rows after the verified B177 publication. No name-use or out-of-scope constituents added.",
   "supportMappings": [
     {
@@ -671,7 +671,7 @@
         ]
       }
     ],
-    "evidence": "29 direct pairs, including reviewed 浸る/凝る and 浸す/沈める. Exact full-pool and four-word partial-pool regressions are retained in the closure; the two review additions are also compared with the actual initial snapshot, not only a counterfactual."
+    "evidence": "29 direct pairs, 11600 full-pool and 5800 four-word partial-pool draws; the two review-added pairs additionally have 800 actual-initial-snapshot comparisons and 400 partial-pool draws. No newly reachable cutoff label in their four directions. Complete native-source port, label results and exact-string reading proofs retained; not native execution."
   },
   "kanjiQuizAudit": {
     "directExclusions": [
@@ -1423,13 +1423,17 @@
     "publishedN1Additions": 792,
     "n2Placements": 6,
     "undelivered": 430,
-    "localUnreviewedDrafts": 10,
+    "localUnreviewedDrafts": 0,
     "notStarted": 420,
-    "overallN1TaskComplete": false
+    "overallN1TaskComplete": false,
+    "reviewClosedPendingRecordsWithCards": 808
   },
   "limits": [
-    "Unpublished, unreviewed draft; not native-speaker, phone or Android acceptance.",
-    "Android #147's existing rare-glyph compatibility gap remains separate."
+    "Blind facet reviews and bounded confirmations with supplied source evidence; no native-speaker, phone, Android or whole-set acceptance.",
+    "Nine pre-existing scoped legacy-lint errors and 39 surviving baseline warnings remain explicit; all 21 new articles are lint-clean.",
+    "The older reading-options superset retains its かす flag; exact tested pools cannot draw it. The 香水/こうずい word flag predates the batch. Three new reverse name-only observations are not ordinary reading metadata. Bounded ports and samples are not native or arbitrary-pool execution.",
+    "Reviewer public fetch restrictions are preserved; the author's precise source rechecks are not relabeled as reviewers' independent fresh inspections.",
+    "Android #147's existing rare-glyph compatibility gap remains separate; no checked RareHan codepoints occur in the twenty-one new articles."
   ],
   "initialSnapshot": "bede5541a12b65bc63977b382b0395fb8dbcce37",
   "reviewCorrections": {
@@ -1457,6 +1461,45 @@
     "unchangedMetadata": "All identities, titles, readings, levels, tags, kanji arrays and kanji quiz metadata; all prior direct exclusions retained.",
     "source": "137 complete families and six named author Daijisen rechecks with bounded short clauses.",
     "preciseEvidenceScope": "Five source-only disposition rows now list only entries supporting that reading, not other whole-card notes. Complete families and whole-card citations are retained.",
-    "limits": "Initial author templates remain draft inputs; the actual review diff records corrections. Never rerender the initial templates over it. Author fresh accesses do not erase reviewer access failures."
+    "limits": "Initial author templates remain draft inputs; the actual review diff records corrections. Never rerender the initial templates over it. Author fresh accesses do not erase reviewer access failures.",
+    "confirmation": {
+      "snapshot": "69dbda24e13fe4abb178def3b6c97e99044eb7cf",
+      "reports": "../n1-reviews/batch-178-closure/reports",
+      "status": "All three original reviewers confirmed their assigned facets and scoped coverage; original source-access limits retained."
+    }
+  },
+  "integration": {
+    "merged": false,
+    "upstream": "2064c75d27ec605f6e35f3abaa39ecab49008f7d",
+    "reviewedSnapshot": "69dbda24e13fe4abb178def3b6c97e99044eb7cf",
+    "selectionBase": "2064c75d27ec605f6e35f3abaa39ecab49008f7d",
+    "reviewedRuntimeBlobsPreserved": 40,
+    "allIncomingBlobsPreservedExceptRebuiltManifest": true,
+    "incomingRuntimePaths": [],
+    "frozenEvidenceUnchanged": true,
+    "publishedAdditionsBeforeB178": 798,
+    "unpublishedCombinedTreeAdditions": 808,
+    "packagingPolicy": "Indexed packages remain the hard delivery gate; legacy aggregate ZIP thresholds warn. No B178 guard increase."
+  },
+  "reviewedSnapshot": "69dbda24e13fe4abb178def3b6c97e99044eb7cf",
+  "integratedSnapshot": "69dbda24e13fe4abb178def3b6c97e99044eb7cf",
+  "reviewClosure": "../n1-reviews/batch-178-closure/provenance.json",
+  "finalCandidateChecks": {
+    "snapshot": "69dbda24e13fe4abb178def3b6c97e99044eb7cf",
+    "contentVersion": "0600801c4b17d039",
+    "contentValidatorErrors": 0,
+    "newArticleLintErrors": 0,
+    "newArticleLintWarnings": 0,
+    "newArticleWarnings": [],
+    "batchAudit": "passed",
+    "toolTestsPassed": 488,
+    "legacyLint": "Nine pre-existing reading-row omissions and 39 surviving pre-existing warnings; zero new-article warnings. The base has 42 warnings, reduced by three added metadata lines. Exact-base comparison and committed integrated rerun retained.",
+    "staticReadingOptions": "The older reading-options superset retains one classical 浸す/かす flag; exact full/Starter/Starter-plus-貸 pools have no free fallback slot after the author correction. The printed 香水/こうずい flag predates the batch; no new target reading problem.",
+    "readingExposure": "Zero production, Starter-only or ordinary/non-name one-holder hits; ten latent nondrawable inventory collisions retained. Three reverse KANJIDIC2 name-only observations involving 津/つ are disclosed separately.",
+    "integratedQuizOutputsEqualReviewedOutputs": true,
+    "indexedPackageCheckPassed": true,
+    "localLegacyZipWarnings": [],
+    "exactCommittedRuntimeHashesVerified": 10429,
+    "evidence": "docs/n1-reviews/batch-178-closure/author"
   }
 }

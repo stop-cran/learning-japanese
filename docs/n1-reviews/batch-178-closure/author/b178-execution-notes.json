@@ -1,0 +1,20 @@
+{
+  "scope": "Author-side execution history, not a linguistic review or a new content defect",
+  "proofInvocation": {
+    "attempt": "Direct invocation of b178_local_proofs.py after review corrections",
+    "result": "ModuleNotFoundError: No module named 'n1lib'",
+    "resolution": "Reran through the existing b171_legacy_check.py harness, which binds the approved worktree, pinned source and n1lib. No package installation, dependency change or configuration bypass.",
+    "followup": "The baseline, exact two-pair regression, 29-pair regression, word-reading and reverse-kanji proofs completed successfully."
+  },
+  "archivePreflight": {
+    "attempt": "The first publication preflight staged the closure but stopped before signing or pushing",
+    "result": "git diff --cached --check reported whitespace in immutable packet excerpts and embedded diff context",
+    "resolution": "Restored the same closure-local .gitattributes used by B177: preserve raw archive bytes and exempt only packet/confirmation-packet evidence from whitespace checks. Authored content and reconciliation remain checked; no evidence bytes, validator or publishing budget were weakened.",
+    "lineEndingRecovery": "The first staging had normalized changed.txt from 10022 bytes with 24 CRLFs to 9998 bytes. Ordinary restaging reused that index entry. Scoped git add --renormalize with the established -text attributes restored exact worktree bytes.",
+    "stagedInventoryFilesVerified": 111
+  },
+  "diagnosticExits": {
+    "reading_options": "Exit 1 retains the conservative classical かす provider flag. Exact full, Starter and Starter-plus-貸 reachability is separately proved; the auditor was not weakened.",
+    "lint": "Exit 1 retains nine inherited reading-row errors and 39 inherited warnings. All 21 new articles are lint-clean."
+  }
+}

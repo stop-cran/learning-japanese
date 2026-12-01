@@ -1,0 +1,77 @@
+    print("\n%d production hit(s) (N1 / All stack pools); %d padded-session hit(s) (Starter practice session only); %d latent collision(s) (attested reading offered by another card, not drawable in any of these pools)" % (problems, padded, latent))
+
+    print("%d one-holder padded hit(s) (a %s that also borrows one holder card can offer an attested reading that is not a KANJIDIC2 name-only reading); %d more for KANJIDIC2 name-only readings" % (
+
+        holder_hits, STARTER_LABEL, holder_name))
+
+    if scan_all:
+
+        hits, collisions, prompts_n, total_other = [], 0, 0, 0
+
+        for c in cards:
+
+            excluded = ro.excluded_keys(c)
+
+            att = {}
+
+            for raw, eid in jmdict_readings(c.kanji, jm):
+
+                k = ro.key(raw)
+
+                if k and k not in excluded:
+
+                    att.setdefault(k, set()).add(eid)
+
+            if not att:
+
+                continue
+
+            total_other += 1
+
+            for kind in ro.KINDS:
+
+                for raw in c.quiz_readings(kind):
+
+                    correct = ro.key(raw)
+
+                    prompts_n += 1
+
+                    scan_pools = pools + [("Starter stack" if c in starter else STARTER_LABEL, starter_pool(starter, c))]
+
+                    for name, pool in scan_pools:
+
+                        r = reach(c, kind, correct, pool, excluded)
+
+                        for k in att:
+
+                            if k != correct and k in r["reachable"]:
+
+                                hits.append((c.kanji, kind, raw, name, k, sorted(att[k])))
+
+                    for k in att:
+
+                        if k != correct and k in offered["All stack"][kind]:
+
+                            collisions += 1
+
+        prod = [h for h in hits if h[3] != STARTER_LABEL]
+
+        pad = [h for h in hits if h[3] == STARTER_LABEL]
+
+        print("\nScan of every card: %d cards have JMdict single-kanji readings beyond their own; %d prompts checked in the N1, All and Starter pools; %d attested-reading/other-card collisions by kind; %d hit(s) in whole-stack pools (N1, All, Starter stack); %d hit(s) only in a Starter practice session that borrows the card." % (
+
+            total_other, prompts_n, collisions, len(prod), len(pad)))
+
+        for h in prod + pad:
+
+            print("   %s %s %s prompt %s in %s: %s (JMdict %s)" % ("HIT" if h in prod else "PAD-HIT", h[0], h[1], h[2], h[3], h[4], "; ".join(describe(e, jm) for e in h[5])))
+
+    return 1 if problems else 0
+
+
+
+
+
+if __name__ == "__main__":
+
+    sys.exit(main(sys.argv[1:]))
