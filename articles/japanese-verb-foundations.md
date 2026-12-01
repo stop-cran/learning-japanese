@@ -55,6 +55,7 @@ To form it from a **godan dictionary form**, change the final u-row kana to the 
 Then add the requested ます-series ending: 待ちます, 待ちません, 待ちました, or 待ちませんでした.
 For an **ichidan** verb, remove final る: 食べる → 食べ, 見る → 見.
 The irregular する／来る stems are し／来（き）, as shown below.
+Some established vocabulary also uses a verb's ます-stem as a noun, as in 休む → 休み; this does not make every stem a standalone noun. See [verb-stem nouns](nouns-from-verbs-and-adjectives.md#1-some-verb-ます-stems-are-nouns).
 
 ## Make the negative carefully
 

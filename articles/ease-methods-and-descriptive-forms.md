@@ -195,6 +195,9 @@ Length can be measured numerically; convenience need not be.
 **さ does not mean "a number"** or guarantee an objective measurement.
 The whole noun phrase takes the particle its sentence needs: 長さ**を**測る, 便利さ**が**大切だ.
 
+For a broader comparison with verb-stem nouns and clause nominalization, see
+[making nouns from verbs and adjectives](nouns-from-verbs-and-adjectives.md#2-adjective--さ-name-a-quality-or-degree).
+
 Compare the opening **長く話す**: it describes how long the talking lasts.
 **長さ** instead names a property as a noun. Neither automatically means "too long";
 [すぎる and degree](comparisons-change-and-degree.md#すぎる-too-much-for-a-relevant-standard)

@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "article": "articles/ways-arts-and-teachings.md",
+  "review_date": "2026-12-01",
+  "base_commit": "4fadf1d64ea0ce1375ef61ecfb595a49d116f86f",
+  "snapshots": {
+    "initial": {
+      "tree": "7008799940d04ccbbd4ffd10ecc3cba1f43a5603",
+      "article_sha256_lf_utf8": "ff5a3c56c1e6c3bb69278b531145172ed297a5af3085a9625cabc9ed178ee92d",
+      "manifest_content_version": "d1046648c6df5e26"
+    },
+    "reconciled": {
+      "tree": "3806a9e12891382053eae93d35a634642b691e40",
+      "article_sha256_lf_utf8": "04aa9d66da141773f0be226be0ac3ebb5d3a1f4f1e04286265b7e66697703219",
+      "manifest_content_version": "54429ba1a334f225"
+    },
+    "note": "These are immutable Git trees of staged candidate changes, not commits. Both include README.md, the new article, its new source ledger and regenerated manifest.json. The initial accuracy report's phrase 'no uncommitted changes included' is imprecise: those four staged files were included; changes outside the identified tree were not."
+  },
+  "method": {
+    "reviewers": "Three separate read-only sessions using the repository's accuracy, consistency and comprehension reviewer roles, with different model families.",
+    "shared_material": "All reviewers received the same full article, tree/base identifiers, repository rubric, source ledger and source access. Initial findings were not shared with other reviewers or preceded by the author's review conclusions.",
+    "closure": "The original reviewers received the same revised tree and original-to-revised diff for bounded closure. No additional reviewer or new scope was introduced.",
+    "model_verification": {
+      "evidence": [
+        "session.start.data.selectedModel",
+        "assistant.message.data.model for model-labelled messages",
+        "session.usage_record.data.usage.model",
+        "Local assistant_usage_events.model"
+      ],
+      "result": "Selected, assistant-message and API-usage model labels agree for all three reviewers across both completed passes.",
+      "limits": "The inspected runtime records expose no separate dispatch-model field. Attribution uses recorded execution/usage labels, not reviewer self-identification or launch labels alone."
+    },
+    "report_storage": "Full report text is retained as line arrays; join each array with LF. Absolute local review-worktree paths are replaced with <review-worktree>.",
+    "scope_limits": [
+      "The clarity reviewer disclosed incomplete reading of repository guidance, even on follow-up. Its full article review and finding closure are retained with that limitation; source and integration checks are covered by the separately assigned reviewers and the author.",
+      "No native phone-rendering check was performed. The article contains no position-dependent diagram.",
+      "Card-level backlinks are a separate post-publication assessment, not changes in this batch.",
+      "The reviewer assignments are different facets, not a model benchmark."
+    ]
+  },
+  "reviewers": [
+    {
+      "facet": "correctness",
+      "role": "kanji-accuracy-reviewer",
+      "family": "OpenAI",
+      "launch_model": "gpt-5.3-codex",
+      "observed_message_models": ["gpt-5.3-codex"],
+      "observed_usage_models": ["gpt-5.3-codex"],
+      "usage_records_across_both_passes": 14,
+      "completed_passes": 2,
+      "initial_report": [
+        "Snapshot: 7008799940d04ccbbd4ffd10ecc3cba1f43a5603 (baseline 4fadf1d64ea0ce1375ef61ecfb595a49d116f86f); reviewed immutable `articles/ways-arts-and-teachings.md` (SHA256 ff5a3c56c1e6c3bb69278b531145172ed297a5af3085a9625cabc9ed178ee92d) plus `docs/ways-arts-teachings-sources.json`, `README.md`, and `manifest.json`; no uncommitted changes included.",
+        "Scope: Correctness-focused blind, read-only review of the full new learner article and stated source ledger, with scoped-coverage and comprehensibility verdicts for the reviewed article only; no reconciliation, publication, backlink assessment, or edits.",
+        "Verdicts: `articles/ways-arts-and-teachings.md` — correctness CLEAN; scoped coverage CLEAN; comprehensibility CLEAN.",
+        "Findings: none (no actionable defect established in-scope).",
+        "Optional: none.",
+        "Limits: Blind first-pass correctness review only; did not read other reviewers or coordinator rationale. External verification was limited to accessible authoritative entries checked directly during this pass (Jisho/JMdict API entries for the named compounds and contrasts, Kanjipedia entries for 道/術/教 and 剣術/剣道, Kotobank entries for 仏教/仏教学/印象派, and the All Japan Kendo Federation knowledge page)."
+      ],
+      "closure_report": [
+        "Snapshot: revised tree `3806a9e12891382053eae93d35a634642b691e40` reviewed against original `7008799940d04ccbbd4ffd10ecc3cba1f43a5603` (baseline unchanged `4fadf1d64ea0ce1375ef61ecfb595a49d116f86f`); full revised `articles/ways-arts-and-teachings.md` read (LF SHA256 `04aa9d66da141773f0be226be0ac3ebb5d3a1f4f1e04286265b7e66697703219`), plus bounded diffs for `docs/ways-arts-teachings-sources.json` and `manifest.json`.",
+        "Scope: Closure-only reconciliation review of the bounded delta for correctness, scoped coverage, and comprehensibility; rechecked consequential changed wording and newly added evidence (`剣` Kotobank entry). Unchanged external sources were not re-fetched in this closure pass.",
+        "Verdicts: `articles/ways-arts-and-teachings.md` (revised) — correctness CLEAN; scoped coverage CLEAN; comprehensibility CLEAN.",
+        "Findings: none (no actionable issue established in the revised delta).",
+        "Optional: none.",
+        "Limits: Blind reviewer reconciliation pass only (did not inspect other reviewers or coordinator rationale). Verification in this pass focused on changed claims: the worked 剣+術 gloss and added context lines, with direct checks against Kotobank 剣 (デジタル大辞泉, けん sense 1 broad sword sense), Kanjipedia 剣術/剣道 entries, and Jisho/JMdict readings/glosses already used in the initial pass."
+      ]
+    },
+    {
+      "facet": "consistency and quiz safety",
+      "role": "content-consistency-reviewer",
+      "family": "Google",
+      "launch_model": "gemini-4-neon",
+      "observed_message_models": ["gemini-4-neon"],
+      "observed_usage_models": ["gemini-4-neon"],
+      "usage_records_across_both_passes": 14,
+      "completed_passes": 2,
+      "initial_report": [
+        "Snapshot: Git tree 7008799940d04ccbbd4ffd10ecc3cba1f43a5603 on baseline commit 4fadf1d64ea0ce1375ef61ecfb595a49d116f86f (<review-worktree>); articles/ways-arts-and-teachings.md LF UTF-8 SHA256 verified as ff5a3c56c1e6c3bb69278b531145172ed297a5af3085a9625cabc9ed178ee92d. Diff touches only 4 files: articles/ways-arts-and-teachings.md (new), docs/ways-arts-teachings-sources.json (new), README.md (+1 row), manifest.json (+2/-1 lines).",
+        "",
+        "Scope: Consistency, quiz-safety, and scoped-coverage review of the new article addition and its repository integration (articles/ways-arts-and-teachings.md, docs/ways-arts-teachings-sources.json, README.md, manifest.json, all 17 outgoing relative link targets, and cross-file mentions of unlinked example compounds); facet-assigned blind review (model to be verified by coordinator from runtime evidence).",
+        "",
+        "Verdicts:",
+        "- consistency and quiz safety: CLEAN",
+        "- scoped coverage: CLEAN",
+        "- correctness: UNVERIFIED (outside this reviewer's assigned facet; external dictionary/federation URLs were not fetched)",
+        "- comprehensibility: UNVERIFIED (outside this reviewer's assigned facet)",
+        "",
+        "Findings: None.",
+        "",
+        "Checks verified:",
+        "1. Structural validation & manifest reproducibility: `python tools/validate.py` (PYTHONUTF8=1, PYTHONDONTWRITEBYTECODE=1) passed with `0 error(s)`. In-memory `build_manifest.build_manifest(repo, publish_reading=True)` reproduced `7008799940d04ccbbd4ffd10ecc3cba1f43a5603:manifest.json` byte-for-byte (LF-only, `contentVersion: d1046648c6df5e26`, exact SHA-256 for `articles/ways-arts-and-teachings.md`). `tools/check_content_budget.py` exited 0 (`files: 10213`, `entries: 10229`, `retainedBytes: 57782313`, `inflatedBytes: 58233273`, `localZipBytes: 37054760`). No raw HTML tags and no `RareHan` code points in the article.",
+        "2. Outgoing links & coverage of existing cards: All 17 relative `.md` links (9 `../kanji/*.md`, 7 `../words/*.md`, 1 sibling article `occupation-and-role-endings.md`) resolve to existing files in the candidate tree and stay within `kanji/`, `words/`, and `articles/`. Every mentioned word with an existing `words/*.md` card (柔道, 書道, 医学, 儒教, 芸術, 学術, 主義) is linked at its first substantive introduction; the 17 unlinked example compounds have no `words/*.md` card in the tree. All 19 external links use `https://`.",
+        "3. Cross-file alignment: Readings, glosses, and qualifications in `articles/ways-arts-and-teachings.md` align with all 9 linked kanji cards (道, 術, 教, 学, 法, 論, 宗, 流, 派), all 7 linked word cards, `articles/occupation-and-role-endings.md`, and existing repo mentions of unlinked compounds (茶道 さどう, 剣道 けんどう, 仏教 ぶっきょう, 神道 しんとう, 禅宗 ぜんしゅう) with no contradictions.",
+        "4. Navigation, counts & source record: `README.md:48` adds one Vocabulary row after `occupation-and-role-endings.md` with exact target path and no stale article-count totals elsewhere in `README.md`. `docs/ways-arts-teachings-sources.json` accurately records `base_commit`, the 10 endings, integration scope, and inspected sources (human-readable Jisho search URLs in article L94/L97 correspond to the ledger's inspected Jisho API endpoints).",
+        "5. Quiz safety & preservation: Zero existing kanji cards, word cards, strokes, scenes, grammar, listening, reading, or curriculum files are modified; no quiz titles, distractors, `quiz_exclusions`, or `docs/confusable-words.md` entries are affected.",
+        "6. Scoped coverage: The article directly answers its stated question (`README.md:48`, article L1-5) through the three core endings, three real-word contrasts, category-crossing counterexamples, nearby knowledge/method/position and school/lineage/style endings, and explicit recognition-vs-coinage boundaries.",
+        "",
+        "Optional:",
+        "- `docs/ways-arts-teachings-sources.json`: `学` appears in `endings` (L7) and is linked to `../kanji/学.md` in the article (L61), while `neighboring-endings` lists Kanjipedia entries for `法`, `論`, `宗`, `流`, `派` (not `学`) and `baseline_support_read` lists only the 7 word cards and 1 sibling article. Not a defect since `kanji/学.md` is an existing N5 baseline card and `words/医学.md` + `仏教学` are recorded, but adding `kanji/学.md` (or a brief note) would make ledger traceability uniform if desired.",
+        "- `articles/ways-arts-and-teachings.md`: Unlike sibling `articles/occupation-and-role-endings.md:209`, there is no trailing `[Article index on GitHub](https://github.com/stop-cran/learning-japanese#articles)` footer link. Purely optional; not required by `docs/content-format.md`.",
+        "",
+        "Limits:",
+        "- External URLs in `articles/ways-arts-and-teachings.md` and `docs/ways-arts-teachings-sources.json` were not fetched; linguistic correctness of dictionary claims and comprehensibility for beginners were not independently evaluated here (assigned to the other blind reviewers).",
+        "- Local `check_content_budget.py` ran on a Windows checkout (`retainedBytes` can over-read CRLF compared with Linux CI; exact CI headroom is confirmed on push).",
+        "- Card-level backlinks were intentionally not required per user/coordinator scope (to be assessed post-publication)."
+      ],
+      "closure_report": [
+        "Snapshot: Revised Git tree 3806a9e12891382053eae93d35a634642b691e40 (original tree 7008799940d04ccbbd4ffd10ecc3cba1f43a5603; baseline 4fadf1d64ea0ce1375ef61ecfb595a49d116f86f) in <review-worktree>. Revised articles/ways-arts-and-teachings.md LF UTF-8 SHA256 verified as 04aa9d66da141773f0be226be0ac3ebb5d3a1f4f1e04286265b7e66697703219 (99 lines, 9,548 bytes, LF-only). Baseline-to-revised diff touches only the same 4 files (README.md unchanged from original tree; zero existing cards modified).",
+        "",
+        "Scope: Bounded reconciliation review for consistency, quiz safety, and scoped coverage on the full revised article, original-to-revised diff, newly linked kanji/剣.md, updated docs/ways-arts-teachings-sources.json, and regenerated manifest.json (model to be verified by coordinator from runtime evidence).",
+        "",
+        "Verdicts:",
+        "- consistency and quiz safety: CLEAN",
+        "- scoped coverage: CLEAN",
+        "- correctness: UNVERIFIED (outside this reviewer's assigned facet; external URLs including kotobank.jp/word/剣-60233 were not fetched)",
+        "- comprehensibility: UNVERIFIED (outside this reviewer's assigned facet)",
+        "",
+        "Findings: None.",
+        "",
+        "Reconciliation & delta checks verified:",
+        "1. Prior optional `学` ledger traceability note: **resolved** (`kanji/学.md` and `kanji/剣.md` added to `baseline_support_read` in `docs/ways-arts-teachings-sources.json`).",
+        "2. Prior optional GitHub index footer: **optional** (not added; not required by `docs/content-format.md`).",
+        "3. New outgoing link & card alignment: `[剣](../kanji/剣.md)` at `articles/ways-arts-and-teachings.md:17` resolves cleanly (18/18 relative links resolve within `kanji/`, `words/`, and `articles/`). Glossing `剣（けん）` as `\"sword\"` and linking `kanji/剣.md` aligns with `kanji/剣.md` (`onyomi: [ケン]`, `title: sword; double-edged blade`, explicit note not to treat double-edged as exceptionless, and same `https://kotobank.jp/word/剣-60233` Digital Daijisen reference). Revised kendo/method (L25, L29) and medicine (L35) cues remain consistent with `kanji/道.md`, `kanji/剣.md`, and `words/医学.md`, and introduce no unlinked existing word cards, raw HTML, or `RareHan` code points.",
+        "4. Structural validation & manifest reproducibility: `python tools/validate.py` (`PYTHONUTF8=1`, `PYTHONDONTWRITEBYTECODE=1`) passed with `0 error(s)`. In-memory `build_manifest.build_manifest(repo, publish_reading=True)` reproduced `3806a9e12891382053eae93d35a634642b691e40:manifest.json` byte-for-byte (LF-only, `contentVersion: 54429ba1a334f225`, exact revised article SHA-256).",
+        "5. Quiz safety & preservation: Zero existing kanji cards, word cards, strokes, scenes, grammar, listening, reading, or curriculum files changed.",
+        "",
+        "Optional: None.",
+        "",
+        "Limits:",
+        "- External URLs were not fetched; linguistic correctness and beginner comprehensibility remain outside this reviewer's assigned facet.",
+        "- Post-publication card backlinks remain deferred per user/coordinator scope.",
+        "",
+        "Review closed for consistency and quiz safety; no actionable issue remains."
+      ]
+    },
+    {
+      "facet": "comprehensibility",
+      "role": "kanji-comprehension-reviewer",
+      "family": "Anthropic",
+      "launch_model": "claude-sonnet-5.5",
+      "observed_message_models": ["claude-sonnet-5.5"],
+      "observed_usage_models": ["claude-sonnet-5.5"],
+      "usage_records_across_both_passes": 7,
+      "completed_passes": 2,
+      "initial_report": [
+        "```text",
+        "Snapshot: tree 7008799940d04ccbbd4ffd10ecc3cba1f43a5603 (baseline 4fadf1d); articles/ways-arts-and-teachings.md read in full. I did not read the other candidate files or the instruction files.",
+        "Scope: Comprehensibility and scoped coverage only. Markdown inspected only; no phone rendering and no source-entry checks. Reviewer model: not self-reported.",
+        "Verdicts:",
+        "  correctness: UNVERIFIED (not assessed; I noticed no outright error)",
+        "  scoped coverage: CLEAN",
+        "  comprehensibility: NEEDS FIX (two minor findings)",
+        "Findings:",
+        "1. Minor; comprehensibility; articles/ways-arts-and-teachings.md:11-13, 17, 45, 61-64, 74-76.",
+        "   Problem: Several example words show a reading but no kanji-by-kanji gloss. Examples are 茶道, 剣術, 話術, 呼吸法 and 禅宗. The article says to \"learn the reading of the whole formation\", but no word is broken into its parts. For 一刀流, the \"-ryū\" romanization appears only in the gloss, and 刀 is never glossed. An N5 reader can't see why ending + base gives the meaning.",
+        "   Remedy: Add short part-glosses at the first use of each unfamiliar base. For example: 剣（けん）sword, 話（はなし）talk, 呼吸（こきゅう）breathing, 禅（ぜん）Zen, 一刀（いっとう）one sword. Alternatively, say once that the bases are not being taught here.",
+        "   Evidence: Text inspection. Confidence: medium. This is an obstacle, not an error.",
+        "2. Minor; comprehensibility; articles/ways-arts-and-teachings.md:27, 33, 41, 45.",
+        "   Problem: The article's strength is its repeated disclaimers: \"not simply…with more spirituality\", \"not restricted to…\", \"not evidence that…\". There are many of them. In the 剣術/剣道 section the positive contrast (a technique/skill word versus a named discipline with a developmental goal) is then diluted by the negatives. The 医術/医学 section gives no contrasting usage. A beginner may end up knowing what the distinction isn't but with little to apply.",
+        "   Remedy: Add one concrete positive cue per comparison. For example, \"医術 suits skill or craft (the art of healing); 医学 suits university faculties and research\", and \"剣術 is used for historical sword arts\". Trim some of the repeated negations.",
+        "   Evidence: Text inspection. Confidence: medium. This is partly editorial.",
+        "Optional:",
+        "- The 仏教 + 学 structure note (line 39) is clear. A one-line gloss of \"ending\" for beginners is already given at line 15.",
+        "- Lines 49-51 usefully break the spiritual/practical partition (神道 とう, 道教, 儒教). A kana note under 神道 could stress that とう is a reading, not an exception to how 道 combines.",
+        "- Section 4 and section 5 (tables) are dense but short. They are fine as reference tables. They look scannable on a phone, though I did not render them.",
+        "- The recognition-versus-coinage warning (lines 5, 86) is clear and sufficient.",
+        "Limits: Source claims (kendo federation text, dictionary entries, readings, card links) were not checked, so correctness is UNVERIFIED. Backlinks were not assessed. The three worked comparisons do show real differences. No scope expansion is needed.",
+        "```"
+      ],
+      "closure_report": [
+        "```text",
+        "Snapshot: revised tree 3806a9e12891382053eae93d35a634642b691e40, compared with original 7008799940d04ccbbd4ffd10ecc3cba1f43a5603 (baseline 4fadf1d). I read the full revised article and the diff stat; the article diff is 8 lines. I also read the content-structure instructions, the comprehension-reviewer agent file, the opening of copilot-instructions.md and the 剣 card front matter.",
+        "Scope: comprehensibility and scoped coverage of articles/ways-arts-and-teachings.md. I skimmed the README only as headings. I did not read the full report contract, the evidence rules or the article-link section of docs/content-format.md. Markdown only; no phone rendering. No external fact-check. The source ledger and manifest were not inspected beyond the diff stat. Reviewer model: not self-reported.",
+        "Verdicts:",
+        "  correctness: UNVERIFIED (not assessed; I noticed no outright error in the changed lines)",
+        "  scoped coverage: CLEAN",
+        "  comprehensibility: CLEAN (no actionable defect remains; the optional items below are not defects)",
+        "Reconciliation:",
+        "1. Part-gloss support (article lines 11-13, 17, 64, 76-77): RESOLVED for the central example. Line 17 now glosses 剣（けん）\"sword\" + 術（じゅつ）\"art/technique\" and links the 剣 card. That demonstrates how an ending combines with a base, the learner obstacle I raised. Other bases (話, 呼吸, 禅, 一刀) remain unglossed. The article's own statements that \"selected uses\" are shown (line 59) and that readings must be learned per word (line 17) cover this. I downgrade it to Optional.",
+        "2. Negative qualification outweighing positive cues (lines 25, 29, 35): RESOLVED.",
+        "   - Line 25 gives a usable cue: \"kendo club or match\" → 剣道, \"sword-fighting methods\" → 剣術.",
+        "   - Line 35 gives \"a doctor's skill in treating patients (医術)\" versus \"medicine as a university subject or research field (医学)\".",
+        "   - Lines 29 and 35 keep the necessary limits in fewer words.",
+        "   - Line 35's \"difference of emphasis\" wording stays qualified.",
+        "Findings: none new.",
+        "Optional:",
+        "- A one-word part-gloss for 話, 禅 or 一刀 would help a motivated reader. This is not required for scope.",
+        "- Line 51 could say that とう is a reading of 道 and not an irregular exception. It is already stated.",
+        "Limits: not verified: sources, readings, the kendo federation text, Daijisen けん, the 剣 card link and its N1 level for an N5 audience, and the JSON/manifest content. Backlinks and review-status metadata were not assessed.",
+        "```"
+      ]
+    }
+  ],
+  "reconciliation": [
+    {
+      "id": "clarity-part-gloss",
+      "initial_severity": "minor",
+      "status": "resolved",
+      "decision": "Added one worked 剣（けん）'sword' + 術（じゅつ）'art/technique' illustration and the existing 剣 kanji-card link. The initial claim that no word was broken into parts was too broad: the original already decomposed 剣+術 and 仏教+学. The useful underlying request was to make a component's meaning visible. The follow-up reviewer accepted this resolution.",
+      "evidence": [
+        "articles/ways-arts-and-teachings.md:17",
+        "Digital Daijisen, 剣, けん sense 1: https://kotobank.jp/word/剣-60233"
+      ]
+    },
+    {
+      "id": "clarity-positive-context",
+      "initial_severity": "minor",
+      "status": "resolved",
+      "decision": "Added club/match versus sword-method context and a doctor's skill versus university/research-field context. Removed redundant negative framing without dropping overlap and historical limits. Chose contextual cues rather than adding a historical restriction to 剣術. The follow-up reviewer accepted the resolution.",
+      "evidence": [
+        "articles/ways-arts-and-teachings.md:25",
+        "articles/ways-arts-and-teachings.md:29",
+        "articles/ways-arts-and-teachings.md:35",
+        "Kanjipedia 剣術/剣道 and JMdict 医術/医学 entries recorded in the source ledger"
+      ]
+    },
+    {
+      "id": "consistency-study-source",
+      "initial_severity": "optional",
+      "status": "resolved",
+      "decision": "Inspected and recorded the existing 学 baseline card, alongside the newly useful 剣 baseline card. This makes source traceability explicit without copying character-origin claims."
+    },
+    {
+      "id": "remaining-base-glosses",
+      "initial_severity": "optional",
+      "status": "optional",
+      "decision": "Not added. The article teaches recognition of endings, supplies readings and whole-word glosses, and now gives one explicit component-level example. Exhaustive glossing of all bases is not required; the clarity reviewer agreed in closure."
+    },
+    {
+      "id": "shinto-reading-note",
+      "initial_severity": "optional",
+      "status": "optional",
+      "decision": "No change. The article already says 'In this reading, 道 is とう, not どう.' The source ledger explicitly preserves the alternative しんどう rather than asserting an exclusive reading rule."
+    },
+    {
+      "id": "github-index-footer",
+      "initial_severity": "optional",
+      "status": "optional",
+      "decision": "Not added. README navigation and a useful sibling-article link already provide discovery. The content contract does not require the external footer."
+    }
+  ],
+  "contributions": {
+    "accuracy": "Established no actionable factual defect in the initial article or reconciliation delta within its stated evidence limits.",
+    "consistency": "Verified links, baseline alignment, preservation of existing quiz content and manifest reproducibility; suggested the adopted 学 source-ledger clarification.",
+    "comprehensibility": "Motivated the worked part-gloss and concrete positive usage cues; closed both minor findings after revision.",
+    "comparison_limit": "These observations concern this article and the assigned facets only. No ranking or general model-capability conclusion is inferred."
+  },
+  "publication_integration": {
+    "base_commit": "810551371772a7a80a8dae6d62289da812b1f384",
+    "upstream_commits": [
+      "34b2d12c",
+      "81055137"
+    ],
+    "upstream_files": ["kanji/世.md", "words/周り.md", "words/周囲.md", "manifest.json"],
+    "method": "Fast-forwarded the owned worktree over unrelated main updates after discarding only this task's generated manifest. Retained the reviewed article and README addition; regenerate the manifest against the new publication base.",
+    "reviewed_article_changed": false,
+    "post_review_contributor_changes": "This review record, source-ledger completion metadata and publication-base metadata are author-maintained records, not additional learner text. They were not part of the reviewers' pinned candidate trees.",
+    "publication_gate": "Require the reconciled article SHA256, valid JSON and content, a reproducible manifest, the archive budget, and unchanged existing runtime content versus the publication base before committing."
+  },
+  "final_verdicts": {
+    "correctness": "CLEAN",
+    "scoped_coverage": "CLEAN",
+    "comprehensibility": "CLEAN",
+    "consistency_and_quiz_safety": "CLEAN"
+  },
+  "closure": "No actionable defect or consequential unresolved claim remains in scope. CLEAN is a bounded review result, not a claim of exhaustive linguistic correctness."
+}
