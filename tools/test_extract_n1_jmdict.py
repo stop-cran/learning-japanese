@@ -1,9 +1,15 @@
 import gzip
 import hashlib
+import io
+import json
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest.mock import patch
 
-from extract_n1_jmdict import extract, pinned_hash
+from extract_n1_jmdict import extract, main, pinned_hash
 
 
 class ExtractN1JMdictTest(unittest.TestCase):
@@ -46,6 +52,21 @@ class ExtractN1JMdictTest(unittest.TestCase):
         for ids in ([], ["1", "1"]):
             with self.subTest(ids=ids), self.assertRaisesRegex(ValueError, "distinct"):
                 extract(self.raw, self.sha, ids)
+
+    def test_cli_selects_dated_pin_and_preserves_family(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, selection, output = (root / name for name in ("source.gz", "selection.json", "selected.xml"))
+            source.write_bytes(self.raw)
+            selection.write_text(json.dumps({"entryIds": ["1"]}), encoding="utf-8")
+            args = ["extract_n1_jmdict.py", "--input", str(source),
+                    "--selection", str(selection), "--output", str(output),
+                    "--pin", "continuation-20261201"]
+            with patch("sys.argv", args), patch("extract_n1_jmdict.pinned_hash", return_value=self.sha) as pin:
+                with redirect_stdout(io.StringIO()):
+                    main()
+                pin.assert_called_once_with("continuation-20261201")
+            self.assertEqual(output.read_bytes(), extract(self.raw, self.sha, ["1"]))
 
 
 class PinnedHashTest(unittest.TestCase):

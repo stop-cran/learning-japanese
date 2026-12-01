@@ -136,6 +136,29 @@ rule for new word cards and learner articles asks for three reviewers of
 different model families; no reply to the proposal has been posted on issue 60
 yet.
 
+## Continuation source recovery (2026-12-01)
+
+The takeover rechecked `origin/main` at
+`74cecafa6bfdbaa2320880f76466ab7292a16001`: the frozen additions still have
+728 cards (722 N1 and six retained N2), with 500 absent (305 Joyo and 195
+name-use). No B171 teaching has been authored or published by this recovery.
+
+The previous writer's documented full-dictionary and lean-cache directories
+are absent on this host. A fresh EDRDG download is recorded separately in
+[the dated continuation pin](n1-sources/continuation-20261201-inputs.json).
+Use `tools/extract_n1_jmdict.py --pin continuation-20261201` for this source.
+The original frozen pin, the 2026-11-17 continuation pin, historical batch
+evidence, source membership, KANJIDIC2 metadata and KanjiVG revision are
+unchanged; the extractor's default remains `frozen`.
+
+All 81 preserved handoff inventory files match their recorded hashes and byte
+counts. The eight saved B171 JMdict lookup files contain 420 records, including
+repeated entries, for 141 distinct families. All saved lookup fields match
+their projections from the fresh source. This is not a comparison of omitted
+fields or the unavailable old full families, nor a linguistic review. Complete
+current families were extracted and checked locally; inspect their full
+spelling, reading and sense restrictions before using them in B171.
+
 ## Continuation state after B170 (2026-11-25)
 
 B170 (慈 慕 慨 慶 憂 憤 憾 懇 懲 遺) is the last published batch: content
