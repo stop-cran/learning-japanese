@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\audit_n1_batch.py", line 856, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\audit_n1_batch.py", line 852, in main
+    print(json.dumps(audit(ROOT, args.batch), ensure_ascii=False, indent=2))
+                     ~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\audit_n1_batch.py", line 716, in audit
+    require(json.loads((root / "manifest.json").read_text(encoding="utf-8")) == current,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "Manifest is stale")
+            ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\freeze_n1_sources.py", line 65, in require
+    raise ValueError(message)
+ValueError: Manifest is stale
