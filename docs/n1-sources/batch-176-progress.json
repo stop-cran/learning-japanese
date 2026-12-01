@@ -42,7 +42,7 @@
     "楼"
   ],
   "runtimePublished": false,
-  "status": "review corrections; confirmations pending",
+  "status": "review closed; publication pending",
   "selectionReason": "First ten absent Joyo rows after the verified B175 publication. No name-use or out-of-scope constituents added.",
   "supportMappings": [
     {
@@ -651,7 +651,7 @@
         ]
       ],
       "reason": "Precise displayed-label/secondary-sense overlaps, not unrestricted synonyms or transitive exclusions.",
-      "verification": "Exact initial-to-correction regression checks and same-reviewer confirmation pending."
+      "verification": "Passed exact initial-to-correction checks: four pairs, both orientations, 1600 full-pool before/after draws and 800 four-word partial-pool draws; original-reviewer confirmation retained."
     }
   },
   "kanjiQuizAudit": {
@@ -1368,15 +1368,17 @@
     "publishedN1Additions": 772,
     "n2Placements": 6,
     "undelivered": 450,
-    "localUnreviewedDrafts": 10,
+    "localUnreviewedDrafts": 0,
     "notStarted": 440,
-    "overallN1TaskComplete": false
+    "overallN1TaskComplete": false,
+    "reviewClosedPendingRecordsWithCards": 788
   },
   "limits": [
-    "Unpublished, unreviewed draft; not native-speaker, phone or Android acceptance.",
-    "Retained baseline lint: 病/ヘイ has no Readings row; sixteen old warnings remain. All 21 new articles have zero lint errors or warnings.",
-    "The retained word audit's 卯/ぼう flag is already drawable at the exact base; B176 adds a provider, not a new reading key. Existing baseline defects are not approved or repaired by this batch.",
-    "Android #147's existing rare-glyph compatibility gap remains separate."
+    "Blind facet reviews and bounded confirmations with supplied source evidence; no native-speaker, phone, Android or whole-set acceptance.",
+    "One pre-existing scoped 病/ヘイ omission and sixteen surviving baseline warnings remain explicit; all 21 new articles are lint-clean.",
+    "The old 卯/ぼう printed word flag and one latent nondrawable kanji-reading collision remain explicit. Bounded exact-pool proofs and partial-pool regressions are not native or arbitrary-pool execution.",
+    "Reviewer public fetch restrictions and Claude's initial two-call serialization deviation are preserved. Strictly serial confirmations do not erase that history; author source rechecks are not reviewers' fresh fetches.",
+    "Android #147's existing rare-glyph compatibility gap remains separate; no checked RareHan codepoints occur in the 21 new articles."
   ],
   "sourceOnlyReadingExceptions": {
     "scope": "Qualified source-only explanations under the Large card expansions rule, not verified modern lexical examples or exceptions for selected support.",
@@ -1393,5 +1395,39 @@
       }
     ]
   },
-  "initialSnapshot": "5e5aa3476b37e5464d649ecbb3e72e133636a4a0"
+  "initialSnapshot": "5e5aa3476b37e5464d649ecbb3e72e133636a4a0",
+  "integration": {
+    "merged": false,
+    "upstream": "2669fda9206efe12aac2e969ec122f90425c28d1",
+    "reviewedSnapshot": "5eb2831fc28ffde7d5a60e9ef6915d7509e5d5d0",
+    "selectionBase": "2669fda9206efe12aac2e969ec122f90425c28d1",
+    "reviewedRuntimeBlobsPreserved": 38,
+    "allIncomingBlobsPreservedExceptRebuiltManifest": true,
+    "incomingRuntimePaths": [],
+    "frozenEvidenceUnchanged": true,
+    "publishedAdditionsBeforeB176": 778,
+    "unpublishedCombinedTreeAdditions": 788,
+    "packagingPolicy": "Indexed packages remain the hard delivery gate; legacy aggregate ZIP thresholds warn. No B176 guard increase."
+  },
+  "reviewedSnapshot": "5eb2831fc28ffde7d5a60e9ef6915d7509e5d5d0",
+  "integratedSnapshot": "5eb2831fc28ffde7d5a60e9ef6915d7509e5d5d0",
+  "reviewClosure": "../n1-reviews/batch-176-closure/provenance.json",
+  "finalCandidateChecks": {
+    "snapshot": "5eb2831fc28ffde7d5a60e9ef6915d7509e5d5d0",
+    "contentVersion": "0765857e5ca2d421",
+    "contentValidatorErrors": 0,
+    "newArticleLintErrors": 0,
+    "newArticleLintWarnings": 0,
+    "newArticleWarnings": [],
+    "batchAudit": "passed",
+    "toolTestsPassed": 488,
+    "legacyLint": "One pre-existing 病/ヘイ omission and sixteen surviving pre-existing warnings. Exact-base comparison and committed integrated rerun retained.",
+    "staticReadingOptions": "Zero new-target problems; the printed word audit's 卯/ぼう is already drawable at base, as is 鵬/ぼう in the reverse proof.",
+    "readingExposure": "Zero production, Starter-only or ordinary/non-name one-holder hits; one latent nondrawable inventory collision retained.",
+    "integratedQuizOutputsEqualReviewedOutputs": true,
+    "indexedPackageCheckPassed": true,
+    "localLegacyZipWarnings": [],
+    "exactCommittedRuntimeHashesVerified": 10370,
+    "evidence": "docs/n1-reviews/batch-176-closure/author"
+  }
 }

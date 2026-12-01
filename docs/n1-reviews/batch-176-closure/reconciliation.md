@@ -2,7 +2,8 @@
 
 Initial snapshot: `5e5aa3476b37e5464d649ecbb3e72e133636a4a0`.
 Base: `2669fda9206efe12aac2e969ec122f90425c28d1`.
-The correction snapshot and original-reviewer confirmations are pending.
+Corrected and confirmed snapshot:
+`5eb2831fc28ffde7d5a60e9ef6915d7509e5d5d0`.
 
 ## Scope and evidence
 
@@ -75,3 +76,29 @@ lint-clean. One pre-existing 病/ヘイ omission and sixteen surviving old warni
 remain outside the changed passages. The printed 卯/ぼう flag was already
 drawable at base; one latent nondrawable kanji-reading collision remains.
 Bounded Python/native-source models do not certify every future pool.
+
+## Final original-reviewer confirmation
+
+All three original reviewers confirmed the corrected snapshot, in serial
+processes and with strictly serial tool calls: Claude 11 responses, GPT 27,
+Grok 8. Actual dispatch/response models matched their initial families.
+Every confirmer received all seventeen complete revised articles, both diff
+files and the source-recheck record. GPT additionally received every one of
+the twenty bounded confirmation files. Exact return checks and original
+reports are retained; they are evidence of transport, not comprehension.
+
+Claude withdrew its unsupported construction-walkway allocation hypothesis
+and confirmed correctness/scoped coverage. GPT closed all four meaning-pair
+findings, including the formerly unresolved seedling comparison, and confirmed
+consistency/quiz safety/scoped coverage. Grok confirmed all six clarity topics
+and scoped coverage. All three report no open actionable finding or regression
+in their assigned revised scope. The unchanged articles retain their original
+bounded verdicts; unassigned facets are not retroactively claimed reviewed.
+
+The final dispositions above are **resolved**, except the explicit unsupported
+reading hypotheses (**withdrawn**) and enumerated nonblocking expansions
+(**optional**). The later serial confirmations do not erase Claude's initial
+two-read protocol deviation. Public-source access remains attributed: the
+named author rechecks are not independent reviewer fetches. Neither the clean
+bounded verdicts nor the passing mechanical checks establish whole-set,
+native-speaker, Android or phone acceptance.

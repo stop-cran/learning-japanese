@@ -1,0 +1,26 @@
+**Snapshot:** `5eb2831fc28ffde7d5a60e9ef6915d7509e5d5d0` against `5e5aa3476b37e5464d649ecbb3e72e133636a4a0`. **CLEAN for the bounded confirmation.** All original actionable findings and the unresolved `栽培`/`育苗` pair are resolved. No new in-scope regression was established.
+
+**Scope:** Read every `confirm-*` file in full, serially, including all 17 revised articles, both diff files, and the 14 reused passages recorded against the batch base. Reviewed consistency, meaning and reading quiz safety, and scoped coverage. General linguistic correctness and comprehensibility were not separately reviewed.
+
+**Verdicts:** **CLEAN** on both assigned axes for the revised kanji cards `枢・某・核・桟・棺・楼・橋・鐘` and word cards `廃棄・枠・某・核・栽培・桟橋・棟・棺・病棟`. The other reused passages retain their original bounded verdicts.
+
+**Findings**
+
+| Original meaning-quiz finding | Reconciliation |
+|---|---|
+| `枠` / `箱` | **Resolved.** `words/枠.md` now excludes `箱` and links the outlined-field/container contrast. JMdict **1562610 s2** and **1585650 s1** support the overlap between **“frame; allotted limit”** and **“box; case.”** The pair was in both initial modeled tiers. |
+| `棟` / `峰` | **Resolved.** `words/棟.md` now excludes `峰`. JMdict **1448350 s2** and **1516250 s2** establish the blade-back overlap behind **“roof ridge”** versus **“mountain peak; back of a blade.”** `峰` was in `棟`’s initial full-pool tier; `棟` was not in `峰`’s. The reverse was drawable in the initial four-word pool and is now blocked there too. |
+| `廃棄` / `終了` | **Resolved.** `words/廃棄.md` now excludes `終了`. The taught treaty sense and JMdict **1472030 s2** (annulment, abrogation) explain why **“ending; termination”** (**1333040 s1**) competes with **“disposal; scrapping; annulment.”** Both initial modeled tiers contained the pair. |
+| `栽培` / `育苗` | **Resolved.** I inspected the complete **1160750** family: `育苗/いくびょう`, sense 1, “raising seedlings.” **1294910 s1** gives “cultivation.” The displayed **“cultivation; growing crops”** can describe the narrower activity labeled **“seedling raising”** in a bare prompt. The revised article links the contrast and excludes the pair without equating the Japanese terms. Both initial tiers contained it above the cutoff. |
+
+`confirm-meaning-1.txt` and `confirm-word-options-diff-1.txt` confirm all four exclusions with either card as target; both meaning directions share the same selection. The counterfactual restores the **actual initial exclusions**. In all eight four-word orientations, the initial configuration could draw the pair and the revision left **two wrong choices** rather than restoring it. Across 1,600 full-pool and 800 partial-pool modeled draws, no new cutoff labels appeared. Newly sampled choices for `栽培` and `育苗` were already in the old modeled tiers; labels such as **“clearing land for cultivation”** name a different activity, not raising seedlings.
+
+**Navigation, citations, and reading rows — resolved.** The text now links `私` from both `某` cards, `岸` from `桟橋`, `墓` from `棺`, and `外科` from `病棟` at the cited passages. `words/核.md` drops the unsupported chronology, cites **1205510 ss1–5**, and distinguishes standalone `核` (s3) from the full term `核兵器` (**1205700 s1**). The ledger applies the existing **Large card expansions** permission to `枢/からくり` and `楼/たかどの`: **1003010** does not list `枢`, and **1809380** lists `高殿`, not `楼`. Neither row invents a lexical example or activates a practice key. This is not a selected-support exception.
+
+**Reading and integration:** No attested alternative appeared among the modeled wrong keys for the 11 new words, and none became newly drawable in the 11 reverse checks. Native `Words.kt` deduplicates exact strings, not all valid readings. `卯/ぼう` and `鵬/ぼう` remain pre-existing; `病/ヘイ` remains an inherited missing row. The kanji models still show no production, Starter, or one-holder collision; `棟/かしら` remains latent in a hypothetical smaller pool. `鐘` still practices only `かね`, and rare `棄てる` remains recognition-only.
+
+The batch retains **10 new kanji, 11 new words, 7 reused articles, 17 reciprocal pairs, and 21 reading dispositions**: 11 selected keys and 10 recognition-only. The source audit records **139 complete families**, up 20, with the 14 `私` families kept separate. The published tally remains 778 of 1,228, with these ten still local drafts. The exact-archive manifest evidence reports version `0765857e5ca2d421`, 10,370 runtime hashes with no mismatches, and, against the batch base, 31 additions, seven modifications, and no removals. All ten stroke hashes are unchanged from the initial snapshot.
+
+**Optional:** The mirrored `枢`/`核` kanji declaration was removed on one side; the remaining declaration still protects both. The coarse `桟橋` type remains nonblocking, with the mixed reading explicitly explained.
+
+**Limits:** I inspected the pinned dictionary extracts directly. The Digital Daijisen and Kanjipedia rechecks—including the `さんばし` scaffolding sense, the `栽培` aquaculture note, and `桟/たな`—are attributed to the author; I did not independently fetch those pages. The meaning proof retains its pre-commit label and is bound by the packet to the revision. I did not recompute archive hashes, rerun the models, or verify Android, device, publication, or future-pool behavior.
