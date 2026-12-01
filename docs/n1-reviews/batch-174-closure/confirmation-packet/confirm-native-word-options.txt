@@ -1,0 +1,58 @@
+SOURCE stop-cran/kanji-cards-android@7b547e97af1ed611681a2ae58f92f34ddc352f8e
+core/src/main/kotlin/io/github/stopcran/kanji/core/words/Words.kt
+169:     fun options(
+170:         target: WordCard, all: List<WordCard>, direction: WordDirection, random: Random, count: Int = 4,
+171:     ): List<WordOption> {
+172:         if (direction == WordDirection.Reading) return ReadingOptions.build(target, all, random, count)
+173:         return select(target, all, random, count).map { WordOption(it.word, label(it, direction)) }
+174:     }
+175:
+176:     internal fun select(
+177:         target: WordCard, all: List<WordCard>, random: Random, count: Int = 4,
+178:         acceptCandidate: (WordCard) -> Boolean = { true },
+179:     ): List<WordCard> {
+180:         val usedTitles = hashSetOf(target.title)
+181:         val usedWords = hashSetOf(target.word)
+182:         val chosen = ArrayList<WordCard>()
+183:         fun excluded(a: WordCard, b: WordCard) = b.word in a.quizExclusions || a.word in b.quizExclusions
+184:         fun tryAdd(c: WordCard) {
+185:             if (chosen.size >= count - 1 || c.word in usedWords || c.title in usedTitles) return
+186:             if (excluded(target, c) || chosen.any { excluded(it, c) }) return
+187:             if (!acceptCandidate(c)) return
+188:             usedTitles += c.title
+189:             usedWords += c.word
+190:             chosen += c
+191:         }
+192:         curatedDistractors(target, all, random, (count - 2).coerceAtLeast(0)).forEach(::tryAdd)
+193:         all.filter { it.word != target.word }.shuffled(random).sortedByDescending { score(target, it) }.forEach(::tryAdd)
+194:         return (chosen + target).shuffled(random)
+195:     }
+196:
+197:     private fun score(target: WordCard, c: WordCard) =
+198:         2 * c.tags.count { it in target.tags } + (if (c.type != null && c.type == target.type) 1 else 0) +
+199:             (if (c.kanji.any { it in target.kanji }) 1 else 0)
+200:
+201:     /** Curated distractors come first, but at most [limit] of them so a slot is always left to the scored candidates and the options still vary. */
+202:     private fun curatedDistractors(target: WordCard, all: List<WordCard>, random: Random, limit: Int): List<WordCard> {
+203:         val byWord = all.associateBy { it.word }
+204:         return target.quizDistractors.shuffled(random).mapNotNull { byWord[it] }
+205:             .filter { it.word != target.word && it.word !in target.quizExclusions && target.word !in it.quizExclusions }
+206:             .take(limit)
+207:     }
+208:
+209:     fun label(c: WordCard, direction: WordDirection): String = when (direction) {
+210:         WordDirection.JpToEn -> c.title
+256:     fun build(target: WordCard, all: List<WordCard>, random: Random, count: Int = 4): List<WordOption> {
+257:         val used = hashSetOf(target.reading)
+258:         val chosen = ArrayList<String>()
+259:         fun add(r: String) {
+260:             if (chosen.size < count - 1 && used.add(r)) chosen += r
+261:         }
+262:         val generated = mutations(target.reading).shuffled(random)
+263:         generated.take(2).forEach(::add)
+264:         all.filter { it.word != target.word && hasReadingToLearn(it.word, it.reading) && it.reading.isNotEmpty() }
+265:             .shuffled(random).sortedByDescending { closeness(target, it) }.forEach { add(it.reading) }
+266:         generated.drop(2).forEach(::add)
+267:         return (chosen + target.reading).map { WordOption(it, it) }.shuffled(random)
+268:     }
+269: }
