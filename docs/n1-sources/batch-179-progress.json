@@ -42,7 +42,7 @@
     "漆"
   ],
   "runtimePublished": false,
-  "status": "review corrections; confirmations pending",
+  "status": "review closed; publication pending",
   "selectionReason": "First ten absent Joyo rows after the verified B178 publication. No name-use or out-of-scope constituents added.",
   "supportMappings": [
     {
@@ -993,7 +993,7 @@
         "exclude": []
       }
     ],
-    "evidence": "46 direct pairs, including reviewed 生涯/人命, 交渉/関連 and 交渉/議論. Full-pool and four-word partial-pool regressions are retained in the closure. The three review additions also use the actual initial metadata, including 生涯's old title."
+    "evidence": "46 direct pairs, 18400 full-pool and 9200 four-word partial-pool draws; the three review-added pairs additionally have 1200 actual-initial-snapshot comparisons and 600 partial-pool draws. No newly reachable cutoff or sampled label in their six directions. Complete native-source port, label results and exact-string reading proofs retained; not native execution."
   },
   "kanjiQuizAudit": {
     "directExclusions": [
@@ -1740,13 +1740,17 @@
     "publishedN1Additions": 802,
     "n2Placements": 6,
     "undelivered": 420,
-    "localUnreviewedDrafts": 10,
+    "localUnreviewedDrafts": 0,
     "notStarted": 410,
-    "overallN1TaskComplete": false
+    "overallN1TaskComplete": false,
+    "reviewClosedPendingRecordsWithCards": 818
   },
   "limits": [
-    "Unpublished, unreviewed draft; not native-speaker, phone or Android acceptance.",
-    "Android #147's existing rare-glyph compatibility gap remains separate."
+    "Blind facet reviews and bounded confirmations with supplied source evidence; no native-speaker, phone, Android or whole-set acceptance.",
+    "37 pre-existing scoped legacy-lint errors and 54 surviving baseline warnings remain explicit; all 26 new articles are lint-clean.",
+    "The older reading-options superset retains its 漆/しち flag; exact tested pools cannot draw it. Meaning exclusions do not protect word-reading choices, whose builder uses exact-string deduplication. Bounded ports and samples are not native or arbitrary-pool execution.",
+    "Reviewer public fetch restrictions are preserved; the author's precise source rechecks are not relabeled as reviewers' independent fresh inspections.",
+    "Android #147's existing rare-glyph compatibility gap remains separate; no checked RareHan codepoints occur in the twenty-six new articles."
   ],
   "authorCorrections": {
     "beforeIndependentReview": true,
@@ -1837,6 +1841,45 @@
     },
     "unchangedMetadata": "All stable identities, readings, levels, tags, kanji arrays and kanji quiz metadata; all prior direct exclusions retained. Only the two listed word exclusion lists and one new-word title change.",
     "source": "145 complete pinned families and five named actual Daijisen rechecks with bounded short clauses. 添's one-line citation now includes 1440810.",
-    "limits": "The original common packet remains byte-identical for all blind initial reviewers. Initial author templates are not the corrected runtime. Author fresh source access does not erase reviewers' denied fetches."
+    "limits": "The original common packet remains byte-identical for all blind initial reviewers. Initial author templates are not the corrected runtime. Author fresh source access does not erase reviewers' denied fetches.",
+    "confirmation": {
+      "snapshot": "de18b6e7b941b2d742d67675f97ef8278ae0bf46",
+      "reports": "../n1-reviews/batch-179-closure/reports",
+      "status": "All three original reviewers confirmed their assigned facets and scoped coverage; original source-access limits retained."
+    }
+  },
+  "integration": {
+    "merged": false,
+    "upstream": "d52bf3c6b3e154a42822a9138f15842417747f10",
+    "reviewedSnapshot": "de18b6e7b941b2d742d67675f97ef8278ae0bf46",
+    "selectionBase": "d52bf3c6b3e154a42822a9138f15842417747f10",
+    "reviewedRuntimeBlobsPreserved": 50,
+    "allIncomingBlobsPreservedExceptRebuiltManifest": true,
+    "incomingRuntimePaths": [],
+    "frozenEvidenceUnchanged": true,
+    "publishedAdditionsBeforeB179": 808,
+    "unpublishedCombinedTreeAdditions": 818,
+    "packagingPolicy": "Indexed packages remain the hard delivery gate; legacy aggregate ZIP thresholds warn. No B179 guard increase."
+  },
+  "reviewedSnapshot": "de18b6e7b941b2d742d67675f97ef8278ae0bf46",
+  "integratedSnapshot": "de18b6e7b941b2d742d67675f97ef8278ae0bf46",
+  "reviewClosure": "../n1-reviews/batch-179-closure/provenance.json",
+  "finalCandidateChecks": {
+    "snapshot": "de18b6e7b941b2d742d67675f97ef8278ae0bf46",
+    "contentVersion": "78008dfe2d662113",
+    "contentValidatorErrors": 0,
+    "newArticleLintErrors": 0,
+    "newArticleLintWarnings": 0,
+    "newArticleWarnings": [],
+    "batchAudit": "passed",
+    "toolTestsPassed": 488,
+    "legacyLint": "37 pre-existing reading-row errors and 54 surviving pre-existing warnings; zero new-article warnings. The base has 59 warnings, reduced by five added metadata lines. Exact-base comparison and committed integrated rerun retained.",
+    "staticReadingOptions": "The older reading-options superset retains one 漆/しち flag. Eight exact before/after checks preserve the original Starter-padding hit and its correction; current full/Starter/one-holder checks have no drawable collision. No new target word-reading problem.",
+    "readingExposure": "Zero production, Starter-only or ordinary/non-name one-holder hits; four latent nondrawable inventory collisions retained. Eleven reverse meaning prompts and 22 reverse reading checks found no newly reachable ordinary or name-only collisions.",
+    "integratedQuizOutputsEqualReviewedOutputs": true,
+    "indexedPackageCheckPassed": true,
+    "localLegacyZipWarnings": [],
+    "exactCommittedRuntimeHashesVerified": 10465,
+    "evidence": "docs/n1-reviews/batch-179-closure/author"
   }
 }
