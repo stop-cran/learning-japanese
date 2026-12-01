@@ -5,6 +5,9 @@ python -X utf8 tools/n1_record_publication.py --batch N --commit SHA \
 
 Requires GH_TOKEN for `gh run view`. Refuses to record unless the CI run
 succeeded on the exact commit and the ZIP receipt verifies that commit.
+The receipt may be a legacy batch-112 ZIP receipt or the publication receipt
+artifact from the Validate content workflow, whose `packages` record (the
+verified content-packages release) must then also name the commit.
 Writes docs/n1-reviews/batch-N-publication/ and advances
 docs/n1-sources/batch-N-progress.json to published.
 """
@@ -24,6 +27,8 @@ ZIP_TRUE_KEYS = (
     "manifestEqual", "zipNamesEqualExportedTree", "allPublishingBudgetsPassed",
     "contributorEvidenceExcluded", "perFileLimitsAndSafePathsPassed",
 )
+PACKAGE_STATUSES = ("published-verified", "already-published-verified")
+PACKAGE_TRUE_KEYS = ("verifiedAfterUpload", "verifiedPublicDownload")
 STATUS = "published-verified-with-disclosed-review-limits"
 
 
@@ -61,6 +66,18 @@ def check_zip(receipt: dict, commit: str) -> None:
         raise SystemExit("ZIP receipt does not verify the published commit")
 
 
+def check_packages(receipt: dict, commit: str) -> dict | None:
+    """Return the verified package release record, or None for a legacy ZIP-only receipt."""
+    packages = receipt.get("packages")
+    if packages is None:
+        return None
+    if (packages.get("commit") != commit or packages.get("status") not in PACKAGE_STATUSES
+            or not all(packages.get(k) is True for k in PACKAGE_TRUE_KEYS)):
+        raise SystemExit("package release receipt does not verify the published commit")
+    return {k: packages[k] for k in (
+        "tag", "releaseId", "releaseUrl", "status", "indexAsset", "indexSha256", "assets")}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--batch", type=int, required=True)
@@ -84,9 +101,12 @@ def main() -> int:
     check_ci(run, commit)
     receipt = json.loads(args.zip_receipt.read_text(encoding="utf-8"))
     check_zip(receipt, commit)
+    packages = check_packages(receipt, commit)
+    # Legacy receipts came from the batch-112 verifier; newer ones name their verifier.
+    verifier = receipt.get("verifier", VERIFIER)
     receipt = {
-        "baseVerifier": VERIFIER,
-        "verifierSha256": sha256((ROOT / VERIFIER).read_bytes()),
+        "baseVerifier": verifier,
+        "verifierSha256": sha256((ROOT / verifier).read_bytes()),
         **receipt,
     }
 
@@ -119,6 +139,7 @@ def main() -> int:
             "verifiedRuntimeHashes": receipt["verifiedRuntimeHashes"],
             "contentVersion": receipt["contentVersion"],
             "manifestSha256": receipt["manifestSha256"],
+            **({"packages": packages} if packages else {}),
         },
         "reviewIdentity": args.review_identity,
         "sourceAccounting": {

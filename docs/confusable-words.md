@@ -80,6 +80,11 @@ do not claim identical constructions, intensity or visible behavior.
 
 ### Onomatopoeia second-batch comparisons
 
+The 2026-12-01 [さっぱり](../words/さっぱり.md) update adds a direct exclusion with
+[すっかり](../words/すっかり.md): the latter's "completely; entirely" answer also fits
+さっぱり's complete-forgetting sense. This does not imply that the words are interchangeable
+in refreshment, food or negative-predicate constructions.
+
 The [second 100 cards](../articles/japanese-onomatopoeia.md#second-100-word-cards) add these
 comparison families. Entries in a row are not automatically an exclusion clique: the source-backed
 overlaps are declared as direct `quiz_exclusions` on individual cards, including secondary senses.

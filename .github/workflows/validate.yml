@@ -4,6 +4,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -20,3 +23,49 @@ jobs:
       - run: |
           python tools/build_manifest.py
           git diff --exit-code manifest.json
+      - name: Check content packages build reproducibly and verify
+        run: python tools/content_packages.py check --commit "$GITHUB_SHA" --repository "$GITHUB_REPOSITORY"
+
+  # Publishes content-<sha> only for pushes to main, after validation. Release assets are
+  # untrusted transport: clients verify them against manifest.json at the same commit.
+  publish-packages:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: content-release-${{ github.sha }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml pillow requests fonttools svgpathtools==1.8.0
+      - name: Verify the legacy GitHub zipball
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/verify_legacy_zip.py "$GITHUB_SHA" "$RUNNER_TEMP/publication/legacy" --repo "$GITHUB_REPOSITORY"
+      - name: Build content packages
+        run: >-
+          python tools/content_packages.py build --commit "$GITHUB_SHA" --repository "$GITHUB_REPOSITORY"
+          --out "$RUNNER_TEMP/publication/packages"
+      - name: Publish and verify the content-packages release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python tools/publish_content_release.py --commit "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY"
+          --assets "$RUNNER_TEMP/publication/packages" --legacy-receipt "$RUNNER_TEMP/publication/legacy/receipt.json"
+          --receipt "$RUNNER_TEMP/publication/publication-receipt.json"
+      - name: Keep the publication receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publication-receipt-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/publication/publication-receipt.json
+            ${{ runner.temp }}/publication/legacy/receipt.json
+          if-no-files-found: warn
