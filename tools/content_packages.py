@@ -38,7 +38,8 @@ KINDS = ("core", "images", "audio")
 KiB = 1024
 MiB = 1024 * KiB
 # Consumer hard limits for index version 1; the builder never produces anything above them.
-MAX_INDEX_BYTES = 8 * MiB
+# Sized for SET_MAX_ENTRIES at up to ~250 index bytes and ~167 manifest bytes per entry (about 150 and 93 in 2026-12).
+MAX_INDEX_BYTES = 24 * MiB
 MAX_MANIFEST_BYTES = 16 * MiB
 MAX_PACKAGES = 64
 MAX_PACKAGES_PER_KIND = 99
@@ -50,6 +51,11 @@ SET_MAX_INFLATED = 512 * MiB
 SET_MAX_COMPRESSED = 512 * MiB
 FILE_MAX_BYTES = {"core": 2 * MiB, "images": 150 * KiB, "audio": 512 * KiB}
 MAX_PATH_BYTES = 255
+
+
+def file_limit(kind: str, path: str) -> int:
+    """Per-file byte limit; manifest.json (always in core) has its own limit instead of the core one."""
+    return MAX_MANIFEST_BYTES if kind == "core" and path == MANIFEST_PATH else FILE_MAX_BYTES[kind]
 
 # Manifest section -> (package kind, manifest hash rule, folder). "lf" hashes bytes with CRLF replaced by LF,
 # "raw" hashes the exact bytes; both mirror tools/build_manifest.py.
@@ -254,6 +260,8 @@ def build_packages(files: dict[str, bytes], *, commit: str, repository: str = DE
     if set(files) != set(entries) | {MANIFEST_PATH}:
         raise PackageError("supplied files do not equal manifest.json and its entries")
     by_kind: dict[str, list[tuple[str, bytes]]] = {kind: [] for kind in KINDS}
+    if len(manifest_bytes) > file_limit("core", MANIFEST_PATH):
+        raise PackageError(f"{MANIFEST_PATH}: exceeds its per-file limit {file_limit('core', MANIFEST_PATH)}")
     by_kind["core"].append((MANIFEST_PATH, manifest_bytes))
     for path in sorted(entries):
         kind, rule, digest = entries[path]
@@ -399,7 +407,7 @@ def parse_index(index_bytes: bytes) -> dict:
             paths[key] = path
             if not isinstance(item["sha256"], str) or not HEX64.fullmatch(item["sha256"]):
                 raise PackageError(f"{path}: invalid sha256")
-            total += _count(item["bytes"], FILE_MAX_BYTES[package["kind"]], f"{path} bytes")
+            total += _count(item["bytes"], file_limit(package["kind"], path), f"{path} bytes")
         if total != inflated:
             raise PackageError(f"package {package['id']}: inflatedBytes does not match its files")
     if len(paths) > SET_MAX_ENTRIES or sum(p["inflatedBytes"] for p in packages) > SET_MAX_INFLATED \
@@ -433,7 +441,7 @@ def verify_archive(package: dict, data: bytes) -> dict[str, bytes]:
                 raise PackageError(f"{name}: unexpected or duplicate entry {path}")
             if info.flag_bits & 0x1 or info.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
                 raise PackageError(f"{name}: {path} uses unsupported encryption/compression")
-            limit = min(item["bytes"], FILE_MAX_BYTES[package["kind"]])
+            limit = min(item["bytes"], file_limit(package["kind"], path))
             if info.file_size != item["bytes"]:
                 raise PackageError(f"{name}: {path} declares {info.file_size} bytes, index lists {item['bytes']}")
             try:
