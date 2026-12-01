@@ -338,6 +338,25 @@ run the gates, make the signed draft commit, review, merge current `main`,
 close and publish (target 738 delivered, 490 remaining), then reselect B172 on
 the B171 receipt.
 
+## Bounded reused-card quiz safeguards
+
+B175's reverse reading check reproduced 曹 supplying そう as a wrong option for
+existing 候 and 姓 in a Starter session borrowing both cards. Their original
+look-alikes were absent or unusable there. Replacing those look-alikes with
+three available, distinct usable choices addresses the collision without
+changing source readings, practice targets, identity or earlier study level.
+
+For a legacy batch ledger, `reusedDistractorChanges` explicitly records such a
+change by exact existing `kanji/<character>.md` path, with `before` and `after`
+lists and an evidence-grounded `reason`. The full textual replacements must
+also appear in `changedReusedPassages`. The auditor requires an exact old list,
+three distinct existing replacement cards, four distinct displayed titles,
+and unchanged remaining metadata apart from separately recorded additive
+meaning exclusions. An unrecorded distractor edit still fails. This is a
+bounded mechanical safeguard, not evidence that the new choices are
+linguistically correct; source review and actual-pool before/after checks
+remain in the [batch record](n1-sources/batch-175-progress.json).
+
 ## Batch 159: published
 
 Batch 159 adds the cards 厘 又 叔 叙 吉 后 吏 吟 呈 呉 (source rows 135, 137, 139,

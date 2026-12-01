@@ -80,7 +80,7 @@ def base_file(root, commit, name):
         ["git", "--no-pager", "show", f"{commit}:{name}"], cwd=root).decode("utf-8")
 
 
-def reused_changes(old, new, rows, exclusions=None):
+def reused_changes(old, new, rows, exclusions=None, distractor_change=None):
     old = old.replace("\r\n", "\n")
     new = new.replace("\r\n", "\n")
     expected = old
@@ -97,7 +97,21 @@ def reused_changes(old, new, rows, exclusions=None):
                 and set(previous) < set(exclusions),
                 "Reused exclusions must be distinct additive safeguards")
         before["quiz_exclusions"] = exclusions
-    require(before == after, "Reused metadata changed outside recorded exclusions")
+    if distractor_change is not None:
+        required_fields(distractor_change, {"before", "after", "reason"},
+                        "Reused distractor change")
+        replacements = distractor_change["after"]
+        require("kanji" in before
+                and distractor_change["before"] == before.get("distractors")
+                and isinstance(replacements, list) and len(replacements) == 3
+                and all(safe_identifier(c) and len(c) == 1 for c in replacements)
+                and len(set(replacements)) == 3 and before["kanji"] not in replacements
+                and replacements != distractor_change["before"]
+                and isinstance(distractor_change["reason"], str)
+                and distractor_change["reason"].strip(),
+                "Invalid reused distractor change")
+        before["distractors"] = replacements
+    require(before == after, "Reused metadata changed outside recorded safeguards")
 
 
 def required_fields(value, fields, label):
@@ -716,6 +730,11 @@ def audit(root, batch):
                  for kind, suffix in (("kanji", "md"), ("strokes", "json"))} | new_words
     changes = {r["article"] for r in ledger["changedReusedPassages"]}
     runtime_delta(before, current, additions, changes)
+    distractor_changes = ledger.get("reusedDistractorChanges", {})
+    require(isinstance(distractor_changes, dict)
+            and all(name in changes and name.startswith("kanji/") and isinstance(row, dict)
+                    for name, row in distractor_changes.items()),
+            "Reused distractor changes must name recorded existing kanji edits")
     for name in changes:
         rows = [r for r in ledger["changedReusedPassages"] if r["article"] == name]
         exclusion_rows = [
@@ -728,7 +747,14 @@ def audit(root, batch):
         require(len(exclusion_rows) <= 1, "Duplicate reused exclusion decision")
         reused_changes(base_file(root, commit, name),
                        (root / name).read_text(encoding="utf-8"), rows,
-                       exclusion_rows[0]["exclude"] if exclusion_rows else None)
+                       exclusion_rows[0]["exclude"] if exclusion_rows else None,
+                       distractor_changes.get(name))
+        if name in distractor_changes:
+            choices = [name] + [f"kanji/{c}.md" for c in distractor_changes[name]["after"]]
+            require(all(choice in current["files"] for choice in choices),
+                    "Reused distractor card missing from manifest")
+            require(len({metadata(root, choice)["title"] for choice in choices}) == 4,
+                    "Reused distractor titles must be distinct")
     families = {}
     for packet in ledger["dictionaryPackets"]:
         selection = json.loads((folder / packet["selection"]).read_text(encoding="utf-8"))
