@@ -1,0 +1,65 @@
+{
+  "batch": 171,
+  "initialSnapshot": "7ec982034f0d9b1e8add4c90f83921eb867cc336",
+  "evidenceRole": "Author-fetched evidence supplied for bounded reviewer confirmation, not a claim that the initial reviewer fetched these sources.",
+  "checks": [
+    {
+      "finding": "claude-initial F1",
+      "url": "https://www.weblio.jp/content/%E6%9B%B2",
+      "entry": "Digital Daijisen character entry きょく【曲】, not the following noun entry with the same heading",
+      "sense": 7,
+      "shortQuote": "脚本",
+      "observedExample": "戯曲",
+      "assessment": "The actual character entry explicitly lists the script sense and uses 戯曲 as an example. The separate JMdict Chinese-opera sense is explicitly outside this article's teaching scope and does not invalidate this Japanese script allocation.",
+      "change": "Identify sense 7 in the existing citation; retain the supported explanation."
+    },
+    {
+      "finding": "claude-initial F2",
+      "url": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/pdf/joyokanjihyo_20101130.pdf#page=124",
+      "physicalPage": 124,
+      "pdfSha256": "d9f28aeb4ce8250dbde07de20ac66cca71805ba09d94e4942c752dffa84d8d42",
+      "pdfBytes": 3551021,
+      "method": "Fresh download and pypdf extraction of page index 123; independently matches the retained B171 handoff row.",
+      "observedExamples": ["一把（ワ）", "三把（バ）", "十把（パ）"],
+      "assessment": "The examples label the reading of 把 within each counted expression, not the pronunciation of the entire expression. The adjacent official note describes the preceding-sound-dependent ワ/バ/パ changes.",
+      "change": "No teaching correction needed for the cited claim; provide the exact row evidence."
+    },
+    {
+      "finding": "claude-initial F3",
+      "jmdictEntry": "1755110",
+      "jmdictDisposition": "Supports a common-noun homograph, not the existing surname gloss. Retain the full family as comparison evidence, not as the surname citation.",
+      "nameSource": "https://jisho.org/search/%E5%B1%B1%E6%9C%AC%20%23names",
+      "nameEntry": "やまもと 【山本】",
+      "observedClassification": "Place, Family or surname",
+      "change": "Remove 1755110 from the 本 card's common-word citations and cite the name entry separately. Preserve the baseline surname example and metadata."
+    },
+    {
+      "finding": "grok-initial unresolved 抹 sense",
+      "url": "https://www.weblio.jp/content/%E6%8A%B9",
+      "entry": "Digital Daijisen まつ【抹】",
+      "sense": 3,
+      "shortQuote": "すりつぶして粉にする",
+      "observedExample": "抹茶",
+      "assessment": "The character entry explicitly supports grinding into powder and names 抹茶 as an example. The narrower KANJIDIC2 English keywords do not contradict that additional character sense.",
+      "change": "Identify sense 3 in the word article's existing citation."
+    },
+    {
+      "finding": "grok-initial 暴露 scope",
+      "url": "https://www.weblio.jp/content/%E6%9A%B4%E9%9C%B2",
+      "entry": "Digital Daijisen ばく‐ろ【暴露／曝露】",
+      "assessment": "Sense 1 covers revealing or coming to light, especially secrets and wrongdoing; senses 2 and 3 cover environmental and biological/chemical exposure. The original qualification was not a strict spelling-to-field partition. These facts do not require expanding the practical lesson.",
+      "change": "Narrow the article to its two disclosure examples. Retain the dictionary-recognized alternate spelling, without prescribing specialist terminology or asserting unrestricted substitution."
+    },
+    {
+      "finding": "grok-initial 戒 precept coverage; claude-initial optional O1",
+      "source": "batch-171-jmdict.xml, entry 1609250, sense 2",
+      "assessment": "The already illustrated noun 戒め いましめ also has the precept sense. It can illustrate the existing precept sentence without creating another word article.",
+      "change": "Add the short precept gloss and explain it as a rule for conduct. No frozen metadata or quiz reading changes."
+    }
+  ],
+  "limits": [
+    "Short cited dictionary evidence and an official-table row, not full copyrighted page reproduction.",
+    "Name-source verification is lexical and does not introduce new name-use kanji or nanori quiz coverage.",
+    "This evidence does not establish native-speaker, phone or Android acceptance."
+  ]
+}
