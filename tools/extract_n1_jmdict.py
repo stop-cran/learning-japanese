@@ -3,6 +3,7 @@
 
 ``--pin frozen`` (default) checks the 2026-11-02 file in docs/n1-source-snapshot.json;
 ``--pin continuation`` checks the later file in docs/n1-sources/continuation-inputs.json.
+``--pin continuation-20261201`` checks the separately recorded takeover source.
 """
 import argparse
 import gzip
@@ -15,6 +16,10 @@ ROOT = Path(__file__).resolve().parent.parent
 PINS = {
     "frozen": (Path("docs") / "n1-source-snapshot.json", "n1-implementation-JMdict_e.gz"),
     "continuation": (Path("docs") / "n1-sources" / "continuation-inputs.json", "n1-continuation-JMdict_e.gz"),
+    "continuation-20261201": (
+        Path("docs") / "n1-sources" / "continuation-20261201-inputs.json",
+        "n1-continuation-20261201-JMdict_e.gz",
+    ),
 }
 
 
