@@ -110,15 +110,20 @@ Declared sizes in the index are hints for planning downloads; consumers enforce 
 
 | Scope | Limit |
 |---|---|
-| `index.json` | 8 MiB |
-| `manifest.json` | 16 MiB |
+| `index.json` | 24 MiB |
+| `manifest.json` | 16 MiB (its own per-file limit, although it ships in a core package) |
 | Packages per set / per kind | 64 / 99 |
 | Per package | 8,000 entries, 40 MiB inflated, 40 MiB compressed |
 | Per set | 100,000 entries, 512 MiB inflated, 512 MiB compressed |
-| Per file | core 2 MiB, images 150 KiB, audio 512 KiB |
+| Per file | core 2 MiB (except `manifest.json`, above), images 150 KiB, audio 512 KiB |
 | Path | 255 UTF-8 bytes |
 
 A file over its per-file limit fails the build; it must be shrunk or the contract revised.
+
+The `index.json` and `manifest.json` limits leave room for 100,000 entries at up to about 250 and 167 bytes per entry.
+In December 2026 the averages were about 150 and 93 bytes (1,533,290 and 951,445 bytes for 10,173 entries). Unusually
+long paths could hit these limits before the entry limit; the builder then fails rather than writing a set its own
+verifier rejects.
 
 Only individual packages and the whole snapshot are bounded. The set totals (512 MiB compressed, 512 MiB inflated,
 100,000 entries) deliberately exceed the legacy single-archive ceilings (64 MiB retained, 48 MiB compressed,
@@ -155,7 +160,7 @@ file hashes, sizes) is platform-independent.
 A consumer accepts a package set for commit `C` only when all of the following hold. The reference implementation is
 `verify_package_set` in `tools/content_packages.py`.
 
-1. `index.json` is at most 8 MiB, strict JSON and structurally valid as above, including all limits, unique ids,
+1. `index.json` is at most 24 MiB, strict JSON and structurally valid as above, including all limits, unique ids,
    unique archive names derived from the archive hash, `entryCount == len(files)`, `inflatedBytes` equal to the sum of
    file sizes, valid and unique paths.
 2. `source.repository` and `source.commit` equal the repository and `C`; `manifestBytes` and `manifestSha256` match the

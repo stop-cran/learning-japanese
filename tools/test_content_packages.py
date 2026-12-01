@@ -226,6 +226,17 @@ class ContentPackageTest(unittest.TestCase):
         with mock.patch.dict(cp.FILE_MAX_BYTES, {"images": 10}), self.assertRaisesRegex(cp.PackageError, "per-file"):
             self.build()
 
+    def test_manifest_uses_its_own_per_file_limit_not_the_core_limit(self):
+        size = len((self.root / "manifest.json").read_bytes())
+        self.assertGreater(size, 200)
+        with mock.patch.dict(cp.FILE_MAX_BYTES, {"core": 200}), mock.patch.object(cp, "MAX_MANIFEST_BYTES", size):
+            index, archives = self.build()
+            self.assertEqual(len(self.verify(index, archives)["manifest.json"]), size)
+        with mock.patch.object(cp, "MAX_MANIFEST_BYTES", size - 1):
+            with self.assertRaisesRegex(cp.PackageError, "manifest"):
+                self.build()
+            self.assertRejected(index, archives, "manifest")
+
     def test_builder_rejects_uncommitted_or_symlinked_manifest_entries(self):
         manifest = build_manifest.build_manifest(self.root, publish_reading=True)
         manifest["files"]["kanji/月.md"] = cp.sha256(b"")
