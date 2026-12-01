@@ -42,7 +42,7 @@
     "漆"
   ],
   "runtimePublished": false,
-  "status": "unreviewed draft",
+  "status": "review corrections; confirmations pending",
   "selectionReason": "First ten absent Joyo rows after the verified B178 publication. No name-use or out-of-scope constituents added.",
   "supportMappings": [
     {
@@ -871,7 +871,8 @@
           "命",
           "生命",
           "寿命",
-          "生"
+          "生",
+          "人命"
         ]
       },
       {
@@ -917,7 +918,9 @@
         "exclude": [
           "相談",
           "関係",
-          "交流"
+          "交流",
+          "関連",
+          "議論"
         ]
       },
       {
@@ -990,7 +993,7 @@
         "exclude": []
       }
     ],
-    "evidence": "Draft proposals; actual options and independent editorial review pending."
+    "evidence": "46 direct pairs, including reviewed 生涯/人命, 交渉/関連 and 交渉/議論. Full-pool and four-word partial-pool regressions are retained in the closure. The three review additions also use the actual initial metadata, including 生涯's old title."
   },
   "kanjiQuizAudit": {
     "directExclusions": [
@@ -1726,7 +1729,7 @@
         "url": "https://www.kanjipedia.jp/kanji/0002937500"
       }
     },
-    "dictionaryChecks": "All 142 complete packet families were read, including the actual support spellings, selected senses, restrictions, homographs and related comparison families. Older unchanged constituent-card citations are preserved, not represented as a fresh review of every historical claim.",
+    "dictionaryChecks": "All 145 adopted complete families were read: 142 author-stage families and three review-added 関連/議論/人命 families, including all spelling restrictions, readings and senses. Their sense 1 entries 1216060, 1226160 and 1369400 support the new comparisons. Unchanged historical citations are not represented as a fresh review.",
     "externalEvidence": "batch-179-external-evidence.json",
     "strokeEvidence": "batch-179-stroke-evidence.json",
     "priorityDecision": "news2/spec2 qualify under issue #60 comment 7112026459; 淑女, 添付, 寄り添う, 海溝, 滋養 and 漆器 use qualifying second-tier tags. All sixteen principal spellings have qualifying tags; there is no untagged support exception. Sixteen selected raw reading rows yield fifteen offered stems because 添える and 寄り添う both support そ. Six source-only rows retain recognition evidence and explicit limits; no modern lexical 渓/たにがわ was independently verified. New support articles have no JLPT level."
@@ -1805,5 +1808,35 @@
       "Thirty-seven old lint errors and fifty-four retained warnings remain in the scoped baseline. The twenty-six new articles are checked separately.",
       "The original session author templates remain initial inputs. The actual draft and this reconciliation record, not rerendering those templates, define the corrected candidate."
     ]
+  },
+  "initialSnapshot": "fcc8760acefe51cf63654b5eda239c0ae0318fdb",
+  "reviewCorrections": {
+    "changedArticles": [
+      "kanji/添.md",
+      "kanji/漂.md",
+      "kanji/漆.md",
+      "words/生涯.md",
+      "words/交渉.md",
+      "words/淑女.md",
+      "words/漂流.md"
+    ],
+    "metadataChanges": {
+      "words/生涯.md": {
+        "quiz_exclusionsAdded": [
+          "人命"
+        ],
+        "titleBefore": "life; lifetime",
+        "titleAfter": "a person's whole lifetime"
+      },
+      "words/交渉.md": {
+        "quiz_exclusionsAdded": [
+          "関連",
+          "議論"
+        ]
+      }
+    },
+    "unchangedMetadata": "All stable identities, readings, levels, tags, kanji arrays and kanji quiz metadata; all prior direct exclusions retained. Only the two listed word exclusion lists and one new-word title change.",
+    "source": "145 complete pinned families and five named actual Daijisen rechecks with bounded short clauses. 添's one-line citation now includes 1440810.",
+    "limits": "The original common packet remains byte-identical for all blind initial reviewers. Initial author templates are not the corrected runtime. Author fresh source access does not erase reviewers' denied fetches."
   }
 }
