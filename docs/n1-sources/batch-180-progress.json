@@ -42,7 +42,7 @@
     "爵"
   ],
   "runtimePublished": false,
-  "status": "unreviewed draft",
+  "status": "review corrections; confirmations pending",
   "selectionReason": "First ten absent Joyo rows after the verified B179 publication. No name-use or out-of-scope constituents added.",
   "supportMappings": [
     {
@@ -115,6 +115,7 @@
         1,
         2,
         3,
+        4,
         5,
         6
       ],
@@ -963,6 +964,11 @@
       "before": "- [紙](紙.md), \"paper,\" has the same 糸 at the left. [脳](脳.md), \"brain; mind,\" is also read ノウ, and [南](南.md), \"south,\" is also read ナ and ナン. All are different kanji.\n",
       "after": "- [紙](紙.md), \"paper,\" has the same 糸 at the left. [脳](脳.md), \"brain; mind,\" is also read ノウ, and [南](南.md), \"south,\" is also read ナ and ナン. All are different kanji.\n- Familiar contrasting characters include [本](本.md), book or origin, [休](休.md), rest, and [来](来.md), come; none expresses 納's paying or putting-away meaning.\n",
       "reason": "Narrow safeguard for newly drawable reverse-reading alternatives, with familiar contrasting labels; original metadata/readings and level retained."
+    },
+    {
+      "article": "kanji/暖.md",
+      "before": "- The other kanji in the common words are [温](温.md), \"warm, mild,\" in 温暖 and [房](房.md), \"room; tassel; bunch,\" in 暖房.",
+      "after": "- The other kanji in the common words are [温](温.md), \"warm, mild,\" in 温暖, [房](房.md), \"room; tassel; bunch,\" in 暖房, and [炉](炉.md), \"hearth; furnace,\" in 暖炉."
     }
   ],
   "wordQuizAudit": {
@@ -1008,7 +1014,8 @@
           "だんだん",
           "ようやく",
           "じんわり",
-          "ぼちぼち"
+          "ぼちぼち",
+          "着々"
         ]
       },
       {
@@ -1116,7 +1123,8 @@
         "exclude": [
           "悩む",
           "心配",
-          "不安"
+          "不安",
+          "憂慮"
         ]
       },
       {
@@ -1124,7 +1132,7 @@
         "exclude": []
       }
     ],
-    "evidence": "Draft proposals; actual options and independent editorial review pending."
+    "evidence": "52 direct pairs: the initial fifty plus reviewer-identified 漸次/着々 and author-follow-up 煩う/憂慮. Both review-stage additions require actual-initial-metadata full and small-pool regressions. 煩悩's separately bounded complete 1597-label tier and semantic inspection are retained, not counted as an exclusion pair."
   },
   "kanjiQuizAudit": {
     "directExclusions": [
@@ -2003,7 +2011,7 @@
         "url": "https://www.kanjipedia.jp/kanji/0003011800"
       }
     },
-    "dictionaryChecks": "All 168 complete packet families were read, including the actual support spellings, selected senses, restrictions, homographs and related comparison families. Older unchanged constituent-card citations are preserved, not represented as a fresh review of every historical claim.",
+    "dictionaryChecks": "All 175 adopted complete families were read: 168 author-stage families and seven review additions. All original families retain their canonical contents. Related labels, spelling-local tags, readings and sense restrictions were inspected; this does not certify every historical claim in unchanged comparison articles.",
     "externalEvidence": "batch-180-external-evidence.json",
     "strokeEvidence": "batch-180-stroke-evidence.json",
     "priorityDecision": "news2/spec2 qualify under issue #60 comment 7112026459; 漏出, 漸次, 潟, 潤す, 潤む, 暖炉 and 煩悩 use qualifying second-tier tags. 濫用 is the sole principal untagged spelling: its row-specific exception is recorded on both reciprocal mappings and requires independent review. Other principal spellings qualify on their own tags. Twenty selected raw rows yield seventeen distinct prompts after stem deduplication: the three 漏 kun share も, and 潤う/潤す share うるお. Thirteen unselected raw rows retain recognition evidence and limits; source-only does not itself mean rare. New support articles have no JLPT level."
@@ -2150,8 +2158,9 @@
     "reverseMeaningPrompts": 11,
     "reverseKanjiReadingChecks": 14,
     "readingOptionsInventoryFlag": "The conservative superset still prints 漸/ざん. Exact N1/All, Starter and one-holder reachability reports no drawable ordinary or name-only alternatives. Preserve both outputs.",
-    "scope": "Author checks only. The thirty new articles, seventeen reused articles and proposed untagged route still require independent review. Meaning labels require linguistic judgment; samples do not certify every future pool or Android execution.",
-    "evidenceLocation": "Writer session: b180-gates-author-final, b180-local-proofs.json, b180-word-reading-proof.json, b180-meaning-regressions.json and b180-reverse-kanji.json; archive these with the eventual closure."
+    "scope": "Pre-review author checks at the initial signed snapshot; later corrections are verified separately.",
+    "evidenceLocation": "Writer session: b180-gates-author-final, b180-local-proofs.json, b180-word-reading-proof.json, b180-meaning-regressions.json and b180-reverse-kanji.json; archive these with the eventual closure.",
+    "snapshot": "99e6afab4651cd1398513557e6a81125a1a9c158"
   },
   "authorMaintenanceIntegration": {
     "previousBase": "e1db8401c0616912e8c911e54a951f8ffc515020",
@@ -2161,5 +2170,37 @@
     "all64DraftFilesRestoredByteForByteBeforeReroot": true,
     "maintenanceRunId": "46767641105",
     "scope": "Owner-approved indexed-package policy guidance and generated-bytecode cleanup only; no learner bytes changed."
+  },
+  "initialSnapshot": "99e6afab4651cd1398513557e6a81125a1a9c158",
+  "reviewCorrections": {
+    "changedArticles": [
+      "kanji/暖.md",
+      "kanji/濫.md",
+      "words/伯爵.md",
+      "words/漏らす.md",
+      "words/漏る.md",
+      "words/漸次.md",
+      "words/潤う.md",
+      "words/潤む.md",
+      "words/濫用.md",
+      "words/煩う.md",
+      "words/煩雑.md"
+    ],
+    "metadataChanges": {
+      "words/漸次.md": {
+        "quiz_exclusionsAdded": [
+          "着々"
+        ]
+      },
+      "words/煩う.md": {
+        "quiz_exclusionsAdded": [
+          "憂慮"
+        ]
+      }
+    },
+    "unchangedMetadata": "All identities, titles, readings, levels, tags, written-kanji arrays and kanji quiz metadata; all old direct exclusions retained. Only the two listed word exclusion lists change.",
+    "source": "175 complete pinned families and five actual author Daijisen rechecks. The 漏らす footer and support mapping now both include sense 4. 思い煩う is explicitly cited; standalone 煩う has a short literary recognition quotation and 言い煩う is identified as a Daijisen-attested recognition example.",
+    "prose": "Aligned 潤う's English subject with its intransitive Japanese; supplied an attested mist/lights collocation for 潤む; added the 繁雑 reading; repaired 暖's constituent note and 伯爵's stray reading space. The 乱用 learning default and rain/roof focus do not claim a frequency measurement or an absolute lexical restriction.",
+    "limits": "Original reports, failed accesses and the immutable initial packet remain. Author rechecks are not fresh reviewer fetches. Confirmations, native/device acceptance and publication are not asserted."
   }
 }
