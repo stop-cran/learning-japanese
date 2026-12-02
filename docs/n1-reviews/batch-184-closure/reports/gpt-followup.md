@@ -1,0 +1,33 @@
+**Snapshot:** B184 `85448de30b4b49a757693caa64d70ce62ac7fa6c`, compared with `f06d8352310f72560222583d65a901f83af8e2b9`. **All four original findings are resolved.** The earlier 禅/せん uncertainty is resolved within the supplied lexical evidence. I found no new actionable regression in the assigned scope.
+
+**Scope:** Same-session, read-only confirmation by the original reviewer (GPT-6.2 Sol for this response). I read all 27 new and 17 reused articles, the 15-article diff, 11 comparison articles, 225 pinned dictionary families, 21 public-source records and the separate PDF attestation. I also reviewed the supplied selector and integration evidence, including all 2,601 unfiltered labels and their membership for 47 targets. No other review informed these verdicts.
+
+**Verdicts:** **Consistency and meaning/reading quiz safety — CLEAN. Scoped coverage — CLEAN.** These verdicts apply to the supplied snapshot and evidenced quiz pools, not every possible pool. General correctness and comprehensibility were not reviewed.
+
+| Articles | Assigned facet / scoped coverage | Disposition |
+|---|---|---|
+| New kanji: 硫, 碑, 礁, 祉, 祥, 秩 | CLEAN / CLEAN | Source rows, reading selection, and linked examples remain aligned. |
+| New kanji: 禅, 禍, 租, 称 | CLEAN / CLEAN | Revised reading notes, 租 meaning choices, and the 上げる comparison checked. |
+| New words: 名称, 秩序, 禅 | CLEAN / CLEAN | Meaning collisions closed; the lexical evidence supports grading 禅 as ぜん. |
+| New words: 座礁, 座禅, 発祥, 碑, 禍根, 租税, 称賛 | CLEAN / CLEAN | Revised passages, source boundaries, and reachable choices checked. |
+| New words: 不祥事, 戦禍, 暗礁, 硫酸, 硫黄, 福祉, 記念碑 | CLEAN / CLEAN | Identities, navigation, and evidenced quiz choices remain consistent. |
+| Reused: 不, 事, 名, 序, 座, 念, 戦, 暗, 根, 発, 福, 税, 記, 賛, 酸, 黄; word ほめる | CLEAN / CLEAN | Limited to changed passages and B184 integration. 黄’s reading example is corrected; ほめる retains its kana identity and `kanji: []`. |
+
+**Findings**
+
+| Original finding | Disposition and evidence |
+|---|---|
+| Consequential — 秩序 / 体系 meaning collision | **Resolved.** `words/秩序.md`, `quiz_exclusions`, adds 体系. JMdict `1422520` s1 includes organized arrangement; `1409390` s1 supports 体系’s “system; organized whole.” In the actual revision delta, full-pool hits went **6→0** with 秩序 as target and **29→0** with 体系 as target. Both partial directions went **100→0**, retaining two wrong choices. |
+| Consequential — 名称 / 題名 and 名称 / 地名 meaning collisions | **Resolved.** `words/名称.md`, `quiz_exclusions`, retains 名前 and 名 and adds 題名, 地名, 氏名, 名字 and 題. JMdict `1531620` s1 covers name/title; the comparison senses are `1415490`, `1421500`, `1311060`, `1604730` and `1415470`, all s1. For the two reported pairs, initial full-pool hits in the two target directions were **13/0** and **100/37**; all corrected counts were zero. All ten directed naming partial fixtures went **100→0**, including pairs not drawn initially in the full pool. |
+| Minor — 黄’s オウ example | **Resolved.** `kanji/黄.md:28–34` now gives 黄金/おうごん (JMdict `1181860` s1), distinct from 黄金/こがね (`2839304` s1). 硫黄 remains linked under “Common words”; its whole-word readings (`1552840` s1) are no longer used as the オウ example. |
+| Minor — missing comparison links | **Resolved.** `words/秩序.md`, “Distinctive meaning,” links 制度 (`1374880` s1) and 方法 (`1517090` s1). `kanji/称.md`, あ.げる row, links ordinary 上げる (`1352320`, raising sense) without presenting 称げる as a verified modern spelling. |
+
+**Quiz and integration evidence.** The only selector-header changes are the 租 title and the 名称 and 秩序 exclusions. I kept the actual initial-to-corrected delta separate from the exclusions-removed counterfactual, which covers 26 retained and six added direct pairs. The recorded partial cases do not restore excluded choices, and the meaning selector also applies exclusions between wrong choices. Actual replacement labels distinguish 分類 “classification; sorting” from 秩序, and 名詞 “noun” and 匿名 “anonymity; using an assumed name” from 名称. The promoted 座禅 fallbacks 即座, 座敷 and 座礁 are distinct from seated meditation. In the existing-target reverse evidence, a きっかけ “trigger; opening; opportunity” is not a 禍根 “root of trouble.” Fresh kanji evidence likewise distinguishes 租 “tax; renting” from 祖, 相 and 私; the 税, 賃 and 借 exclusions remain. The supplied reverse kanji checks show no newly drawable evidenced alternate reading. Fresh word-reading evidence keeps 硫黄/ゆおう, 福祉/ふくち and 碑/ひ out of wrong choices, and 前/ぜん remains undrawable in the named reverse check.
+
+The revisions preserve card identities, all **26 frozen reading rows** (11 selected keys, 15 source-only), and **35 required reciprocal mappings** (18 new-character support mappings, 17 reused-constituent mappings). The 称 ↔ ほめる link is for recognition, not a spelling change. The committed manifest reports content version `5fd984f40c9ba46b` and **10,650** verified runtime hashes: 37 new paths, 17 modified, none removed. The four packages contain **10,651** paths including the manifest. The accounting remains **858/1,228** delivered (852 N1, six preserved N2), with 370 undelivered (10 local drafts, 360 not started). B184’s scoped coverage verdict does not imply completion of the overall N1 task.
+
+**Optional:** Both prior suggestions were optional and are now addressed. `kanji/禅.md`, “Notes,” points to the Readings table rather than “below.” `kanji/禍.md`, “Notes,” and the reading ledger distinguish archaic 禍/曲/まが (JMdict `2261020` s1) from わざわい (`1295080`) and from the music noun 曲/きょく (`1239700` s1). No further expansion is required.
+
+**Limits:** The prior **禅/せん limit is resolved, bounded**. `words/禅.md`, “Further reading,” cites Digital Daijisen and Seisenban noun entries both headed **ぜん**; Seisenban places historical throne succession under that same headword. JMdict `1396420` ss1–2 supports the Buddhist noun, and 禅譲/ぜんじょう is a separate compound (`1802290` s1). The fresh selector evidence still generates `せん` as a wrong choice. Kanjipedia’s character reading セン does not establish a standalone lexical alternative, and the supplied entries do not prove universal absence.
+
+The public-source clauses are attributed author extracts, not fresh retrievals. The separate page-1 PDF attests 碑（いしぶみ）を読む in a lecture title, not reading frequency. Selector results are from source-bound models and named fixtures; sampled hits and cutoff tiers are not universal guarantees. The earlier sulfur probe was retained, not rerun or replayed against the full original corpus. Manifest integration rests on the supplied binding and generator-rule checks, not independent hash recomputation. Inherited lint issues remain outside the changed passages. No native-app, device, native-speaker, or publication acceptance is claimed.

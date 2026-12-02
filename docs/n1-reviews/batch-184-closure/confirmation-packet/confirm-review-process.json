@@ -1,0 +1,40 @@
+{
+ "initialTraces": {
+  "claude": {
+   "requestedModel": "claude-sonnet-5.5",
+   "sessionId": "74c63737-4eb6-49fd-af86-f80782a1f669",
+   "snapshot": "f06d8352310f72560222583d65a901f83af8e2b9",
+   "logSha256": "8b8e62de46cdffac7c5c6a46625847159f03268651b3d326f1a20d3e364aea12",
+   "reportSha256": "2d54c4906fab3538e20dba35316b4b50a15b8bb0260641c7ea27d724e056b0e1",
+   "firstCall": "2026-12-02T08:33:23.629Z",
+   "lastEvent": "2026-12-02T08:41:11.466Z",
+   "maxConcurrentToolCalls": 3,
+   "maxToolRequestsPerResponse": 3
+  },
+  "gpt": {
+   "requestedModel": "gpt-6.2-sol",
+   "sessionId": "a54645f1-ab51-4145-908d-9955c84ede1c",
+   "snapshot": "f06d8352310f72560222583d65a901f83af8e2b9",
+   "logSha256": "f4aeb47c503b6f185339b60269b519ec8fea0437a56fe156b723955c905d89fb",
+   "reportSha256": "cc9d8e665f8b3142a2b7280e86c6dd5aed195441d528bd99210fb4cea6ed3027",
+   "firstCall": "2026-12-02T08:41:23.000Z",
+   "lastEvent": "2026-12-02T08:58:26.347Z",
+   "maxConcurrentToolCalls": 1,
+   "maxToolRequestsPerResponse": 1
+  },
+  "grok": {
+   "requestedModel": "grok-4.7",
+   "sessionId": "648219f6-cefb-4a32-89ef-2c8bcc4c1ce1",
+   "snapshot": "f06d8352310f72560222583d65a901f83af8e2b9",
+   "logSha256": "f17ed0c88f6f579d98f72f142f2a4c90869abe67bc0e8391e84fd7d94a7df52d",
+   "reportSha256": "7846dd7448cc1eaaaf7fabf1b1884dee1327b1020f98ad382a64599cff66c041",
+   "firstCall": "2026-12-02T08:58:36.517Z",
+   "lastEvent": "2026-12-02T09:11:43.989Z",
+   "maxConcurrentToolCalls": 1,
+   "maxToolRequestsPerResponse": 1
+  }
+ },
+ "deviation": "The initial Claude run issued three concurrent web requests, all denied. Its failed seriality trace is retained and does not become compliant retroactively.",
+ "remediationRequired": "A complete correctness re-check of every new article and changed reused passage, actual source clauses and complete dictionary families, in the original reviewer session with one tool call per response. Verify actual return coverage and serial trace before accepting.",
+ "permissions": "Followups expose only view. No permission expansion or retry of denied fetches; supplied short source clauses are author evidence, not fresh reviewer retrieval."
+}
