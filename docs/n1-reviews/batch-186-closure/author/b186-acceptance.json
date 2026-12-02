@@ -1,0 +1,26 @@
+{
+  "batch": 186,
+  "snapshot": "3bff6cf29b029db71a60b70a6d2d5935fd8a461e",
+  "initialSnapshot": "2f392d076c0de131276b39184d9d606e1e0706d6",
+  "acceptedReviewers": ["claude", "gpt", "grok"],
+  "serialCorrectnessReplayAccepted": true,
+  "actionableUnresolved": [],
+  "verdicts": {
+    "correctness": "CLEAN",
+    "consistencyAndQuizSafety": "CLEAN",
+    "scopedCoverage": "CLEAN",
+    "comprehensibility": "CLEAN"
+  },
+  "scope": "29 new articles and the changed passages/dependencies of 22 reused articles; bounded named selector pools and explicit source evidence, not exhaustive correctness or inherited-gap approval.",
+  "confirmationResponses": {"claude": 26, "gpt": 99, "grok": 87},
+  "confirmationFailedCalls": {"claude": 0, "gpt": 0, "grok": 9},
+  "completeConfirmationPayloads": {"claude": 25, "gpt": 80, "grok": 25},
+  "initialSerialityDeviation": "Claude had one two-call response and at most two concurrent reads; the original is retained as noncompliant. Its subsequent full replay was serial.",
+  "attributionLimits": [
+    "Claude's original 紳士 concern is partially resolved by explicit attribution; independent retrieval remains unavailable, not an unresolved consequential teaching claim.",
+    "The 累積赤字 compound is attested; the full sentence is author-written. The previous score example was not proved ungrammatical.",
+    "Correctness confirmation says 27 files, while exact trace verification proves 25. Grok's prose groups the new 紳士 article with reused text; membership still correctly identifies it as one of the nineteen new words.",
+    "Initial GPT report misstates the baseline lint warning count. The preserved proof and its confirmation establish base 14 errors/76 warnings and candidate 14/71.",
+    "No native-speaker, Android/device, font, arbitrary-pool or publication acceptance is implied."
+  ]
+}

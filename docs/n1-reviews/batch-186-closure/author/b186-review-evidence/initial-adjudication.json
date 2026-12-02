@@ -1,0 +1,105 @@
+{
+  "snapshot": "2f392d076c0de131276b39184d9d606e1e0706d6",
+  "status": "Preliminary author adjudication; Claude and GPT initial reviews are complete, Grok is running. No teaching has been changed.",
+  "gptProcess": {
+    "actualModel": "gpt-6.2-sol",
+    "responses": 166,
+    "completeSharedArticles": 29,
+    "maxConcurrentToolCalls": 1,
+    "maxToolRequestsPerResponse": 1,
+    "serialityCompliant": true,
+    "unsuccessfulToolCalls": 13
+  },
+  "gptAdjudication": {
+    "meaningPairs": [["紛れる", "溶け込む"], ["紛れる", "浸る"], ["紛れる", "凝る"], ["紛糾", "対立"]],
+    "status": "All four initial forward sampled witnesses verified against the actual label-index IDs. The four complete additional pinned families and six applicable existing families were fully inspected in shell685's two bounded outputs.",
+    "evidence": "紛れる1505010 senses1 and5 support mixing into surroundings and absorption. 溶け込む1546090 sense2, 浸る1362570 sense2 and凝る1239070 sense2 make the actual displayed labels defensible for a bare prompt. 紛糾1505040 sense1 includes conflict/dispute; 対立1410290 sense1 supports confrontation/opposition.",
+    "plannedRemedy": "Add four direct exclusions on the two new words, retaining all prior exclusions and testing both directions. This is not a claim of unrestricted Japanese substitution or a transitive exclusion clique.",
+    "sources": "218 complete pinned families after four additions, all inspected. Publish the exact expansion only with the corrected snapshot, never by changing the blind initial packet.",
+    "otherConfirmed": [
+      "Link the substantive 通信 mention to the existing article in words/通信網.md and kanji/信.md; add existing family1433330 to 信's one-line footer.",
+      "Add sense2 to 紛らす's local citation for its explicit concealment/topic-shift note.",
+      "Add senses2 and5 to 紛れる's local citation for its explicit cover/absorption note.",
+      "The backward references and 糾 source-link label duplicate Claude's findings, not unique contributions.",
+      "The 紋1957010 footer suggestion overlaps Claude's optional observation.",
+      "The suggested 累 trouble example is optional, not a demonstrated coverage defect."
+    ],
+    "lintCountClarification": {
+      "exactBaseErrors": 14,
+      "exactBaseWarnings": 76,
+      "draftErrors": 14,
+      "draftWarnings": 71,
+      "removedBaselineWarnings": 5,
+      "note": "The original proof is correct. Some packet/report prose abbreviates the remaining inherited count; final prose must distinguish the base76 from the retained71."
+    }
+  },
+  "claudeProcess": {
+    "actualModel": "claude-sonnet-5.5",
+    "responses": 74,
+    "completeSharedArticles": 29,
+    "batchedResponses": 1,
+    "maxConcurrentToolCalls": 2,
+    "maxToolRequestsPerResponse": 2,
+    "serialityCompliant": false,
+    "disposition": "Retain the original report and trace as noncompliant; require a full serial correctness replay by the original reviewer after reconciliation.",
+    "failedFetch": {
+      "url": "https://www.kanjipedia.jp/kotoba/0003638000",
+      "code": "denied",
+      "message": "Permission denied because no interactive user response was available. Retry in an interactive session so the user can approve it, or try an alternative that does not require this permission.",
+      "disposition": "No retry or permission bypass. The pre-existing source observation and citation remain author-supplied evidence, not independent retrieval by this reviewer."
+    }
+  },
+  "findings": [
+    {
+      "reviewer": "claude",
+      "id": "F1",
+      "status": "unresolved",
+      "claim": "The respectful adult-male use of 紳士 needs source support.",
+      "observation": "The initial article already links the actual 紳士 lexical entry in Further reading. The original batch-186-external-evidence.json observation explicitly records both the courteous-person and respectful-adult-male uses, from author inspection before this review. JMdict's English gentleman gloss alone is not being promoted into independent verification of the second use.",
+      "next": "Supply the exact existing citation and original observation to the original reviewer; do not describe the denied fetch as successful or remove a source-supported distinction merely by model vote."
+    },
+    {
+      "reviewer": "claude",
+      "id": "F2",
+      "status": "unresolved",
+      "finding": "Two Notes references say below although the referenced Readings table is above.",
+      "verifiedPaths": ["kanji/紛.md:50", "kanji/罷.md:45"],
+      "plannedRemedy": "Use in the table for both backward references."
+    },
+    {
+      "reviewer": "claude",
+      "id": "F3",
+      "status": "unresolved",
+      "finding": "words/糾弾.md labels its further-reading link 糾弾 but the cited URL is the 糾 character entry.",
+      "plannedRemedy": "Relabel the existing verified character-page citation as 糾."
+    },
+    {
+      "reviewer": "claude",
+      "id": "F4",
+      "status": "unresolved",
+      "claim": "The daily-score transitive 累積 example has unestablished idiomaticity.",
+      "observation": "The reviewer did not establish a grammatical or lexical error: the pinned family has transitive/intransitive sense 1 and cumulative, including scores, as sense 2. Prefer an explicitly attested collocation rather than claiming the original is wrong.",
+      "newEvidence": {
+        "url": "https://kotobank.jp/word/%E7%B4%AF%E7%A9%8D-660361",
+        "section": "Digital Daijisen, るい‐せき【累積】",
+        "retrievedBy": "Author via web_fetch, 2026-12-02",
+        "shortQuote": "累積赤字",
+        "supports": "The compound cumulative deficit is an actual dictionary example. The entry also distinguishes buildup from accumulating things.",
+        "limits": "Only the intended Digital Daijisen section was inspected; the long unrelated synonym list and other dictionary sections are not evidence. This does not attest a newly constructed full sentence or prove the old score sentence incorrect."
+      },
+      "plannedRemedy": "Replace the disputed model example with the attested 累積赤字 compound in a simple noun construction, retaining explicit が/を guidance for 累積する."
+    }
+  ],
+  "optional": [
+    {
+      "reviewer": "claude",
+      "claim": "The first 紡ぐ translation reads like an English imperative.",
+      "plannedRemedy": "Use an English subject rather than implying that the Japanese dictionary form is necessarily a command."
+    },
+    {
+      "reviewer": "claude",
+      "claim": "The 紋 metadata footer omits family 1957010 used for its alternative-spelling note.",
+      "plannedRemedy": "Add the already-inspected family ID on the existing one-line Metadata footer. No new dictionary family or reading is introduced."
+    }
+  ]
+}

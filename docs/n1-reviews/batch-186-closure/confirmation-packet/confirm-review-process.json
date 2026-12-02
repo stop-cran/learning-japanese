@@ -1,0 +1,42 @@
+{
+ "initialTraces": {
+  "claude": {
+   "requestedModel": "claude-sonnet-5.5",
+   "sessionId": "63c0381b-33e6-47cf-a15a-6ad318f7d441",
+   "snapshot": "2f392d076c0de131276b39184d9d606e1e0706d6",
+   "logSha256": "e9f6f26d49131c4cd94b01a19fd8e0136bc7614b11ce35e840f48a44d6bd656a",
+   "reportSha256": "d0755a0012bc6f5818e1c84ceae2dbbe0949d86ffe4fdf8777c42512a624a6d5",
+   "firstCall": "2026-12-02T14:17:29.346Z",
+   "lastEvent": "2026-12-02T14:24:30.486Z",
+   "maxConcurrentToolCalls": 2,
+   "maxToolRequestsPerResponse": 2,
+   "unsuccessfulToolCalls": 1
+  },
+  "gpt": {
+   "requestedModel": "gpt-6.2-sol",
+   "sessionId": "7ae053cc-22a4-4c3d-afe7-f07779e902a0",
+   "snapshot": "2f392d076c0de131276b39184d9d606e1e0706d6",
+   "logSha256": "35dad93131b69e06e869e3f2b995b825f70617d55e3ab7378aa7ec3ae7799138",
+   "reportSha256": "5383951a2dcd33feef443bf5ba0468d0d7b591ef02405ebefc9e701eec2c5807",
+   "firstCall": "2026-12-02T14:24:56.617Z",
+   "lastEvent": "2026-12-02T14:42:47.188Z",
+   "maxConcurrentToolCalls": 1,
+   "maxToolRequestsPerResponse": 1,
+   "unsuccessfulToolCalls": 13
+  },
+  "grok": {
+   "requestedModel": "grok-4.7",
+   "sessionId": "0cc6331a-dd94-4947-96b2-bcedd4303616",
+   "snapshot": "2f392d076c0de131276b39184d9d606e1e0706d6",
+   "logSha256": "7bbb6e204d8efc846b5413674dabd174bf5b16595d56af2cb8123bc048d958bd",
+   "reportSha256": "ab8e5396e54740c1606016749b96ee8d7161eedcc555c04ead5975083276dc5a",
+   "firstCall": "2026-12-02T14:43:08.716Z",
+   "lastEvent": "2026-12-02T14:54:41.324Z",
+   "maxConcurrentToolCalls": 1,
+   "maxToolRequestsPerResponse": 1,
+   "unsuccessfulToolCalls": 4
+  }
+ },
+ "deviation": "One initial Claude response batched two reads, which ran concurrently. Its original remains noncompliant. A full serial correctness replay is required, not just a changed-line check.",
+ "permissions": "Followups expose only view. No denied fetch is retried and no permission is expanded. Existing Kanjipedia observations and the new Daijisen observation are attributed author evidence, not fresh reviewer retrieval."
+}
