@@ -1157,6 +1157,26 @@
       "article": "kanji/日.md",
       "before": "---\nkanji: 日\ntitle: sun, day\njlpt: 5\ntags: [jlpt-n5, grade-1, pictograph, starter]\nstrokes: 4\nradical: 日\nradicalNumber: 72\nonyomi: [ニチ, ジツ]\nkunyomi: [ひ, -び, -か]\ndistractors: [月, 口]\n---",
       "after": "---\nkanji: 日\ntitle: sun, day\njlpt: 5\ntags: [jlpt-n5, grade-1, pictograph, starter]\nstrokes: 4\nradical: 日\nradicalNumber: 72\nonyomi: [ニチ, ジツ]\nkunyomi: [ひ, -び, -か]\ndistractors: [月, 口, 目]\n---"
+    },
+    {
+      "article": "kanji/愚.md",
+      "before": "| Reading | Type | Typical words |\n| --- | --- | --- |\n| グ | on | 愚問 (ぐもん), a foolish question; [愚痴](../words/愚痴.md) (ぐち), an idle complaint or grumble. The earlier quiz selection remains unchanged. |\n| おろ.か | kun | [愚か](../words/愚か.md) おろか — foolish; stupid |",
+      "after": "| Reading | Type | Typical words |\n| --- | --- | --- |\n| グ | on | 愚問 (ぐもん), a foolish question; [愚痴](../words/愚痴.md) (ぐち), an idle complaint or grumble |\n| おろ.か | kun | [愚か](../words/愚か.md) おろか — foolish; stupid |"
+    },
+    {
+      "article": "kanji/然.md",
+      "before": "| Reading | Type | Typical words |\n| --- | --- | --- |\n| ゼン | on | [偶然](../words/偶然.md) ぐうぜん — by chance; 自然 しぜん — nature |\n\nThe table focuses on ゼン; the other source readings are preserved in the metadata.",
+      "after": "| Reading | Type | Typical words |\n| --- | --- | --- |\n| ゼン | on | [偶然](../words/偶然.md) ぐうぜん — by chance; 自然 しぜん — nature |\n| ネン | on | [天然痘](../words/天然痘.md) てんねんとう — smallpox; 然 supplies ねん in 天然 (てんねん), natural |\n\nThe table focuses on the on readings; the other source readings are preserved in the metadata."
+    },
+    {
+      "article": "kanji/病.md",
+      "before": "Metadata: Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1490400. Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1576550.",
+      "after": "Metadata: Additional word pairs: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1490400, 1576550."
+    },
+    {
+      "article": "kanji/音.md",
+      "before": "- [音](../words/音.md) おと — sound; noise\n- 音楽 おんがく — music\n- 発音 はつおん — pronunciation\n- 音色 ねいろ — tone quality; timbre\n- [音痴](../words/音痴.md) おんち — tone-deafness; ineptness in a field",
+      "after": "- [音](../words/音.md) おと — sound; noise\n- 音楽 おんがく — music\n- 発音 はつおん — pronunciation\n- 音色 ねいろ — tone quality; timbre\n- [音痴](../words/音痴.md) おんち — tone-deafness"
     }
   ],
   "wordQuizAudit": {
@@ -1172,7 +1192,8 @@
         "exclude": [
           "青",
           "青い",
-          "ガラス"
+          "ガラス",
+          "紺"
         ]
       },
       {
@@ -1201,7 +1222,8 @@
         "word": "疫病",
         "exclude": [
           "病気",
-          "疾患"
+          "疾患",
+          "天然痘"
         ]
       },
       {
@@ -1253,7 +1275,7 @@
         ]
       }
     ],
-    "evidence": "Direct draft meaning comparisons from complete pinned families and actual articles; bounded option proofs and independent review pending."
+    "evidence": "Initial three meaning-pair overlaps reproduced in both directions against signed snapshot 507bb5a3fc20c5f2ae379fcf68f0558145a42b40. Two direct guards and one restricted label await corrected proofs and confirmation."
   },
   "kanjiQuizAudit": {
     "directExclusions": [
@@ -1971,7 +1993,7 @@
         "url": "https://www.kanjipedia.jp/kanji/0004684100"
       }
     },
-    "dictionaryChecks": "All 155 complete families were read in six initial and three expansion parts, including restrictions and sense-local flags. Existing identities and levels are preserved. No-match exact queries do not prove nonexistence.",
+    "dictionaryChecks": "All 159 complete families read: six initial and three author-expansion parts, plus the four review-comparison families 1290590/1290600/1351030/1421790. Restrictions and sense-local flags checked; identities, levels and original source pins are preserved.",
     "externalEvidence": "batch-182-external-evidence.json",
     "strokeEvidence": "batch-182-stroke-evidence.json",
     "priorityDecision": "news2/spec2 qualify under issue #60 comment 7112026459; 班長 uses news2/spec2. New support articles have no guessed JLPT level.",
@@ -2002,6 +2024,35 @@
       "dayReverseExposure": "The new 痴/チ holder made attested colloquial 日/ち drawable for 日's ニチ prompt in Starter+痴. 目 already belongs to Starter and is an existing visual comparison. Adding it fills the third curated slot with safe keys in the checked pools; source and quiz reading arrays remain unchanged. JMdict 2856786 and the three-state 130-case proof are retained.",
       "meaningDeclarations": "Retain one declaration per symmetric 瑠/璃 and 疫/疾 pair; explain the actual broader English-label overlaps in the cards.",
       "limits": "Initial failure/proof and draft bytes preserved. The bounded repair does not assert safety in arbitrary custom subsets missing 目; nanori-only 塁/る remains out of scope."
+    },
+    "reviewCorrections": {
+      "initialSnapshot": "507bb5a3fc20c5f2ae379fcf68f0558145a42b40",
+      "state": "Author corrections; original-reviewer confirmations pending.",
+      "changedArticles": [
+        "kanji/愚.md",
+        "kanji/然.md",
+        "kanji/瑠.md",
+        "kanji/疎.md",
+        "kanji/疾.md",
+        "kanji/病.md",
+        "kanji/痴.md",
+        "kanji/音.md",
+        "words/免疫.md",
+        "words/天然痘.md",
+        "words/愚痴.md",
+        "words/瑠璃.md",
+        "words/疫病.md",
+        "words/疾患.md",
+        "words/装甲.md",
+        "words/音痴.md"
+      ],
+      "meaning": "Direct 瑠璃/紺 and 疫病/天然痘 guards; 音痴's quiz label restricted to its primary musical sense. Suffix use remains qualified in prose. Category/example and broad-shade safeguards do not assert dictionary synonymy.",
+      "navigation": "Link existing こぼす and 症状 at their substantive introductions.",
+      "sourceAndExamples": "Correct the 免疫 comparison ID and add already inspected comparison citations. Replace the unverified 装甲 relative-clause illustration with its dictionary-supported suru infinitive, without declaring the original construction impossible.",
+      "readingAndPolish": "Add the newly useful 然/ネン example; remove the new 愚 process sentence; combine 病's repeated metadata label; keep 音痴 cross-glosses scoped to music. Simplify 疎/痴/瑠/疾 source-only rows and explain their recognition-only purpose; retain technical selection reasons in this ledger.",
+      "keyCounting": "12 card-scoped offered readings, corresponding to 11 unique normalized strings across the batch because 璃 and 痢 both offer り; frozen rows remain 21.",
+      "provenance": "Preserve the pre-freeze word-reading proof whose snapshot field named the base. Re-run only on the committed corrected candidate and bind the complete word corpus to its exact manifest.",
+      "limits": "Supplied author rechecks are not reviewers' fresh fetches. No native/device or whole-set acceptance."
     }
   },
   "accounting": {
