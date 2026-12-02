@@ -1,0 +1,214 @@
+{
+  "headAtRun": "a26b5a1ca664a251ac3af8e13f4674388526ef18",
+  "baseCommit": "a26b5a1ca664a251ac3af8e13f4674388526ef18",
+  "uncommittedAtRun": true,
+  "manifestSha256": "3869c0fe937bf371b8f53ab69d4abbb969a48488a15ba8c305303a5a69fd1f98",
+  "nativeRevision": "3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5",
+  "legacyReadingOptions": {
+    "rawExit": 1,
+    "rawDiagnostic": "HIT (can be drawn): unlisted reading ばく (--extra list) is offered by card(s) 暴 漠 爆 麦",
+    "sampledProblemLines": 0,
+    "diagnosis": "reading_options.analyse always adds three fallback keys/tier candidates even when the curated stage fills all three slots. Its static allowed set is an over-approximation. Native KanjiReadingQuiz.question stops adding once count-1 options exist; the exact reachability port enumerates those deficits.",
+    "disposition": "One static false positive in the tested default-four-choice pools, not a suppressed or rewritten successful raw result."
+  },
+  "correctedCases": [
+    {
+      "target": "膜",
+      "pool": "N1 stack",
+      "attested": "ばく",
+      "curatedCards": [
+        "月",
+        "日",
+        "大"
+      ],
+      "curatedOutcomes": 8,
+      "deficits": {
+        "0": 8
+      },
+      "attestedReachable": false,
+      "sampledSeeds": 100,
+      "sampledWrongKeys": [
+        "がつ",
+        "げつ",
+        "じつ",
+        "たい",
+        "だい",
+        "にち"
+      ]
+    },
+    {
+      "target": "膜",
+      "pool": "All stack",
+      "attested": "ばく",
+      "curatedCards": [
+        "月",
+        "日",
+        "大"
+      ],
+      "curatedOutcomes": 8,
+      "deficits": {
+        "0": 8
+      },
+      "attestedReachable": false,
+      "sampledSeeds": 100,
+      "sampledWrongKeys": [
+        "がつ",
+        "げつ",
+        "じつ",
+        "たい",
+        "だい",
+        "にち"
+      ]
+    },
+    {
+      "target": "膜",
+      "pool": "Starter practice session",
+      "attested": "ばく",
+      "curatedCards": [
+        "月",
+        "日",
+        "大"
+      ],
+      "curatedOutcomes": 8,
+      "deficits": {
+        "0": 8
+      },
+      "attestedReachable": false,
+      "sampledSeeds": 100,
+      "sampledWrongKeys": [
+        "がつ",
+        "げつ",
+        "じつ",
+        "たい",
+        "だい",
+        "にち"
+      ]
+    },
+    {
+      "target": "膜",
+      "attested": "ばく",
+      "oneHolderCases": 4,
+      "holderIds": [
+        "暴",
+        "漠",
+        "爆",
+        "麦"
+      ],
+      "attestedReachable": false
+    },
+    {
+      "target": "舗",
+      "pool": "N1 stack",
+      "attested": "ふ",
+      "curatedCards": [
+        "古",
+        "金",
+        "博"
+      ],
+      "curatedOutcomes": 3,
+      "deficits": {
+        "0": 3
+      },
+      "attestedReachable": false,
+      "sampledSeeds": 100,
+      "sampledWrongKeys": [
+        "きん",
+        "こ",
+        "こん",
+        "ごん",
+        "はく"
+      ]
+    },
+    {
+      "target": "舗",
+      "pool": "All stack",
+      "attested": "ふ",
+      "curatedCards": [
+        "古",
+        "金",
+        "博"
+      ],
+      "curatedOutcomes": 3,
+      "deficits": {
+        "0": 3
+      },
+      "attestedReachable": false,
+      "sampledSeeds": 100,
+      "sampledWrongKeys": [
+        "きん",
+        "こ",
+        "こん",
+        "ごん",
+        "はく"
+      ]
+    },
+    {
+      "target": "舗",
+      "pool": "Starter practice session",
+      "attested": "ふ",
+      "curatedCards": [
+        "古",
+        "金"
+      ],
+      "curatedOutcomes": 3,
+      "deficits": {
+        "1": 3
+      },
+      "attestedReachable": false,
+      "sampledSeeds": 100,
+      "sampledWrongKeys": [
+        "きん",
+        "こ",
+        "こん",
+        "ごん",
+        "ほく",
+        "ほん"
+      ]
+    },
+    {
+      "target": "舗",
+      "attested": "ふ",
+      "oneHolderCases": 18,
+      "holderIds": [
+        "不",
+        "付",
+        "夫",
+        "婦",
+        "富",
+        "布",
+        "府",
+        "怖",
+        "扶",
+        "普",
+        "歩",
+        "浮",
+        "父",
+        "符",
+        "膚",
+        "負",
+        "附",
+        "風"
+      ],
+      "attestedReachable": false
+    }
+  ],
+  "sampledDraws": 600,
+  "withdrawnCellQuiz": {
+    "word": "細胞",
+    "entryId": "1295740",
+    "validReadings": [
+      "さいほう",
+      "さいぼう"
+    ],
+    "generatedMutations": [
+      "ざいぼう",
+      "さいほう",
+      "さいぼ"
+    ],
+    "attestedGeneratedWrongReading": "さいほう",
+    "currentRuntimeArticleAbsent": true,
+    "baseline細RestoredByteExactly": true,
+    "recognitionTextRetained": true
+  },
+  "limits": "Bounded native-order Python sampling and exact modeled reachability, not native execution or arbitrary-pool safety. The initial draft archive and red raw reports are retained. No metadata reading was removed or fabricated to satisfy the model."
+}

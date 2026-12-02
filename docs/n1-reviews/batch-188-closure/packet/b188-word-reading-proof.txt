@@ -1,0 +1,568 @@
+{
+ "snapshot": "ecfe3a020ddd8b4be6457f8d82250f97abfed49f",
+ "nativeRevision": "3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5",
+ "nativeFile": "core/src/main/kotlin/io/github/stopcran/kanji/core/words/Words.kt",
+ "nativeFileSha256": "bc809b348125c56d88ee454965ac316c76d2091e35cd25631d082569fb36c311",
+ "algorithm": "Enumerate all initial generated pairs. For each, remove used strings before counting distinct corpus strings; a duplicated reading is ranked by its highest-scoring provider. Include every tie at the actual last needed score. Assert sufficient corpus. Crosscheck with 100 native-order Python-port samples per new target.",
+ "newTargets": [
+  {
+   "word": "大胆",
+   "attestedReadings": [
+    "だいたん"
+   ],
+   "reachableWrongKeys": [
+    "たいたん",
+    "だいじん",
+    "だいだん",
+    "だいったん",
+    "だいぶぶん"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 3,
+   "exactOutcomes": [
+    {
+     "initialGenerated": [
+      "たいたん",
+      "だいだん"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 7,
+     "corpusKeys": [
+      "だいじん",
+      "だいぶぶん"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "たいたん",
+      "だいったん"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 7,
+     "corpusKeys": [
+      "だいじん",
+      "だいぶぶん"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "だいだん",
+      "だいったん"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 7,
+     "corpusKeys": [
+      "だいじん",
+      "だいぶぶん"
+     ]
+    }
+   ]
+  },
+  {
+   "word": "店舗",
+   "attestedReadings": [
+    "てんぽ"
+   ],
+   "reachableWrongKeys": [
+    "てんいん",
+    "てんほ",
+    "てんぽう",
+    "でんぽ"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 3
+  },
+  {
+   "word": "肺",
+   "attestedReadings": [
+    "はい"
+   ],
+   "reachableWrongKeys": [
+    "はいえん",
+    "はやい",
+    "はんい",
+    "ばい",
+    "ぱい"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 1,
+   "exactOutcomes": [
+    {
+     "initialGenerated": [
+      "ばい",
+      "ぱい"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 4,
+     "corpusKeys": [
+      "はいえん",
+      "はやい",
+      "はんい"
+     ]
+    }
+   ]
+  },
+  {
+   "word": "肺炎",
+   "attestedReadings": [
+    "はいえん"
+   ],
+   "reachableWrongKeys": [
+    "ばいえん",
+    "ぱいえん",
+    "ほのお"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 1
+  },
+  {
+   "word": "胃腸",
+   "attestedReadings": [
+    "いちょう"
+   ],
+   "reachableWrongKeys": [
+    "いじょう",
+    "いちょ",
+    "いっちょう",
+    "ちょう"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 3
+  },
+  {
+   "word": "胎児",
+   "attestedReadings": [
+    "たいじ"
+   ],
+   "reachableWrongKeys": [
+    "いくじ",
+    "たいし",
+    "たいばん",
+    "だいじ",
+    "ようじ"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 1
+  },
+  {
+   "word": "胎盤",
+   "attestedReadings": [
+    "たいばん"
+   ],
+   "reachableWrongKeys": [
+    "きばん",
+    "じばん",
+    "そろばん",
+    "たいじ",
+    "たいはん",
+    "だいばん"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 1
+  },
+  {
+   "word": "胞子",
+   "attestedReadings": [
+    "ほうし"
+   ],
+   "reachableWrongKeys": [
+    "おかし",
+    "かし",
+    "さっし",
+    "しし",
+    "じょし",
+    "だんし",
+    "ちゃくし",
+    "ちょうし",
+    "でんし",
+    "ほうじ",
+    "ほし",
+    "ぼうし",
+    "ぽうし"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 6,
+   "exactOutcomes": [
+    {
+     "initialGenerated": [
+      "ぼうし",
+      "ぽうし"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "おかし",
+      "かし",
+      "さっし",
+      "しし",
+      "じょし",
+      "だんし",
+      "ちゃくし",
+      "ちょうし",
+      "でんし"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "ぼうし",
+      "ほし"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "おかし",
+      "かし",
+      "さっし",
+      "しし",
+      "じょし",
+      "だんし",
+      "ちゃくし",
+      "ちょうし",
+      "でんし"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "ぼうし",
+      "ほうじ"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "おかし",
+      "かし",
+      "さっし",
+      "しし",
+      "じょし",
+      "だんし",
+      "ちゃくし",
+      "ちょうし",
+      "でんし"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "ぽうし",
+      "ほし"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "おかし",
+      "かし",
+      "さっし",
+      "しし",
+      "じょし",
+      "だんし",
+      "ちゃくし",
+      "ちょうし",
+      "でんし",
+      "ぼうし"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "ぽうし",
+      "ほうじ"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "おかし",
+      "かし",
+      "さっし",
+      "しし",
+      "じょし",
+      "だんし",
+      "ちゃくし",
+      "ちょうし",
+      "でんし",
+      "ぼうし"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "ほし",
+      "ほうじ"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "おかし",
+      "かし",
+      "さっし",
+      "しし",
+      "じょし",
+      "だんし",
+      "ちゃくし",
+      "ちょうし",
+      "でんし",
+      "ぼうし"
+     ]
+    }
+   ]
+  },
+  {
+   "word": "胴",
+   "attestedReadings": [
+    "どう"
+   ],
+   "reachableWrongKeys": [
+    "とう",
+    "どうたい",
+    "どよう"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 1
+  },
+  {
+   "word": "胴体",
+   "attestedReadings": [
+    "どうたい"
+   ],
+   "reachableWrongKeys": [
+    "いったい",
+    "えきたい",
+    "きたい",
+    "ぐたい",
+    "こたい",
+    "したい",
+    "しんたい",
+    "じゅうたい",
+    "ぜんたい",
+    "たいけい",
+    "たいせい",
+    "だいたい",
+    "だんたい",
+    "とうたい",
+    "どうだい",
+    "どうったい",
+    "どたい",
+    "ばいたい",
+    "ぶんたい"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 6
+  },
+  {
+   "word": "脅かす",
+   "attestedReadings": [
+    "おどかす",
+    "おびやかす"
+   ],
+   "reachableWrongKeys": [
+    "おうびやかす",
+    "おどす",
+    "おひやかす",
+    "おびやかず",
+    "おびやがす",
+    "おびやっかす",
+    "きょうい"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 10
+  },
+  {
+   "word": "脅す",
+   "attestedReadings": [
+    "おどす"
+   ],
+   "reachableWrongKeys": [
+    "おうどす",
+    "おとす",
+    "おどうす",
+    "おどず",
+    "おびやかす",
+    "きょうい"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 6
+  },
+  {
+   "word": "脅威",
+   "attestedReadings": [
+    "きょうい"
+   ],
+   "reachableWrongKeys": [
+    "いかく",
+    "いばる",
+    "おどす",
+    "おびやかす",
+    "きょい",
+    "ぎょうい"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 1
+  },
+  {
+   "word": "脚本",
+   "attestedReadings": [
+    "きゃくほん"
+   ],
+   "reachableWrongKeys": [
+    "きゃくほうん",
+    "きゃくぼん",
+    "きゃくぽん",
+    "きゃぐほん",
+    "きゃっくほん",
+    "ぎゃくほん",
+    "しょうほん",
+    "ひょうほん",
+    "ほんにん"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 15
+  },
+  {
+   "word": "腸",
+   "attestedReadings": [
+    "ちょう",
+    "はらわた",
+    "わた",
+    "ハラワタ"
+   ],
+   "reachableWrongKeys": [
+    "いちょう",
+    "じょう",
+    "ちょ"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 1
+  },
+  {
+   "word": "膜",
+   "attestedReadings": [
+    "まく"
+   ],
+   "reachableWrongKeys": [
+    "こまく",
+    "まぐ",
+    "まねく"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 1
+  },
+  {
+   "word": "舗装",
+   "attestedReadings": [
+    "ほそう"
+   ],
+   "reachableWrongKeys": [
+    "そうこう",
+    "ふくそう",
+    "ほうそう",
+    "ほそ",
+    "ほぞう",
+    "ほっそう",
+    "ぼそう",
+    "ぽそう"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 15
+  },
+  {
+   "word": "落胆",
+   "attestedReadings": [
+    "らくたん"
+   ],
+   "reachableWrongKeys": [
+    "だいたん",
+    "らくだい",
+    "らくだん",
+    "らくったん",
+    "らぐたん",
+    "らっくたん"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 6
+  },
+  {
+   "word": "行脚",
+   "attestedReadings": [
+    "あんぎゃ",
+    "いきあし",
+    "ゆきあし"
+   ],
+   "reachableWrongKeys": [
+    "あんきゃ",
+    "うれゆき",
+    "おこなう",
+    "かんこう",
+    "きゃくほん",
+    "きゅうこう",
+    "ぎょうぎ",
+    "ぎょうじ",
+    "ぎょうれつ",
+    "ぎんこう",
+    "こうこう",
+    "こうどう",
+    "じっこう",
+    "だこう",
+    "つうこう",
+    "はっこう",
+    "はやる",
+    "ひこう",
+    "ひこうき",
+    "へいこう",
+    "やこう",
+    "りゅうこう",
+    "りょこう"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 1
+  },
+  {
+   "word": "鼓膜",
+   "attestedReadings": [
+    "こまく"
+   ],
+   "reachableWrongKeys": [
+    "こうまく",
+    "こまぐ",
+    "ごまく",
+    "まく"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 3
+  }
+ ],
+ "reverseAttestedChecks": [
+  {
+   "target": "度",
+   "attestedKey": "どう",
+   "beforeDrawable": false,
+   "afterDrawable": false,
+   "newlyDrawable": false
+  },
+  {
+   "target": "朝",
+   "attestedKey": "ちょう",
+   "beforeDrawable": false,
+   "afterDrawable": false,
+   "newlyDrawable": false
+  },
+  {
+   "target": "町",
+   "attestedKey": "ちょう",
+   "beforeDrawable": false,
+   "afterDrawable": false,
+   "newlyDrawable": false
+  },
+  {
+   "target": "道",
+   "attestedKey": "どう",
+   "beforeDrawable": false,
+   "afterDrawable": false,
+   "newlyDrawable": false
+  }
+ ],
+ "problems": [],
+ "limits": "Bounded Python model, not native execution. Reuses retained mutation, closeness, pool-predicate and pinned JMdict inventory functions. Exact-string handling corrects the retained printed cutoff; does not certify every future stack, arbitrary pool or word-meaning pair.",
+ "baseCommit": "a26b5a1ca664a251ac3af8e13f4674388526ef18",
+ "candidateCommit": "ecfe3a020ddd8b4be6457f8d82250f97abfed49f",
+ "candidateManifestSha256": "3869c0fe937bf371b8f53ab69d4abbb969a48488a15ba8c305303a5a69fd1f98",
+ "candidateContentVersion": "92d9197e7101430d",
+ "verifiedWordCorpusFiles": 5599,
+ "wordCorpusDigest": "e6a173d0f58f6675deceddfaa4ab565688f4fede9405b82eab5dde758a4c5b95",
+ "inputBinding": "Clean committed candidate; every runtime hash verified against that exact Git archive before this run. Base and candidate are distinct fields."
+}

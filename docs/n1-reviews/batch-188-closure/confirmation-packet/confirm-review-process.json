@@ -1,0 +1,42 @@
+{
+ "initialTraces": {
+  "claude": {
+   "requestedModel": "claude-sonnet-5.5",
+   "sessionId": "5995ef52-d342-4b3b-9c99-a4e224e6098f",
+   "snapshot": "ecfe3a020ddd8b4be6457f8d82250f97abfed49f",
+   "logSha256": "70842e24f1a1dce38014b17adabf45a86c27b4132754ae151a46f7f3970f5dba",
+   "reportSha256": "801a48ac415d524424c0193a81efd8423c1c8e7039225652ba876834af56db09",
+   "firstCall": "2026-12-02T18:46:30.372Z",
+   "lastEvent": "2026-12-02T18:54:31.441Z",
+   "maxConcurrentToolCalls": 2,
+   "maxToolRequestsPerResponse": 2,
+   "unsuccessfulToolCalls": 1
+  },
+  "gpt": {
+   "requestedModel": "gpt-6.2-sol",
+   "sessionId": "6f8e3436-f4c9-4d51-8ddf-541bdbf38196",
+   "snapshot": "ecfe3a020ddd8b4be6457f8d82250f97abfed49f",
+   "logSha256": "7cba838973650673400e52e7c78a6c86642f24d1b8cec4d5abff713aa7f6012b",
+   "reportSha256": "94723e7ec5d3b9db2cd6bfac5b656cf8e1c3711c85a05becd16c09f828e4735c",
+   "firstCall": "2026-12-02T18:56:50.135Z",
+   "lastEvent": "2026-12-02T19:13:33.285Z",
+   "maxConcurrentToolCalls": 1,
+   "maxToolRequestsPerResponse": 1,
+   "unsuccessfulToolCalls": 12
+  },
+  "grok": {
+   "requestedModel": "grok-4.7",
+   "sessionId": "2d9847cd-4a9b-40ca-8f0d-23bbcbb180e5",
+   "snapshot": "ecfe3a020ddd8b4be6457f8d82250f97abfed49f",
+   "logSha256": "0301e1c3da71f562bbc2369e1b80c0a07ca51c61fb257652e70246b19dde1290",
+   "reportSha256": "9aedff8d920d56afc0393f295ec1de8d556daf5f9408e49743d2dd1f17ae12d4",
+   "firstCall": "2026-12-02T19:13:51.569Z",
+   "lastEvent": "2026-12-02T19:25:38.951Z",
+   "maxConcurrentToolCalls": 1,
+   "maxToolRequestsPerResponse": 1,
+   "unsuccessfulToolCalls": 3
+  }
+ },
+ "deviation": "One initial Claude response batched two reads, which ran concurrently. Its original remains noncompliant. A full serial correctness replay is required, not just a changed-line check.",
+ "permissions": "Followups expose only view. No denied fetch is retried and no permission is expanded. All inventory-listed files are permitted evidence; file groups are navigation aids, not exclusive allowlists. Existing Kanjipedia observations and the newly inspected short Daijisen clause are attributed author evidence, not fresh reviewer retrieval. Original unsuccessful tool calls remain preserved."
+}
