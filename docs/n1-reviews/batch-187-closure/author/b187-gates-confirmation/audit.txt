@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\audit_n1_batch.py", line 856, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\audit_n1_batch.py", line 852, in main
+    print(json.dumps(audit(ROOT, args.batch), ensure_ascii=False, indent=2))
+                     ~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\audit_n1_batch.py", line 811, in audit
+    require(not row["selected"] and "source-only" in lines[0],
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"Source-only reading unqualified/offered: {c}")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\freeze_n1_sources.py", line 65, in require
+    raise ValueError(message)
+ValueError: Source-only reading unqualified/offered: 羅

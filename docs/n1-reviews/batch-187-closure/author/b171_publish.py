@@ -1,0 +1,166 @@
+"""Publish a review-closed B171 and verify each immutable content/receipt commit."""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path.cwd()
+FILES = Path(__file__).parent
+REPO = "stop-cran/learning-japanese"
+KEY = "D4C9A275A218AF747B787AFA9D94B9D311BD26A7"
+LEDGER = "docs/n1-sources/batch-171-progress.json"
+CLOSURE = "docs/n1-reviews/batch-171-closure"
+PUB = "docs/n1-reviews/batch-171-publication"
+
+
+def read(*args):
+    return subprocess.check_output(args, cwd=ROOT).decode("utf-8").strip()
+
+
+def run(*args):
+    if args[0] == "git":
+        args = ("git", "-c", "core.longpaths=true", *args[1:])
+    subprocess.run(args, cwd=ROOT, check=True)
+
+
+def git(*args):
+    return read("git", "-c", "core.longpaths=true", *args)
+
+
+def gh(*args):
+    return read("gh", *args)
+
+
+def remote():
+    return git("ls-remote", "origin", "refs/heads/main").split()[0]
+
+
+def tool(name, *args):
+    run(sys.executable, "-B", "-X", "utf8", name, *args)
+
+
+def sign(message):
+    run("git", "-c", "gc.auto=0", "-c", "user.signingkey=" + KEY, "commit", "-S",
+        "-m", message, "-m", "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>")
+    run("git", "verify-commit", "HEAD")
+
+
+def verify(commit):
+    assert git("rev-parse", "HEAD") == commit and not git("status", "--porcelain")
+    signature = json.loads(gh("api", f"repos/{REPO}/commits/{commit}", "--jq", ".commit.verification | {verified,reason}"))
+    assert signature == {"verified": True, "reason": "valid"}, signature
+    for _ in range(20):
+        jobs = json.loads(gh("run", "list", "--repo", REPO, "--workflow", "378446878",
+                             "--commit", commit, "--branch", "main", "--event", "push",
+                             "--limit", "1", "--json", "databaseId,headSha"))
+        if jobs and jobs[0]["headSha"] == commit:
+            break
+        time.sleep(5)
+    else:
+        raise RuntimeError("No exact-commit CI run found; preserve the published SHA and inspect")
+    runid = str(jobs[0]["databaseId"])
+    run("gh", "run", "watch", runid, "--repo", REPO, "--exit-status", "--interval", "15", "--compact")
+    out = FILES / ("b171-zip-" + commit[:12])
+    assert not out.exists(), "Existing ZIP attempt: inspect before retrying"
+    tool("tools/verify_legacy_zip.py", commit, str(out), "--repo", REPO)
+    ci_out = FILES / ("b171-ci-" + commit[:12])
+    assert not ci_out.exists(), "Existing CI receipt attempt: inspect before retrying"
+    run("gh", "run", "download", runid, "--repo", REPO,
+        "--name", "publication-receipt-" + commit, "--dir", str(ci_out))
+    ci_receipt = ci_out / "publication-receipt.json"
+    published = json.loads(ci_receipt.read_bytes())
+    local = json.loads((out / "receipt.json").read_bytes())
+    for key in ("commit", "contentVersion", "manifestSha256", "verifiedRuntimeHashes",
+                "zipFiles", "retainedBytes", "inflatedBytes", "manifestEqual",
+                "zipNamesEqualExportedTree", "allPublishingBudgetsPassed",
+                "contributorEvidenceExcluded", "perFileLimitsAndSafePathsPassed"):
+        assert published[key] == local[key], key
+    packages = published["packages"]
+    assert packages["commit"] == commit and packages["tag"] == "content-" + commit
+    assert packages["status"] in {"published-verified", "already-published-verified"}
+    assert packages["verifiedAfterUpload"] and packages["verifiedPublicDownload"]
+    result = {"commit": commit, "runId": runid, "receipt": str(ci_receipt),
+              "localZipReceipt": str(out / "receipt.json"), "releaseUrl": packages["releaseUrl"]}
+    (FILES / ("b171-verified-" + commit[:12] + ".json")).write_text(json.dumps(result, indent=2) + "\n", "utf-8")
+    return result
+
+
+def release(base):
+    head = git("rev-parse", "HEAD")
+    assert not git("status", "--porcelain") and remote() == base
+    run("git", "merge-base", "--is-ancestor", base, head)
+    run("git", "-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential",
+        "push", "origin", "HEAD:main")
+    assert remote() == head
+    (FILES / ("b171-pushed-" + head[:12] + ".json")).write_text(
+        json.dumps({"commit": head, "base": base, "verificationPending": True}, indent=2) + "\n", "utf-8")
+    return verify(head)
+
+
+def main(stage):
+    os.environ["GH_TOKEN"] = read("gh", "auth", "token", "--user", "stop-cran")
+    assert gh("api", "user", "--jq", ".login") == "stop-cran"
+    os.environ.update(GIT_AUTHOR_NAME="Roman Konstantinovskiy", GIT_AUTHOR_EMAIL="stop-cran@list.ru",
+                      GIT_COMMITTER_NAME="Roman Konstantinovskiy", GIT_COMMITTER_EMAIL="stop-cran@list.ru")
+    ledger = json.loads((ROOT / LEDGER).read_bytes())
+    if stage == "verify":
+        print(json.dumps(verify(git("rev-parse", "HEAD"))))
+        return
+    if stage == "content":
+        assert ledger["status"] == "review closed; publication pending" and not ledger["runtimePublished"]
+        assert remote() == ledger["baseCommit"]
+        integration = ledger["integration"]
+        assert integration["upstream"] == ledger["baseCommit"]
+        if integration["merged"]:
+            assert git("rev-parse", "HEAD") == ledger["integratedSnapshot"]
+            assert git("rev-parse", "HEAD^1") == ledger["reviewedSnapshot"]
+            assert git("rev-parse", "HEAD^2") == ledger["baseCommit"]
+        else:
+            assert git("rev-parse", "HEAD") == ledger["reviewedSnapshot"]
+        run("git", "-c", "core.safecrlf=false", "add", "--", LEDGER, CLOSURE)
+        run("git", "-c", "core.whitespace=cr-at-eol", "diff", "--cached", "--check")
+        provenance = json.loads((ROOT / CLOSURE / "provenance.json").read_bytes())
+        expected = [(row["report"], row["sha256"]) for row in provenance["reports"]]
+        expected.append(("reconciliation.md", provenance["reconciliationSha256"]))
+        for path, digest in expected:
+            data = subprocess.check_output(["git", "show", ":" + CLOSURE + "/" + path], cwd=ROOT)
+            assert hashlib.sha256(data).hexdigest() == digest, path
+        sign("Close independent reviews for N1 kanji batch 171")
+        receipt = release(ledger["baseCommit"])
+        tool("tools/n1_record_publication.py", "--batch", "171", "--commit", receipt["commit"],
+             "--run-id", receipt["runId"], "--zip-receipt", receipt["receipt"], "--review-identity",
+             provenance["reviewIdentity"])
+    elif stage == "receipt":
+        assert ledger["runtimePublished"]
+        base = ledger["publication"]["commit"]
+        receipt_parent = git("rev-parse", "HEAD")
+        assert receipt_parent == remote(), "Integrate live main before the receipt commit"
+        run("git", "merge-base", "--is-ancestor", base, receipt_parent)
+        preserved = json.loads((ROOT / CLOSURE / "author/b171-integration-evidence.json").read_bytes())["reviewedPaths"]
+        assert not git("diff", "--name-only", ledger["reviewedSnapshot"], receipt_parent, "--", *preserved)
+        parent_manifest = subprocess.check_output(["git", "show", receipt_parent + ":manifest.json"], cwd=ROOT)
+        run("git", "-c", "core.safecrlf=false", "add", "--", PUB, LEDGER)
+        run("git", "-c", "core.whitespace=cr-at-eol", "diff", "--cached", "--check")
+        sign("Record verified B171 content CI and archive receipt")
+        receipt = release(receipt_parent)
+        current = json.loads(Path(receipt["receipt"]).read_bytes())
+        assert current["manifestSha256"] == hashlib.sha256(parent_manifest).hexdigest()
+        assert current["contentVersion"] == json.loads(parent_manifest)["contentVersion"]
+        assert not git("diff", "--name-only", receipt_parent, receipt["commit"], "--", "manifest.json", *preserved)
+        index = json.loads((ROOT / "docs/n1-sources/source-index.json").read_bytes())
+        pending = [row for row in index if row["statusAtFreeze"] == "pending"]
+        delivered = [row for row in pending if (ROOT / row["article"]).is_file()]
+        assert len(delivered) == ledger["accounting"]["publishedPendingRecordsWithCards"]
+        assert len(pending) - len(delivered) == ledger["accounting"]["undelivered"]
+        print(json.dumps({"receiptCommit": receipt["commit"], "runId": receipt["runId"],
+                          "receiptParent": receipt_parent, "originalContentCommit": base,
+                          "delivered": len(delivered), "remaining": len(pending) - len(delivered)}))
+    else:
+        raise ValueError(stage)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
