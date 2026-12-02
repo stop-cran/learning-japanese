@@ -1,0 +1,164 @@
+{
+  "snapshot": "bfc689002e636a601ed0483628f7c7509c2de1d5",
+  "meaningFunctionSourceSha256": "1c7012c22ebbac137dcf6a0d2586b1f58c8d423d055c36622269938009e168e6",
+  "meaningFixtureChecks": [
+    {
+      "target": "爽",
+      "forbidden": "昭",
+      "pool": [
+        "爽",
+        "昭",
+        "一",
+        "丁"
+      ],
+      "beforeDrawable": true,
+      "proposedAfterDrawable": false,
+      "seeds": 100
+    },
+    {
+      "target": "昭",
+      "forbidden": "爽",
+      "pool": [
+        "爽",
+        "昭",
+        "一",
+        "丁"
+      ],
+      "beforeDrawable": true,
+      "proposedAfterDrawable": false,
+      "seeds": 100
+    },
+    {
+      "target": "一",
+      "forbiddenWrongPair": [
+        "爽",
+        "昭"
+      ],
+      "pool": [
+        "爽",
+        "昭",
+        "一",
+        "丁"
+      ],
+      "beforeBothDrawable": true,
+      "proposedAfterBothDrawable": false,
+      "seeds": 100
+    },
+    {
+      "target": "爽",
+      "forbidden": "朗",
+      "pool": [
+        "爽",
+        "朗",
+        "一",
+        "丁"
+      ],
+      "beforeDrawable": true,
+      "proposedAfterDrawable": false,
+      "seeds": 100
+    },
+    {
+      "target": "朗",
+      "forbidden": "爽",
+      "pool": [
+        "爽",
+        "朗",
+        "一",
+        "丁"
+      ],
+      "beforeDrawable": true,
+      "proposedAfterDrawable": false,
+      "seeds": 100
+    },
+    {
+      "target": "一",
+      "forbiddenWrongPair": [
+        "爽",
+        "朗"
+      ],
+      "pool": [
+        "爽",
+        "朗",
+        "一",
+        "丁"
+      ],
+      "beforeBothDrawable": true,
+      "proposedAfterBothDrawable": false,
+      "seeds": 100
+    }
+  ],
+  "meaningLimits": "Four-card counterfactual fixtures, not a demonstrated shipped depleted pool. The original full-pool curated choices fill the 爽 target.",
+  "readingBefore": [
+    {
+      "pool": "N1 stack",
+      "cards": 1828,
+      "exactReachable": true,
+      "holders": [
+        "取",
+        "捕",
+        "採",
+        "摂",
+        "撮",
+        "録"
+      ],
+      "sampledSeeds": 1000,
+      "observedHits": 13,
+      "firstHit": [
+        {
+          "seed": 39,
+          "wrongOptions": [
+            "ねこ",
+            "せまい",
+            "とる"
+          ]
+        }
+      ]
+    },
+    {
+      "pool": "All stack",
+      "cards": 1828,
+      "exactReachable": true,
+      "holders": [
+        "取",
+        "捕",
+        "採",
+        "摂",
+        "撮",
+        "録"
+      ],
+      "sampledSeeds": 1000,
+      "observedHits": 13,
+      "firstHit": [
+        {
+          "seed": 39,
+          "wrongOptions": [
+            "ねこ",
+            "せまい",
+            "とる"
+          ]
+        }
+      ]
+    },
+    {
+      "pool": "Starter practice session",
+      "cards": 119,
+      "exactReachable": false,
+      "holders": [],
+      "sampledSeeds": 1000,
+      "observedHits": 0,
+      "firstHit": []
+    }
+  ],
+  "readingEvidence": "Pinned JMdict 2854609 spells 獲る and reads とる. The existing inventory handles single-kanji headwords, not this okurigana entry; explicit --extra 獲=と.る reproduces the omitted collision.",
+  "proposedReadingFix": {
+    "quizKunyomi": [],
+    "frozenKunyomiPreserved": [
+      "え.る"
+    ],
+    "onPromptsPreserved": [
+      "カク"
+    ],
+    "meaning": "Retain the supported え.る teaching and linked words but withhold this quiz prompt rather than changing frozen metadata or assuming every pool contains three curated shields."
+  },
+  "limits": "Unmodified signed draft plus explicitly named proposed counterfactuals. Python ports, not Kotlin/native execution. Proposed repairs are not yet applied or independently accepted."
+}

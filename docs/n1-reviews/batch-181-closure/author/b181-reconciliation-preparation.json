@@ -1,0 +1,97 @@
+{
+  "snapshot": "bfc689002e636a601ed0483628f7c7509c2de1d5",
+  "status": "Historical author preparation retained. Initial findings and the later orphaned-game correction are now reconciled in b181-reconciliation.md and b181-acceptance.json; historical proposed/pending fields below are not current status. Publication remains pending.",
+  "correctedSnapshot": "3f5d3d6752aeebb12c71fe1b98c5414340c45748",
+  "finalReviewedSnapshot": "f1c4c8e44d8c153e07854b4ed5d5b000223c4285",
+  "claudeInitial": {
+    "actualModel": "claude-sonnet-5.5",
+    "responses": 87,
+    "fullSharedArticlesReturned": 25,
+    "pairedResponses": 3,
+    "maxConcurrentTools": 2,
+    "maxToolRequestsPerResponse": 2,
+    "failedFetches": 2,
+    "failedFetchReason": "The child needed interactive approval unavailable in its unattended run. Its Kanjipedia 珠 and Wiktionary 珠 fetches were not performed. The author has not retried these denied requests.",
+    "disposition": "Retain the complete initial report/log/receipt/failed strict trace. Later bounded serial confirmation must disclose, not erase, this exception."
+  },
+  "gptInitial": {
+    "actualModel": "gpt-6.2-sol",
+    "responses": 118,
+    "fullSharedArticlesReturned": 25,
+    "maxConcurrentTools": 1,
+    "maxToolRequestsPerResponse": 1,
+    "failedCalls": "Eight failed out-of-packet path attempts returned no content; one public fetch lacked unattended approval. Preserve all failures; the trace verifies subsequent complete returns for the shared sample.",
+    "status": "Initial report and strict trace completed before any repairs."
+  },
+  "quizReproductions": {
+    "snapshot": "bfc689002e636a601ed0483628f7c7509c2de1d5",
+    "reading": "Adding the source-backed --extra 獲=と.る reproduces one production hit. The ordinary inventory reads single-kanji headwords and omitted this exact okurigana entry. Independent port sampling draws とる as wrong in 13/1000 seeds in each N1 and All pool; seed 39 gives ねこ, せまい, とる. The 119-card Starter pool has no such hit.",
+    "proposedReadingRepair": "Keep frozen kunyomi [え.る], its explanation and useful support words; withhold the kun quiz with quizKunyomi: [] rather than modifying frozen metadata or relying on curated cards being present in every pool. Keep と.る in explicit batch audit inventory, sourced to JMdict 2854609. This changes selected rows 15 to 14 and offered keys 14 to 13, subject to derived-ledger verification.",
+    "meaning": "Six four-card fixtures reproduce 爽/昭 and 爽/朗 in both target directions and together as wrong answers. Adding the two direct exclusions to 爽 eliminates each collision without refilling forbidden pairs. This is a bounded partial-pool finding, not a full-pool 爽 defect or demonstrated shipped depleted session.",
+    "artifacts": ["b181-kaku-reading-before.txt", "b181-review-reproductions.json", "b181_review_reproductions.py"],
+    "preflightFailure": "The first focused reproduction completed its checks but failed while serializing frozenKunyomiPreserved using the wrong metadata key kun. No result file was written. Corrected to kunyomi and reran successfully.",
+    "limits": "Unmodified signed draft plus proposed in-memory counterfactuals; Python ports, not native execution or accepted repairs."
+  },
+  "investigation": [
+    {
+      "finding": "Claude 1",
+      "claim": "The 珠 common-word gloss carries the canonical 玉 article's broad title into a restricted teaching reuse.",
+      "evidence": "Directly re-read kanji/珠.md and words/玉.md and the complete pinned JMdict 1240530 family. Senses 8 and 10 especially associate 玉/珠 with abacus beads and gems/pearls. The source does not mark those associations as exclusive spelling restrictions; sense 16 has usual suffix reading だま, and is not explicitly stagk-restricted. The existing card itself warns against indiscriminate sports-ball/coin spelling replacement.",
+      "proposedAction": "Narrow the 珠 alias gloss to gem/pearl/abacus bead, rather than copying the whole canonical title. Explicitly teach the bead sense in the linked 玉 article and add sense 8 to its citation. Do not add the reviewer's suggested rare label: recognition and missing priority tags do not establish rarity.",
+      "currentDisposition": "Actionable localized teaching mismatch; correction pending."
+    },
+    {
+      "finding": "Claude 2",
+      "claim": "The 獲る example gloss should surface its game-catching spelling tendency.",
+      "evidence": "Complete pinned 1588760 sense 1 says 獲る especially refers to catching wild game, etc.; the main glosses include obtain/gain. Sense 4 restricts the possibility auxiliary to 得る. Both the draft card and the linked 得る article already explain the spelling distinction; no unrestricted substitution is actually asserted.",
+      "proposedAction": "Make the local Readings/Common words gloss explicit about especially catching game, preserving the existing qualifications. Do not automatically add the reviewer's suggested prizes example or turn an especially note into an exclusive rule.",
+      "currentDisposition": "Treat as localized clarification rather than an established wrong translation; correction pending."
+    },
+    {
+      "finding": "Claude 3",
+      "claim": "The wording about 珠's シュ appearing voiced as じゅ risks implying an unverified formation mechanism.",
+      "evidence": "Complete pinned 1363810 confirms 真珠/しんじゅ; 1328790 confirms 珠算/しゅざん and たまざん. The current kanji table already contains both 真珠 and 珠算, but the selected-row ledger's principal example should be checked. These dictionary readings do not by themselves establish a historical mechanism.",
+      "proposedAction": "Use direct whole-word sound correspondences without claiming a mechanism; anchor the selected シュ example to the exact unvoiced 珠算 where appropriate. Preserve frozen onyomi [シュ], full-word readings and all stable identities.",
+      "currentDisposition": "Mechanism remains unverified, not demonstrated false. Conservative wording clarification pending."
+    },
+    {
+      "finding": "Claude 4",
+      "claim": "The 監獄 article may benefit from a currency/legal-register distinction.",
+      "source": "https://www.weblio.jp/content/%E7%9B%A3%E7%8D%84?edc=SGKDJ",
+      "headingInspected": "Digital Daijisen: かん‐ごく【監獄】, reading かんごく",
+      "authorAccess": "Fresh direct web_fetch during the second blind review; only the relevant actual Daijisen entry was used. No full definition or scraped page is saved here.",
+      "evidenceParaphrase": "The entry defines a confinement institution for convicted people, suspects and defendants, and records the legal name's replacement by 刑事施設 after reform/repeal of the earlier prison law.",
+      "proposedAction": "Add the narrow verified legal-terminology distinction, with a reading/gloss and this source. Do not claim that every ordinary use of 監獄 is obsolete, that it exclusively describes historical buildings, or that 刑務所 is the exact replacement umbrella term.",
+      "currentDisposition": "Legal naming hypothesis supported in narrower form; broad frequency/archaic claims not established. Correction pending."
+    }
+  ],
+  "optional": [
+    "A full sentence using 狩る is nonblocking; the reviewer found the current reading allocation and godan/transitive explanation correct.",
+    "Additional examples for nonprincipal senses and a 猛 prefix note are optional expansion, not established defects.",
+    "暑's unchanged source-only practice selection is inherited and intentionally preserved; a Joyo reading need not be selected for this batch's quizzes."
+  ],
+  "grokInitial": {
+    "actualModel": "grok-4.7",
+    "responses": 91,
+    "fullSharedArticlesReturned": 25,
+    "maxConcurrentTools": 1,
+    "maxToolRequestsPerResponse": 1,
+    "failedCalls": 4,
+    "status": "Initial report and strict trace completed before any repairs."
+  },
+  "actualRepairsAwaitingConfirmation": [
+    {"finding": "GPT 1", "action": "Preserve frozen 獲 kunyomi [え.る] and teaching; set quizKunyomi to []; retain exact と.る safety inventory from JMdict 2854609. Actual corrected proof has zero kun prompts and 3000 safe on-reading draws across three pools.", "status": "author-resolved; reviewer confirmation pending"},
+    {"finding": "GPT 2", "action": "Add direct 爽/昭 and 爽/朗 exclusions. Six actual before/after four-card fixtures resolve target/wrong and wrong/wrong pairing without forbidden refill.", "status": "author-resolved in bounded fixtures; shipped depleted-pool reachability remains unverified"},
+    {"finding": "Claude 1 / GPT 3", "action": "Narrow 珠's alias gloss to jewel/pearl/abacus bead; teach the bead sense in 玉 and cite/map senses 8 and 10. Preserve canonical identity, title, reading and level; do not claim especially is an exclusive spelling restriction.", "status": "author-resolved; reviewer confirmation pending"},
+    {"finding": "Claude 2", "action": "Clarify 獲る's example gloss as obtain/catch, especially game; preserve the sourced tendency rather than asserting an exclusive rule or unsupported prizes collocation.", "status": "author clarification applied; reviewer confirmation pending"},
+    {"finding": "Claude 3", "action": "Use direct しゅ/じゅ whole-word correspondences without claiming a mechanism; anchor シュ to exact 珠算. Frozen readings and actual word pronunciations unchanged.", "status": "unverified mechanism removed; reviewer confirmation pending"},
+    {"finding": "Claude 4", "action": "Add only the freshly verified Daijisen legal-name change to 刑事施設, with reading, explanation and citation. No blanket obsolete/rare claim or replacement by narrower 刑務所.", "status": "narrow source-backed clarification applied; broader hypothesis not established"},
+    {"finding": "Grok victim construction", "action": "Explain the abbreviation of 犠牲者 and especially-someone-killed boundary; add a translated/read reporting example with victims as が subject, not a claim of voluntary sacrifice.", "status": "author-resolved; reviewer confirmation pending"},
+    {"finding": "Grok 暑 wording / Claude optional", "action": "Explain recognition versus quiz selection in learner language while preserving source-only markers and every metadata/quiz field.", "status": "author-resolved; reviewer confirmation pending"},
+    {"finding": "Grok 予 limitation", "action": "Fresh author fetch of actual Kanjipedia 予 A3 confirms the exact short clause ③ためらう。「猶予」. Unchanged teaching remains supported; supplied author access must not be relabeled reviewer live access.", "status": "author evidence supplied; reviewer confirmation pending"},
+    {"finding": "Grok 猟師 read limitation", "action": "Complete family 1554450 already exists in initial primary slices; supply it explicitly in confirmation.", "status": "read gap, not missing extraction"},
+    {"finding": "GPT optional English label", "action": "Change 狩猟 to hunting wild animals and update both linked kanji glosses.", "status": "optional clarification adopted"}
+  ],
+  "remainingOptional": "Additional examples for nonprincipal senses, a full 狩る sentence, a 猛 prefix note and removing incidental caveats remain nonblocking expansion. No finding quota or majority-vote adjudication.",
+  "limits": "Author reconciliation and signed repairs, not final reviewer acceptance or publication. Initial reports/logs and Claude's concurrency exception remain preserved. Port fixtures/sampling are not native or device execution."
+}
