@@ -62,6 +62,15 @@ All schema numbers are integers. Thus changes to questions, pictures, pronunciat
 `audioReview` contains `status: "approved"`, `audioSha256`, `contentSha256`, `reviewedOn` (ISO date) and a nonempty `note`
 describing the listening coverage. This is an author's declaration, not a cryptographic or automated certification.
 Both hashes must match the current bundle. Regeneration or a changed learning package needs renewed actual listening approval.
+
+Vocabulary is included in this content hash too. The bounded owner authorization of
+2026-12-01, explicitly clarified for legacy passages on 2026-12-02, permits
+canonical-word-link-only renewal with byte-identical media and no new listening
+claim. Use the [vocabulary-only rebind workflow](listening-tasks.md#vocabulary-only-media-rebinding)
+to verify the approved baseline and remove stale `audioReview` before the separate
+authorized renewal. The [per-tip decision record](listening-task-pool/vocabulary-links.md)
+records this exception; it does not waive review for unrelated learning changes.
+
 Pending content may be inspected as a draft but must never be enabled for grading.
 
 Publish useful synthetic-audio provenance, not resource endpoints, credentials, PCM caches or private run records.

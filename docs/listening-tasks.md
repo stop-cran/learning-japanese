@@ -143,6 +143,40 @@ be reused after renewed package review; updating metadata alone does not constit
 No media is a valid pending draft. Partial/mismatched declared media is an error, not an approved
 subset. Complete media without approval remains an explicitly unapproved draft.
 
+### Vocabulary-only media rebinding
+
+When only existing vocabulary tips change, do not synthesize unchanged media.
+Use the approved Git revision as an explicit baseline:
+
+```shell
+python tools/rebind_listening_task_media.py listening-tasks/<id>.json --baseline-ref <approved-commit>
+```
+
+Edit only `vocabulary` first, leaving the old media and approval objects untouched
+as comparison evidence. The command validates the baseline's exact approval and
+every referenced audio/image file, refuses any other change (including paths,
+timings, identity or approval), updates `media.contentSha256`, and **removes**
+the now-stale approval. It reports the previous and rebound media hashes. An
+unchanged vocabulary list is refused rather than producing a spurious renewal.
+The output is a validated, **unapproved** draft, never publication authorization.
+
+Renew approval separately only under actual owner authorization, binding the new
+content and complete media hashes. Record the authorization date, actual renewal
+date, and `vocabulary-only change, media byte-identical to <old mediaSha256>` in
+the new note. Retain the prior review scope and outstanding checks without
+claiming a new listening/device review. Update the appropriate publication
+ledger's content, media and LF-normalized package hashes, then rebuild the
+manifest. Preserve the approved revision for audit.
+
+The same command accepts `listening/<id>.json` for the
+[legacy contract](listening-n5.md). Legacy vocabulary **also** participates in its
+content hash: the tool updates `audio.contentSha256` and removes `audioReview`.
+Its report identifies the unchanged raw audio hash and previous content hash;
+there is no legacy `mediaSha256`. A separately authorized new `audioReview` must
+bind the new content hash and unchanged audio hash. No old review is silently
+copied. See the [link decisions and renewal scope](listening-task-pool/vocabulary-links.md)
+for the bounded December 2026 authorization.
+
 ### Owner-authorized testing publication
 
 On 2026-10-25 the owner explicitly requested publishing the 32 selected packages for personal
