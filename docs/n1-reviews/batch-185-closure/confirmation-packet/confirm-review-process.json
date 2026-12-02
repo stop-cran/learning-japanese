@@ -1,0 +1,44 @@
+{
+ "initialTraces": {
+  "claude": {
+   "requestedModel": "claude-sonnet-5.5",
+   "sessionId": "7eb3b170-536d-4763-8b4f-3de0a0574029",
+   "snapshot": "928316385de748adf93e4b2d4ac64ba32b3087c2",
+   "logSha256": "b886a10c9412163604aed171f44b9810fbe538cf20e4f594a3e440f5d57f5687",
+   "reportSha256": "5dd0a209974abd0ceaa5fba48d4808da858f27cbd4c25f67900d340fb0d42e9c",
+   "firstCall": "2026-12-02T11:27:08.525Z",
+   "lastEvent": "2026-12-02T11:38:12.868Z",
+   "maxConcurrentToolCalls": 4,
+   "maxToolRequestsPerResponse": 4,
+   "unsuccessfulToolCalls": 2
+  },
+  "gpt": {
+   "requestedModel": "gpt-6.2-sol",
+   "sessionId": "8f93af5d-c8b5-4e38-8cca-e071fa38f42e",
+   "snapshot": "928316385de748adf93e4b2d4ac64ba32b3087c2",
+   "logSha256": "7300e180175098df6096b0693bb7cab0e2dc507c079cacde0da2487ca4daf324",
+   "reportSha256": "32dd598260393b61608937d5e2876198c32e75209995c6502c0797808f2ca93b",
+   "firstCall": "2026-12-02T11:39:09.171Z",
+   "lastEvent": "2026-12-02T11:59:48.162Z",
+   "maxConcurrentToolCalls": 1,
+   "maxToolRequestsPerResponse": 1,
+   "unsuccessfulToolCalls": 37
+  },
+  "grok": {
+   "requestedModel": "grok-4.7",
+   "sessionId": "f7cd7818-a601-492f-876a-b1f8a266e7b4",
+   "snapshot": "928316385de748adf93e4b2d4ac64ba32b3087c2",
+   "logSha256": "6d76a11ee7ecf4065b4feb321e7ddc78f47c0791efb91968930cdeb9a82e0d43",
+   "reportSha256": "1d8304a547ec68ef5193c90e2983ad24d393390db367c8741edc316902c9847a",
+   "firstCall": "2026-12-02T12:00:20.088Z",
+   "lastEvent": "2026-12-02T12:13:33.319Z",
+   "maxConcurrentToolCalls": 1,
+   "maxToolRequestsPerResponse": 1,
+   "unsuccessfulToolCalls": 8
+  }
+ },
+ "deviation": "The initial Claude run had seven batched responses, with up to four concurrent view calls. Its failed seriality trace is preserved and does not become compliant retroactively.",
+ "remediationRequired": "A complete correctness replay of all 27 new articles and 23 reused articles, actual source clauses and complete dictionary families, in the original reviewer session with one tool call per response. Verify actual return coverage and serial trace before accepting.",
+ "initialGrokFailures": "One denied web request, six out-of-bounds ranges, one nonexistent path. Three reuse families were already in original primary-1.txt at lines 452, 525 and 606; separately supplied complete entries now close that discovery gap.",
+ "permissions": "Followups expose only view. No permission expansion or retry of denied fetches; supplied source observations are author evidence, not fresh reviewer retrieval."
+}
