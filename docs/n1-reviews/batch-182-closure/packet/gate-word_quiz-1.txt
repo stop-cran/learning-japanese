@@ -1,0 +1,363 @@
+# Word-quiz option audit
+
+command: python word_quiz_audit.py <repo at the candidate> 班長 瑠璃 装甲 甲板 過疎 疎遠 免疫 疫病 疾患 疾走 天然痘 種痘 下痢 愚痴 音痴
+
+pool: 5488 word articles (the app's All word stack); reading-quiz pool: 4401 words with a reading to learn
+
+JMdict: pinned JMdict_e.gz (lean cache)
+
+Python port of WordQuizBuilder.select (meaning quizzes) and ReadingOptions.build (reading quiz) in evidence\app-code\Words.kt.
+
+A word in a tier that ties at the last needed slot is drawn at random; every listed tier member can appear.
+
+
+
+## 班長 (はんちょう) "group leader; squad leader"
+
+type=kango tags=[kango, noun, groups, role] kanji=[班, 長]
+
+quiz_exclusions (1): 主宰 "directing a group; its leader"
+
+excluded from the other side: none
+
+### meaning quizzes (JpToEn and EnToJp share one option set)
+
+curated options: none
+
+scored slots needed: 3; last-slot score 7; 0 candidates above it, 3 tie at it
+
+  7  全員 (ぜんいん) "all members; everyone"  shared tags=[kango, noun, groups]
+
+  7  派 (は) "faction; school of thought"  shared tags=[kango, noun, groups]
+
+  7  解散 (かいさん) "dispersal; disbandment; dissolution"  shared tags=[kango, noun, groups]
+
+### reading quiz
+
+JMdict readings of the written form 班長: はんちょう
+
+generated look-alikes (2 of these 5 are drawn at random; any left over fill a short corpus tier): ばんちょう, ぱんちょう, はんじょう, はんっちょう, はんちょ
+
+corpus slots: 1; reachable closeness tier >= 6 (10 words): 延長 えんちょう, 成長 せいちょう, 校長 こうちょう, 特長 とくちょう, 生長 せいちょう, 社長 しゃちょう, 課長 かちょう, 議長 ぎちょう, 身長 しんちょう, 部長 ぶちょう
+
+
+
+## 瑠璃 (るり) "lapis lazuli; lapis blue"
+
+type=kango tags=[kango, noun, gemstone, color] kanji=[瑠, 璃]
+
+quiz_exclusions (3): 青 "blue"; 青い "blue; sometimes green"; ガラス "glass material; pane"
+
+excluded from the other side: none
+
+### meaning quizzes (JpToEn and EnToJp share one option set)
+
+curated options: none
+
+scored slots needed: 3; last-slot score 7; 0 candidates above it, 3 tie at it
+
+  7  紺 (こん) "navy blue; deep blue"  shared tags=[kango, noun, color]
+
+  7  茶色 (ちゃいろ) "brown"  shared tags=[noun, color, kango]
+
+  7  銀 (ぎん) "silver"  shared tags=[kango, noun, color]
+
+### reading quiz
+
+JMdict readings of the written form 瑠璃: るり
+
+generated look-alikes (0 of these 0 are drawn at random; any left over fill a short corpus tier): none
+
+corpus slots: 3; reachable closeness tier >= 3 (66 words): 一人 ひとり, 上り のぼり, 下り くだり, 下痢 げり, 不利 ふり, 二人 ふたり, 代わり かわり, 代理 だいり, 便り たより, 便利 べんり, 係 かかり, 倫理 りんり, 光 ひかり, 処理 しょり, 出入り でいり, 原理 げんり, 合理 ごうり, 周り まわり, 回り まわり, 地理 ちり, 埃 ほこり, 官吏 かんり, 小鳥 ことり, 尻 しり, 左 ひだり, 帰り かえり, 心理 しんり, 整理 せいり, 明かり あかり, 曇り くもり, 有利 ゆうり, 栗 くり, 栞 しおり, 桐 きり, 森 もり, 権利 けんり, 残り のこり, 氷 こおり, 決まり きまり, 濠 ほり, 無理 むり, 煙 けむり, 物理 ぶつり, 留守 るす, 盛り さかり, 祭 まつり, 秤 はかり, 管理 かんり, 糊 のり, 終わり おわり, 緑 みどり, 草履 ぞうり, 薬 くすり, 誇り ほこり, 踊り おどり, 辺り あたり, 通り とおり, 酉 とり, 針 はり, 釣り つり, 鎖 くさり, 隣 となり, 霧 きり, 飾り かざり, 香り かおり, 鳥 とり
+
+
+
+## 装甲 (そうこう) "armor plating; armoring"
+
+type=kango tags=[kango, noun, suru-verb, equipment] kanji=[装, 甲]
+
+quiz_exclusions (0): none
+
+excluded from the other side: none
+
+### meaning quizzes (JpToEn and EnToJp share one option set)
+
+curated options: none
+
+scored slots needed: 3; last-slot score 7; 1 candidates above it, 339 tie at it
+
+  8  包装 (ほうそう) "wrapping; packaging"  shared tags=[kango, noun, suru-verb]
+
+  7  お辞儀 (おじぎ) "bow; bowing"  shared tags=[kango, noun, suru-verb]
+
+  7  上京 (じょうきょう) "going to Tokyo"  shared tags=[kango, noun, suru-verb]
+
+  7  下痢 (げり) "diarrhea"  shared tags=[kango, noun, suru-verb]
+
+  7  下車 (げしゃ) "getting off a vehicle"  shared tags=[kango, noun, suru-verb]
+
+  7  下降 (かこう) "descent; decline"  shared tags=[kango, noun, suru-verb]
+
+  7  不足 (ふそく) "shortage; insufficiency"  shared tags=[kango, noun, suru-verb]
+
+  7  両替 (りょうがえ) "currency exchange; changing money"  shared tags=[kango, noun, suru-verb]
+
+  7  並行 (へいこう) "moving side by side; concurrency"  shared tags=[kango, noun, suru-verb]
+
+  7  主宰 (しゅさい) "directing a group; its leader"  shared tags=[kango, noun, suru-verb]
+
+  7  乗車 (じょうしゃ) "boarding a vehicle"  shared tags=[kango, noun, suru-verb]
+
+  7  乾杯 (かんぱい) "cheers; celebratory toast"  shared tags=[kango, noun, suru-verb]
+
+  7  乾燥 (かんそう) "dryness; drying"  shared tags=[kango, noun, suru-verb]
+
+  7  予測 (よそく) "prediction; estimation"  shared tags=[kango, noun, suru-verb]
+
+  7  交渉 (こうしょう) "negotiation; dealings"  shared tags=[kango, noun, suru-verb]
+
+  7  享受 (きょうじゅ) "enjoyment of benefits or rights"  shared tags=[kango, noun, suru-verb]
+
+  7  伐採 (ばっさい) "felling trees; logging"  shared tags=[kango, noun, suru-verb]
+
+  7  休息 (きゅうそく) "rest; respite"  shared tags=[kango, noun, suru-verb]
+
+  7  休業 (きゅうぎょう) "temporary closure; suspension of business"  shared tags=[kango, noun, suru-verb]
+
+  7  休講 (きゅうこう) "cancellation of a class or lecture"  shared tags=[kango, noun, suru-verb]
+
+  7  休養 (きゅうよう) "recuperative rest; relaxation"  shared tags=[kango, noun, suru-verb]
+
+  7  会話 (かいわ) "conversation"  shared tags=[kango, noun, suru-verb]
+
+  7  伝染 (でんせん) "infection; contagion"  shared tags=[kango, noun, suru-verb]
+
+  7  伯仲 (はくちゅう) "being evenly matched"  shared tags=[kango, noun, suru-verb]
+
+  7  低下 (ていか) "decline; lowering; deterioration"  shared tags=[kango, noun, suru-verb]
+
+  7  体操 (たいそう) "gymnastics; physical exercises"  shared tags=[kango, noun, suru-verb]
+
+  7  作成 (さくせい) "drawing up; document creation"  shared tags=[kango, noun, suru-verb]
+
+  7  作文 (さくぶん) "composition; essay writing"  shared tags=[kango, noun, suru-verb]
+
+  7  作製 (さくせい) "manufacture; production"  shared tags=[kango, noun, suru-verb]
+
+  7  使用 (しよう) "use; utilization"  shared tags=[noun, suru-verb, equipment]
+
+  7  供給 (きょうきゅう) "supply; provision"  shared tags=[kango, noun, suru-verb]
+
+  7  侵入 (しんにゅう) "intrusion; trespass"  shared tags=[kango, noun, suru-verb]
+
+  7  保証 (ほしょう) "guarantee; warranty"  shared tags=[kango, noun, suru-verb]
+
+  7  信頼 (しんらい) "trust; confidence; reliance"  shared tags=[kango, noun, suru-verb]
+
+  7  修繕 (しゅうぜん) "repair; mending"  shared tags=[kango, noun, suru-verb]
+
+  7  倹約 (けんやく) "thrift; frugality"  shared tags=[kango, noun, suru-verb]
+
+  7  停止 (ていし) "stoppage; suspension"  shared tags=[kango, noun, suru-verb]
+
+  7  停車 (ていしゃ) "vehicle stopping; halt"  shared tags=[kango, noun, suru-verb]
+
+  7  停電 (ていでん) "power outage; blackout"  shared tags=[kango, noun, suru-verb]
+
+  7  偽造 (ぎぞう) "forgery; counterfeiting"  shared tags=[kango, noun, suru-verb]
+
+  7  傍観 (ぼうかん) "looking on; standing by and watching"  shared tags=[kango, noun, suru-verb]
+
+  7  催促 (さいそく) "pressing for action; urging"  shared tags=[kango, noun, suru-verb]
+
+  7  優勝 (ゆうしょう) "championship victory"  shared tags=[kango, noun, suru-verb]
+
+  7  允可 (いんか) "permission; assent"  shared tags=[kango, noun, suru-verb]
+
+  7  免税 (めんぜい) "tax exemption; duty exemption"  shared tags=[kango, noun, suru-verb]
+
+  7  入社 (にゅうしゃ) "joining a company; starting employment"  shared tags=[kango, noun, suru-verb]
+
+  7  兼任 (けんにん) "holding concurrent posts"  shared tags=[kango, noun, suru-verb]
+
+  7  冒険 (ぼうけん) "adventure; risky venture"  shared tags=[kango, noun, suru-verb]
+
+  7  写生 (しゃせい) "sketching; depiction from life"  shared tags=[kango, noun, suru-verb]
+
+  7  冷凍 (れいとう) "freezing; frozen storage"  shared tags=[kango, noun, suru-verb]
+
+  7  凌駕 (りょうが) "surpass; outdo"  shared tags=[kango, noun, suru-verb]
+
+  7  凝固 (ぎょうこ) "coagulation; solidification"  shared tags=[kango, noun, suru-verb]
+
+  7  凱旋 (がいせん) "triumphant return"  shared tags=[kango, noun, suru-verb]
+
+  7  分岐 (ぶんき) "branching off; divergence"  shared tags=[kango, noun, suru-verb]
+
+  7  分布 (ぶんぷ) "distribution across an area"  shared tags=[kango, noun, suru-verb]
+
+  7  分泌 (ぶんぴつ) "secretion"  shared tags=[kango, noun, suru-verb]
+
+  7  分解 (ぶんかい) "disassembly; decomposition; analysis"  shared tags=[kango, noun, suru-verb]
+
+  7  分類 (ぶんるい) "classification; sorting"  shared tags=[kango, noun, suru-verb]
+
+  7  制作 (せいさく) "artistic production; creation"  shared tags=[kango, noun, suru-verb]
+
+  7  削除 (さくじょ) "deletion; erasure"  shared tags=[kango, noun, suru-verb]
+
+  7  創作 (そうさく) "creative production; original work; fabrication"  shared tags=[kango, noun, suru-verb]
+
+  7  加減 (かげん) "degree; adjustment; condition"  shared tags=[kango, noun, suru-verb]
+
+  7  加速 (かそく) "acceleration; speeding up"  shared tags=[kango, noun, suru-verb]
+
+  7  動作 (どうさ) "movement; behavior; operation"  shared tags=[kango, noun, suru-verb]
+
+  7  勘定 (かんじょう) "reckoning; bill"  shared tags=[kango, noun, suru-verb]
+
+  7  勘違い (かんちがい) "mistaken assumption; misunderstanding"  shared tags=[kango, noun, suru-verb]
+
+  7  勝負 (しょうぶ) "match; contest; victory or defeat"  shared tags=[kango, noun, suru-verb]
+
+  7  募集 (ぼしゅう) "recruitment; taking applications"  shared tags=[kango, noun, suru-verb]
+
+  7  勧告 (かんこく) "recommendation; advice"  shared tags=[kango, noun, suru-verb]
+
+  7  包帯 (ほうたい) "bandage; dressing"  shared tags=[kango, noun, suru-verb]
+
+  7  反抗 (はんこう) "defiance; rebellion"  shared tags=[kango, noun, suru-verb]
+
+  7  反映 (はんえい) "reflection"  shared tags=[kango, noun, suru-verb]
+
+  7  反省 (はんせい) "self-reflection; remorse"  shared tags=[kango, noun, suru-verb]
+
+  7  受話器 (じゅわき) "telephone receiver; handset"  shared tags=[kango, noun, equipment]
+
+  7  受験 (じゅけん) "taking an examination"  shared tags=[kango, noun, suru-verb]
+
+  7  可決 (かけつ) "approval; passage of a bill"  shared tags=[kango, noun, suru-verb]
+
+  7  合同 (ごうどう) "combination; joint"  shared tags=[kango, noun, suru-verb]
+
+  7  合格 (ごうかく) "passing an exam; meeting a standard"  shared tags=[kango, noun, suru-verb]
+
+  7  合計 (ごうけい) "total; sum"  shared tags=[kango, noun, suru-verb]
+
+  7  同伴 (どうはん) "accompanying; going together"  shared tags=[kango, noun, suru-verb]
+
+  7  吟味 (ぎんみ) "close examination; careful selection"  shared tags=[kango, noun, suru-verb]
+
+  7  呼吸 (こきゅう) "breathing; respiration"  shared tags=[kango, noun, suru-verb]
+
+  7  命令 (めいれい) "order; command"  shared tags=[kango, noun, suru-verb]
+
+  7  問答 (もんどう) "question-and-answer exchange; dialogue"  shared tags=[kango, noun, suru-verb]
+
+  7  営業 (えいぎょう) "business operations; sales"  shared tags=[kango, noun, suru-verb]
+
+  7  噴火 (ふんか) "volcanic eruption"  shared tags=[kango, noun, suru-verb]
+
+  7  四捨五入 (ししゃごにゅう) "rounding numbers"  shared tags=[kango, noun, suru-verb]
+
+  7  回復 (かいふく) "recovery; restoration"  shared tags=[kango, noun, suru-verb]
+
+  7  回答 (かいとう) "reply; response"  shared tags=[kango, noun, suru-verb]
+
+  7  回転 (かいてん) "rotation; turnover"  shared tags=[kango, noun, suru-verb]
+
+  7  圧縮 (あっしゅく) "compression; condensing"  shared tags=[kango, noun, suru-verb]
+
+  7  在学 (ざいがく) "being enrolled in school"  shared tags=[kango, noun, suru-verb]
+
+  7  執筆 (しっぴつ) "writing; authoring"  shared tags=[kango, noun, suru-verb]
+
+  7  増大 (ぞうだい) "enlargement; increase"  shared tags=[kango, noun, suru-verb]
+
+  7  増減 (ぞうげん) "increase and decrease; fluctuation"  shared tags=[kango, noun, suru-verb]
+
+  7  売買 (ばいばい) "buying and selling; trade"  shared tags=[kango, noun, suru-verb]
+
+  7  失恋 (しつれん) "romantic heartbreak; disappointed love"  shared tags=[kango, noun, suru-verb]
+
+  7  奉仕 (ほうし) "service to others"  shared tags=[kango, noun, suru-verb]
+
+  7  奔走 (ほんそう) "working hard to get things done; running about"  shared tags=[kango, noun, suru-verb]
+
+  7  妄想 (もうそう) "wild fancy; delusion"  shared tags=[kango, noun, suru-verb]
+
+  7  妊娠 (にんしん) "pregnancy; being pregnant"  shared tags=[kango, noun, suru-verb]
+
+  7  婚姻 (こんいん) "marriage; matrimony"  shared tags=[kango, noun, suru-verb]
+
+  7  婚約 (こんやく) "engagement to marry"  shared tags=[kango, noun, suru-verb]
+
+  7  実感 (じっかん) "real feeling; feel firsthand"  shared tags=[kango, noun, suru-verb]
+
+  7  実現 (じつげん) "realization; becoming reality"  shared tags=[kango, noun, suru-verb]
+
+  7  実習 (じっしゅう) "hands-on practical training"  shared tags=[kango, noun, suru-verb]
+
+  7  宣伝 (せんでん) "publicity; advertising; propaganda"  shared tags=[kango, noun, suru-verb]
+
+  7  宿泊 (しゅくはく) "lodging; overnight stay"  shared tags=[kango, noun, suru-verb]
+
+  7  対照 (たいしょう) "contrast; comparison against"  shared tags=[kango, noun, suru-verb]
+
+  7  対立 (たいりつ) "opposition; confrontation"  shared tags=[kango, noun, suru-verb]
+
+  7  尊重 (そんちょう) "respect; due regard"  shared tags=[kango, noun, suru-verb]
+
+  7  小便 (しょうべん) "urine; urination"  shared tags=[kango, noun, suru-verb]
+
+  7  就任 (しゅうにん) "taking office; assuming a post"  shared tags=[kango, noun, suru-verb]
+
+  7  崇拝 (すうはい) "worship; deep adoration"  shared tags=[kango, noun, suru-verb]
+
+  7  幽閉 (ゆうへい) "confinement; imprisonment"  shared tags=[kango, noun, suru-verb]
+
+  7  廃棄 (はいき) "disposal; scrapping; annulment"  shared tags=[kango, noun, suru-verb]
+
+  7  廃止 (はいし) "abolition; discontinuation"  shared tags=[kango, noun, suru-verb]
+
+  7  延長 (えんちょう) "extension; prolongation"  shared tags=[kango, noun, suru-verb]
+
+  7  建設 (けんせつ) "construction; establishment"  shared tags=[kango, noun, suru-verb]
+
+  7  弔問 (ちょうもん) "condolence call"  shared tags=[kango, noun, suru-verb]
+
+  7  引用 (いんよう) "quotation; citation"  shared tags=[kango, noun, suru-verb]
+
+  7  引退 (いんたい) "retirement from active work"  shared tags=[kango, noun, suru-verb]
+
+  7  強化 (きょうか) "strengthening; reinforcement"  shared tags=[kango, noun, suru-verb]
+
+  7  弾劾 (だんがい) "impeachment; denunciation"  shared tags=[kango, noun, suru-verb]
+
+  7  彫刻 (ちょうこく) "carving; engraving; sculpture"  shared tags=[kango, noun, suru-verb]
+
+  7  往復 (おうふく) "round trip; return ticket"  shared tags=[kango, noun, suru-verb]
+
+  7  征服 (せいふく) "conquest; overcoming"  shared tags=[kango, noun, suru-verb]
+
+  7  御無沙汰 (ごぶさた) "not having been in touch"  shared tags=[kango, noun, suru-verb]
+
+  7  応対 (おうたい) "attending to people; handling callers"  shared tags=[kango, noun, suru-verb]
+
+  7  応接 (おうせつ) "receiving visitors; reception"  shared tags=[kango, noun, suru-verb]
+
+  7  応援 (おうえん) "support; cheering"  shared tags=[kango, noun, suru-verb]
+
+  7  応用 (おうよう) "practical application"  shared tags=[kango, noun, suru-verb]
+
+  7  恐縮 (きょうしゅく) "feeling obliged; apologetic gratitude"  shared tags=[kango, noun, suru-verb]
+
+  7  意味 (いみ) "meaning; significance"  shared tags=[kango, noun, suru-verb]
+
+  7  感激 (かんげき) "being profoundly moved; deep emotion"  shared tags=[kango, noun, suru-verb]
+
+  7  憂慮 (ゆうりょ) "anxiety; concern; fear"  shared tags=[kango, noun, suru-verb]
+
+  7  憤慨 (ふんがい) "indignation; resentment"  shared tags=[kango, noun, suru-verb]
+
+  7  懇談 (こんだん) "friendly talk; informal meeting"  shared tags=[kango, noun, suru-verb]

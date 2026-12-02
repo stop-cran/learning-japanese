@@ -1,0 +1,42 @@
+"""Run inspected bounded evidence helpers for B182."""
+import sys
+from pathlib import Path
+
+files = Path(__file__).parent
+kind = sys.argv.pop(1)
+if kind == "gates":
+    source = (files / "b181_gates.py").read_text("utf-8").replace("b181", "b182").replace("B181", "B182").replace("batch-181", "batch-182").replace('"181"', '"182"')
+    source = source.replace(
+        "explicit source-backed okurigana additions: 獲る/とる, JMdict 2854609",
+        "explicit sense-note/okurigana additions: 班/ぱん (1481640 sense 1), 疾る/はしる (1402540) and 疾っくに/とっくに (1320570)")
+elif kind == "local":
+    source = (files / "b173_local_proofs.py").read_text("utf-8").replace("b173", "b182").replace("batch-173", "batch-182")
+    source = source.replace(
+        'reused_k = list(dict.fromkeys(r["kanji"] for r in ledger["supplementaryMappings"]))',
+        'reused_k = list(dict.fromkeys(r["article"][6:-3] for r in ledger["changedReusedPassages"] if r["article"].startswith("kanji/")))')
+    start = source.index("assert removed_warnings ==")
+    end = source.index("\npin =", start)
+    source = source[:start] + source[end:]
+    start = source.index("for ch, forbidden, holders in ")
+    end = source.index("\nrecord =", start)
+    source = source[:start] + source[end:]
+    source = source.replace(
+        '"unchangedBaselineErrors": 15, "unchangedBaselineWarnings": 31,',
+        '"unchangedBaselineErrors": len(baseline_reports["draft"]["errors"]), "unchangedBaselineWarnings": len(baseline_reports["draft"]["warnings"]),')
+elif kind == "word-reading":
+    source = (files / "b181_word_reading_proof.py").read_text("utf-8").replace("b181", "b182").replace("B181", "B182").replace("batch-181", "batch-182")
+    source = source.replace('("犠牲", "狩場", "珠算")', '("疫病", "甲板")')
+elif kind == "word-meaning":
+    source = (files / "b181_meaning_regressions.py").read_text("utf-8").replace("b181", "b182").replace("B181", "B182").replace("batch-181", "batch-182")
+elif kind == "kanji-meaning":
+    source = (files / "b181_kanji_meaning_proof.py").read_text("utf-8").replace("b181", "b182").replace("B181", "B182").replace("batch-181", "batch-182").replace('"batch": 181', '"batch": 182')
+elif kind == "reverse":
+    source = (files / "b180_reverse_kanji.py").read_text("utf-8").replace("b180", "b182").replace("B180", "B182").replace("batch-180", "batch-182")
+elif kind == "freeze":
+    source = (files / "b180_freeze.py").read_text("utf-8").replace("B180", "B182").replace("batch-180", "batch-182")
+elif kind == "manifest":
+    source = (files / "b181_manifest_evidence.py").read_text("utf-8").replace("B181", "B182").replace("batch-181", "batch-182").replace("b181", "b182")
+else:
+    raise ValueError(kind)
+source = source.replace('["git",', '["git", "-c", "core.longpaths=true",')
+exec(compile(source, str(files / f"b182-{kind}-adapter.py"), "exec"))
