@@ -1,0 +1,42 @@
+{
+ "initialTraces": {
+  "claude": {
+   "requestedModel": "claude-sonnet-5.5",
+   "sessionId": "9cd903e2-8e17-437c-a627-808c0c03ef87",
+   "snapshot": "672c445d6ca5cef8ba9adb2582fa33a734436013",
+   "logSha256": "f0bed15ee2320fdfe21ec0cdd106f3b6974a57f049610b7f53d75530c64dc120",
+   "reportSha256": "fb59be760fccd725687d0a3b71914367c90ebfea59566e7bb13003663eb404ff",
+   "firstCall": "2026-12-02T21:23:24.220Z",
+   "lastEvent": "2026-12-02T21:30:03.735Z",
+   "maxConcurrentToolCalls": 2,
+   "maxToolRequestsPerResponse": 2,
+   "unsuccessfulToolCalls": 1
+  },
+  "gpt": {
+   "requestedModel": "gpt-6.2-sol",
+   "sessionId": "3051767e-5054-487e-a076-36dc3fe0c044",
+   "snapshot": "672c445d6ca5cef8ba9adb2582fa33a734436013",
+   "logSha256": "dff72fe12319160cf66d7658214f10b7dca95f0fcca1b4b6ce0785d99ed58c76",
+   "reportSha256": "702792700b3b99cd68d0a76961e54ff33bdc0e25bd42a8d1e592a1cbde14f5c7",
+   "firstCall": "2026-12-02T21:30:21.741Z",
+   "lastEvent": "2026-12-02T21:42:45.907Z",
+   "maxConcurrentToolCalls": 1,
+   "maxToolRequestsPerResponse": 1,
+   "unsuccessfulToolCalls": 14
+  },
+  "grok": {
+   "requestedModel": "grok-4.7",
+   "sessionId": "47c1d232-efff-48df-9110-15460f744822",
+   "snapshot": "672c445d6ca5cef8ba9adb2582fa33a734436013",
+   "logSha256": "34eaaad8f17f2f34a9f3a09c17e27ff75c00a28265369e9b16e157aefa75d449",
+   "reportSha256": "943374e91ea2d6fff84903c74c8f73341066a4c2d3abbe4de1a72bab19bb6cbf",
+   "firstCall": "2026-12-02T21:43:12.248Z",
+   "lastEvent": "2026-12-02T21:54:21.524Z",
+   "maxConcurrentToolCalls": 1,
+   "maxToolRequestsPerResponse": 1,
+   "unsuccessfulToolCalls": 4
+  }
+ },
+ "deviation": "One initial Claude response batched two reads, which ran concurrently. Its original remains noncompliant. A full serial correctness replay is required, not just a changed-line check.",
+ "permissions": "Followups expose only view. No denied URL or out-of-packet path is retried and no permission is expanded. Use the exact packet directory, not its parent or the session root. All inventory-listed payloads are permitted evidence; grouped lists are navigation, not exclusive allowlists. Kanjipedia observations are attributed author evidence, not fresh reviewer retrieval. Original unsuccessful calls remain preserved."
+}

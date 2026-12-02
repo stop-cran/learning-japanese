@@ -1,0 +1,433 @@
+# Word-quiz option audit
+
+command: python word_quiz_audit.py <repo at the candidate> 船舶 舶来 競艇 艦艇 艦隊 芳香 芳しい 茎 細菌 菌類 薪炭 薪 薫風 香る 藍 藤
+
+pool: 5615 word articles (the app's All word stack); reading-quiz pool: 4528 words with a reading to learn
+
+JMdict: pinned JMdict_e.gz (lean cache)
+
+Python port of WordQuizBuilder.select (meaning quizzes) and ReadingOptions.build (reading quiz) in evidence\app-code\Words.kt.
+
+A word in a tier that ties at the last needed slot is drawn at random; every listed tier member can appear.
+
+
+
+## 船舶 (せんぱく) "vessels; ships"
+
+type=kango tags=[kango, noun, transport] kanji=[船, 舶]
+
+quiz_exclusions (6): 船 "ship; boat"; 舟 "boat; watercraft"; ボート "rowing boat; boat"; ヨット "sailboat; yacht"; ランチ "lunch; launch boat"; 艦艇 "naval vessels; warships"
+
+excluded from the other side: none
+
+### meaning quizzes (JpToEn and EnToJp share one option set)
+
+curated options: none
+
+scored slots needed: 3; last-slot score 7; 0 candidates above it, 42 tie at it
+
+  7  下車 (げしゃ) "getting off a vehicle"  shared tags=[kango, noun, transport]
+
+  7  不通 (ふつう) "interruption of traffic or communication"  shared tags=[kango, noun, transport]
+
+  7  乗車 (じょうしゃ) "boarding a vehicle"  shared tags=[kango, noun, transport]
+
+  7  交通機関 (こうつうきかん) "means of transport; transport system"  shared tags=[kango, noun, transport]
+
+  7  便 (びん) "transport service; mail"  shared tags=[kango, noun, transport]
+
+  7  停留所 (ていりゅうじょ) "bus or tram stop"  shared tags=[kango, noun, transport]
+
+  7  停車 (ていしゃ) "vehicle stopping; halt"  shared tags=[kango, noun, transport]
+
+  7  地下鉄 (ちかてつ) "subway; metro"  shared tags=[kango, noun, transport]
+
+  7  定期券 (ていきけん) "commuter pass; season ticket"  shared tags=[kango, noun, transport]
+
+  7  急行 (きゅうこう) "express train; rushing"  shared tags=[noun, transport, kango]
+
+  7  接続 (せつぞく) "connection; joining"  shared tags=[kango, noun, transport]
+
+  7  搬送 (はんそう) "transport; transfer to hospital"  shared tags=[kango, noun, transport]
+
+  7  搭乗 (とうじょう) "boarding a plane or ship"  shared tags=[kango, noun, transport]
+
+  7  改札 (かいさつ) "ticket inspection; ticket gate"  shared tags=[kango, noun, transport]
+
+  7  新幹線 (しんかんせん) "Shinkansen; bullet train"  shared tags=[kango, noun, transport]
+
+  7  時速 (じそく) "speed per hour"  shared tags=[kango, noun, transport]
+
+  7  普通 (ふつう) "ordinary; usually; local train"  shared tags=[kango, noun, transport]
+
+  7  桟橋 (さんばし) "pier; jetty"  shared tags=[kango, noun, transport]
+
+  7  汽車 (きしゃ) "steam train"  shared tags=[kango, noun, transport]
+
+  7  甲板 (かんぱん) "deck of a ship"  shared tags=[kango, noun, transport]
+
+  7  発車 (はっしゃ) "vehicle departure"  shared tags=[kango, noun, transport]
+
+  7  直通 (ちょくつう) "direct connection; through service"  shared tags=[kango, noun, transport]
+
+  7  私鉄 (してつ) "private railway"  shared tags=[kango, noun, transport]
+
+  7  終点 (しゅうてん) "terminus; final stop"  shared tags=[kango, noun, transport]
+
+  7  線路 (せんろ) "railway track; railway line"  shared tags=[kango, noun, transport]
+
+  7  胴体 (どうたい) "torso; fuselage"  shared tags=[kango, noun, transport]
+
+  7  脱線 (だっせん) "derailment; digression"  shared tags=[kango, noun, transport]
+
+  7  自動車 (じどうしゃ) "automobile"  shared tags=[kango, noun, transport]
+
+  7  貨物 (かもつ) "cargo; freight"  shared tags=[kango, noun, transport]
+
+  7  車庫 (しゃこ) "garage; vehicle depot"  shared tags=[kango, noun, transport]
+
+  7  車掌 (しゃしょう) "train conductor"  shared tags=[kango, noun, transport]
+
+  7  車輪 (しゃりん) "vehicle wheel"  shared tags=[kango, noun, transport]
+
+  7  輸送 (ゆそう) "transport; transportation"  shared tags=[kango, noun, transport]
+
+  7  通勤 (つうきん) "commuting to work"  shared tags=[kango, noun, transport]
+
+  7  運河 (うんが) "canal"  shared tags=[kango, noun, transport]
+
+  7  運転手 (うんてんしゅ) "driver"  shared tags=[kango, noun, transport]
+
+  7  開通 (かいつう) "opening of a route; service connection"  shared tags=[kango, noun, transport]
+
+  7  電車 (でんしゃ) "electric train"  shared tags=[kango, noun, transport]
+
+  7  飛行場 (ひこうじょう) "airfield; airport"  shared tags=[kango, noun, transport]
+
+  7  飛行機 (ひこうき) "airplane"  shared tags=[kango, noun, transport]
+
+  7  駅 (えき) "station"  shared tags=[kango, noun, transport]
+
+  7  駐車場 (ちゅうしゃじょう) "parking lot"  shared tags=[kango, noun, transport]
+
+### reading quiz
+
+JMdict readings of the written form 船舶: せんぱく
+
+generated look-alikes (2 of these 4 are drawn at random; any left over fill a short corpus tier): ぜんぱく, せんはく, せんっぱく, せんぱぐ
+
+corpus slots: 1; reachable closeness tier >= 5 (4 words): 舶来 はくらい, 船便 ふなびん, 造船 ぞうせん, 風船 ふうせん
+
+
+
+## 舶来 (はくらい) "imported; foreign-made"
+
+type=kango tags=[kango, noun, trade] kanji=[舶, 来]
+
+quiz_exclusions (1): 輸入 "import; importation"
+
+excluded from the other side: none
+
+### meaning quizzes (JpToEn and EnToJp share one option set)
+
+curated options: none
+
+scored slots needed: 3; last-slot score 7; 0 candidates above it, 3 tie at it
+
+  7  商人 (しょうにん) "merchant; trader"  shared tags=[kango, noun, trade]
+
+  7  貨物 (かもつ) "cargo; freight"  shared tags=[kango, noun, trade]
+
+  7  輸出 (ゆしゅつ) "export"  shared tags=[kango, noun, trade]
+
+### reading quiz
+
+JMdict readings of the written form 舶来: はくらい
+
+generated look-alikes (2 of these 4 are drawn at random; any left over fill a short corpus tier): ばくらい, ぱくらい, はぐらい, はっくらい
+
+corpus slots: 1; reachable closeness tier >= 6 (4 words): 以来 いらい, 将来 しょうらい, 未来 みらい, 本来 ほんらい
+
+
+
+## 競艇 (きょうてい) "motorboat racing"
+
+type=kango tags=[kango, noun, sport] kanji=[競, 艇]
+
+quiz_exclusions (0): none
+
+excluded from the other side: none
+
+### meaning quizzes (JpToEn and EnToJp share one option set)
+
+curated options: none
+
+scored slots needed: 3; last-slot score 7; 1 candidates above it, 3 tie at it
+
+  8  競馬 (けいば) "horse racing"  shared tags=[kango, noun, sport]
+
+  7  柔道 (じゅうどう) "judo"  shared tags=[kango, noun, sport]
+
+  7  水泳 (すいえい) "swimming"  shared tags=[kango, noun, sport]
+
+  7  銅 (どう) "copper; bronze medal (abbreviation)"  shared tags=[kango, noun, sport]
+
+### reading quiz
+
+JMdict readings of the written form 競艇: きょうてい
+
+generated look-alikes (2 of these 4 are drawn at random; any left over fill a short corpus tier): ぎょうてい, きょてい, きょうでい, きょうってい
+
+corpus slots: 1; reachable closeness tier >= 6 (3 words): 競争 きょうそう, 競技 きょうぎ, 艦艇 かんてい
+
+
+
+## 艦艇 (かんてい) "naval vessels; warships"
+
+type=kango tags=[kango, noun, transport, military] kanji=[艦, 艇]
+
+quiz_exclusions (3): 船 "ship; boat"; 舟 "boat; watercraft"; ボート "rowing boat; boat"
+
+excluded from the other side: 船舶
+
+### meaning quizzes (JpToEn and EnToJp share one option set)
+
+curated options: none
+
+scored slots needed: 3; last-slot score 7; 1 candidates above it, 44 tie at it
+
+  8  艦隊 (かんたい) "naval fleet; armada"  shared tags=[kango, noun, military]
+
+  7  下車 (げしゃ) "getting off a vehicle"  shared tags=[kango, noun, transport]
+
+  7  不通 (ふつう) "interruption of traffic or communication"  shared tags=[kango, noun, transport]
+
+  7  乗車 (じょうしゃ) "boarding a vehicle"  shared tags=[kango, noun, transport]
+
+  7  交通機関 (こうつうきかん) "means of transport; transport system"  shared tags=[kango, noun, transport]
+
+  7  便 (びん) "transport service; mail"  shared tags=[kango, noun, transport]
+
+  7  停留所 (ていりゅうじょ) "bus or tram stop"  shared tags=[kango, noun, transport]
+
+  7  停車 (ていしゃ) "vehicle stopping; halt"  shared tags=[kango, noun, transport]
+
+  7  兵隊 (へいたい) "soldier; troops"  shared tags=[kango, noun, military]
+
+  7  地下鉄 (ちかてつ) "subway; metro"  shared tags=[kango, noun, transport]
+
+  7  定期券 (ていきけん) "commuter pass; season ticket"  shared tags=[kango, noun, transport]
+
+  7  急行 (きゅうこう) "express train; rushing"  shared tags=[noun, transport, kango]
+
+  7  接続 (せつぞく) "connection; joining"  shared tags=[kango, noun, transport]
+
+  7  搬送 (はんそう) "transport; transfer to hospital"  shared tags=[kango, noun, transport]
+
+  7  搭乗 (とうじょう) "boarding a plane or ship"  shared tags=[kango, noun, transport]
+
+  7  改札 (かいさつ) "ticket inspection; ticket gate"  shared tags=[kango, noun, transport]
+
+  7  新幹線 (しんかんせん) "Shinkansen; bullet train"  shared tags=[kango, noun, transport]
+
+  7  時速 (じそく) "speed per hour"  shared tags=[kango, noun, transport]
+
+  7  普通 (ふつう) "ordinary; usually; local train"  shared tags=[kango, noun, transport]
+
+  7  桟橋 (さんばし) "pier; jetty"  shared tags=[kango, noun, transport]
+
+  7  汽車 (きしゃ) "steam train"  shared tags=[kango, noun, transport]
+
+  7  甲板 (かんぱん) "deck of a ship"  shared tags=[kango, noun, transport]
+
+  7  発車 (はっしゃ) "vehicle departure"  shared tags=[kango, noun, transport]
+
+  7  直通 (ちょくつう) "direct connection; through service"  shared tags=[kango, noun, transport]
+
+  7  私鉄 (してつ) "private railway"  shared tags=[kango, noun, transport]
+
+  7  終点 (しゅうてん) "terminus; final stop"  shared tags=[kango, noun, transport]
+
+  7  線路 (せんろ) "railway track; railway line"  shared tags=[kango, noun, transport]
+
+  7  胴体 (どうたい) "torso; fuselage"  shared tags=[kango, noun, transport]
+
+  7  脱線 (だっせん) "derailment; digression"  shared tags=[kango, noun, transport]
+
+  7  自動車 (じどうしゃ) "automobile"  shared tags=[kango, noun, transport]
+
+  7  貨物 (かもつ) "cargo; freight"  shared tags=[kango, noun, transport]
+
+  7  車庫 (しゃこ) "garage; vehicle depot"  shared tags=[kango, noun, transport]
+
+  7  車掌 (しゃしょう) "train conductor"  shared tags=[kango, noun, transport]
+
+  7  車輪 (しゃりん) "vehicle wheel"  shared tags=[kango, noun, transport]
+
+  7  軍曹 (ぐんそう) "sergeant"  shared tags=[kango, noun, military]
+
+  7  輸送 (ゆそう) "transport; transportation"  shared tags=[kango, noun, transport]
+
+  7  通勤 (つうきん) "commuting to work"  shared tags=[kango, noun, transport]
+
+  7  運河 (うんが) "canal"  shared tags=[kango, noun, transport]
+
+  7  運転手 (うんてんしゅ) "driver"  shared tags=[kango, noun, transport]
+
+  7  開通 (かいつう) "opening of a route; service connection"  shared tags=[kango, noun, transport]
+
+  7  電車 (でんしゃ) "electric train"  shared tags=[kango, noun, transport]
+
+  7  飛行場 (ひこうじょう) "airfield; airport"  shared tags=[kango, noun, transport]
+
+  7  飛行機 (ひこうき) "airplane"  shared tags=[kango, noun, transport]
+
+  7  駅 (えき) "station"  shared tags=[kango, noun, transport]
+
+  7  駐車場 (ちゅうしゃじょう) "parking lot"  shared tags=[kango, noun, transport]
+
+### reading quiz
+
+JMdict readings of the written form 艦艇: かんてい
+
+generated look-alikes (2 of these 3 are drawn at random; any left over fill a short corpus tier): がんてい, かんでい, かんってい
+
+corpus slots: 1; reachable closeness tier >= 7 (1 words): 艦隊 かんたい
+
+
+
+## 艦隊 (かんたい) "naval fleet; armada"
+
+type=kango tags=[kango, noun, military, groups] kanji=[艦, 隊]
+
+quiz_exclusions (0): none
+
+excluded from the other side: none
+
+### meaning quizzes (JpToEn and EnToJp share one option set)
+
+curated options: none
+
+scored slots needed: 3; last-slot score 7; 2 candidates above it, 5 tie at it
+
+  8  兵隊 (へいたい) "soldier; troops"  shared tags=[kango, noun, military]
+
+  8  艦艇 (かんてい) "naval vessels; warships"  shared tags=[kango, noun, military]
+
+  7  全員 (ぜんいん) "all members; everyone"  shared tags=[kango, noun, groups]
+
+  7  派 (は) "faction; school of thought"  shared tags=[kango, noun, groups]
+
+  7  班長 (はんちょう) "group leader; squad leader"  shared tags=[kango, noun, groups]
+
+  7  解散 (かいさん) "dispersal; disbandment; dissolution"  shared tags=[kango, noun, groups]
+
+  7  軍曹 (ぐんそう) "sergeant"  shared tags=[kango, noun, military]
+
+### reading quiz
+
+JMdict readings of the written form 艦隊: かんたい
+
+generated look-alikes (2 of these 3 are drawn at random; any left over fill a short corpus tier): がんたい, かんだい, かんったい
+
+corpus slots: 1; reachable closeness tier >= 7 (1 words): 艦艇 かんてい
+
+
+
+## 芳香 (ほうこう) "fragrance; sweet aroma"
+
+type=kango tags=[kango, noun, senses] kanji=[芳, 香]
+
+quiz_exclusions (4): 香り "aroma; fragrance"; におい "smell; scent"; 香水 "perfume; scent"; 匂う "give off a smell; be fragrant"
+
+excluded from the other side: none
+
+### meaning quizzes (JpToEn and EnToJp share one option set)
+
+curated options: none
+
+scored slots needed: 3; last-slot score 5; 1 candidates above it, 1723 tie at it
+
+  6  香典 (こうでん) "condolence money; funeral gift"  shared tags=[kango, noun]
+
+  5  あいさつ (あいさつ) "greeting"  shared tags=[kango, noun]
+
+  5  いす (いす) "chair"  shared tags=[kango, noun]
+
+  5  いちいち (いちいち) "one by one; every single"  shared tags=[kango, noun]
+
+  5  いちばん (いちばん) "first; most"  shared tags=[kango, noun]
+
+  5  うどん (うどん) "udon; thick wheat noodles"  shared tags=[kango, noun]
+
+  5  お嬢さん (おじょうさん) "daughter; young lady"  shared tags=[kango, noun]
+
+  5  お宅 (おたく) "your home, respectfully"  shared tags=[kango, noun]
+
+  5  お弁当 (おべんとう) "boxed meal; bento"  shared tags=[kango, noun]
+
+  5  お菓子 (おかし) "sweets; confectionery"  shared tags=[kango, noun]
+
+  5  お辞儀 (おじぎ) "bow; bowing"  shared tags=[kango, noun]
+
+  5  ごちそう (ごちそう) "feast; meal as a treat"  shared tags=[kango, noun]
+
+  5  ご存じ (ごぞんじ) "knowing; being acquainted"  shared tags=[kango, noun]
+
+  5  ご飯 (ごはん) "cooked rice; meal"  shared tags=[kango, noun]
+
+  5  さじ (さじ) "spoon"  shared tags=[kango, noun]
+
+  5  しょうゆ (しょうゆ) "soy sauce"  shared tags=[kango, noun]
+
+  5  じゃま (じゃま) "hindrance; interference"  shared tags=[kango, noun]
+
+  5  せっかく (せっかく) "with effort; a valuable opportunity"  shared tags=[kango, noun]
+
+  5  たいてい (たいてい) "usually; most"  shared tags=[kango, noun]
+
+  5  たんす (たんす) "chest of drawers"  shared tags=[kango, noun]
+
+  5  ちゃわん (ちゃわん) "rice bowl"  shared tags=[kango, noun]
+
+  5  ばつ (ばつ) "cross mark for an incorrect answer"  shared tags=[kango, noun]
+
+  5  めいめい (めいめい) "each; individually"  shared tags=[kango, noun]
+
+  5  一喝 (いっかつ) "sharp reprimand; stern shout"  shared tags=[kango, noun]
+
+  5  一塁 (いちるい) "first base"  shared tags=[kango, noun]
+
+  5  一家 (いっか) "a household; the whole family"  shared tags=[kango, noun]
+
+  5  一斉 (いっせい) "all at once; simultaneous"  shared tags=[kango, noun]
+
+  5  一日 (いちにち) "one day; first of the month"  shared tags=[kango, noun]
+
+  5  一段 (いちだん) "even more; one level"  shared tags=[kango, noun]
+
+  5  一流 (いちりゅう) "first-rate; leading"  shared tags=[kango, noun]
+
+  5  一生 (いっしょう) "a lifetime; all one's life"  shared tags=[kango, noun]
+
+  5  一種 (いっしゅ) "a kind; a sort"  shared tags=[kango, noun]
+
+  5  一般 (いっぱん) "general; ordinary"  shared tags=[kango, noun]
+
+  5  万年筆 (まんねんひつ) "fountain pen"  shared tags=[noun, kango]
+
+  5  万歳 (ばんざい) "banzai; hurrah"  shared tags=[kango, noun]
+
+  5  上京 (じょうきょう) "going to Tokyo"  shared tags=[kango, noun]
+
+  5  上旬 (じょうじゅん) "first ten days of a month"  shared tags=[kango, noun]
+
+  5  上級 (じょうきゅう) "advanced level; upper grade; high rank"  shared tags=[kango, noun]
+
+  5  下品 (げひん) "vulgar; indecent"  shared tags=[kango, noun]
+
+  5  下旬 (げじゅん) "last third of a month"  shared tags=[kango, noun]
+
+  5  下水 (げすい) "sewage; drains"  shared tags=[kango, noun]
+
+  5  下痢 (げり) "diarrhea"  shared tags=[kango, noun]

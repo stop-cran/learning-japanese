@@ -1,0 +1,58 @@
+{
+  "batch": 189,
+  "inspected": "2026-12-02",
+  "method": "Author inspection of actual character and lexical pages. Findings are paraphrases, not copied entries or independent reviews. Two short lexical model clauses are quoted with source attribution in the draft; other example sentences are author-written.",
+  "characterEntries": "kanjipedia-readings.json",
+  "observations": [
+    {"url":"https://www.kanjipedia.jp/kotoba/0001737300","entry":"薫る/かおる","finding":"Giving off a pleasant scent is verified. The short model phrase 風薫る五月 expands the entry's headword placeholder. It is a noun phrase, not a complete assertion about May."},
+    {"url":"https://www.kanjipedia.jp/kotoba/0001737800","entry":"薫風/くんぷう","finding":"Pleasant early-summer breeze with a young-leaf fragrance association; explicitly marked as a summer seasonal word. The short model clause 薫風が心地よく吹く expands its headword placeholder. This is not evidence that every warm wind is called 薫風 or that the untagged dictionary entry is frequent."},
+    {"url":"https://www.kanjipedia.jp/kotoba/0001738000","entry":"薫く/たく","finding":"Smoldering or scenting with incense is verified; the reading is marked outside the standard-use table. This is not an unrestricted spelling replacement for every meaning of 焚く."},
+    {"url":"https://www.kanjipedia.jp/kanji/0003667000","entry":"薪","finding":"The actual historical heading identifies a combined semantic-phonetic formation, rather than a purely pictorial scene. まき is outside the standard-use table but remains a genuine reading."},
+    {"url":"https://www.kanjipedia.jp/kanji/0001760400","entry":"茎","finding":"The older 莖 phonetic analysis must remain separate from the simplified modern shape. The displayed ケイ and くき do not independently verify frozen キョウ."},
+    {"url":"https://www.kanjipedia.jp/kanji/0005242000","entry":"藤","finding":"The card's vine association is verified; the header does not independently supply ドウ. Personal names are outside this batch's reading-practice scope."}
+  ],
+  "dictionaryInspection": {
+    "source": "reverse-repair/families.xml",
+    "completeFamiliesRead": 209,
+    "initialFamilies": 170,
+    "boundedPartsFullyRead": [1,2,3,4,5,6,7],
+    "expansions": [
+      {"source":"final/new-families-1.txt","completeFamiliesFullyRead":11},
+      {"source":"expanded/new-families-1.txt","completeFamiliesFullyRead":12},
+      {"source":"reverse-repair/new-families.txt","completeFamiliesFullyRead":16}
+    ],
+    "articleInspection": {
+      "baselineKanjiFullyRead":52,
+      "comparisonWordsFullyRead":["香り","船","ボート","輸入","におい","良い","幹","葉","根","木材","風","紺","青","瑠璃","紫","軍隊","いい","青い","舟","ヨット","ランチ","匂う","香水","有利","上等","優秀","そよそよ","木","嗅ぐ"],
+      "reverseRepairCardsFullyRead":["態","月","北","小"],
+      "limits":"All nine mapped baseline kanji are among the initial 52. The additional reverse-repair reads are not claimed to be four previously unseen cards. These author reads do not constitute independent review of the entire baseline corpus."
+    },
+    "limits": "Spelling-priority tags, reading tags, restrictions and sense-local qualifiers remain separate. This record is not a review acceptance, a frequency measurement or native/phone evidence.",
+    "boundaries": [
+      "芳しくない is actually present as1517740, despite a preliminary hypothesis that it might lack a separate entry. The final packet retains it and no no-match claim is made.",
+      "Existingいい corresponds to2820690, not any of the seven other homographic/homophonic families. All eight were inspected.",
+      "ランチ's meal1140100, launch2854169 and ranch2854174 are separate families; only the launch branch motivates the船舶 label protection.",
+      "木/き1534520 restricts the material sense to木, not樹. 木/もく2248570 is a separate Thursday/five-elements identity, not a reading replacement.",
+      "薫く2394440 is a transitive incense-burning word. It is not conflated with the intransitive fragrant verb薫る1589830.",
+      "態1409160 has unrestrictedてい alongside体, so it must not become a wrong answer to the standalone character. Families1410750 and2138450 separately qualifyざま andなり;2427890 is theたい family. These are not substitutions inside態度.",
+      "The whole月,北,小 comparison families were inspected, including Monday, numbered-month, mahjong, prefix and dialect branches. None is promoted to altered frozen metadata."
+    ]
+  },
+  "selectionDecisions": [
+    "The candidate pin scan supplies no qualifying non-search-only spelling containing 薫. The proposed 薫風 article therefore needs an explicit reviewed untagged fallback, not an inherited reading tag or frequency claim.",
+    "The new primary 香る article will explicitly teach 薫る from the same complete family1589830. Qualifying priority tags belong to 香る, not alternate薫る. Rare 薫り in1589820 remains a separate noun-spelling qualification in the retained 香り article.",
+    "Existing 中心/ちゅうしん is not the 茎/なかご family1695530; discovery of an equal spelling does not verify reuse. Existing くん is not established as the 薫/くん lexical identity.",
+    "Recognition-only rows keep 茎ケイ/キョウ, 薪たきぎ, 藍ラン and 藤トウ/ドウ in metadata without inventing a selected support word. Missing current non-name evidence for キョウ and ドウ is explicit, not a claim that those readings do not exist.",
+    "Confusable-word inventory CW031/CW094 prompted direct inspection of 良い and いい and the two separate dictionary families; shared positive English glosses motivate direct 芳しい protections. The inventory is not an automatic exclusion clique."
+  ],
+  "authorCorrections": [
+    "The first prepare preflight stopped before runtime or stroke output because proposed 柴,董,謄,騰 had no cards. No out-of-scope cards were added: 木 remains the broader fuel-meaning exclusion; existing 勲 replaces 董, and existing 勝/朕/服 replace the unavailable 藤 choices.",
+    "Historical formation and visible modern mnemonics are kept separate. Simplified 茎 and 薫 do not receive a guessed literal modern phonetic field.",
+    "Actual baseline監 and覧 declare a meaning exclusion. The first艦 and藍 trios would therefore lose a curated slot; inspected皿 replaces覧 before rendering.",
+    "Added direct word guards for actual船/舟/ボート/ヨット/ランチ vessel labels,匂う fragrance and English smell ambiguity,香水 scent, good/favorable evaluations,木 wood andそよそよ's breeze label. These are pairwise English-quiz guards, not claims of identical Japanese constructions.",
+    "Removed initial藍/瑠/璃 material exclusions and藍/瑠璃 word exclusion: a related blue-color association alone does not establish that lapis lazuli is indigo.",
+    "The byte-preserved initial draft exposed態/てい through new艇 in a Starter-plus-holder reading pool. A modeled repair appends月/北/小 shape comparisons after the original急/能/息 trio. Forty-four before/after cases cover the actual stack, Starter and all observedてい-holder pools; the proposed state has no such wrong key. This is retained-port evidence, not native execution.",
+    "Metadata scanning found芳しくない1517740 missing only from芳's reference line; the complete family had already been inspected and is now explicitly cited.",
+    "Learner-facing text remains unreviewed; current render and quiz acceptance are separate subsequent steps."
+  ]
+}
