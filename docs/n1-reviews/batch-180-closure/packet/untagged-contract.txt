@@ -1,0 +1,36 @@
+SOURCE docs/n1-authoring-notes.md at 99e6afab4651cd1398513557e6a81125a1a9c158
+Historical row-specific precedent; current news2/spec2 eligibility is recorded separately in the source ledger.
+633: Ten absent frozen members: 丹 乙 亜 仁 仙 伎 伏 伐 伯 伴 (rows 7–34), the first
+634: ten remaining Joyo rows, in the first batch under the issue 60 proposal. The
+635: article's word should carry one of JMdict's common-word tags news1, ichi1,
+636: spec1 or gai1; an untagged word needs a justification reviewed for its row, and
+637: the word's other kanji must already have cards or join the batch. The batch
+638: adds ten word articles, one per kanji: 丹念, 乙種, 亜熱帯, 仁, 仙人, 歌舞伎,
+639: 降伏, 伐採, 伯仲 and 同伴. Two existing files change in one line each:
+640: `words/伯母さん.md` links the 伯 card, and the 潜 card links 伏 in 潜伏
+641: せんぷく. 伯母さん is a whole-word reading, so 伯 selects ハク through 伯仲.
+642: Each card quizzes the one on reading its new article uses (丹 タン, 乙 オツ, 亜
+643: ア, 仁 ジン, 仙 セン, 伎 キ, 伏 フク, 伐 バツ, 伯 ハク, 伴 ハン); every quizzed
+644: kun list is empty. 伎 わざおぎ and 伐 ハツ, カ, ボチ and そむ.く have no
+645: checked JMdict example and are labelled source-only. The only exclusion between
+646: two new cards is 亜/乙, declared on 亜, the later source row.
+647: 
+648: At the freeze the author also counted news2 and spec2 as qualifying tags, so no
+649: row was flagged. 仙人 and 伯仲 both carry news2 and spec2, but neither
+650: has a tag from the proposal's list. 亜熱帯 has news2 **and** the listed spec1.
+651: These are JMdict priority markers on the word form and reading, not kanji
+652: or JLPT tags. The fix `7eaf5c24`
+653: then chose 甲乙 as the 乙 word, which also has news2 and spec2 but no listed tag,
+654: without checking its other kanji 甲, which has no card. Rechecked against the
+655: list, seven words carry a listed tag (丹念, 亜熱帯, 仁, 歌舞伎, 降伏, 伐採,
+656: 同伴). No reviewer had raised either error; the author disclosed both in the
+657: last confirmation round, in statements that dated both errors to the freeze,
+658: although 甲乙 entered in `7eaf5c24`. `ba44b280` replaced 甲乙 with 乙種 (JMdict
+659: 1862630, untagged): 乙 alone can also be read おと, 早乙女 and 乙女 are
+660: whole-word readings that do not use オツ, and 乙種 is the first Joyo example
+661: for 乙, with 種 already a card. 仙人 is kept, because its only candidate with a
+662: listed tag is the city name 仙台; 伯仲 is kept, because 伯父 and 伯母 are
+663: tagged only for their whole-word readings おじ and おば, 伯爵 needs 爵, which
+664: has no card, and 画伯 is the alternative. All three families accepted these row
+665: decisions. Whether news2 and spec2 should count is a follow-up for the owner.
+666: 

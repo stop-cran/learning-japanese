@@ -42,7 +42,7 @@
     "爵"
   ],
   "runtimePublished": false,
-  "status": "review corrections; confirmations pending",
+  "status": "review closed; publication pending",
   "selectionReason": "First ten absent Joyo rows after the verified B179 publication. No name-use or out-of-scope constituents added.",
   "supportMappings": [
     {
@@ -1132,7 +1132,7 @@
         "exclude": []
       }
     ],
-    "evidence": "52 direct pairs: the initial fifty plus reviewer-identified 漸次/着々 and author-follow-up 煩う/憂慮. Both review-stage additions require actual-initial-metadata full and small-pool regressions. 煩悩's separately bounded complete 1597-label tier and semantic inspection are retained, not counted as an exclusion pair."
+    "evidence": "52 direct pairs, 20800 full-pool and 10400 four-word partial-pool draws. The two additions have separate actual-initial 800 full/400 partial draws and no new cutoff labels. 漸次/着々 was full-pool reachable both ways; 煩う/憂慮 was only reproduced in the two bounded partial pools. GPT inspected the complete 1597-label 煩悩 full-pool tier and finite bound, establishing no actionable second answer within that exact default selector. All selector metadata is unchanged by the final prose-only correction. Exact-string reading proofs remain separate; no native or arbitrary-pool claim."
   },
   "kanjiQuizAudit": {
     "directExclusions": [
@@ -2014,7 +2014,7 @@
     "dictionaryChecks": "All 175 adopted complete families were read: 168 author-stage families and seven review additions. All original families retain their canonical contents. Related labels, spelling-local tags, readings and sense restrictions were inspected; this does not certify every historical claim in unchanged comparison articles.",
     "externalEvidence": "batch-180-external-evidence.json",
     "strokeEvidence": "batch-180-stroke-evidence.json",
-    "priorityDecision": "news2/spec2 qualify under issue #60 comment 7112026459; 漏出, 漸次, 潟, 潤す, 潤む, 暖炉 and 煩悩 use qualifying second-tier tags. 濫用 is the sole principal untagged spelling: its row-specific exception is recorded on both reciprocal mappings and requires independent review. Other principal spellings qualify on their own tags. Twenty selected raw rows yield seventeen distinct prompts after stem deduplication: the three 漏 kun share も, and 潤う/潤す share うるお. Thirteen unselected raw rows retain recognition evidence and limits; source-only does not itself mean rare. New support articles have no JLPT level."
+    "priorityDecision": "news2/spec2 qualify under issue #60 comment 7112026459; 漏出, 漸次, 潟, 潤す, 潤む, 暖炉 and 煩悩 use qualifying second-tier tags. 濫用 is the sole principal untagged spelling: its row-specific exception is recorded on both reciprocal mappings and was accepted in the retained independent reviews. Other principal spellings qualify on their own tags. Twenty selected raw rows yield seventeen distinct prompts after stem deduplication: the three 漏 kun share も, and 潤う/潤す share うるお. Thirteen unselected raw rows retain recognition evidence and limits; source-only does not itself mean rare. New support articles have no JLPT level."
   },
   "accounting": {
     "frozenPendingRecords": 1228,
@@ -2022,13 +2022,18 @@
     "publishedN1Additions": 812,
     "n2Placements": 6,
     "undelivered": 410,
-    "localUnreviewedDrafts": 10,
+    "localUnreviewedDrafts": 0,
     "notStarted": 400,
-    "overallN1TaskComplete": false
+    "overallN1TaskComplete": false,
+    "reviewClosedPendingRecordsWithCards": 828
   },
   "limits": [
-    "Unpublished, unreviewed draft; not native-speaker, phone or Android acceptance.",
-    "Android #147's existing rare-glyph compatibility gap remains separate."
+    "Blind facet reviews and bounded confirmations with supplied source evidence; no native-speaker, phone, Android or whole-set acceptance.",
+    "Eleven inherited scoped lint errors and 45 surviving warnings remain; all thirty new articles are lint-clean.",
+    "The conservative 漸/ざん inventory remains; exact tested pools cannot draw it. Meaning exclusions do not protect reading choices, whose builder uses exact-string deduplication.",
+    "The Bonno finite bound applies only to the exact full All-word pool/default four-option selector. Bounded ports and samples are not native or arbitrary-pool execution.",
+    "Author source rechecks are not relabeled as reviewers' fresh inspections. Original reports, failed accesses, and earlier pending evidence records remain.",
+    "Android #147's existing rare-glyph compatibility gap remains separate; no checked RareHan codepoints occur in the thirty new articles."
   ],
   "authorCorrections": {
     "beforeIndependentReview": true,
@@ -2201,7 +2206,12 @@
     "unchangedMetadata": "All identities, titles, readings, levels, tags, written-kanji arrays and kanji quiz metadata; all old direct exclusions retained. Only the two listed word exclusion lists change.",
     "source": "175 complete pinned families and five actual author Daijisen rechecks. The 漏らす footer and support mapping now both include sense 4. 思い煩う is explicitly cited; standalone 煩う has a short literary recognition quotation and 言い煩う is identified as a Daijisen-attested recognition example.",
     "prose": "Aligned 潤う's English subject with its intransitive Japanese; supplied an attested mist/lights collocation for 潤む; added the 繁雑 reading; repaired 暖's constituent note and 伯爵's stray reading space. The 乱用 learning default and rain/roof focus do not claim a frequency measurement or an absolute lexical restriction.",
-    "limits": "Original reports, failed accesses and the immutable initial packet remain. Author rechecks are not fresh reviewer fetches. Confirmations, native/device acceptance and publication are not asserted."
+    "limits": "Original reports, failed accesses and the immutable initial packet remain. Author rechecks are not fresh reviewer fetches. Confirmations, native/device acceptance and publication are not asserted.",
+    "confirmation": {
+      "snapshot": "f51aa8bbd974b57bf340c0d082b84eca7ca695d8",
+      "reports": "../n1-reviews/batch-180-closure/reports",
+      "status": "All three original reviewers completed the first and narrow final confirmations. Literal mapping and exact quotation gaps resolved on supplied evidence; original denied accesses retained."
+    }
   },
   "finalCorrection": {
     "previousSnapshot": "22c364d02b20ad1476d2ae94d267be1e5bd772d6",
@@ -2212,6 +2222,41 @@
     ],
     "metadataChanged": false,
     "sourceEvidence": "The exact short 煩う quotation and Soseki/Sorekara attribution were re-fetched successfully and retained in external evidence. The literal 漏らす mapping already contains senses 1-6; final confirmation will expose that row rather than only a change summary.",
-    "status": "Bounded final confirmations pending; no publication asserted."
+    "status": "Confirmed by the original three reviewers; publication pending."
+  },
+  "integration": {
+    "merged": false,
+    "upstream": "ad3976c0581ae9f7421909a0507a9c9bcacebfc6",
+    "reviewedSnapshot": "f51aa8bbd974b57bf340c0d082b84eca7ca695d8",
+    "selectionBase": "e1db8401c0616912e8c911e54a951f8ffc515020",
+    "reviewedRuntimeBlobsPreserved": 57,
+    "allIncomingBlobsPreservedExceptRebuiltManifest": true,
+    "incomingRuntimePaths": [],
+    "frozenEvidenceUnchanged": true,
+    "publishedAdditionsBeforeB180": 818,
+    "unpublishedCombinedTreeAdditions": 828,
+    "packagingPolicy": "Indexed packages remain the hard delivery gate; legacy aggregate ZIP thresholds warn. No B180 guard increase."
+  },
+  "firstCorrectionSnapshot": "22c364d02b20ad1476d2ae94d267be1e5bd772d6",
+  "reviewedSnapshot": "f51aa8bbd974b57bf340c0d082b84eca7ca695d8",
+  "integratedSnapshot": "f51aa8bbd974b57bf340c0d082b84eca7ca695d8",
+  "reviewClosure": "../n1-reviews/batch-180-closure/provenance.json",
+  "finalCandidateChecks": {
+    "snapshot": "f51aa8bbd974b57bf340c0d082b84eca7ca695d8",
+    "contentVersion": "a910568df2f9cb40",
+    "contentValidatorErrors": 0,
+    "newArticleLintErrors": 0,
+    "newArticleLintWarnings": 0,
+    "batchAudit": "passed",
+    "toolTestsPassed": 488,
+    "toolTestsScope": "The original author suite on unchanged tooling. Content, exact-commit package checks and affected quiz/reading gates were rerun after corrections; no new tooling-suite execution is implied.",
+    "legacyLint": "Eleven inherited reading-row errors and 45 surviving warnings; thirty new articles lint-clean. Five missing-Metadata warnings were removed from the base's fifty.",
+    "staticReadingOptions": "The older superset retains 漸/ざん. Exact full, Starter and one-holder pools have no drawable collision; twenty-nine recorded padding regressions remain.",
+    "readingExposure": "Zero production, Starter-only or one-holder hits, including name-only checks; five latent nondrawable inventory collisions. Eleven reverse meaning prompts and fourteen reverse reading checks found no newly reachable collisions.",
+    "integratedQuizOutputsEqualReviewedOutputs": true,
+    "indexedPackageCheckPassed": true,
+    "localLegacyZipWarnings": [],
+    "exactCommittedRuntimeHashesVerified": 10505,
+    "evidence": "docs/n1-reviews/batch-180-closure/author"
   }
 }

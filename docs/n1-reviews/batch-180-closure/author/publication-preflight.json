@@ -1,0 +1,8 @@
+{
+  "initialStagingAttempt": "The unscoped git diff --cached --check reported blank EOF lines and trailing spaces in 31 immutable packet captures, including verbatim diff context. It stopped before staged-hash verification or publication.",
+  "diagnosis": "B179 packet captures already have local -text/-whitespace attributes; B180 did not. No authored reconciliation, source record, script or report was among the flagged paths.",
+  "resolution": "Apply the adjacent packet.gitattributes through command-local core.attributesFile for B180's three exact capture directories. Preserve every captured byte; do not strip source/diff whitespace or change repository-wide settings.",
+  "lineEndingCheck": "The next attempt verified the 183 packet and nine report hashes but stopped at the authored reconciliation: its Windows CRLF bytes differed from the explicitly LF-normalized provenance hash. Apply text eol=lf to that one authored Markdown file and renormalize only its index entry, matching the prior batch's distinction. Captured packet bytes remain untouched.",
+  "acceptance": "Require all 183 staged packet SHA256 values and all nine report plus reconciliation hashes to match their inventories. Continue the ordinary whitespace check for other staged files. No learner or selector input changes.",
+  "publication": "Separate exact-SHA publication receipts establish delivery; this record is not a publication claim."
+}
