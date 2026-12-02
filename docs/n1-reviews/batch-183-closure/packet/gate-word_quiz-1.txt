@@ -1,0 +1,407 @@
+# Word-quiz option audit
+
+command: python word_quiz_audit.py <repo at the candidate> 治癒 癒着 皇帝 皇子 同盟 加盟 盲導犬 盲点 焦眉 眉 眼科 開眼 眼 親睦 明瞭 矯正 硝酸 硝煙
+
+pool: 5506 word articles (the app's All word stack); reading-quiz pool: 4419 words with a reading to learn
+
+JMdict: pinned JMdict_e.gz (lean cache)
+
+Python port of WordQuizBuilder.select (meaning quizzes) and ReadingOptions.build (reading quiz) in evidence\app-code\Words.kt.
+
+A word in a tier that ties at the last needed slot is drawn at random; every listed tier member can appear.
+
+
+
+## 治癒 (ちゆ) "healing; recovery"
+
+type=kango tags=[kango, noun, suru-verb, health] kanji=[治, 癒]
+
+quiz_exclusions (4): 治る "recover; heal"; 治す "cure; heal"; 回復 "recovery; restoration"; 直す "repair; correct"
+
+excluded from the other side: none
+
+### meaning quizzes (JpToEn and EnToJp share one option set)
+
+curated options: none
+
+scored slots needed: 3; last-slot score 9; 1 candidates above it, 7 tie at it
+
+  10  癒着 (ゆちゃく) "tissue adhesion; collusion"  shared tags=[kango, noun, suru-verb, health]
+
+  9  下痢 (げり) "diarrhea"  shared tags=[kango, noun, suru-verb, health]
+
+  9  休養 (きゅうよう) "recuperative rest; relaxation"  shared tags=[kango, noun, suru-verb, health]
+
+  9  伝染 (でんせん) "infection; contagion"  shared tags=[kango, noun, suru-verb, health]
+
+  9  包帯 (ほうたい) "bandage; dressing"  shared tags=[kango, noun, suru-verb, health]
+
+  9  妊娠 (にんしん) "pregnancy; being pregnant"  shared tags=[kango, noun, suru-verb, health]
+
+  9  種痘 (しゅとう) "smallpox vaccination"  shared tags=[kango, noun, suru-verb, health]
+
+  9  診断 (しんだん) "diagnosis"  shared tags=[kango, noun, suru-verb, health]
+
+### reading quiz
+
+JMdict readings of the written form 治癒: ちゆ
+
+generated look-alikes (1 of these 1 are drawn at random; any left over fill a short corpus tier): じゆ
+
+corpus slots: 2; reachable closeness tier >= 5 (4 words): 政治 せいじ, 治す なおす, 治る なおる, 自治 じち
+
+
+
+## 癒着 (ゆちゃく) "tissue adhesion; collusion"
+
+type=kango tags=[kango, noun, suru-verb, health, relationships] kanji=[癒, 着]
+
+quiz_exclusions (0): none
+
+excluded from the other side: none
+
+### meaning quizzes (JpToEn and EnToJp share one option set)
+
+curated options: none
+
+scored slots needed: 3; last-slot score 9; 1 candidates above it, 14 tie at it
+
+  10  治癒 (ちゆ) "healing; recovery"  shared tags=[kango, noun, suru-verb, health]
+
+  9  下痢 (げり) "diarrhea"  shared tags=[kango, noun, suru-verb, health]
+
+  9  休養 (きゅうよう) "recuperative rest; relaxation"  shared tags=[kango, noun, suru-verb, health]
+
+  9  伝染 (でんせん) "infection; contagion"  shared tags=[kango, noun, suru-verb, health]
+
+  9  信頼 (しんらい) "trust; confidence; reliance"  shared tags=[kango, noun, suru-verb, relationships]
+
+  9  包帯 (ほうたい) "bandage; dressing"  shared tags=[kango, noun, suru-verb, health]
+
+  9  回復 (かいふく) "recovery; restoration"  shared tags=[kango, noun, suru-verb, health]
+
+  9  失恋 (しつれん) "romantic heartbreak; disappointed love"  shared tags=[kango, noun, suru-verb, relationships]
+
+  9  妊娠 (にんしん) "pregnancy; being pregnant"  shared tags=[kango, noun, suru-verb, health]
+
+  9  婚約 (こんやく) "engagement to marry"  shared tags=[kango, noun, suru-verb, relationships]
+
+  9  尊重 (そんちょう) "respect; due regard"  shared tags=[kango, noun, suru-verb, relationships]
+
+  9  種痘 (しゅとう) "smallpox vaccination"  shared tags=[kango, noun, suru-verb, health]
+
+  9  親睦 (しんぼく) "friendly relations; friendship"  shared tags=[kango, noun, suru-verb, relationships]
+
+  9  診断 (しんだん) "diagnosis"  shared tags=[kango, noun, suru-verb, health]
+
+  9  関連 (かんれん) "connection; relevance"  shared tags=[kango, noun, suru-verb, relationships]
+
+### reading quiz
+
+JMdict readings of the written form 癒着: ゆちゃく
+
+generated look-alikes (2 of these 3 are drawn at random; any left over fill a short corpus tier): ゆじゃく, ゆっちゃく, ゆちゃぐ
+
+corpus slots: 1; reachable closeness tier >= 6 (2 words): 到着 とうちゃく, 落ち着く おちつく
+
+
+
+## 皇帝 (こうてい) "emperor"
+
+type=kango tags=[kango, noun, people, titles] kanji=[皇, 帝]
+
+quiz_exclusions (3): 天皇 "Emperor of Japan"; 王 "king; sovereign"; 国王 "king; national sovereign"
+
+excluded from the other side: none
+
+### meaning quizzes (JpToEn and EnToJp share one option set)
+
+curated options: none
+
+scored slots needed: 3; last-slot score 7; 2 candidates above it, 41 tie at it
+
+  9  女王 (じょおう) "queen"  shared tags=[kango, noun, people, titles]
+
+  8  皇子 (おうじ) "imperial prince"  shared tags=[kango, noun, people]
+
+  7  中年 (ちゅうねん) "middle age; middle-aged"  shared tags=[kango, noun, people]
+
+  7  人物 (じんぶつ) "person; figure; character"  shared tags=[kango, noun, people]
+
+  7  僧侶 (そうりょ) "Buddhist priest; monk"  shared tags=[kango, noun, people]
+
+  7  兵隊 (へいたい) "soldier; troops"  shared tags=[kango, noun, people]
+
+  7  刑事 (けいじ) "police detective; criminal matters"  shared tags=[kango, noun, people]
+
+  7  友人 (ゆうじん) "friend"  shared tags=[kango, noun, people]
+
+  7  同僚 (どうりょう) "coworker; colleague"  shared tags=[kango, noun, people]
+
+  7  囚人 (しゅうじん) "prisoner; captive"  shared tags=[kango, noun, people]
+
+  7  坊さん (ぼうさん) "Buddhist priest; monk"  shared tags=[kango, noun, people]
+
+  7  外国人 (がいこくじん) "foreign national"  shared tags=[kango, noun, people]
+
+  7  大学生 (だいがくせい) "university student"  shared tags=[kango, noun, people]
+
+  7  大統領 (だいとうりょう) "president of a country"  shared tags=[kango, noun, titles]
+
+  7  太后 (たいこう) "empress dowager; queen mother"  shared tags=[kango, noun, people]
+
+  7  女性 (じょせい) "woman; female"  shared tags=[kango, noun, people]
+
+  7  学者 (がくしゃ) "scholar; academic"  shared tags=[kango, noun, people]
+
+  7  官吏 (かんり) "government official; civil servant"  shared tags=[kango, noun, people]
+
+  7  定員 (ていいん) "capacity; prescribed headcount"  shared tags=[kango, noun, people]
+
+  7  小学生 (しょうがくせい) "elementary school pupil"  shared tags=[kango, noun, people]
+
+  7  少年 (しょうねん) "boy; juvenile"  shared tags=[kango, noun, people]
+
+  7  巡査 (じゅんさ) "police officer; constable"  shared tags=[kango, noun, people]
+
+  7  師匠 (ししょう) "master; teacher"  shared tags=[kango, noun, people]
+
+  7  役人 (やくにん) "government official"  shared tags=[kango, noun, people]
+
+  7  役者 (やくしゃ) "actor; actress"  shared tags=[kango, noun, people]
+
+  7  患者 (かんじゃ) "patient receiving medical care"  shared tags=[kango, noun, people]
+
+  7  才媛 (さいえん) "talented or accomplished woman"  shared tags=[kango, noun, people]
+
+  7  探偵 (たんてい) "detective; secret investigation"  shared tags=[kango, noun, people]
+
+  7  淑女 (しゅくじょ) "lady; refined woman"  shared tags=[kango, noun, people]
+
+  7  満員 (まんいん) "full of people; at capacity"  shared tags=[kango, noun, people]
+
+  7  王女 (おうじょ) "princess"  shared tags=[kango, noun, people]
+
+  7  王様 (おうさま) "king"  shared tags=[kango, noun, titles]
+
+  7  男子 (だんし) "boy; male"  shared tags=[kango, noun, people]
+
+  7  男性 (だんせい) "man; male"  shared tags=[kango, noun, people]
+
+  7  社長 (しゃちょう) "company president"  shared tags=[kango, noun, people]
+
+  7  筆者 (ひっしゃ) "writer of a text; author"  shared tags=[kango, noun, people]
+
+  7  総理大臣 (そうりだいじん) "prime minister; head of the cabinet"  shared tags=[kango, noun, people]
+
+  7  美人 (びじん) "beautiful woman"  shared tags=[kango, noun, people]
+
+  7  親切 (しんせつ) "kind; considerate"  shared tags=[kango, noun, people]
+
+  7  詩人 (しじん) "poet"  shared tags=[kango, noun, people]
+
+  7  車掌 (しゃしょう) "train conductor"  shared tags=[kango, noun, people]
+
+  7  農民 (のうみん) "farmer; farming people"  shared tags=[kango, noun, people]
+
+  7  青少年 (せいしょうねん) "young people; youth"  shared tags=[kango, noun, people]
+
+### reading quiz
+
+JMdict readings of the written form 皇帝: こうてい
+
+generated look-alikes (2 of these 4 are drawn at random; any left over fill a short corpus tier): ごうてい, こてい, こうでい, こうってい
+
+corpus slots: 1; reachable closeness tier >= 5 (3 words): 天皇 てんのう, 帝国 ていこく, 皇子 おうじ
+
+
+
+## 皇子 (おうじ) "imperial prince"
+
+type=kango tags=[kango, noun, people, royalty] kanji=[皇, 子]
+
+quiz_exclusions (1): 王子 "prince"
+
+excluded from the other side: none
+
+### meaning quizzes (JpToEn and EnToJp share one option set)
+
+curated options: none
+
+scored slots needed: 3; last-slot score 8; 2 candidates above it, 2 tie at it
+
+  9  太后 (たいこう) "empress dowager; queen mother"  shared tags=[kango, noun, royalty, people]
+
+  9  王女 (おうじょ) "princess"  shared tags=[kango, noun, people, royalty]
+
+  8  男子 (だんし) "boy; male"  shared tags=[kango, noun, people]
+
+  8  皇帝 (こうてい) "emperor"  shared tags=[kango, noun, people]
+
+### reading quiz
+
+JMdict readings of the written form 皇子: おうじ, みこ
+
+generated look-alikes (2 of these 2 are drawn at random; any left over fill a short corpus tier): おじ, おうし
+
+corpus slots: 1; reachable closeness tier >= 6 (2 words): お菓子 おかし, 障子 しょうじ
+
+
+
+## 同盟 (どうめい) "alliance; union"
+
+type=kango tags=[kango, noun, suru-verb, organizations] kanji=[同, 盟]
+
+quiz_exclusions (3): 連合 "union; coalition; association of ideas"; 組合 "union; association"; 合同 "combination; joint"
+
+excluded from the other side: none
+
+### meaning quizzes (JpToEn and EnToJp share one option set)
+
+curated options: none
+
+scored slots needed: 3; last-slot score 7; 2 candidates above it, 342 tie at it
+
+  10  加盟 (かめい) "joining an association"  shared tags=[kango, noun, suru-verb, organizations]
+
+  8  同伴 (どうはん) "accompanying; going together"  shared tags=[kango, noun, suru-verb]
+
+  7  お辞儀 (おじぎ) "bow; bowing"  shared tags=[kango, noun, suru-verb]
+
+  7  上京 (じょうきょう) "going to Tokyo"  shared tags=[kango, noun, suru-verb]
+
+  7  下痢 (げり) "diarrhea"  shared tags=[kango, noun, suru-verb]
+
+  7  下車 (げしゃ) "getting off a vehicle"  shared tags=[kango, noun, suru-verb]
+
+  7  下降 (かこう) "descent; decline"  shared tags=[kango, noun, suru-verb]
+
+  7  不足 (ふそく) "shortage; insufficiency"  shared tags=[kango, noun, suru-verb]
+
+  7  両替 (りょうがえ) "currency exchange; changing money"  shared tags=[kango, noun, suru-verb]
+
+  7  並行 (へいこう) "moving side by side; concurrency"  shared tags=[kango, noun, suru-verb]
+
+  7  主宰 (しゅさい) "directing a group; its leader"  shared tags=[kango, noun, suru-verb]
+
+  7  乗車 (じょうしゃ) "boarding a vehicle"  shared tags=[kango, noun, suru-verb]
+
+  7  乾杯 (かんぱい) "cheers; celebratory toast"  shared tags=[kango, noun, suru-verb]
+
+  7  乾燥 (かんそう) "dryness; drying"  shared tags=[kango, noun, suru-verb]
+
+  7  予測 (よそく) "prediction; estimation"  shared tags=[kango, noun, suru-verb]
+
+  7  交渉 (こうしょう) "negotiation; dealings"  shared tags=[kango, noun, suru-verb]
+
+  7  享受 (きょうじゅ) "enjoyment of benefits or rights"  shared tags=[kango, noun, suru-verb]
+
+  7  伐採 (ばっさい) "felling trees; logging"  shared tags=[kango, noun, suru-verb]
+
+  7  休息 (きゅうそく) "rest; respite"  shared tags=[kango, noun, suru-verb]
+
+  7  休業 (きゅうぎょう) "temporary closure; suspension of business"  shared tags=[kango, noun, suru-verb]
+
+  7  休講 (きゅうこう) "cancellation of a class or lecture"  shared tags=[kango, noun, suru-verb]
+
+  7  休養 (きゅうよう) "recuperative rest; relaxation"  shared tags=[kango, noun, suru-verb]
+
+  7  会員 (かいいん) "member; membership"  shared tags=[kango, noun, organizations]
+
+  7  会話 (かいわ) "conversation"  shared tags=[kango, noun, suru-verb]
+
+  7  伝染 (でんせん) "infection; contagion"  shared tags=[kango, noun, suru-verb]
+
+  7  伯仲 (はくちゅう) "being evenly matched"  shared tags=[kango, noun, suru-verb]
+
+  7  低下 (ていか) "decline; lowering; deterioration"  shared tags=[kango, noun, suru-verb]
+
+  7  体操 (たいそう) "gymnastics; physical exercises"  shared tags=[kango, noun, suru-verb]
+
+  7  作成 (さくせい) "drawing up; document creation"  shared tags=[kango, noun, suru-verb]
+
+  7  作文 (さくぶん) "composition; essay writing"  shared tags=[kango, noun, suru-verb]
+
+  7  作製 (さくせい) "manufacture; production"  shared tags=[kango, noun, suru-verb]
+
+  7  供給 (きょうきゅう) "supply; provision"  shared tags=[kango, noun, suru-verb]
+
+  7  侵入 (しんにゅう) "intrusion; trespass"  shared tags=[kango, noun, suru-verb]
+
+  7  保証 (ほしょう) "guarantee; warranty"  shared tags=[kango, noun, suru-verb]
+
+  7  信頼 (しんらい) "trust; confidence; reliance"  shared tags=[kango, noun, suru-verb]
+
+  7  修繕 (しゅうぜん) "repair; mending"  shared tags=[kango, noun, suru-verb]
+
+  7  倹約 (けんやく) "thrift; frugality"  shared tags=[kango, noun, suru-verb]
+
+  7  停止 (ていし) "stoppage; suspension"  shared tags=[kango, noun, suru-verb]
+
+  7  停車 (ていしゃ) "vehicle stopping; halt"  shared tags=[kango, noun, suru-verb]
+
+  7  停電 (ていでん) "power outage; blackout"  shared tags=[kango, noun, suru-verb]
+
+  7  偽造 (ぎぞう) "forgery; counterfeiting"  shared tags=[kango, noun, suru-verb]
+
+  7  傍観 (ぼうかん) "looking on; standing by and watching"  shared tags=[kango, noun, suru-verb]
+
+  7  催促 (さいそく) "pressing for action; urging"  shared tags=[kango, noun, suru-verb]
+
+  7  優勝 (ゆうしょう) "championship victory"  shared tags=[kango, noun, suru-verb]
+
+  7  允可 (いんか) "permission; assent"  shared tags=[kango, noun, suru-verb]
+
+  7  免税 (めんぜい) "tax exemption; duty exemption"  shared tags=[kango, noun, suru-verb]
+
+  7  入社 (にゅうしゃ) "joining a company; starting employment"  shared tags=[kango, noun, suru-verb]
+
+  7  兼任 (けんにん) "holding concurrent posts"  shared tags=[kango, noun, suru-verb]
+
+  7  冒険 (ぼうけん) "adventure; risky venture"  shared tags=[kango, noun, suru-verb]
+
+  7  写生 (しゃせい) "sketching; depiction from life"  shared tags=[kango, noun, suru-verb]
+
+  7  冷凍 (れいとう) "freezing; frozen storage"  shared tags=[kango, noun, suru-verb]
+
+  7  凌駕 (りょうが) "surpass; outdo"  shared tags=[kango, noun, suru-verb]
+
+  7  凝固 (ぎょうこ) "coagulation; solidification"  shared tags=[kango, noun, suru-verb]
+
+  7  凱旋 (がいせん) "triumphant return"  shared tags=[kango, noun, suru-verb]
+
+  7  分岐 (ぶんき) "branching off; divergence"  shared tags=[kango, noun, suru-verb]
+
+  7  分布 (ぶんぷ) "distribution across an area"  shared tags=[kango, noun, suru-verb]
+
+  7  分泌 (ぶんぴつ) "secretion"  shared tags=[kango, noun, suru-verb]
+
+  7  分解 (ぶんかい) "disassembly; decomposition; analysis"  shared tags=[kango, noun, suru-verb]
+
+  7  分類 (ぶんるい) "classification; sorting"  shared tags=[kango, noun, suru-verb]
+
+  7  制作 (せいさく) "artistic production; creation"  shared tags=[kango, noun, suru-verb]
+
+  7  削除 (さくじょ) "deletion; erasure"  shared tags=[kango, noun, suru-verb]
+
+  7  創作 (そうさく) "creative production; original work; fabrication"  shared tags=[kango, noun, suru-verb]
+
+  7  加減 (かげん) "degree; adjustment; condition"  shared tags=[kango, noun, suru-verb]
+
+  7  加速 (かそく) "acceleration; speeding up"  shared tags=[kango, noun, suru-verb]
+
+  7  動作 (どうさ) "movement; behavior; operation"  shared tags=[kango, noun, suru-verb]
+
+  7  勘定 (かんじょう) "reckoning; bill"  shared tags=[kango, noun, suru-verb]
+
+  7  勘違い (かんちがい) "mistaken assumption; misunderstanding"  shared tags=[kango, noun, suru-verb]
+
+  7  勝負 (しょうぶ) "match; contest; victory or defeat"  shared tags=[kango, noun, suru-verb]
+
+  7  募集 (ぼしゅう) "recruitment; taking applications"  shared tags=[kango, noun, suru-verb]
+
+  7  勧告 (かんこく) "recommendation; advice"  shared tags=[kango, noun, suru-verb]
+
+  7  包帯 (ほうたい) "bandage; dressing"  shared tags=[kango, noun, suru-verb]
+
+  7  包装 (ほうそう) "wrapping; packaging"  shared tags=[kango, noun, suru-verb]
