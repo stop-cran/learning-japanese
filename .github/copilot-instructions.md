@@ -299,8 +299,13 @@ These checks concern the local clone and the push, not learner content; they car
   several keys. GitHub verifies only keys registered for the account: at `beca991c`, `main` commits signed with
   `9D94B9D311BD26A7` are `valid`, while [2f5cade1](https://github.com/stop-cran/learning-japanese/commit/2f5cade160e8340705e7e980ae8c2fb3f5bd118a)
   and [b132a5b0](https://github.com/stop-cran/learning-japanese/commit/b132a5b08e8f9c6b2c3a6799440345faa0900af8),
-  signed with `AD3E63ADB89CAE86`, are `unknown_key` and not verified. Check `git log --format='%h %G? %GK'` before the push and
-  `gh api repos/<owner>/<repo>/commits/<sha> --jq .commit.verification` after it. A 403 on `git push` means the credential
+  signed with `AD3E63ADB89CAE86`, are `unknown_key` and not verified. A registered key and a local `G` are not sufficient:
+  the committer email must also match an identity on that key. The [B190 signature audit](../docs/n1-reviews/batch-190-publication/signature-audit.json)
+  records four locally valid ancestors rejected as `bad_email`, while the content head is verified.
+  Before pushing, inspect `git log --format='%h %G? %GK %ce'` for the unpublished stack and compare its committer emails with
+  the registered signing key's identities (`gh api users/<owner>/gpg_keys`). After pushing, inspect
+  `gh api repos/<owner>/<repo>/commits/<sha> --jq .commit.verification` for each new commit, not only the head.
+  Record an already-pushed exception and correct future identities; do not rewrite published history. A 403 on `git push` means the credential
   helper chose an account without write access, not a branch protection; supply the repository owner's token per
   command, never store it in the repository or its config, and publish through a feature branch and PR, not `main`. The N1
   kanji batches are the exception: they follow "Direct signed pushes" under "N1 kanji batches" above.
@@ -309,6 +314,11 @@ These checks concern the local clone and the push, not learner content; they car
 
 For each revision of the review rules, add a rule grounded in an observed failure, retire one that has not proved useful, or resolve a demonstrated conflict. Record the evidence and add/remove/regroup decision in the commit or PR and a short entry below. Do not add speculative process.
 
+- **2026-12-03 - Signing identity (clarify):** B190's `916a8b36`, `612ec459`, `c825cd88` and `8645767c` passed local
+  signature verification with the registered key but GitHub returned `bad_email`. Their committer emails were absent from
+  that key's registered identities; content head `1fe760b5` used a matching identity and is verified. Extend the existing
+  publishing self-check to the committer identity and every newly pushed commit. Preserve the published history and the
+  [observed exception](../docs/n1-reviews/batch-190-publication/signature-audit.json); this changes no learner-facing rule.
 - **2026-12-03 - App review routing (add):** B190's standalone non-interactive reviewer could not obtain an owner
   response; a subsequent interactive terminal launch failed before reading because its model was unavailable.
   At the owner's request, a visible Desktop App child read the fresh packet in place, first a five-line probe and
