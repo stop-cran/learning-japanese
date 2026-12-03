@@ -46,7 +46,9 @@ For focused sentence practice, continue with [Onomatopoeia in sentences](onomato
 Its twelve-word core and focused companion sets supply familiar words and practise selected
 constructions for the first 203 cards, separately from the vocabulary-card schedules.
 This covers representative uses of each card, not every dictionary sense or possible attachment.
-[みっちり](../words/みっちり.md) and [のびのび](../words/のびのび.md) are not included in the historical expansion.
+[みっちり](../words/みっちり.md), [のびのび](../words/のびのび.md),
+[ばっさり](../words/ばっさり.md), [ひやひや](../words/ひやひや.md), and
+[ぬけぬけ](../words/ぬけぬけ.md) are not included in the historical expansion.
 Additional draft practice introduces selected uses of [とろとろ](../words/とろとろ.md) and ninety-nine further words.
 
 Common patterns include an adverb before a verb, an adverb with と, and a state expressed
@@ -135,9 +137,9 @@ The second batch was first published as text-only; illustrations followed separa
 
 ## Further word cards
 
-The collection now contains **307 tagged word cards**. The ぶかぶか addition brought it to 201;
+The collection now contains **308 tagged word cards**. The ぶかぶか addition brought it to 201;
 later N2 additions どっと and ぶつぶつ brought it to 203, followed by みっちり, のびのび,
-the one hundred new cards below, ばっさり, and ひやひや. They are listed here without
+the one hundred new cards below, ばっさり, ひやひや, and ぬけぬけ. They are listed here without
 changing the original two 100-word groups or their existing card identities.
 
 The latest selection has five thematic companions: [fit and disorder](onomatopoeia-fit-and-disorder.md),
@@ -156,6 +158,7 @@ links to a best-fit starting guide and the guides link to one another.
 | Acting freely and at ease | [のびのび](../words/のびのび.md) — without constraint; also distinguish the postponement use |
 | Bold cutting and drastic removal | [ばっさり](../words/ばっさり.md) — a substantial haircut or drastic deletion, not just any decisive action |
 | Nervous concern about what might go wrong | [ひやひや / 冷や冷や](../words/ひやひや.md) — apprehension about a possible mishap or discovery; overlaps with はらはら |
+| Brazen speech or behavior | [ぬけぬけ](../words/ぬけぬけ.md) — acting shamelessly, not neutral confidence; learn ぬけぬけと + verb |
 | Melted food and gentle cooking | [とろとろ](../words/とろとろ.md) — soft and melted, or gently simmering; context distinguishes other senses |
 | Tender food and falling drops | [ほろほろ](../words/ほろほろ.md), [ぽろぽろ](../words/ぽろぽろ.md) — crumbling tenderly; drops falling one by one |
 | Weight and fizz | [ずっしり](../words/ずっしり.md), [しゅわしゅわ](../words/しゅわしゅわ.md) — a substantial weight; fine carbonated bubbles |

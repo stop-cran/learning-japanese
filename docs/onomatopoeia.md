@@ -14,7 +14,8 @@ The next 100 cards bring the collection to **305 tagged cards**. Their draft pra
 independent linguistic, editorial and exercise vocabulary reviews remain pending. The new
 illustrations are article-only pending owner acceptance.
 The later **ばっさり** addition brought the collection to **306 tagged cards**.
-**ひやひや** brings the live collection to **307 tagged cards**, without
+**ひやひや** brought the collection to **307 tagged cards**.
+**ぬけぬけ** brings the live collection to **308 tagged cards**, without
 adding Grammar exercises or changing the next-100 batch's pending review status.
 The learner-facing entry point is [Japanese onomatopoeia](../articles/japanese-onomatopoeia.md).
 
@@ -22,7 +23,7 @@ The separate [Onomatopoeia in sentences](../articles/onomatopoeia-in-sentences.m
 reuses the twelve-word pilot. Its [historical ledger](grammar-onomatopoeia-sources.json) retains
 the original bounded acceptance. Owner-authorized [collection expansion #59](grammar-onomatopoeia-expansion-sources.json)
 adds selected sentence operations for the remaining 191 cards through nine focused sets and guides.
-That Grammar practice set remains 203 words; the later みっちり, のびのび, ばっさり and ひやひや cards are outside its coverage.
+That Grammar practice set remains 203 words; the later みっちり, のびのび, ばっさり, ひやひや and ぬけぬけ cards are outside its coverage.
 No word identities or schedules change. The [owner-trial protocol](grammar-onomatopoeia-trial.md)
 still requires actual feedback: expansion authorization is not evidence of learning effectiveness.
 
@@ -155,6 +156,59 @@ example and skin-cold side sense remain textual rather than receiving additional
 The [named-scene record](onomatopoeia-scene-images.json) preserves the exact prompt, hashes,
 provider limits and observations. Owner visual review and phone testing remain pending.
 
+For **ぬけぬけ**, the one-card addition is based on content commit
+`02ca280a52cae591d6b2ece51e4363e682871595` (307 tagged cards before the addition).
+[JMdict via Jisho](https://jisho.org/search/ぬけぬけ), entry **2153310**,
+[Digital Daijisen via Weblio](https://www.weblio.jp/content/ぬけぬけ), and
+[Seisen Nihon Kokugo Daijiten via Kotobank](https://kotobank.jp/word/抜抜-2071686)
+were inspected on **2026-12-03**. The card selects JMdict sense 1, Daijisen's adverb
+sense 1 and Seisen Nikkoku's ぬけぬけ adverb sense ②. The latter says と usually
+accompanies the adverb; Daijisen illustrates feigned ignorance with ぬけぬけとしらをきる.
+The separate ぬきぬき entry on the Kotobank page is not evidence for this reading.
+The sumo noun and historical senses are not taught. Jisho marks the selected sense
+usually kana and supplies no common flag or JLPT label; no level is inferred.
+The native-word type is also consistent with the corpus's `wType: 和`.
+Its broad state/manner `gitaigo` placement is editorial: these dictionary entries
+do not label ぬけぬけ as onomatopoeia. Repetition alone is not the classification evidence.
+The lie and broken-promise sentences are original examples, not corpus quotations.
+Weblio's separate, mechanically generated usage-example section was not used as attestation.
+
+The [NINJAL BCCWJ short-unit frequency table, Version 1.0](https://doi.org/10.15084/00003218),
+inspected on the same date, records `lForm: ヌケヌケ`, `lemma: 抜け抜け`, `pos: 副詞`,
+`frequency: 57`, and `pmw: 0.5448684`. In that table どきどき has 1,182 occurrences,
+ひやひや 130 and ばっさり 112. These are counts from an older written corpus, not
+modern spoken frequency, a rank claim, or sense-disambiguated proof of the card's examples.
+Treating the word as advanced enrichment is an editorial choice, not an exam-level claim.
+The downloaded `BCCWJ_frequencylist_suw_ver1_0.zip` has SHA-256
+`4e082faa51bedb77b69003358b55278c6736fd32124fc38a93b1b125c64834ba`;
+its `BCCWJ_frequencylist_suw_ver1_0.tsv` has SHA-256
+`abdc1e9b1a4618cd4662f4d1469e62cab082167afb526267da4c7919d8d69801`.
+No dictionary upstream release date is asserted for the online inspections.
+
+Direct exclusions on ぬけぬけ protect ずうずうしい ("impudent; shameless"),
+厚かましい ("brazen; shameless"), 生意気 ("cheeky; impertinent"),
+のこのこ ("appearing unconcernedly"), and 大胆 ("bold; daring"). Besides the existing cards, inspected
+[JMdict 生意気](https://jisho.org/search/生意気), entry **1378790**, includes
+impudence/audacity, and [JMdict のこのこ](https://jisho.org/search/のこのこ), entry
+**1009920**, includes shameless/brazen manner. These justify direct guards despite
+different parts of speech or movement emphasis; no transitive guard is assumed.
+Daijisen's [厚かましい](https://www.weblio.jp/content/厚かましい) entry also supports the
+restraint/shamelessness comparison. The consistency review identified 大胆's broad
+"bold; daring" label as an unsafe alternative to the selected sense's audacity.
+The added direct guard does not make ぬけぬけ neutral praise for confidence.
+[Daijisen 大胆](https://www.weblio.jp/content/大胆), inspected on the same date,
+also records shamelessness in sense 2 with a historical illustration; that is not
+evidence that every modern use has that tone. 強引's "pushy; coercive", ずけずけ's
+blunt speech and ばっさり's drastic removal are not excluded merely for sharing
+criticism or a situation. Their labels do not themselves mean
+unembarrassed shamelessness. No image, Grammar exercises, or Android changes accompany
+this addition; the older batch's pending reviews are unchanged.
+
+The [review record](onomatopoeia-nukenuke-reviews.txt) retains the three blind
+facet reports, verified response-model identities, scoped coverage verdicts and
+reconciliation. The original consistency reviewer confirmed the revised exclusion
+and collection-count corrections, with no remaining actionable finding in this addition.
+
 Examples are original teaching sentences selected for ordinary usage, with English translations
 and kana support. They are not quotations or claims of attestation in a particular manga,
 news report, recipe, or corpus. Dictionary recognition is not proof of relative frequency.
@@ -174,7 +228,7 @@ The prose and original examples do not claim native-speaker certification or mea
 
 ## Quiz and navigation
 
-The overview links to all 307 current tagged cards, retaining the two historical 100-word groups
+The overview links to all 308 current tagged cards, retaining the two historical 100-word groups
 and listing later additions separately. Five new guides cover
 [fit and disorder](../articles/onomatopoeia-fit-and-disorder.md),
 [behaviour and reactions](../articles/onomatopoeia-behaviour-and-reactions.md),
