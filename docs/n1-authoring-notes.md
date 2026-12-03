@@ -136,6 +136,54 @@ rule for new word cards and learner articles asks for three reviewers of
 different model families; no reply to the proposal has been posted on issue 60
 yet.
 
+## Desktop App review routing (2026-12-03)
+
+B190's local candidate was `c825cd88c7d78d6e56ef4ccf05e4580426278c5a`.
+Standalone reviewer launches using `-p` could not obtain an interactive owner
+response for the fresh packet. The CLI help identifies `-p` as non-interactive;
+removing `--no-ask-user` did not change that. A subsequent visible terminal
+launch using `-i` stopped before any read with
+`Model "claude-sonnet-5.5" is not available.` These are separate observed
+launch failures, not proof of a general product limitation or a content exclusion.
+
+At the owner's request, a visible Desktop App child
+(`d61538a1-24c6-4d5d-9e70-8d8d92c0f81f`) read the original file in place.
+The first `view` call, `toolu_01VMFqpbSsrsvEbSENrn7KNK`, started at
+`2026-12-03T07:05:48.400Z` and completed successfully at
+`2026-12-03T07:05:49.076Z`. It returned only lines 1-5 of
+`b190-postreview-packet-c825cd88c7d7/snapshot.json`, including the matching
+candidate SHA. That probe was access evidence, not a review.
+
+The child's subsequent packet-review turn read all eight files completely
+and without truncation. The execution records, rather than the report's
+initial line-count estimates, establish these returned extents:
+
+| Packet file | Returned lines |
+| --- | --- |
+| `snapshot.json` | 1-15 |
+| `article-hakushoku.md` | 1-36 |
+| `actual-diff.txt` | 1-42 |
+| `quiz-contract.txt` | 1-43 |
+| `prompt-source-evidence.json` | 1-39 |
+| `selector-proof-summary.json` | 1-49 |
+| `checks.txt` | 1-34 |
+| `inventory.json` | 1-31 |
+
+Each response made at most one tool call. The requested model and the
+actual response metadata both identify `claude-sonnet-5.5`; the probe's own
+report had correctly left its model provenance unverified. No separate
+dispatch-model record was used. No permission card was reported, so this
+experiment confirms successful App-child access under the current settings,
+not the behavior of an approval dialog. Packet and earlier report files
+were not copied, moved or inlined to obtain access.
+
+For subsequent owner-visible N1 reviews coordinated in the Desktop App,
+prefer this normal child-session route over a standalone CLI subprocess.
+Verify reads and model provenance for each run, stop on denial, and keep
+the existing serial, blind-facet and reconciliation rules. A new App child
+is a fresh replacement, not a resumed original reviewer. This routing
+checkpoint does not itself close a linguistic finding or approve B190.
+
 ## Continuation source recovery (2026-12-01)
 
 The takeover rechecked `origin/main` at

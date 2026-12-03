@@ -145,6 +145,12 @@ These apply to the JLPT N1 kanji expansion (issue 60). The current state and nex
 - **One writer, drafts off shipped paths.** One session at a time authors and publishes N1 batches. Keep an unreviewed
   membership file and its `strokes/*.json` out of `main`: `strokes/` is listed in `manifest.json` and ships in the
   archive, so a draft stays in the batch worktree or the hand-off folder until its reviews are closed.
+- **Desktop App review routing.** When coordinating in the GitHub Copilot Desktop App, prefer a visible, read-only
+  App child for packet review over a separately spawned CLI reviewer. The [B190 routing checkpoint](../docs/n1-authoring-notes.md#desktop-app-review-routing-2026-12-03)
+  records successful in-place reads after standalone launches failed. Use the child's normal permission flow;
+  stop on denial rather than copying, moving or inlining files to evade it. Read success does not establish that an
+  approval dialog was exercised. A fresh child is a disclosed replacement, not the original reviewer's resumed
+  session; the existing facet, actual-model, serial-review and reconciliation requirements still apply.
 - **Re-root after an integration merge.** When `main` moved after the draft was rooted, set `baseCommit` in both the
   membership file and the ledger inside the merge commit, as B167 to B169 did, and leave `selectionBase` at the old base
   (nothing in `tools/` reads it). `tools/audit_n1_batch.py` requires the two `baseCommit` values to match and requires
@@ -303,6 +309,11 @@ These checks concern the local clone and the push, not learner content; they car
 
 For each revision of the review rules, add a rule grounded in an observed failure, retire one that has not proved useful, or resolve a demonstrated conflict. Record the evidence and add/remove/regroup decision in the commit or PR and a short entry below. Do not add speculative process.
 
+- **2026-12-03 - App review routing (add):** B190's standalone non-interactive reviewer could not obtain an owner
+  response; a subsequent interactive terminal launch failed before reading because its model was unavailable.
+  At the owner's request, a visible Desktop App child read the fresh packet in place, first a five-line probe and
+  then eight complete, serial file reads. Execution records confirm the returned extents and response model.
+  The N1 routing note preserves permission and review requirements; no approval dialog was exercised.
 - **2026-11-25 - Android CI follows content (add):** The hand-off notes first described the rare-glyph gap as blocking
   whole-set acceptance only, and quoted a local Windows budget run (57,686,579 retained bytes, about 7.3 MB of headroom)
   that over-read CRLF; CI reported 57,070,495 and 7,941,217. Android's CI history then showed that `RareHanTest` failed in
