@@ -1,0 +1,31 @@
+B192 Japanese correctness + scoped coverage review (read-only)
+
+SNAPSHOT: 7f7be7b49fd1bedfcded94a8eab2bf07402a1dd4 (base f2aa86a0…, contentVersion 73a73511f76a6f25). Workspace HEAD confirmed equal.
+
+SCOPE (fresh reads): snapshot, rubric-01, format-01; all 10 kanji-*.md and 15 words-*.md in full; changed-01/02 and reused-01/02/03 in full; primary-01 in full (15 new-word entries + ほめる 1603550); families-*.txt only for the 謁 family (1175280 謁する, 1175290 謁見, 1472240 拝謁, 2409870 謁す, 2056520 まみえる/謁える, 1259140 見える); source-record-01 (inventory part) and source-record-02 lines 1-140 (priority decision, 謁見 exception, support selection); grep of the 謁見 mapping in quiz-support/supplementary mappings, external-01, frozen-01; docs/n1-authoring-notes.md 425-465 and 672-692; .github/copilot-instructions.md 185-200.
+NOT done: families-01..12 not read beyond 謁 (so I do not claim grounding of all 229 families); 諾/謀/教諭-extra-sense/謀反-archaic-entry claims not checked against their families; no Kanjipedia/Daijisen fetches, so kanji-origin/component claims and "Kanjipedia also records …" claims are taken as author-supplied, UNVERIFIED by me; comparison-*, content-contract-* not read. Consistency/quiz safety and comprehensibility: UNVERIFIED (unassigned). No native-speaker or Android acceptance.
+
+VERDICTS (correctness / scoped coverage) — CLEAN = no established actionable issue in scope, not certification
+- kanji 該 誉 誠 諭 諮 諾 謀 謁 謄 謹: correctness CLEAN for readings, allocations, examples and translations I read; origin/component and "Kanjipedia records …" claims UNVERIFIED (not fetched). 諾 variant-entry claims (諾う, むべ/うべ, お/う/せ entries 2407950, 2603500-20) UNVERIFIED (families not read). Coverage: CLEAN as to disclosed design; source-only rows (謀 はか.る/たばか.る/はかりごと, 謹 つつし.む, empty quizKunyomi for 謀 and 謹) are disclosed and must stay disclosed; coverage UNVERIFIED for dictionary completeness of unread families.
+- words 該当 名誉 誉れ 誠実 誠に 諮問 諮る 許諾 陰謀 謄本 謹厳 諭す: correctness CLEAN, checked against primary-01: spellings/readings/priority tags match (該当 ichi1/news1; 名誉 senses 1-3 incl. adj-na-like pos and prefix "honorary"; 誉れ news2/spec2; 誠に with 真に and rare 実に; 諮る search-only 議る/咨る; 謄本 sense 2 abbreviation of 戸籍謄本; 謹厳 adj-na/noun; 許諾 transitive suru; 陰謀 senses 1-2). Coverage CLEAN for tagged/qualifying spelling (all have news1/ichi1/news2/spec2).
+- word 教諭: correctness CLEAN for きょうゆ "(licensed) teacher" (1237360, 教喩 search-only); UNVERIFIED: JMdict 1237360 has only the teacher sense; if the article attributes an admonishing sense to this entry or to a separate entry, confirm it against the exact entry (not in primary-01). Coverage CLEAN (ichi1/news1).
+- word 謀反: correctness CLEAN for むほん, 謀叛 spelling, ぼうはん restricted to 謀叛 (matches 1520090); the "archaic legal 謀反 むへん/ぼうへん" claim UNVERIFIED (entry not read). Coverage CLEAN (news2/nf37).
+- word 謁見: correctness CLEAN (えっけん, noun/suru/intransitive, "audience with a superior"; エツ+ケン; examples natural). Coverage: NEEDS DECISION / UNVERIFIED — see policy below.
+- Reused: ほめる, 当 名 実 教 問 許 陰 反 見 本 厳 慎: edits are link/metadata lines plus 反 ホン row (謀反 むほん) and 陰 イン row changed to "not selected here" with 陰謀, and 慎→謹 link; ほめる 誉める link with "誉 writes ほ, める stays kana" (matches 1603550, 誉める listed without a rarity flag). Correctness CLEAN for the actual changes; coverage CLEAN; unrelated baseline prose not re-reviewed.
+
+POLICY ADJUDICATION — 謁見 (1175290)
+Facts I verified: 謁見 has no ke_pri; reading unflagged; no restrictions. The complete 謁 family in the packet has NO tagged 謁-containing spelling: 謁する 1175280, 拝謁 1472240, 謁す 2409870 untagged; 謁える (in 2056520) untagged and "irregular kanji usage"; tagged 見える 1259140 has no 謁 spelling. So no qualifying spelling is displaced. Source-record-02 records the exception as "review-pending", says it neither borrows tags nor infers JLPT and does not waive review.
+Doc check: docs/n1-authoring-notes.md 681-685 gives the route "an untagged word needs a justification reviewed for its row" (precedent B159 太后 and 官吏 at ~425-430, where reasons were reviewed and a bad reason, "usually written in kana", was rejected). I did NOT find the "an exception cannot displace an available qualifying spelling" text at lines 435-457 (that range is B159 review history); grep for displac|available qualifying found nothing. If that rule is elsewhere, cite the correct lines; on the facts above it is not triggered. copilot-instructions 194-195 confirm news2/spec2 qualify; no 謁 spelling has them.
+Judgment: the stated reason is factually correct and is not one of the excluded reasons (not "usually kana", not borrowed tags). On the evidence I read, the exception is defensible. Remaining consequential question, preserved: whether the owner/reviewer accepts a row-specific justification that is, in substance, "no tagged 謁 word exists" (reasonable, but the exception is still formally review-pending until a reviewer records acceptance). Alternative if rejected: 拝謁 is also untagged, so no tagged fallback exists. I regard it as NOT a correctness defect; coverage verdict for 謁 stays UNVERIFIED-pending-acceptance rather than approved by me.
+
+FINDINGS
+1. [Low, documentation/process] docs line citations in the brief (n1-authoring-notes 435-457) do not contain the stated "cannot displace" rule. Remedy: cite actual rule location or add to docs; confidence high (grep of the file).
+2. [Low, correctness UNVERIFIED] Items listed as UNVERIFIED above (教諭 extra sense, 謀反 archaic entry, 諾 variant entries, Kanjipedia claims). Remedy: writer/another facet confirm against the cited entries. No defect established.
+No Medium/High defects found.
+
+OPTIONAL (preferences, not defects)
+- 諮る example 2 translation ("We discuss important matters at a meeting before deciding") is slightly loose; "we put it to the meeting and decide" is closer to 諮る.
+- 諮問 example 1 consulting 専門家 is plausible but 審議会/委員会 is the more typical addressee.
+- 慎 card wording that 謹 "now explains" is temporal; consider timeless wording.
+
+LIMITS: Mechanical evidence is not linguistic approval. Source-only rows, latent/name-only reading cases, red legacy lint and very/really readability diagnostics are not erased by anything here. Packet source observations are supplied evidence, not my independent external verification. I did not claim a model identity.

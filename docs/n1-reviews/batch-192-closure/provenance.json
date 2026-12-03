@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "batch": 192,
+  "governingIssue": 60,
+  "sourceBase": "f2aa86a007068a2a0a3c130c812955711726df15",
+  "selectionBase": "f2aa86a007068a2a0a3c130c812955711726df15",
+  "initialReviewSnapshot": "7f7be7b49fd1bedfcded94a8eab2bf07402a1dd4",
+  "postFixConfirmationSnapshot": "d7d791421c229d36afeb7a09ccf8d4ae2c38cae6",
+  "finalCandidate": "034b703d8c0d513cde00fb8c570ce0dc90f0d1ab",
+  "contentVersion": "b7496b976c04ba6b",
+  "reviewers": [
+    {
+      "facet": "correctness and scoped coverage",
+      "responseModel": "claude-sonnet-5.5",
+      "modelEvidence": "Saved initial/addendum receipts and runtime usage",
+      "initialReport": "reports/claude-initial-1.md",
+      "initialReportSha256": "5f4f1f482b0b087b529c63b49fbf9ef79e537678642f3ac30c29cbd4bf41ee71",
+      "initialReceipt": "reports/claude-initial-receipt.json",
+      "initialReceiptSha256": "d70fa7c9dc0b0bf96498d2da9ef186b0cac5dae26682ca0bdf2343e6cc4bf362",
+      "addendumReport": "reports/claude-addendum-1.md",
+      "addendumReportSha256": "668ba73839bbea48194c4c4de95627e5e3966b9aaf838fdae30db7ba3f02be51",
+      "addendumReceipt": "reports/claude-addendum-receipt.json",
+      "addendumReceiptSha256": "f8d942bba52fcc5ccba5f5db4057ec5919e55776ce555691db6a3f3e6ab02930",
+      "confirmationReport": "reports/claude-confirmation-1.md",
+      "confirmationReportSha256": "045b3c03fd726b9977b4c784317c4d7fb7ff671d48d5b7262cd5af3843092b06",
+      "confirmationSnapshot": "d7d791421c229d36afeb7a09ccf8d4ae2c38cae6",
+      "confirmationModel": null,
+      "confirmationReceipt": null,
+      "confirmationLimit": "The report states one tool call per response, but no per-call receipt exists; execution sequence cannot be independently audited."
+    },
+    {
+      "facet": "consistency, quiz safety and scoped coverage",
+      "responseModel": "gpt-6.2-sol",
+      "modelEvidence": "Runtime agent metadata; the initial report itself did not expose its serving model",
+      "initialReport": "reports/gpt-initial-1.md",
+      "initialReportSha256": "37cfaf1279af202d9bcba7df3a1979eb4f3f55447ba5ac3e042fb5011932ae87",
+      "initialSnapshot": "7f7be7b49fd1bedfcded94a8eab2bf07402a1dd4",
+      "initialReceipt": null,
+      "confirmationReport": "reports/gpt-confirmation-1.md",
+      "confirmationReportSha256": "4553f6766c65b006b2db2c42994937aed82167d2eaeec041d47a5abb81eddd72",
+      "confirmationSnapshot": "d7d791421c229d36afeb7a09ccf8d4ae2c38cae6",
+      "confirmationModel": null,
+      "confirmationReceipt": null,
+      "confirmationLimit": "The confirmation report does not expose a serving model or per-call receipt. It did not explicitly review the later kanji/諮.md link-only correction in 034b703."
+    },
+    {
+      "facet": "comprehensibility and scoped coverage",
+      "responseModel": "gemini-4-neon",
+      "modelEvidence": "Runtime agent metadata; the initial report itself did not expose its serving model",
+      "initialReport": "reports/gemini-initial-1.md",
+      "initialReportSha256": "6cf8f82f12588bea35a8fb6621afada8e3b8579bc87c44a2238be8ee69589a8b",
+      "initialSnapshot": "7f7be7b49fd1bedfcded94a8eab2bf07402a1dd4",
+      "initialReceipt": null,
+      "confirmationReport": "reports/gemini-confirmation-1.md",
+      "confirmationReportSha256": "9c0b8118e9010320572c82ba5f18f18d3e0b1fab7e90474f5d68c85737553ba1",
+      "confirmationSnapshot": "d7d791421c229d36afeb7a09ccf8d4ae2c38cae6",
+      "confirmationModel": null,
+      "confirmationReceipt": null,
+      "confirmationLimit": "The confirmation report does not expose a serving model or per-call receipt. It confirmed the 許諾 reading correction, not the later kanji/諮.md link-only correction in 034b703."
+    }
+  ],
+  "finalCandidateDelta": {
+    "commit": "034b703d8c0d513cde00fb8c570ce0dc90f0d1ab",
+    "parent": "d7d791421c229d36afeb7a09ccf8d4ae2c38cae6",
+    "paths": [
+      "kanji/諮.md",
+      "manifest.json"
+    ],
+    "scope": "Adds relative links to the existing 計る word article and 謀 kanji card in the second cited spelling-comparison passage; regenerates the manifest.",
+    "independentPostFixConfirmation": true,
+    "report": "reports/claude-final-links.md",
+    "reportSha256": "c80755723b19ee60a03650f3078312f8a1f2c6053008be684ffb5aa8d68a47f4",
+    "receipt": "reports/claude-final-links-receipt.json",
+    "receiptSha256": "cf27b379db7c0a939a792b8111beb6cf014e0cd9a27ab307c0a8a37de293404e",
+    "confirmationModel": "claude-sonnet-5.5",
+    "directVerification": "The exact links and target paths were checked; validate.py, build_manifest.py and audit_n1_batch.py passed on this candidate."
+  },
+  "reconciliation": "reconciliation.md",
+  "reconciliationSha256": "473f7a42ac7b02f468f5d0ee4d04338edd708d17d4d04168e5385fdb98542e8c",
+  "integration": {
+    "upstream": "f2aa86a007068a2a0a3c130c812955711726df15",
+    "merged": false,
+    "reason": "origin/main matched the recorded source base at the latest fetch",
+    "reviewedSnapshot": "d7d791421c229d36afeb7a09ccf8d4ae2c38cae6",
+    "finalCandidate": "034b703d8c0d513cde00fb8c570ce0dc90f0d1ab"
+  },
+  "publication": {
+    "runtimePublished": false,
+    "exactCommitCi": null,
+    "githubSignature": null,
+    "immutableZip": null,
+    "runtimeHashes": null,
+    "issueReceipt": null
+  },
+  "limits": [
+    "The initial correctness round was nonserial; its serial addendum and per-call receipts preserve the available follow-up evidence.",
+    "The final Claude confirmation has no per-call receipt. The GPT and Gemini confirmation models and receipts are unavailable.",
+    "The final kanji/諮.md reviewer confirmed the two link targets and their teaching fit only, not the manifest, quiz safety or earlier unassigned facets.",
+    "Quiz observations are bounded to the supplied and focused fixtures, not exhaustive production reachability or Android runtime behavior.",
+    "No native-speaker, Android, physical-phone, or touch-discoverability acceptance is claimed.",
+    "The prior legacy linter report recorded 31 errors and 63 warnings on the initial candidate; the final candidate was not rechecked by that linter.",
+    "No runtime publication or whole-N1 completion is claimed."
+  ]
+}
