@@ -2074,9 +2074,17 @@
         [
           "衰える",
           "しぼむ"
+        ],
+        [
+          "褐色",
+          "紺"
         ]
       ],
       "selectorHeaderChanges": {
+        "words/褐色.md": {
+          "before": "quiz_exclusions: [茶色, 茶色い, 茶]",
+          "after": "quiz_exclusions: [茶色, 茶色い, 茶, 紺]"
+        },
         "words/藩主.md": {
           "before": "quiz_exclusions: []",
           "after": "quiz_exclusions: [諸侯]"
@@ -2086,7 +2094,7 @@
           "after": "quiz_exclusions: [衰退, 低下, 下降, しぼむ]"
         }
       },
-      "meaningSafety": "Add two direct exclusion edges and precise source-backed comparisons. Preserve all titles, readings, levels and existing edges. Equal English labels already block the separate均衡/バランス fixture before explicit exclusions; retain that distinction.",
+      "meaningSafety": "Add three direct exclusion edges and precise source-backed comparisons. Preserve all titles, readings, levels and existing edges. Equal English labels already block the separate均衡/バランス fixture before explicit exclusions; retain that distinction. 褐色 also has a separately read historical indigo sense, and the learner-facing Japanese-to-English prompt shows its written form without the reading, so 紺 is directly excluded from its answer choices.",
       "attribution": "Direct lexical evidence identifiesカチ as go-on and supplies衷心's existing short model. Clarify褐's classification and preserve the valid衷心 learner attribution. 藩's formation and separate enclosure sense no longer imply unsupported chronology.",
       "comprehensibility": "Shorten虞's repetitive rows, correct the directional pointer and retain every raw reading and explicit no-verified-written-example boundary. Remove平衡's unexplained street analogy. Explain虐める's actualいじ/める allocation and recognition-only use.",
       "sourceOnlyContract": {
@@ -2097,8 +2105,8 @@
         "application": "虜/とりく and 虞's seven verbal kun rows remain explicitly unsupported for written lexical examples and excluded from practice. The initial shortened review rubric omitted this existing paragraph. Confirmation must consider it alongside the complete scoped content-structure instructions; no new policy or invented example is introduced."
       },
       "coverageDisposition": "Author proposes resolving the apparent source-only coverage conflict under the existing qualified-explanation contract. GPT must adjudicate against both applicable instruction passages. The lexical uses remain unverified and unpracticed; no invented 虜/とりく or虞-written verbs, removed metadata, new exception or policy edit.",
-      "unchangedBoundaries": "Only two quiz_exclusions front-matter lines change. All remaining header bytes after line-ending normalization, ten membership rows,25 reading dispositions,14 selected rows/keys,32 reciprocal mappings and prior175 complete families are preserved.",
-      "reviewProcess": "All actual requested/dispatch/response families and28 complete shared-article returns verified. GPT/Grok initial passes are serial. Claude's seven batched responses, max3 concurrent calls, are preserved as noncompliant and require full serial correctness replay. Initial reports and access failures remain unchanged; denied targets are not retried and permissions are not expanded.",
+      "unchangedBoundaries": "Only three quiz_exclusions front-matter lines change relative to the initial B190 candidate. All other header bytes after line-ending normalization, ten membership rows,25 reading dispositions,14 selected rows/keys,32 reciprocal mappings and prior175 complete families are preserved.",
+      "reviewProcess": "All actual requested/dispatch/response families and28 complete shared-article returns verified. GPT/Grok initial passes are serial. Claude's seven batched responses, max3 concurrent calls, are preserved as noncompliant and require full serial correctness replay. The GPT final confirmation identified the 褐色/紺 answer-choice risk; a direct guard is recorded and all original reviewers must confirm the new snapshot serially. Initial reports and access failures remain unchanged; denied targets are not retried and permissions are not expanded.",
       "limits": "Author reconciliation, not independent closure. Optional expansion is not a defect quota. One raw conservative fallback-onlyサイ diagnostic remains separately reconciled; legacy lint is not relabelled green. No arbitrary-pool, native or device approval.",
       "confirmationResidual": {
         "snapshot": "af2c3fe9dc57730b08cd7c3941ae2d50ce0c1c33",
@@ -2107,7 +2115,23 @@
         "before": "The historical enclosure meaning is separate from the modern domain explanation.",
         "after": "The enclosure meaning is listed separately from the domain sense.",
         "scope": "One sentence only; no selector, reading, title, source-family or mapping changes.",
-        "status": "Authored; bounded original-correctness confirmation still required."
+        "status": "Resolved by Claude's bounded final correctness confirmation at e8b355ee61730be9ef1af81db607f602fa595bfa; the original full serial replay covers unchanged content."
+      },
+      "postReviewConfirmation": {
+        "reviewer": "gpt-6.2-sol",
+        "reportSha256": "79585d25723cd331d1f8094f3804e462f0ebbeb437d578cb8daf5016499bc0a3",
+        "finding": "The sampled 紺 answer label is “navy blue; deep blue”; the supplied selector evidence did not establish whether the Japanese-to-English prompt showed 褐色's reading.",
+        "promptEvidence": {
+          "repository": "stop-cran/kanji-cards-android",
+          "commit": "3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5",
+          "files": [
+            "app/src/main/java/io/github/stopcran/kanji/ui/WordQuizScreen.kt",
+            "app/src/main/java/io/github/stopcran/kanji/ui/WordKanjiHelpView.kt"
+          ],
+          "observation": "The Japanese-to-English question renders the written word via wordKanjiText; that helper appends the written text and only underlines linked kanji. The reading is not shown in the question."
+        },
+        "resolution": "Add 紺 to words/褐色.md quiz_exclusions and the direct-exclusion ledger so the deep-blue label cannot be selected as an answer to the bare spelling.",
+        "status": "Authored in signed candidate 916a8b36744a0306de1a753ac77057de89bfca60; fresh serial reviewer confirmation pending."
       }
     }
   },
