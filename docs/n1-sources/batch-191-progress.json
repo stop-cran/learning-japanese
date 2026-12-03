@@ -1122,7 +1122,8 @@
           "胸",
           "気持ち",
           "感情",
-          "衷心"
+          "衷心",
+          "気"
         ]
       },
       {
@@ -1134,7 +1135,9 @@
           "相続",
           "引き受ける",
           "訪問",
-          "訪ねる"
+          "訪ねる",
+          "叩く",
+          "突く"
         ]
       },
       {
@@ -1895,7 +1898,7 @@
   },
   "sources": {
     "dictionaryPin": "continuation-20261201-inputs.json",
-    "dictionaryChecks": "All 172 complete families inspected in six initial parts, three expansion parts and one complete final supplement (1251750). All 76 initially inventoried baseline kanji were read completely, plus 雪, 打, 灯, 休, 社 and 木 while checking choice corrections. All 51 initially referenced baseline word articles, including three reuses, were read completely; the later review correction also inspected the complete 送る article at the accepted base, bringing the recorded word articles to 52. This is author inspection, not independent review.",
+    "dictionaryChecks": "All 172 complete families inspected in six initial parts, three expansion parts and one complete final supplement (1251750). All 76 initially inventoried baseline kanji were read completely, plus 雪, 打, 灯, 休, 社 and 木 while checking choice corrections. All 51 initially referenced baseline word articles, including three reuses, were read completely; the later review correction also inspected the complete 送る article at the accepted base, bringing the recorded word articles to 52. This is author inspection, not independent review. The narrowed semantic review added complete inspections of 気/1221520, 叩く/1416170 and 突く/1456890 from the same December 1 pin. All three complete entries and baseline articles were then independently inspected by the author: 175 recorded families and 55 baseline word articles in total.",
     "baselineKanjiInspected": [
       "丁",
       "世",
@@ -2075,6 +2078,7 @@
       "勝ち",
       "勝つ",
       "口実",
+      "叩く",
       "命令",
       "嘘",
       "変更",
@@ -2090,11 +2094,13 @@
       "攻撃",
       "欺く",
       "歌う",
+      "気",
       "気持ち",
       "獲得",
       "直す",
       "相続",
       "矯正",
+      "突く",
       "胸",
       "表す",
       "表現",
@@ -2249,7 +2255,10 @@
       "words/送る.md": "fd7ebbbb8af7b1383f05f658c69f0fce00ba9a569001a7ee36679f72539802d9",
       "words/遺産.md": "44b6bb47959aa6fe664b4195623f9687c876d1da2e1e79e06642dd681b66139f",
       "words/預ける.md": "8d479ed42aaad7faad0b4e81d879329cc03c9b15e43f9d8c217a8f96447b47f8",
-      "words/首.md": "ae0e379d74f5eaa566a50fedb3fdb62334f80e3203f924af026af0c7ad800291"
+      "words/首.md": "ae0e379d74f5eaa566a50fedb3fdb62334f80e3203f924af026af0c7ad800291",
+      "words/気.md": "0755d6bd8fd6fd8aec4f2c16bea9a0b20d6fdbb6623adb2f8e202d33cee2a7dd",
+      "words/叩く.md": "ef7a3a5861bc1a7bd37936526429c79f605bd6f7bb1dc9284b907266ed99e001",
+      "words/突く.md": "bb1ea7c913a1d0b759737c3e554e8740c5e37a39909a89e78af530b833f7d474"
     },
     "externalEvidence": "batch-191-external-evidence.json",
     "strokeEvidence": "batch-191-stroke-evidence.json",
@@ -2572,6 +2581,99 @@
           "うたう",
           "ながめる"
         ]
+      }
+    },
+    "semanticReviewCorrection": {
+      "initialReviewedSnapshot": "6addb7535f4eed4299e389316620d6cf31bc8fec",
+      "report": "gpt-semantic-addendum-1.md",
+      "reportSha256": "2f7360e48b00e295cc8b29a178384e23a391c72e624decd51014ad6ed257eda0",
+      "pairs": [
+        {
+          "words": [
+            "襲う",
+            "叩く"
+          ],
+          "entries": [
+            "1333330",
+            "1416170"
+          ],
+          "claim": "The unqualified attack gloss overlaps 叩く's documented attack/criticism sense."
+        },
+        {
+          "words": [
+            "襲う",
+            "突く"
+          ],
+          "entries": [
+            "1333330",
+            "1456890"
+          ],
+          "claim": "突く sense 4 explicitly permits attack without a different-spelling restriction."
+        },
+        {
+          "words": [
+            "胸襟",
+            "気"
+          ],
+          "entries": [
+            "1237860",
+            "1221520"
+          ],
+          "claim": "The unqualified feelings component overlaps 気 sense 4; idiom substitution is not claimed."
+        }
+      ],
+      "remedy": "Only add the three direct exclusions to the two new cards. Keep every title, reading, example, teaching passage and earlier exclusion unchanged.",
+      "status": "Source-verified and corrected with passing bounded regressions; independent correction confirmation pending.",
+      "redEvidence": {
+        "partialHitsPerDirection": 100,
+        "drawsPerDirection": 100,
+        "fullPoolHits": [
+          {
+            "target": "襲う",
+            "forbidden": "叩く",
+            "hits": 5
+          },
+          {
+            "target": "叩く",
+            "forbidden": "襲う",
+            "hits": 4
+          },
+          {
+            "target": "襲う",
+            "forbidden": "突く",
+            "hits": 11
+          },
+          {
+            "target": "突く",
+            "forbidden": "襲う",
+            "hits": 4
+          },
+          {
+            "target": "胸襟",
+            "forbidden": "気",
+            "hits": 9
+          },
+          {
+            "target": "気",
+            "forbidden": "胸襟",
+            "hits": 10
+          }
+        ],
+        "neutralCoPlacementHitsPerPair": 100
+      },
+      "limits": "Bounded native-order Python-port evidence, not native execution or unrestricted substitution. The separate 叩く/突く exclusion is not treated as transitive protection.",
+      "greenEvidence": {
+        "artifact": "b191-semantic-pairs-green.json",
+        "sha256": "3130b859d96d3764512700323ad3232e8767f91df6aa001ca40820ec031dcc52",
+        "historicalHead": "6addb7535f4eed4299e389316620d6cf31bc8fec",
+        "binding": "The captured working-file hashes bind the metadata-only correction; the recorded HEAD predates its commit and is not relabeled.",
+        "partialAndFullPoolForbiddenDraws": 0,
+        "partialPoolWrongChoiceCounts": [
+          2
+        ],
+        "neutralCoPlacementDraws": 0,
+        "newObservedLabelsInTheNamedTargetSamples": [],
+        "limits": "Native-order Python meaning-selector port, not Android execution. Target directions mean each member used as the target; native JpToEn and EnToJp share selection but display different labels. Full-pool draws use seeds 0..99, not exhaustive reachability."
       }
     }
   },
