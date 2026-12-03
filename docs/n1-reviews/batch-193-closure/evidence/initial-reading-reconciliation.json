@@ -1,0 +1,174 @@
+{
+  "snapshot": "28c158bf2457baf879afb04a6f53503d4e0aa381",
+  "checks": [
+    {
+      "target": "貫",
+      "answer": "かん",
+      "attestedUnsafeOption": "わん",
+      "pool": "N1 stack",
+      "curated": [
+        "買",
+        "母",
+        "目"
+      ],
+      "allCuratedOutcomes": 2,
+      "unfilledSlots": {
+        "0": 2
+      },
+      "reachable": [
+        "ばい",
+        "ぼ",
+        "ぼく",
+        "もく"
+      ],
+      "sampled100": [
+        "ばい",
+        "ぼ",
+        "ぼく",
+        "もく"
+      ]
+    },
+    {
+      "target": "貫",
+      "answer": "かん",
+      "attestedUnsafeOption": "わん",
+      "pool": "All stack",
+      "curated": [
+        "買",
+        "母",
+        "目"
+      ],
+      "allCuratedOutcomes": 2,
+      "unfilledSlots": {
+        "0": 2
+      },
+      "reachable": [
+        "ばい",
+        "ぼ",
+        "ぼく",
+        "もく"
+      ],
+      "sampled100": [
+        "ばい",
+        "ぼ",
+        "ぼく",
+        "もく"
+      ]
+    },
+    {
+      "target": "貫",
+      "answer": "かん",
+      "attestedUnsafeOption": "わん",
+      "pool": "Starter plus target",
+      "curated": [
+        "買",
+        "母",
+        "目"
+      ],
+      "allCuratedOutcomes": 2,
+      "unfilledSlots": {
+        "0": 2
+      },
+      "reachable": [
+        "ばい",
+        "ぼ",
+        "ぼく",
+        "もく"
+      ],
+      "sampled100": [
+        "ばい",
+        "ぼ",
+        "ぼく",
+        "もく"
+      ]
+    },
+    {
+      "target": "賄",
+      "answer": "わい",
+      "attestedUnsafeOption": "かい",
+      "pool": "N1 stack",
+      "curated": [
+        "買",
+        "右",
+        "月"
+      ],
+      "allCuratedOutcomes": 4,
+      "unfilledSlots": {
+        "0": 4
+      },
+      "reachable": [
+        "う",
+        "がつ",
+        "げつ",
+        "ばい",
+        "ゆう"
+      ],
+      "sampled100": [
+        "う",
+        "がつ",
+        "げつ",
+        "ばい",
+        "ゆう"
+      ]
+    },
+    {
+      "target": "賄",
+      "answer": "わい",
+      "attestedUnsafeOption": "かい",
+      "pool": "All stack",
+      "curated": [
+        "買",
+        "右",
+        "月"
+      ],
+      "allCuratedOutcomes": 4,
+      "unfilledSlots": {
+        "0": 4
+      },
+      "reachable": [
+        "う",
+        "がつ",
+        "げつ",
+        "ばい",
+        "ゆう"
+      ],
+      "sampled100": [
+        "う",
+        "がつ",
+        "げつ",
+        "ばい",
+        "ゆう"
+      ]
+    },
+    {
+      "target": "賄",
+      "answer": "わい",
+      "attestedUnsafeOption": "かい",
+      "pool": "Starter plus target",
+      "curated": [
+        "買",
+        "右",
+        "月"
+      ],
+      "allCuratedOutcomes": 4,
+      "unfilledSlots": {
+        "0": 4
+      },
+      "reachable": [
+        "う",
+        "がつ",
+        "げつ",
+        "ばい",
+        "ゆう"
+      ],
+      "sampled100": [
+        "う",
+        "がつ",
+        "げつ",
+        "ばい",
+        "ゆう"
+      ]
+    }
+  ],
+  "explanation": "reading_options.analyse uses need=3 and unions resulting fallback tiers with curated_ok even if all slots are already occupied. reading_exposure.reach enumerates each curated choice tuple before computing the deficit. Both raw HITs are impossible in all enumerated pools; neither was a sampled failure. The separate one-holder gate and six latent records stay visible. Does not cover arbitrary missing-card sets or native execution."
+}
