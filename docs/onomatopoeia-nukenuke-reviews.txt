@@ -1,0 +1,168 @@
+ぬけぬけ: blind facet review record, 2026-12-03
+
+Initial shared snapshot
+HEAD: 02ca280a52cae591d6b2ece51e4363e682871595
+Staged tree: f3f88dd2be45830ece092d0ec6e208d6a19372cb
+The seven-file draft was read in place by three independent App child chats.
+No initial reviewer received another reviewer's findings or the prior assessment.
+The source record and complete card were available to all three reviewers.
+
+Model verification
+The coordinator queried the local session store's assistant_usage_events after
+the initial reviews. The model field recorded only the following model for each
+session; these matched the launch selections, establishing three response families.
+Separate low-level dispatch traces were not inspected.
+
+Facet                   Session                               Recorded model       Responses
+Correctness             41f61ce2-1ef8-4b37-9e91-ecb43983d8d3  gpt-6.1-sol          7
+Consistency/quiz safety  ba995837-4550-4d4c-8580-ff5a21b5dfdc  claude-sonnet-5.5    13
+Comprehensibility       284d5716-6d1d-4584-874d-e125fcdecbfc  gemini-4-neon        9
+
+First/last response timestamps:
+Correctness: 2026-12-03T19:27:11.934Z / 2026-12-03T19:28:45.290Z
+Consistency: 2026-12-03T19:27:06.332Z / 2026-12-03T19:29:20.366Z
+Comprehensibility: 2026-12-03T19:27:17.107Z / 2026-12-03T19:29:30.639Z
+
+These are bounded textual reviews, not native-speaker certification, phone
+acceptance or an automated linguistic gate. Initial reports are retained below
+without changing their findings or limitations. Later reconciliation is separate.
+
+=== Initial correctness report ===
+
+Snapshot: HEAD 02ca280a52cae591d6b2ece51e4363e682871595 plus staged tree f3f88dd2be45830ece092d0ec6e208d6a19372cb, both verified locally. Seven-file uncommitted draft included. No unstaged tracked differences at inspection or final check. No content/index edits, staging, commits, pushes, or publication performed.
+
+Scope: Blind linguistic-correctness review of the complete words\ぬけぬけ.md and every staged change in README.md, articles\japanese-onomatopoeia.md, articles\onomatopoeia-behaviour-and-reactions.md, docs\confusable-words.md, docs\onomatopoeia.md and manifest.json. Scoped coverage assessed separately; comprehensibility checked for the complete new card and changed explanations, not as the independently assigned comprehensibility reviewer. Read the review/structure instructions, applicable word/quiz contract and README approach; inspected linked comparison cards のこのこ, ずうずうしい, 厚かましい, 生意気 and 遠慮. No author assessment or other reviewer report inspected; no further agents used. Runtime-provided model label: GPT-6.1 Sol (gpt-6.1-sol); actual dispatch/response-model records not independently verified by me, so coordinator verification remains necessary.
+
+Verdicts: words\ぬけぬけ.md — correctness CLEAN; scoped coverage CLEAN; comprehensibility CLEAN within the textual check described above. Changed learner-facing explanations in the two articles — correctness CLEAN; scoped coverage CLEAN; comprehensibility CLEAN for this addition. Changed contributor source/comparison prose — linguistic correctness CLEAN. Collection counts, complete quiz-candidate safety, navigation completeness and manifest execution/integration are not this review's assigned facet and are UNVERIFIED by this report.
+
+Findings: None established. The modern critical adverb is accurately bounded: ぬけぬけと + verb, usual rather than compulsory と, apparent shamelessness rather than neutral confidence, and the observer's evaluation rather than an assertion about private feelings. Both original examples and their kana readings/translations are natural and consistent with that scope. The second sentence's promise-breaking chronology, quotation and のに explanation match the Japanese. Adjective versus adverb comparisons do not imply unrestricted interchangeability; the movement emphasis for のこのこ and contextual-only contrast with 遠慮する are appropriately qualified. Kana preference, 抜け抜け/ヌケヌケ spellings, omitted historical/sumo senses, native-word classification and explicitly editorial broad-gitaigo grouping do not establish an actionable defect.
+
+Evidence inspected directly on 2026-12-03: (1) https://jisho.org/search/ぬけぬけ, JMdict 2153310: selected sense 1, adverb/to-adverb labels, usually-kana flag, ヌケヌケ alternative, and separately labelled sumo/archaic senses; no entry common/JLPT flag. (2) https://www.weblio.jp/content/ぬけぬけ, Digital Daijisen adverb sense 1 and its feigned-ignorance example; the separate mechanically generated example section was not relied on. (3) https://kotobank.jp/word/抜抜-2071686, Seisen Nikkoku ぬけぬけ adverb sense ② and its usual-と note, distinguishing the separate ぬきぬき entry. (4) Actual JMdict entries via https://jisho.org/search/のこのこ (1009920), https://jisho.org/search/生意気 (1378790) and https://jisho.org/search/遠慮 (1178450), plus actual Daijisen entries https://www.weblio.jp/content/のこのこ and https://www.weblio.jp/content/厚かましい, support the stated semantic overlaps/differences. (5) Followed https://doi.org/10.15084/00003218 to the NINJAL repository and independently downloaded/parsed the linked BCCWJ Version 1.0 ZIP entirely in memory. ZIP SHA-256 4e082faa51bedb77b69003358b55278c6736fd32124fc38a93b1b125c64834ba and TSV SHA-256 abdc1e9b1a4618cd4662f4d1469e62cab082167afb526267da4c7919d8d69801 both match the source record. Confirmed ヌケヌケ / 抜け抜け / 副詞 / 和 / 57 / 0.5448684 and comparison frequencies どきどき 1182, ひやひや 130, ばっさり 112. The source record correctly avoids promoting these aggregate written-corpus counts to spoken frequency or sense-level attestation.
+
+Optional: None necessary for the requested practical modern-adverb card. Historical senses, sumo and additional exercises need not be added.
+
+Limits: This is a bounded dictionary-informed textual review, not native-speaker certification, live learner evidence, exhaustive corpus collocation testing, or frequency-based proof of the original teaching sentences. Gitaigo is accepted as the explicitly disclosed collection grouping, not verified as an external dictionary classification. No build, validator, manifest generator, app or device checks were run. Independent quiz-safety/consistency and comprehensibility facet reports remain required; this report does not replace them.
+
+=== Initial consistency / quiz-safety report ===
+
+Consistency / quiz-safety review of ぬけぬけ (facet reviewer; model not verified by me)
+
+Snapshot: HEAD 02ca280a52cae591d6b2ece51e4363e682871595 + staged tree f3f88dd2be45830ece092d0ec6e208d6a19372cb (verified via git write-tree; 7 staged files only).
+Scope: words/ぬけぬけ.md in full; staged diff of README, japanese-onomatopoeia, onomatopoeia-behaviour-and-reactions, confusable-words, onomatopoeia.md, manifest.json. Read copilot-instructions.md, the quiz-authoring and exclusion contract in content-format.md, and the cards ずうずうしい, 厚かましい, 生意気, のこのこ, 大胆, ずけずけ. Checked the Kotobank, Weblio and Jisho entries. Not read: content-structure.instructions.md, README approach. Blind to author and other reviewers.
+Verdicts: Consistency/quiz safety = NEEDS FIX (minor, one exclusion). Scoped coverage = CLEAN. Comprehensibility = UNVERIFIED (not assigned).
+
+Findings:
+1. Minor | quiz safety | words/ぬけぬけ.md:7; docs/confusable-words.md:58; docs/onomatopoeia.md (exclusion paragraph). 大胆 ("bold; daring") is not excluded, yet the selected JMdict sense 1 (entry 2153310) glosses "brazenly; shamelessly; AUDACIOUSLY; impudently; nonchalantly; brashly". 大胆 is used adverbially (大胆に述べた), so a learner shown "brazenly; shamelessly" next to "bold; daring" could defend 大胆 as correct. The docs justify the omission by "shares confidence", which does not address the "audaciously" gloss. Remedy: add 大胆 to quiz_exclusions (exclusions are symmetric, so the 大胆 card needs no edit) and update the confusable row and the docs record; or explicitly justify the omission against the "audaciously" gloss. Evidence: Jisho entry, words/大胆.md. Confidence: medium.
+2. Very minor, optional | quiz safety. ずけずけ ("speaking bluntly without reserve") is in the same speech domain, and "without reserve" is close to "without embarrassment". Its card stresses bluntness, not shamelessness, so I do not call it a defect. Consider an exclusion for margin. Confidence: low.
+
+Verified OK:
+- Manifest: the hash b950f3a8… matches the SHA-256 of the staged blob after LF normalization (the CRLF working-tree copy hashes differently, as expected). Manifest has 5666 words/ entries, equal to git ls-files words. contentVersion changed, and the two edited articles carry updated hashes.
+- Counts: 308 onomatopoeia-tagged cards. README, japanese-onomatopoeia and onomatopoeia.md all say 308; the remaining "307" mentions are intentionally historical.
+- Exclusions and links: all four exclusion targets exist, the exclusions are direct, symmetric and non-transitive, and there is no self-reference or duplicate. Linked cards 嘘, 約束, 遠慮, ずうずうしい, 厚かましい and のこのこ exist and the relative links resolve.
+- Navigation: ぬけぬけ appears in the Further word cards table and the historical-exclusion sentence, and the behaviour article states there are no practice exercises.
+- Sources: Seisen Nikkoku adverb sense ② ("あつかましいさま、知っていても知らないふり…"; 多く「と」を伴う) and Daijisen adverb sense 1 (ずうずうしいさま; ぬけぬけとしらをきる) are confirmed on the actual pages. The archaic stupidity, sneaking-away and sumo senses are correctly left out.
+
+Optional: reciprocal "see also" links from のこのこ, ずうずうしい and 厚かましい back to ぬけぬけ are not required by the contract.
+
+Limits: not independently verified: BCCWJ frequency figures and corpus file hashes, the JMdict 生意気 and のこのこ entries, and the Weblio 厚かましい entry. I did not run the validator, the app, or manifest generation. Example naturalness and card correctness belong to the other facets.
+
+=== Initial comprehensibility report ===
+
+Snapshot: Worktree `C:\Users\stop-\copilot-worktrees\learning-japanese\romanko-ms-vigilant-engine`, HEAD `02ca280a52cae591d6b2ece51e4363e682871595` plus staged tree `f3f88dd2be45830ece092d0ec6e208d6a19372cb` (verified via `git rev-parse HEAD` and `git write-tree`; 7 staged files: added `words/ぬけぬけ.md` and modified `README.md`, `articles/japanese-onomatopoeia.md`, `articles/onomatopoeia-behaviour-and-reactions.md`, `docs/confusable-words.md`, `docs/onomatopoeia.md`, `manifest.json`).
+
+Scope: Primary facet — **comprehensibility**, plus separate **scoped coverage** assessment, and targeted **correctness** checks needed to judge learner understanding. Reviewed complete `words/ぬけぬけ.md`; staged diffs in `README.md`, `articles/japanese-onomatopoeia.md`, `articles/onomatopoeia-behaviour-and-reactions.md`, `docs/confusable-words.md`, `docs/onomatopoeia.md`, and `manifest.json`; supporting cards (`words/ずうずうしい.md`, `words/厚かましい.md`, `words/のこのこ.md`, `words/生意気.md`, `words/嘘.md`, `words/約束.md`, `words/遠慮.md`, `words/ひやひや.md`, `words/ずけずけ.md`); and primary entries at Jisho (`2153310`), Weblio Digital Daijisen (`ぬけぬけ`), and Kotobank Seisen Nikkoku (`抜抜-2071686`). Reviewer model (from runtime context): Gemini 4 Neon (`gemini-4-neon`).
+
+Verdicts:
+- `words/ぬけぬけ.md`:
+  - Comprehensibility: **CLEAN**
+  - Scoped coverage: **CLEAN**
+  - Correctness: **UNVERIFIED** (unassigned primary facet; learner-facing examples, kana readings, `ぬけぬけと + verb` attachment, and cited JMdict/Daijisen/Seisen Nikkoku senses were spot-checked for comprehensibility with no defects found)
+- Added learner-facing navigation passages (`articles/japanese-onomatopoeia.md`, `articles/onomatopoeia-behaviour-and-reactions.md`, `README.md`):
+  - Comprehensibility: **CLEAN**
+  - Scoped coverage: **CLEAN**
+  - Correctness: **UNVERIFIED** (unassigned primary facet)
+- Contributor/metadata diffs (`docs/confusable-words.md`, `docs/onomatopoeia.md`, `manifest.json`):
+  - Comprehensibility: **CLEAN** (clear, well-qualified prose in `docs/` diffs)
+  - Scoped coverage: **CLEAN**
+  - Correctness: **UNVERIFIED** (consistency, quiz-exclusion completeness, manifest hashes, and BCCWJ zip/TSV SHA-256 verification are unassigned facets)
+
+Findings: None.
+- Core meaning and register: `words/ぬけぬけ.md:15-17`, `28-30`, and `47-48` clearly explain what `ぬけぬけ` means, attribute the critical judgment to the observer/narrator rather than the quoted speaker, and distinguish apparent lack of shame from neutral confidence, loudness, directness, or inner calm.
+- Construction and examples: `words/ぬけぬけ.md:19-30` gives the productive frame (`ぬけぬけと + verb`) without overstating `と` as an absolute rule, illustrates it with two natural, contrasting sentences with full hiragana readings and accurate English translations, and scopes the `約束を破る` / `のに` note explicitly to the second example.
+- Contrasts and qualifications: `words/ぬけぬけ.md:34-43` and `50-55` clearly contrast adverbial `ぬけぬけと` with い-adjectives (`ずうずうしい`, `厚かましい`), movement-oriented `のこのこ`, and contextual opposite `遠慮する`; disclose kana preference, alternate spellings (`抜け抜け`, `ヌケヌケ`), excluded historical/sumo senses, and the editorial nature of the `gitaigo` grouping.
+- Navigation passages: `articles/japanese-onomatopoeia.md:49-51`, `140-143`, `161` and `articles/onomatopoeia-behaviour-and-reactions.md:45-48` place the card cleanly under observer-judgment vocabulary, highlight `ぬけぬけと`, and explicitly warn learners that it has no exercises in the practice cohorts.
+
+Optional:
+- `words/ぬけぬけ.md:47-48`: When distinguishing `ぬけぬけ` from "directness," an optional brief pointer to `[ずけずけ](ずけずけ.md)` ("speaking bluntly without reserve") could help learners who confuse the two visually/phonologically similar `〜け〜け` speech adverbs; not required for scoped coverage.
+- `README.md:549` (pre-existing, outside this diff): Under `## Onomatopoeia collection`, the prose link still reads `[306-word index](articles/japanese-onomatopoeia.md)` while `README.md:50` was updated to `308 words`; flagged only for the consistency facet / author's awareness.
+
+Limits:
+- Primary correctness audit, full consistency/manifest/validator execution, quiz-safety completeness across the full deck, and NINJAL BCCWJ ZIP/TSV hash verification were not performed (unassigned facets; read-only review).
+- Secondary comparison sources (`jisho.org/search/のこのこ`, `jisho.org/search/生意気`, `weblio.jp/content/厚かましい`, and the BCCWJ DOI dataset) were not re-fetched; their claims were checked only against the existing repo cards and the three primary `ぬけぬけ` dictionary entries.
+
+=== Author reconciliation before confirmation ===
+
+The missing 大胆 guard is accepted as a minor quiz-safety defect. Its broad
+"bold; daring" answer can fit audacity; 大胆 was added as a fifth direct exclusion
+on ぬけぬけ, and both supporting records were corrected. The author also inspected
+Digital Daijisen 大胆, https://www.weblio.jp/content/大胆, on 2026-12-03:
+sense 2 explicitly records shamelessness with a historical example. That does
+not prove every modern use shares the critical tone. The card's learner-facing
+meaning, examples, translations and neutral-confidence warning are unchanged.
+
+The stale README collection link is accepted as a directly related consistency
+defect, despite originating before this draft. It now says 308, matching the
+live count. The initial consistency report's general count conclusion did not
+catch this second README location; the original report is retained as written.
+
+The two ずけずけ suggestions remain optional and are not adopted: blunt delivery
+and shamelessness can co-occur, but "without reserve" does not by itself establish
+synonym equivalence. The card already distinguishes directness from shamelessness.
+Reciprocal comparison links remain optional; the new card and the overview
+provide navigation without changing unrelated existing cards.
+
+The original consistency reviewer is to confirm these bounded changes against
+the revised staged snapshot and actual diff. No new blind initial review is claimed.
+
+=== Original consistency reviewer: bounded confirmation ===
+
+Bounded confirmation (consistency/quiz-safety reviewer; model not verified by me)
+
+Snapshot: HEAD 02ca280a52… + staged tree 527b847be4f50ec0d650251aeca3572009710d77 (git write-tree matches). The diff from f3f88dd2 is limited to the five named files plus the new docs/onomatopoeia-nukenuke-reviews.txt, which I did not review. I now also read content-structure.instructions.md and the README Approach; nothing new arises from them.
+
+Finding 1 (大胆 not excluded): RESOLVED.
+- words/ぬけぬけ.md:8 now has quiz_exclusions [ずうずうしい, 厚かましい, 生意気, のこのこ, 大胆], and exclusions are symmetric.
+- The confusable-words row now lists six cards, says "directly excludes the other five", and adds 大胆. The onomatopoeia.md source prose now covers 大胆 and no longer lists it as non-excluded.
+- Weblio Daijisen 大胆 sense 2 is confirmed on the actual page ("図太いこと。ずうずうしいこと。" with a historical illustration), so it independently supports the exclusion. The note qualifies it as not proof of modern tone, which is correct.
+- Card hash: the manifest entry dd06caf8… matches the LF-normalized SHA-256 of the staged blob. The new contentVersion is plausible. The review .txt is not a runtime file, so it is correctly absent from the manifest.
+- No stale 306/307 mentions remain apart from intentional history (onomatopoeia.md lines 16, 17, 160). README line 549 is now 308.
+
+Finding 2 (optional ずけずけ): not adopted. OPTIONAL / withdrawn as a requirement. The docs keep the directness-versus-shamelessness distinction explicit. I accept this, and no action is needed.
+
+Regressions: none in correctness. One trivial prose nit at docs/onomatopoeia.md:188-190: the "…, and のこのこ (…), and 大胆 (…)" list has a doubled "and" and could be tidied. Non-blocking.
+
+Updated verdicts: consistency and quiz safety = CLEAN; scoped coverage = CLEAN; comprehensibility = UNVERIFIED (unassigned).
+Limits: I did not run the validator or manifest build and did not review the reviews .txt; the author reports validation passed.
+
+=== Final author closure ===
+
+Resolved: missing 大胆 exclusion; the stale second README collection-count link.
+Optional, not adopted: ずけずけ exclusion/link; reciprocal comparison links.
+Resolved editorial nit: removed the doubled "and" in the contributor source list.
+No actionable defect or consequential unresolved claim remains in this bounded
+addition. The source-list copy edit and this appended receipt are documentation-
+only changes after confirmation; learner content and manifest bytes are unchanged.
+The three primary assigned facets and their scoped coverage are CLEAN after the
+bounded confirmation. Unassigned facets and unavailable native/phone evidence
+remain limited exactly as described in the original reports.
+
+Final runtime content:
+words/ぬけぬけ.md LF-normalized SHA-256:
+dd06caf8289ab6aae53324a01bb6102f56fdebaa60b4e33c1def5313f37b495e
+manifest.json contentVersion: 543a1a480ad65faf
+308 tagged cards, all linked by the overview; five direct exclusions.
+The original correctness and comprehensibility reviews apply to the unchanged
+card body; metadata/source-list/count corrections received the consistency recheck.
+The same session's four recorded confirmation responses were claude-sonnet-5.5,
+from 2026-12-03T19:32:54.472Z through 2026-12-03T19:33:17.585Z, verified by the
+coordinator in assistant_usage_events after that child became idle.

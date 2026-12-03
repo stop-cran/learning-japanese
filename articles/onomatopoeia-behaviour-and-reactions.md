@@ -42,6 +42,11 @@ someone as appearing unconcernedly or brazenly, often with a critical viewpoint.
 [へらへら](../words/へらへら.md) can depict a foolish or frivolous smile; it is not
 simply a neutral synonym for [にやにや](../words/にやにや.md), smiling to oneself.
 
+[ぬけぬけ](../words/ぬけぬけ.md)と describes an action or statement as shamelessly
+unembarrassed, not merely confident. Its card contrasts the adverb with the related
+adjectives ずうずうしい and 厚かましい（あつかましい）.
+This later vocabulary addition has no exercises in the practice cohorts.
+
 [さばさば](../words/さばさば.md) can describe a frank, easy-going manner. The
 さばさばした性格 construction describes a characteristic; した here does not insist
 that a past state has ended. [すっぱり](../words/すっぱり.md) can describe a decisive
