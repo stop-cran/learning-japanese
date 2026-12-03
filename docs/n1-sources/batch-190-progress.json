@@ -42,7 +42,7 @@
     "褐"
   ],
   "runtimePublished": false,
-  "status": "unreviewed draft",
+  "status": "Review corrections authored; confirmation pending",
   "selectionReason": "Next ten absent Joyo rows after the verified B189 receipt; no name-use or out-of-scope constituents added.",
   "supportMappings": [
     {
@@ -983,7 +983,9 @@
       },
       {
         "word": "藩主",
-        "exclude": []
+        "exclude": [
+          "諸侯"
+        ]
       },
       {
         "word": "藻",
@@ -1071,7 +1073,8 @@
         "exclude": [
           "衰退",
           "低下",
-          "下降"
+          "下降",
+          "しぼむ"
         ]
       },
       {
@@ -1107,7 +1110,7 @@
         ]
       }
     ],
-    "evidence": "Actual comparison articles and complete families support direct protections for aquatic-growth, mistreatment, captivity, fear/risk, balance, decline, blending, feelings and brown-color overlaps. Direct protections are not unrestricted Japanese substitution rules. The preliminary in-memory reading probe covers18 targets and1800 sampled draws; final rendered-tree proofs and independent review remain pending."
+    "evidence": "Actual comparison articles and complete families support direct protections for aquatic-growth, mistreatment, captivity, fear/risk, balance, decline, blending, feelings and brown-color overlaps. Direct protections are not unrestricted Japanese substitution rules. The preliminary in-memory reading probe covers18 targets and1800 sampled draws; final rendered-tree proofs and independent review remain pending. Initial review established two additional reachable overlaps:藩主/諸侯 (feudal lord[s]) and衰える/しぼむ (wither). Their complete families support direct protections, not unrestricted substitution. Corrected directional/full/partial-pool proofs remain pending."
   },
   "kanjiQuizAudit": {
     "directExclusions": [
@@ -1750,7 +1753,7 @@
   },
   "sources": {
     "dictionaryPin": "continuation-20261201-inputs.json",
-    "dictionaryChecks": "All175 complete families inspected in seven initial parts and three expansion parts. The metadata supplement added no family: 封建 was already in the inspected packet. All69 inventoried baseline kanji were read completely, plus 行 for its phonetic-component link and 日/口 for the reading-safe small-shape comparisons. All13 supplementary mapped kanji and the retained kanaいじめる article were inspected, together with actual linked/excluded comparison articles. This is author inspection, not independent review.",
+    "dictionaryChecks": "All175 complete families inspected in seven initial parts and three expansion parts. The metadata supplement added no family: 封建 was already in the inspected packet. All69 inventoried baseline kanji were read completely, plus 行 for its phonetic-component link and 日/口 for the reading-safe small-shape comparisons. All13 supplementary mapped kanji and the retained kanaいじめる article were inspected, together with actual linked/excluded comparison articles. This is author inspection, not independent review. Review reconciliation additionally inspected complete comparison families1344250/諸侯 and1427460/しぼむ, rechecked primary1481780/藩主 and1372430/衰える, and read both actual comparison articles. The corrected evidence set contains177 complete families.",
     "externalEvidence": "batch-190-external-evidence.json",
     "strokeEvidence": "batch-190-stroke-evidence.json",
     "priorityDecision": "news2/spec2 qualify under issue60 comment7112026459. All18 new primary spellings have qualifying tags; no JLPT level is inferred. The exact虞 scan has zero qualifying target spellings. Only its explicitly rare alternate mapping uses the disclosed exception, with sense2, no transferred priority tags, and the ordinary kana recommendation preserved.",
@@ -2049,6 +2052,53 @@
           "ぬのこ"
         ]
       }
+    },
+    "reviewCorrections": {
+      "initialSnapshot": "b5c7955c2f3854b0449bcbd9271ca4828701a323",
+      "status": "Authored; corrected validation and original-reviewer confirmation pending.",
+      "changedArticles": [
+        "kanji/藩.md",
+        "kanji/虐.md",
+        "kanji/虞.md",
+        "kanji/褐.md",
+        "words/平衡.md",
+        "words/藩主.md",
+        "words/衰える.md"
+      ],
+      "meaningPairs": [
+        [
+          "藩主",
+          "諸侯"
+        ],
+        [
+          "衰える",
+          "しぼむ"
+        ]
+      ],
+      "selectorHeaderChanges": {
+        "words/藩主.md": {
+          "before": "quiz_exclusions: []",
+          "after": "quiz_exclusions: [諸侯]"
+        },
+        "words/衰える.md": {
+          "before": "quiz_exclusions: [衰退, 低下, 下降]",
+          "after": "quiz_exclusions: [衰退, 低下, 下降, しぼむ]"
+        }
+      },
+      "meaningSafety": "Add two direct exclusion edges and precise source-backed comparisons. Preserve all titles, readings, levels and existing edges. Equal English labels already block the separate均衡/バランス fixture before explicit exclusions; retain that distinction.",
+      "attribution": "Direct lexical evidence identifiesカチ as go-on and supplies衷心's existing short model. Clarify褐's classification and preserve the valid衷心 learner attribution. 藩's formation and separate enclosure sense no longer imply unsupported chronology.",
+      "comprehensibility": "Shorten虞's repetitive rows, correct the directional pointer and retain every raw reading and explicit no-verified-written-example boundary. Remove平衡's unexplained street analogy. Explain虐める's actualいじ/める allocation and recognition-only use.",
+      "sourceOnlyContract": {
+        "path": ".github/copilot-instructions.md",
+        "lines": "112-114 at b5c7955c2f3854b0449bcbd9271ca4828701a323",
+        "section": "Large card expansions",
+        "excerpt": "Audit every new kanji's metadata readings against its reading table or qualified source-only explanation, even where the validator does not enforce that level.",
+        "application": "虜/とりく and 虞's seven verbal kun rows remain explicitly unsupported for written lexical examples and excluded from practice. The initial shortened review rubric omitted this existing paragraph. Confirmation must consider it alongside the complete scoped content-structure instructions; no new policy or invented example is introduced."
+      },
+      "coverageDisposition": "Author proposes resolving the apparent source-only coverage conflict under the existing qualified-explanation contract. GPT must adjudicate against both applicable instruction passages. The lexical uses remain unverified and unpracticed; no invented 虜/とりく or虞-written verbs, removed metadata, new exception or policy edit.",
+      "unchangedBoundaries": "Only two quiz_exclusions front-matter lines change. All remaining header bytes after line-ending normalization, ten membership rows,25 reading dispositions,14 selected rows/keys,32 reciprocal mappings and prior175 complete families are preserved.",
+      "reviewProcess": "All actual requested/dispatch/response families and28 complete shared-article returns verified. GPT/Grok initial passes are serial. Claude's seven batched responses, max3 concurrent calls, are preserved as noncompliant and require full serial correctness replay. Initial reports and access failures remain unchanged; denied targets are not retried and permissions are not expanded.",
+      "limits": "Author reconciliation, not independent closure. Optional expansion is not a defect quota. One raw conservative fallback-onlyサイ diagnostic remains separately reconciled; legacy lint is not relabelled green. No arbitrary-pool, native or device approval."
     }
   },
   "accounting": {
