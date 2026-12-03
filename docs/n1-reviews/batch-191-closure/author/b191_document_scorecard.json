@@ -1,0 +1,85 @@
+{
+  "batch": 191,
+  "audience": "English-speaking Japanese learners using standalone N1 kanji cards and their support words.",
+  "scope": "27 new articles and the changed passages in 18 reused articles; whole reused articles were also inspected for context.",
+  "target": {"average": 4.5, "minimumDimension": 4},
+  "scale": "Self-assessed 1-5 editorial rubric, not linguistic certification.",
+  "roundZero": {
+    "snapshotBinding": "b191-author-draft-initial.json",
+    "timing": "Retrospective assessment of the preserved initial draft and its recorded failures, not a contemporaneously recorded pre-edit score.",
+    "scores": {
+      "correctness": 3,
+      "purpose": 5,
+      "readability": 3,
+      "structure": 5,
+      "timeToFirstSuccess": 4,
+      "completeness": 4,
+      "scannability": 4,
+      "economy": 4,
+      "maintainability": 5,
+      "consistency": 4
+    },
+    "average": 4.1,
+    "evidence": [
+      "Initial 襟 curation admitted a documented むね reading as wrong in two 120-card pools: 7/400 samples each; the failing assertion was preserved.",
+      "New 訴訟 prose failed the filler check and left its intransitive する classification less explicit.",
+      "All 24 frozen reading rows, 35 required reciprocal mappings and 172 complete dictionary families were present; nine readings were explicitly source-only."
+    ]
+  },
+  "attempts": [
+    {
+      "round": 1,
+      "binding": "b191-author-draft-first-correction.json",
+      "changes": [
+        "Replace 襟's 衣 reading holder with Starter-present 社 while retaining 林 and 禁 and explaining the 礻/衤 distinction.",
+        "Replace the 訴訟 filler sentence with explicit intransitive 訴訟する guidance and prohibit transferring 会社を from 訴える."
+      ],
+      "scores": {
+        "correctness": 4,
+        "purpose": 5,
+        "readability": 4,
+        "structure": 5,
+        "timeToFirstSuccess": 5,
+        "completeness": 4,
+        "scannability": 4,
+        "economy": 4,
+        "maintainability": 5,
+        "consistency": 5
+      },
+      "average": 4.5,
+      "decision": "Keep: both reading regressions become unreachable and 0/400; new-article readability checks pass. No other dimension worsened.",
+      "evidence": [
+        "b191-reading-regressions-corrected-green.json",
+        "b191-document-checks-corrected/results.json",
+        "b191-word-reading-proof.json",
+        "b191-local-proofs.json"
+      ]
+    }
+  ],
+  "render": {
+    "contentVersion": "0254a58cc5c6f2e2",
+    "renderer": "GitHub Markdown API in GFM mode with repository context, local responsive CSS, headless Microsoft Edge via Playwright.",
+    "desktop": {"width": 1280, "height": 900, "captures": 45},
+    "mobile": {"width": 390, "height": 844, "captures": 45},
+    "record": "b191-render-final/results.json",
+    "checks": "All pages loaded, document width fits, table column counts agree, first header labels remain on one line, and every horizontal table can reach its rightmost edge.",
+    "visualInspection": [
+      "Complete desktop/mobile 託 and 訴訟 captures.",
+      "Initial and corrected 覇/託 table layout; corrected contact sheets include 覇 and 襲.",
+      "All five desktop and all five mobile contact sheets, covering the complete 45-article scope."
+    ],
+    "attempts": [
+      "The first capture run created 90 screenshots but contact-sheet generation failed because meiryo.ttc was not installed. YuGothR.ttc was then verified and used; this was a tooling failure, not a permission problem.",
+      "Visual inspection found that the local wrapper's overflow-wrap:anywhere compressed Reading and kana labels. The wrapper was corrected to preserve label widths and permit horizontal table scrolling. No learner Markdown was changed by this correction."
+    ],
+    "unresolvedRenderFailures": []
+  },
+  "stoppingReason": "Scoped author target reached. Required independent facet review and publication remain pending.",
+  "limits": [
+    "No native-speaker, Android or phone acceptance is claimed.",
+    "The 18 reused whole files are not all readability-clean: 胸 retains its pre-existing filler diagnostic and 訴 its pre-existing nested-parentheses diagnostic. Both were reproduced at the exact accepted base and lie outside the edited passages.",
+    "The rubric baseline was recorded retrospectively; it is not evidence that numeric scoring preceded the author corrections.",
+    "Selector evidence is bounded Python-port execution, not arbitrary-pool certification.",
+    "Only the named complete screenshots and contact sheets have received visual inspection; automatic layout checks cover all 90 captures."
+  ]
+}

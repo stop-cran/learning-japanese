@@ -1,0 +1,195 @@
+{
+  "initialSnapshot": "fca8ad2e48d4a892fa5272d3510eb670d62a1e45",
+  "correctionSnapshot": "51515e9e48ed152f025eb3b07f7d7057a01b2db1",
+  "contentVersion": "a02c8e8048d0ca6c",
+  "status": "All established findings resolved; bounded assigned facets closed. Publication is separately gated.",
+  "findings": [
+    {
+      "id": "gpt-1",
+      "severity": "moderate",
+      "facet": "quiz safety",
+      "paths": [
+        "words/託す.md:8",
+        "words/送る.md:4"
+      ],
+      "claim": "The unguarded intermediary-send sense permits an ambiguous direct pair in a small word pool.",
+      "evidence": [
+        "JMdict 1610210 sense 2, batch-191-jmdict.xml:3967-3973 at the original reviewed snapshot fca8ad2e48d4a892fa5272d3510eb670d62a1e45",
+        "The actual 送る card title is send; escort.",
+        "b191-takusu-okuru-red.json reproduces 100/100 forbidden draws in each target direction, and 100/100 co-placement draws under a neutral target."
+      ],
+      "status": "resolved",
+      "appliedRemedy": "Added the direct 託す/送る exclusion without changing identity, reading, title or teaching body. The green fixture records zero forbidden draws in both directions and zero wrong-choice co-placement; excluded options are not restored to fill the partial pool.",
+      "correctionEvidence": [
+        "b191-takusu-okuru-green.json",
+        "b191-confirmation-6addb7535f4e/hash-bindings.json",
+        "b191-review-runs/gpt-semantic-initial-1.md",
+        "b191-review-runs/gpt-semantic-initial-receipt.json"
+      ],
+      "remaining": "None for this finding; the separately recorded seven-word scope and its later corrections are now closed.",
+      "limits": "The full corpus samples show zero pair draws before correction. The demonstrated exposure is the named four-word pool in a Python port, not a native production-stack observation."
+    },
+    {
+      "id": "gpt-2",
+      "severity": "minor",
+      "facet": "consistency and scoped coverage",
+      "paths": [
+        "kanji/朗.md:37",
+        "kanji/朗.md:43"
+      ],
+      "claim": "After adding the linked 朗詠 example, the paragraph still describes the selected reading as the reading with a linked word article.",
+      "alsoReportedBy": "grok initial review, comprehensibility",
+      "status": "resolved",
+      "appliedRemedy": "States that ほが.らか remains selected and ロウ has the linked 朗詠 example but is not selected. Frozen and selected metadata are unchanged.",
+      "confirmation": "Grok confirms comprehensibility and scoped coverage; the GPT continuation independently resolves the duplicate consistency finding against unchanged practice metadata and the corrected paragraph.",
+      "correctionEvidence": [
+        "b191-review-runs/grok-confirmation-1.md",
+        "b191-review-runs/grok-confirmation-receipt.json",
+        "b191-review-runs/gpt-semantic-initial-1.md",
+        "b191-review-runs/gpt-semantic-initial-receipt.json"
+      ]
+    },
+    {
+      "id": "author-proof-label",
+      "severity": "minor",
+      "facet": "evidence consistency",
+      "claim": "The direct kanji proof retained batch:190 from the copied adapter.",
+      "status": "resolved in separately replayed evidence; corrected label is included in the residual semantic dossier",
+      "evidence": [
+        "b191-proof-metadata-correction.json"
+      ],
+      "limits": "Original artifact and common packet remain unchanged. Only the integer label differs in the replayed proof."
+    },
+    {
+      "id": "gpt-semantic-1",
+      "severity": "moderate",
+      "facet": "quiz safety",
+      "paths": [
+        "words/襲う.md:4,8",
+        "words/叩く.md",
+        "words/突く.md"
+      ],
+      "claim": "Both comparison words have a documented attack sense compatible with the unqualified English prompt.",
+      "status": "resolved",
+      "appliedRemedy": "Added only the named direct exclusions; no title, reading, body or other metadata change.",
+      "pairs": [
+        [
+          "襲う",
+          "叩く"
+        ],
+        [
+          "襲う",
+          "突く"
+        ]
+      ],
+      "evidence": [
+        "b191-review-runs/gpt-semantic-addendum-1.md",
+        "b191-semantic-followup-families.xml",
+        "b191-semantic-pairs-red.json",
+        "b191-semantic-pairs-green.json",
+        "b191-review-runs/gpt-semantic-confirmation-1.md",
+        "b191-review-runs/gpt-semantic-confirmation-receipt.json"
+      ],
+      "limits": "Bounded native-order Python-port samples, not native Android execution or exhaustive random reachability.",
+      "confirmation": "The original semantic reviewer confirmed all three direct-pair remedies and found no actionable changed-scope regression on 51515e9e48ed152f025eb3b07f7d7057a01b2db1."
+    },
+    {
+      "id": "gpt-semantic-2",
+      "severity": "moderate",
+      "facet": "quiz safety",
+      "paths": [
+        "words/胸襟.md:4,8",
+        "words/気.md"
+      ],
+      "claim": "The unqualified feelings component overlaps 気's documented feelings sense; idiom interchangeability is not claimed.",
+      "status": "resolved",
+      "appliedRemedy": "Added only the named direct exclusions; no title, reading, body or other metadata change.",
+      "pairs": [
+        [
+          "胸襟",
+          "気"
+        ]
+      ],
+      "evidence": [
+        "b191-review-runs/gpt-semantic-addendum-1.md",
+        "b191-semantic-followup-families.xml",
+        "b191-semantic-pairs-red.json",
+        "b191-semantic-pairs-green.json",
+        "b191-review-runs/gpt-semantic-confirmation-1.md",
+        "b191-review-runs/gpt-semantic-confirmation-receipt.json"
+      ],
+      "limits": "Bounded native-order Python-port samples, not native Android execution or exhaustive random reachability.",
+      "confirmation": "The original semantic reviewer confirmed all three direct-pair remedies and found no actionable changed-scope regression on 51515e9e48ed152f025eb3b07f7d7057a01b2db1."
+    }
+  ],
+  "optional": [
+    {
+      "id": "claude-O1",
+      "path": "words/襟.md",
+      "disposition": "Optional idiomatic 襟を正す expansion. The current text explicitly starts with the literal clothing action; the review's frequency claim was not externally verified."
+    },
+    {
+      "id": "claude-O2",
+      "path": "words/詐欺.md",
+      "disposition": "Optional economy/precision suggestion concerning repeatedly in the colloquial 行く行く詐欺 explanation; not an established consequential defect."
+    },
+    {
+      "id": "gpt-O1",
+      "path": "kanji/訴.md",
+      "disposition": "Optional clarification that the old eleven-pair list enumerates that card's declarations, not all symmetric effective exclusions."
+    },
+    {
+      "id": "grok-O1",
+      "paths": [
+        "kanji/覇.md",
+        "kanji/訂.md",
+        "kanji/託.md",
+        "kanji/詐.md",
+        "kanji/詠.md",
+        "words/歌う.md"
+      ],
+      "disposition": "Optional simplification of editorial source terms such as priority tag and pin. The reviewer found the nearby reading and spelling boundaries understandable; no edit made."
+    },
+    {
+      "id": "grok-O2",
+      "path": "words/託す.md",
+      "disposition": "Optional example of the named pretext sense. Both title senses are exemplified; no consequential scoped-coverage defect was established."
+    }
+  ],
+  "residualSemanticScope": {
+    "status": "CLEAN within the assigned narrowed scope; all two further findings resolved.",
+    "words": [
+      "胸襟",
+      "襲う",
+      "託す",
+      "詐欺",
+      "詐称",
+      "詠む",
+      "朗詠"
+    ],
+    "gap": "None in the assigned scope. This does not retroactively complete every original broad-packet read.",
+    "nextPacket": "b191-seven-6addb7535f4e",
+    "originalPartialReport": "b191-review-runs/gpt-semantic-initial-1.md",
+    "preservation": "The original 65 incomplete literal-delivery sources remain recorded in the initial receipt. A narrower addendum does not retroactively change that history.",
+    "clearedWords": [
+      "胸襟",
+      "襲う",
+      "託す",
+      "詐欺",
+      "詐称",
+      "詠む",
+      "朗詠"
+    ],
+    "correctedPendingConfirmation": [],
+    "addendum": "b191-review-runs/gpt-semantic-addendum-1.md",
+    "deliveryReceipt": "b191-review-runs/gpt-semantic-addendum-receipt.json",
+    "confirmation": "b191-review-runs/gpt-semantic-confirmation-1.md"
+  },
+  "limits": [
+    "Historical partial reports retain their original unverified scopes and literal-delivery limits. Later bounded work closes the assigned gaps; it is not a new exhaustive whole-batch read.",
+    "Correctness and scoped coverage were reviewed on the unchanged teaching claims in the initial snapshot. Comprehensibility covers all 45 articles initially and the exact two-file correction through a separate confirmation.",
+    "All 25 preview tables reached the right edge with horizontal-wheel input, and the original comprehension reviewer inspected four correction images. This does not establish phone, touch-discovery or Android acceptance.",
+    "Nothing in this record authorizes publication before review closure."
+  ],
+  "firstCorrectionSnapshot": "6addb7535f4eed4299e389316620d6cf31bc8fec"
+}

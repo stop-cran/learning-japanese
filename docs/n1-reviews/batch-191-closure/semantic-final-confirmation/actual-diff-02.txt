@@ -1,0 +1,113 @@
++      "remedy": "Only add the three direct exclusions to the two new cards. Keep every title, reading, example, teaching passage and earlier exclusion unchanged.",
++      "status": "Source-verified and corrected with passing bounded regressions; independent correction confirmation pending.",
++      "redEvidence": {
++        "partialHitsPerDirection": 100,
++        "drawsPerDirection": 100,
++        "fullPoolHits": [
++          {
++            "target": "襲う",
++            "forbidden": "叩く",
++            "hits": 5
++          },
++          {
++            "target": "叩く",
++            "forbidden": "襲う",
++            "hits": 4
++          },
++          {
++            "target": "襲う",
++            "forbidden": "突く",
++            "hits": 11
++          },
++          {
++            "target": "突く",
++            "forbidden": "襲う",
++            "hits": 4
++          },
++          {
++            "target": "胸襟",
++            "forbidden": "気",
++            "hits": 9
++          },
++          {
++            "target": "気",
++            "forbidden": "胸襟",
++            "hits": 10
++          }
++        ],
++        "neutralCoPlacementHitsPerPair": 100
++      },
++      "limits": "Bounded native-order Python-port evidence, not native execution or unrestricted substitution. The separate 叩く/突く exclusion is not treated as transitive protection.",
++      "greenEvidence": {
++        "artifact": "b191-semantic-pairs-green.json",
++        "sha256": "3130b859d96d3764512700323ad3232e8767f91df6aa001ca40820ec031dcc52",
++        "historicalHead": "6addb7535f4eed4299e389316620d6cf31bc8fec",
++        "binding": "The captured working-file hashes bind the metadata-only correction; the recorded HEAD predates its commit and is not relabeled.",
++        "partialAndFullPoolForbiddenDraws": 0,
++        "partialPoolWrongChoiceCounts": [
++          2
++        ],
++        "neutralCoPlacementDraws": 0,
++        "newObservedLabelsInTheNamedTargetSamples": [],
++        "limits": "Native-order Python meaning-selector port, not Android execution. Target directions mean each member used as the target; native JpToEn and EnToJp share selection but display different labels. Full-pool draws use seeds 0..99, not exhaustive reachability."
++      }
+     }
+   },
+   "accounting": {
+diff --git a/manifest.json b/manifest.json
+index 5ab567de..1703e261 100644
+--- a/manifest.json
++++ b/manifest.json
+@@ -38,7 +38,7 @@
+   "audio/n5-weekend-plans.ogg": "782a7bbb6cf7439f1453bb1c139d14b2b07527bd7cc01bf6af91ade4abfdbb4f"
+  },
+  "baseLanguage": "en",
+- "contentVersion": "03c1b0775e1f8160",
++ "contentVersion": "a02c8e8048d0ca6c",
+  "curriculum": {
+   "curriculum/grammar.json": "8c105df3ddd62785cf462bf1aae61130e3e3b0c72a6a5455b8dc7e24d687d8b3"
+  },
+@@ -8872,7 +8872,7 @@
+   "words/胴.md": "122c5141a94d9293fd2f169d66636e15cdd3066491bd392960b026d303dcc1e1",
+   "words/胴体.md": "8a36a787a84956cca5ad7bad2f959b066c8b6db3610c4618aaef2f509d4e617d",
+   "words/胸.md": "45a20a65fcb1daedd31019fec84ea519ac4a8f76c897aeef7df1dcf499ad7ef8",
+-  "words/胸襟.md": "a99ad1ce019e6365b2ef354ded9d9dbe1c6d9f57bb79cd226698777c08285de0",
++  "words/胸襟.md": "5536d9593e1bb25669e20c2daaedc67f0c326b834115c4c752dca86da9c3101a",
+   "words/能.md": "2a763569b28f0321a35d6a813339d8aebe61cdd650c28b0913d7efb094fa6a02",
+   "words/能力.md": "5a746ec4595ef7dcc14cf9a394249a64877e9ae21f765711ca0ebc8438e2fd82",
+   "words/能率.md": "05668f82f3ed2a47113b34e17b1a58007bfeb0b5d8c570f7b6833581f8a82b5e",
+@@ -9088,7 +9088,7 @@
+   "words/褒美.md": "008ed286d060d283b0b9faf7a03897e25ed73ea7f602b6c049102611eb5b5aa3",
+   "words/襖.md": "5858c3bfd3cb0e2a7ced50d0e1d74354390bb3c973e36d8961e7ca7d782cb109",
+   "words/襟.md": "7e712d693809f33e1fd5fc9f0d30a06ca22544dde9bd15f37ea92de8b7ff30ed",
+-  "words/襲う.md": "6a7c40683666fd70b3eec1c1dba8b03f555b3d05665f5ed25276821aa37f6188",
++  "words/襲う.md": "3f0b129e07043889da25652368b9e8b129d99f52b897599f2dbad5da17d9355f",
+   "words/西.md": "85cd76b7b8a72bfe519cbe44411016fc4b4b5d855ae4a23da2c2a83823a569a5",
+   "words/西口.md": "f2c6200bb3942216c35c525cf6360ae7a4080ccd1d9c02a154e8f4bf7f99991d",
+   "words/西暦.md": "ac30ca64fbdcc214e91db51a495df16b8a30ea4af6337d9a27bba0070ea127af",
+diff --git a/words/胸襟.md b/words/胸襟.md
+index 45ecf4b6..8a8aa5ce 100644
+--- a/words/胸襟.md
++++ b/words/胸襟.md
+@@ -5,7 +5,7 @@ title: inner thoughts; feelings
+ type: kango
+ kanji: [胸, 襟]
+ tags: [kango, noun, feelings]
+-quiz_exclusions: [心, 胸, 気持ち, 感情, 衷心]
++quiz_exclusions: [心, 胸, 気持ち, 感情, 衷心, 気]
+ ---
+ 
+ # 胸襟 (きょうきん) — inner thoughts; feelings
+diff --git a/words/襲う.md b/words/襲う.md
+index 9d32c826..24c7d6a0 100644
+--- a/words/襲う.md
++++ b/words/襲う.md
+@@ -5,7 +5,7 @@ title: attack; assail
+ type: wago
+ kanji: [襲]
+ tags: [wago, godan-verb, transitive, events]
+-quiz_exclusions: [攻める, 攻撃, 討つ, 相続, 引き受ける, 訪問, 訪ねる]
++quiz_exclusions: [攻める, 攻撃, 討つ, 相続, 引き受ける, 訪問, 訪ねる, 叩く, 突く]
+ ---
+ 
+ # 襲う (おそう) — attack; assail

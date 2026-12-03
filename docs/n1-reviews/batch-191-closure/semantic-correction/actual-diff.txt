@@ -1,0 +1,117 @@
+diff --git a/docs/n1-sources/batch-191-progress.json b/docs/n1-sources/batch-191-progress.json
+index 318d1182..4cfbf653 100644
+--- a/docs/n1-sources/batch-191-progress.json
++++ b/docs/n1-sources/batch-191-progress.json
+@@ -940,6 +940,11 @@
+       "before": "| ロウ | on | 朗々 ろうろう — clear; sonorous; full-sounding; resonant; no word article yet, not selected for questions here |",
+       "after": "| ロウ | on, not selected here | [朗詠](../words/朗詠.md) ろうえい — chanting; reciting poetry. 朗 supplies ロウ. Also 朗々 (ろうろう), clear or resonant, without its own word article. |"
+     },
++    {
++      "article": "kanji/朗.md",
++      "before": "Practice selects ほが.らか, the reading with a linked word article.",
++      "after": "Practice selects ほが.らか in 朗らか. ロウ has the linked example 朗詠, but it is not selected for practice."
++    },
+     {
+       "article": "kanji/訴.md",
+       "before": "| ソ | on | 訴訟 そしょう — lawsuit; suit; (legal) action; JMdict entry 1397740. Not selected for questions here. |",
+@@ -1185,7 +1190,8 @@
+           "表現",
+           "述べる",
+           "依頼",
+-          "口実"
++          "口実",
++          "送る"
+         ]
+       },
+       {
+@@ -1250,7 +1256,7 @@
+         ]
+       }
+     ],
+-    "evidence": "Actual comparison articles and complete families were inspected for rewards, collars, feelings, attack and succession, conquest, correction, entrusting, litigation, deception, edicts and poetry. Direct protections are not unrestricted substitution rules. Author-side bounded selector proofs are recorded in the review evidence; independent review remains pending."
++    "evidence": "Actual comparison articles and complete families were inspected for rewards, collars, feelings, attack and succession, conquest, correction, entrusting, litigation, deception, edicts and poetry. Direct protections are not unrestricted substitution rules. The review correction adds 託す/送る for JMdict 1610210 sense 2 and the actual send; escort label. A four-word Python-port fixture excludes the pair in both target directions and between wrong choices without restoring a removed option. Independent semantic review remains incomplete; the original and corrected evidence are kept separately."
+   },
+   "kanjiQuizAudit": {
+     "directExclusions": [
+@@ -1889,7 +1895,7 @@
+   },
+   "sources": {
+     "dictionaryPin": "continuation-20261201-inputs.json",
+-    "dictionaryChecks": "All 172 complete families inspected in six initial parts, three expansion parts and one complete final supplement (1251750). All 76 initially inventoried baseline kanji were read completely, plus 雪, 打, 灯, 休, 社 and 木 while checking choice corrections. All 51 referenced baseline word articles, including three reuses, were read completely. This is author inspection, not independent review.",
++    "dictionaryChecks": "All 172 complete families inspected in six initial parts, three expansion parts and one complete final supplement (1251750). All 76 initially inventoried baseline kanji were read completely, plus 雪, 打, 灯, 休, 社 and 木 while checking choice corrections. All 51 initially referenced baseline word articles, including three reuses, were read completely; the later review correction also inspected the complete 送る article at the accepted base, bringing the recorded word articles to 52. This is author inspection, not independent review.",
+     "baselineKanjiInspected": [
+       "丁",
+       "世",
+@@ -2104,6 +2110,7 @@
+       "賞品",
+       "賞金",
+       "述べる",
++      "送る",
+       "遺産",
+       "預ける",
+       "首"
+@@ -2239,6 +2246,7 @@
+       "words/賞品.md": "b6aa45cb94a7f263a3a4ff08c1ea1ce864217683d838bf64eec55041faf0766e",
+       "words/賞金.md": "1a8958ec6b7acd7d8e1c5b4a48e792b83574785de74ecff861a97979fd751a54",
+       "words/述べる.md": "f9e44b8fabfb13df1072ffbd1a8bfbada17751e8b422fc17cd90e7a96676d040",
++      "words/送る.md": "fd7ebbbb8af7b1383f05f658c69f0fce00ba9a569001a7ee36679f72539802d9",
+       "words/遺産.md": "44b6bb47959aa6fe664b4195623f9687c876d1da2e1e79e06642dd681b66139f",
+       "words/預ける.md": "8d479ed42aaad7faad0b4e81d879329cc03c9b15e43f9d8c217a8f96447b47f8",
+       "words/首.md": "ae0e379d74f5eaa566a50fedb3fdb62334f80e3203f924af026af0c7ad800291"
+diff --git a/kanji/朗.md b/kanji/朗.md
+index 511ddca2..9d2dd961 100644
+--- a/kanji/朗.md
++++ b/kanji/朗.md
+@@ -40,7 +40,7 @@ The Daijisen character entry gives three senses for ロウ. One example of each:
+ 
+ In 朗らか, 朗 writes ほが and らか is okurigana. KANJIDIC2 also lists あき.らか, but JMdict provides no ordinary word example for that reading. The ロウ examples include 朗読 ろうどく, “reading aloud; recitation,” and 明朗; 朗々 describes a clear, resonant sound.
+ 
+-The official Joyo table, the list of standard-use readings, shows ロウ with 朗読, 朗々と and 明朗, and ほがらか with 朗らかだ and 朗らかさ. JMdict glosses 朗読 “reading aloud; recitation,” 朗々 “clear; sonorous; full-sounding; resonant; bright,” and 明朗 “cheerful; bright.” The examples 朗らかだ and 朗らかさ use the linked adjective, which JMdict glosses “cheerful; merry; sunny” and “bright (sky, day, etc.); fine; clear.” Practice selects ほが.らか, the reading with a linked word article. Being outside the practice set is not proof that a reading is invalid. The Joyo table adds the traditional (Kangxi dictionary) form in parentheses.
++The official Joyo table, the list of standard-use readings, shows ロウ with 朗読, 朗々と and 明朗, and ほがらか with 朗らかだ and 朗らかさ. JMdict glosses 朗読 “reading aloud; recitation,” 朗々 “clear; sonorous; full-sounding; resonant; bright,” and 明朗 “cheerful; bright.” The examples 朗らかだ and 朗らかさ use the linked adjective, which JMdict glosses “cheerful; merry; sunny” and “bright (sky, day, etc.); fine; clear.” Practice selects ほが.らか in 朗らか. ロウ has the linked example 朗詠, but it is not selected for practice. Being outside the practice set is not proof that a reading is invalid. The Joyo table adds the traditional (Kangxi dictionary) form in parentheses.
+ 
+ ## Common words
+ 
+diff --git a/manifest.json b/manifest.json
+index a26edb2e..5ab567de 100644
+--- a/manifest.json
++++ b/manifest.json
+@@ -38,7 +38,7 @@
+   "audio/n5-weekend-plans.ogg": "782a7bbb6cf7439f1453bb1c139d14b2b07527bd7cc01bf6af91ade4abfdbb4f"
+  },
+  "baseLanguage": "en",
+- "contentVersion": "0254a58cc5c6f2e2",
++ "contentVersion": "03c1b0775e1f8160",
+  "curriculum": {
+   "curriculum/grammar.json": "8c105df3ddd62785cf462bf1aae61130e3e3b0c72a6a5455b8dc7e24d687d8b3"
+  },
+@@ -1286,7 +1286,7 @@
+   "kanji/有.md": "c49663ffcb1bb8c74d8a2225fa04bef569bbae5069d49d1b5d34539d80932ea2",
+   "kanji/服.md": "7c132a39f9d1a73179c4d977822d4583a0a4a1172df1e763475f916261de5ffa",
+   "kanji/朕.md": "40512845f8c8e2fb87484e2f77c19f873ef4020a688d7433bacdc1bb6ff94164",
+-  "kanji/朗.md": "1193253e16165c95c522e9078b7a8aedb17fa982e642765990f40a1c43fa18f2",
++  "kanji/朗.md": "c23b956a70cbfbbbe5b94300fa27a781daaa01d5a36ab5354c675e4371953dbe",
+   "kanji/望.md": "18a272f0c147a2d6e986f7fdef4650fc8f4cbbc03aa051b7df994916077cfa5a",
+   "kanji/朝.md": "a91aaf2999042406243886bd9c85043f09d10871ffbff5f438787316f3b49dec",
+   "kanji/期.md": "0cea5634925da095e33b33b5fc10e463edb5f31e4519c760a85343f98978a488",
+@@ -9171,7 +9171,7 @@
+   "words/討つ.md": "ce87c177a9cc525805ecd7cb6189a31fde970d13e2759a164ecc94f1756c9432",
+   "words/訓.md": "e86647f52859d48e49b0db2ea62d81bdf3282a4d8cc1c8603a61fe49e63fd85f",
+   "words/訓練.md": "f747ce91a7706c77bd3b8803b0454dbb87b4204c3aa7cc96beda7f27bbde9905",
+-  "words/託す.md": "c9847eff08ce02c81c43a9127c18186222c08e19350fa97391e8ce86031b4444",
++  "words/託す.md": "143ac4690dbecdc79090e20b5055f7ef6e654a776255fed8a291aa3864921bdb",
+   "words/記事.md": "3d0fccc7779de67558cb37b082fa47e6e0aae0e36702262a77e1d555e06dce1b",
+   "words/記入.md": "4bdb7a29efa32b08d08356fdf4b9d885a44b6d69a91d452858fc133f75fb6ead",
+   "words/記号.md": "964592199e4649f1c5d8f2ad14c9f2397868c0d4348f4faecd0e4d889f07aae9",
+diff --git a/words/託す.md b/words/託す.md
+index 7e2bf9da..1b01f85c 100644
+--- a/words/託す.md
++++ b/words/託す.md
+@@ -5,7 +5,7 @@ title: entrust; express through
+ type: kango
+ kanji: [託]
+ tags: [kango, godan-verb, transitive, responsibility]
+-quiz_exclusions: [委託, 委嘱, 任せる, 預ける, 言付ける, 伝える, 表す, 表現, 述べる, 依頼, 口実]
++quiz_exclusions: [委託, 委嘱, 任せる, 預ける, 言付ける, 伝える, 表す, 表現, 述べる, 依頼, 口実, 送る]
+ ---
+ 
+ # 託す (たくす) — entrust; express through

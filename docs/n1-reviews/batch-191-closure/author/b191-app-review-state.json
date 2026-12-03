@@ -1,0 +1,202 @@
+{
+  "snapshot": "fca8ad2e48d4a892fa5272d3510eb670d62a1e45",
+  "packet": "b191-packet-fca8ad2e48d4",
+  "launchFailures": [
+    {
+      "requestedCustomAgent": "kanji-accuracy-reviewer",
+      "reason": "Custom agent 'kanji-accuracy-reviewer' not found",
+      "sessionCreated": false,
+      "disposition": "The subsequent visible App chat uses the default agent with the same bounded facet assignment. No file read was denied and no alternate file location was used."
+    }
+  ],
+  "reviewers": {
+    "claude": {
+      "sessionId": "f56ec8f8-d059-4da7-a9b7-5cc895cc41f3",
+      "requestedModel": "claude-sonnet-5.5",
+      "facet": "correctness and scoped coverage",
+      "status": "complete; report and execution audit saved; child archived",
+      "receipt": "b191-review-runs/claude-initial-receipt.json"
+    },
+    "gpt": {
+      "sessionId": "d3e108e1-02c6-4281-99d2-b6a81a7abb9a",
+      "requestedModel": "gpt-6.2-sol",
+      "facet": "consistency, quiz safety and scoped coverage",
+      "status": "initial and addendum reports preserved; semantic review remains incomplete; child archived",
+      "initialReceipt": "b191-review-runs/gpt-initial-receipt.json",
+      "addendumReceipt": "b191-review-runs/gpt-addendum-receipt.json",
+      "continuationReason": "The original reviewer completed source holds but not the large semantic dossier. Its failed optional lookup was a nonexistent file, not a denial. The call's telemetry recorded 255055 current tokens against a 272000-token context limit. A narrower, inline-label dossier is being prepared for the remaining semantic work; this is not clean sign-off."
+    },
+    "gpt-semantic": {
+      "sessionId": "5736d495-8826-4815-ae21-90594fcde75c",
+      "requestedModel": "gpt-6.2-sol",
+      "facet": "residual consistency/quiz semantics, scoped coverage and original GPT correction confirmation",
+      "snapshot": "6addb7535f4eed4299e389316620d6cf31bc8fec",
+      "status": "complete; final corrections independently confirmed; reports and delivery/model audits saved; child archived and no matching process remains",
+      "initialReceipt": "b191-review-runs/gpt-semantic-initial-receipt.json",
+      "verifiedInitialResponseModel": "gpt-6.2-sol",
+      "initialReportSha256": "cea729e2afd6252c30db85af1c704ed41e2d807005ef75c4c69d2e13588df5ee",
+      "addendum": {
+        "snapshot": "6addb7535f4eed4299e389316620d6cf31bc8fec",
+        "packet": "b191-seven-6addb7535f4e",
+        "facet": "Residual consistency/quiz semantics and scoped coverage for 胸襟, 襲う, 託す, 詐欺, 詐称, 詠む and 朗詠",
+        "deliveryScope": "Only the seven remaining word articles, all 1797 forward labels with their unfiltered admission mappings, all 673 reverse meaning associations for these options, and the 115 unchanged reverse-reading rows. Prior reports retain the other 38 article verdicts; this is not a fresh full-batch read.",
+        "extendsReceipt": "gpt-semantic-initial-receipt.json",
+        "requiredPayloads": [
+          "overview.txt",
+          "bindings.json",
+          "article-胸襟.md",
+          "article-襲う.md",
+          "article-託す.md",
+          "article-詐欺.md",
+          "article-詐称.md",
+          "article-詠む.md",
+          "article-朗詠.md",
+          "targets-01.txt",
+          "forward-01.txt",
+          "forward-02.txt",
+          "forward-03.txt",
+          "forward-04.txt",
+          "reverse-01.txt",
+          "reverse-02.txt",
+          "reverse-03.txt",
+          "reverse-readings-115.txt"
+        ],
+        "additionalRequiredPayloads": [],
+        "extraPackets": {},
+        "extraRequiredPayloads": {}
+      },
+      "continuationOf": "gpt",
+      "additionalRequiredPayloads": [
+        "rubric-01.txt",
+        "format-01.txt",
+        "b191-native-Words-port-01.txt",
+        "b191-native-QuizBuilder-port-01.txt",
+        "b191-native-KanjiReadings-port-01.txt"
+      ],
+      "extraPackets": {
+        "semantic": "b191-semantic-fca8ad2e48d4",
+        "correction": "b191-semantic-delta-6addb7535f4e"
+      },
+      "extraRequiredPayloads": {
+        "semantic": [
+          "overview.txt",
+          "title-bindings.txt",
+          "word-labels-01.txt",
+          "word-labels-02.txt",
+          "word-labels-03.txt",
+          "word-labels-04.txt",
+          "word-labels-05.txt",
+          "word-labels-06.txt",
+          "word-labels-07.txt",
+          "word-labels-08.txt",
+          "word-labels-09.txt",
+          "word-labels-10.txt",
+          "word-labels-11.txt",
+          "word-labels-12.txt",
+          "word-labels-13.txt",
+          "word-labels-14.txt",
+          "word-targets-01.txt",
+          "word-targets-02.txt",
+          "word-targets-03.txt",
+          "reverse-word-meaning-01.txt",
+          "reverse-word-meaning-02.txt",
+          "reverse-word-meaning-03.txt",
+          "reverse-word-meaning-04.txt",
+          "reverse-word-meaning-05.txt",
+          "reverse-word-meaning-06.txt",
+          "reverse-word-meaning-07.txt",
+          "reverse-word-meaning-08.txt",
+          "reverse-word-meaning-09.txt",
+          "reverse-word-meaning-10.txt",
+          "reverse-word-meaning-11.txt",
+          "reverse-word-meaning-12.txt",
+          "reverse-word-reading-01.txt",
+          "direct-word-pairs-01.txt",
+          "kanji-meaning-01.txt",
+          "kanji-meaning-02.txt",
+          "kanji-meaning-03.txt",
+          "reverse-kanji-01.txt",
+          "reverse-kanji-02.txt",
+          "word-reading-01.txt",
+          "word-reading-02.txt"
+        ],
+        "correction": [
+          "snapshot.txt",
+          "actual-diff.txt",
+          "hash-bindings.json",
+          "kanji-朗.md",
+          "words-託す.md",
+          "previous-gpt-initial.md",
+          "previous-gpt-addendum.md",
+          "vector-delta-01.txt",
+          "vector-binding.json",
+          "printed-word-audit.diff",
+          "direct-regression.json",
+          "proof-label-correction.json"
+        ]
+      },
+      "addendumReceipt": "b191-review-runs/gpt-semantic-addendum-receipt.json",
+      "verifiedAddendumResponseModel": "gpt-6.2-sol",
+      "addendumReportSha256": "2f7360e48b00e295cc8b29a178384e23a391c72e624decd51014ad6ed257eda0",
+      "confirmation": {
+        "snapshot": "51515e9e48ed152f025eb3b07f7d7057a01b2db1",
+        "packet": "b191-semantic-confirmation-51515e9e48ed",
+        "extendsReceipt": "gpt-semantic-addendum-receipt.json",
+        "facet": "Same-facet confirmation of the 襲う/叩く, 襲う/突く and 胸襟/気 direct-pair remedies and changed-scope regression checks",
+        "deliveryScope": "Only this correction packet. Other verdicts remain inherited from the earlier reports; no repeated whole-batch semantic read is requested or implied.",
+        "requiredPayloads": [
+          "article-襲う.md",
+          "article-胸襟.md",
+          "article-叩く.md",
+          "article-突く.md",
+          "article-気.md",
+          "complete-source-families-01.txt",
+          "actual-diff-01.txt",
+          "actual-diff-02.txt",
+          "own-addendum.md",
+          "native-selector.txt",
+          "direct-red.json",
+          "direct-green.json",
+          "existing-vector-deltas-01.txt",
+          "vector-binding.json",
+          "printed-audit-diff-01.txt",
+          "hash-bindings.json",
+          "snapshot.txt"
+        ],
+        "additionalRequiredPayloads": [],
+        "extraPackets": {},
+        "extraRequiredPayloads": {}
+      },
+      "confirmationReceipt": "b191-review-runs/gpt-semantic-confirmation-receipt.json",
+      "verifiedConfirmationResponseModel": "gpt-6.2-sol",
+      "confirmationReportSha256": "01215bb46552005f60d28fc8d74f228d96cf3c2c60a716322ef1d70f5fce31a7",
+      "archivedAt": "2026-12-03T12:39:36.007Z"
+    },
+    "grok": {
+      "sessionId": "3d06b8a1-372f-4fd5-b257-79f356b4f0c0",
+      "requestedModel": "grok-4.7",
+      "facet": "comprehensibility and scoped coverage",
+      "status": "initial and correction confirmation saved and audited; assigned facets closed; child archived",
+      "initialReceipt": "b191-review-runs/grok-initial-receipt.json",
+      "confirmationReceipt": "b191-review-runs/grok-confirmation-receipt.json",
+      "confirmation": {
+        "snapshot": "6addb7535f4eed4299e389316620d6cf31bc8fec",
+        "packet": "b191-confirmation-6addb7535f4e",
+        "extendsReceipt": "grok-initial-receipt.json",
+        "requiredPayloads": [
+          "snapshot.txt",
+          "actual-diff.txt",
+          "hash-bindings.json",
+          "kanji-朗.md",
+          "words-託す.md",
+          "grok-original-report.md",
+          "scroll-checks.json"
+        ],
+        "extraPackets": {
+          "corrected-render": "b191-render-review-correction",
+          "scroll-render": "b191-scroll-review-correction"
+        }
+      }
+    }
+  }
+}

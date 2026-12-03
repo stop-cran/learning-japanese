@@ -1,0 +1,12 @@
+The retained audit front() keeps outer scalar quotes; the native reader removes them.
+The following original model labels are preserved explicitly alongside actual native labels.
+Every word title's equality group was compared across the complete committed corpus; unquoting changes no equality group, so this discrepancy changes labels, not distinct-title filtering.
+Source: https://github.com/stop-cran/kanji-cards-android/blob/3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5/core/src/main/kotlin/io/github/stopcran/kanji/core/content/FrontMatter.kt (parseValue -> unquote; exact matching outer quotes only).
+Caller: https://github.com/stop-cran/kanji-cards-android/blob/3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5/core/src/main/kotlin/io/github/stopcran/kanji/core/content/ContentParser.kt#L617-L628 (parseWord passes the parsed title to WordArticle).
+{
+  "いいえ": {
+    "modelLabel": "\"no\"",
+    "nativeLabel": "no",
+    "rawHeaderValue": "\"no\""
+  }
+}

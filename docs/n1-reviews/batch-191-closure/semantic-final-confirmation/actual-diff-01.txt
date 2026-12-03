@@ -1,0 +1,472 @@
+diff --git a/docs/n1-sources/batch-191-jmdict-selection.json b/docs/n1-sources/batch-191-jmdict-selection.json
+index 282f302c..edeac9f2 100644
+--- a/docs/n1-sources/batch-191-jmdict-selection.json
++++ b/docs/n1-sources/batch-191-jmdict-selection.json
+@@ -22,6 +22,7 @@
+     "1212410",
+     "1219360",
+     "1220280",
++    "1221520",
+     "1223840",
+     "1224390",
+     "1225420",
+@@ -86,6 +87,7 @@
+     "1415890",
+     "1415900",
+     "1415910",
++    "1416170",
+     "1418630",
+     "1426810",
+     "1430400",
+@@ -96,6 +98,7 @@
+     "1436710",
+     "1441870",
+     "1456360",
++    "1456890",
+     "1467150",
+     "1470940",
+     "1470950",
+@@ -292,6 +295,9 @@
+     "口実": [
+       "1276220"
+     ],
++    "叩く": [
++      "1416170"
++    ],
+     "吟じる": [
+       "2115540"
+     ],
+@@ -421,6 +427,9 @@
+       "1376630",
+       "1610220"
+     ],
++    "気": [
++      "1221520"
++    ],
+     "気持ち": [
+       "1591430"
+     ],
+@@ -445,6 +454,9 @@
+     "空襲": [
+       "1245650"
+     ],
++    "突く": [
++      "1456890"
++    ],
+     "糺す": [
+       "1610220"
+     ],
+@@ -454,6 +466,9 @@
+     "結託": [
+       "1254940"
+     ],
++    "継ぐ": [
++      "1251750"
++    ],
+     "継承": [
+       "1251780"
+     ],
+@@ -519,6 +534,9 @@
+     "襲う": [
+       "1333330"
+     ],
++    "襲ぐ": [
++      "1251750"
++    ],
+     "襲ね": [],
+     "襲名": [
+       "1333360"
+@@ -719,12 +737,6 @@
+     ],
+     "騙す": [
+       "1574550"
+-    ],
+-    "継ぐ": [
+-      "1251750"
+-    ],
+-    "襲ぐ": [
+-      "1251750"
+     ]
+   },
+   "previousInspection": {
+@@ -732,20 +744,25 @@
+     "boundedParts": 6
+   },
+   "newNoMatch": {},
+-  "limits": "All 172 complete families inspected, including spelling/reading restrictions and sense-local flags. No-match forms are discovery limits, not claims that a word does not exist.",
++  "limits": "All 175 complete families inspected, including spelling/reading restrictions and sense-local flags. No-match forms are discovery limits, not claims that a word does not exist.",
+   "finalSupplement": {
+     "entryId": "1251750",
+     "completeEntryRead": true,
+     "reason": "Verify the rare 襲ぐ spelling and its succession-only scope before a supplementary reading-safety claim."
+   },
+   "inspection": {
+-    "completeFamiliesRead": 172,
++    "completeFamiliesRead": 175,
+     "initialPartsFullyRead": 6,
+     "additionalFamiliesRead": 45,
+     "additionalPartsFullyRead": 3,
+     "finalSupplementRead": [
+       "1251750"
+     ],
+-    "limits": "Complete pinned-family author inspection, not frequency measurement or native acceptance."
++    "limits": "Complete pinned-family author inspection, not frequency measurement or native acceptance.",
++    "semanticReviewSupplementRead": [
++      "1221520",
++      "1416170",
++      "1456890"
++    ]
+   }
+ }
+diff --git a/docs/n1-sources/batch-191-jmdict.xml b/docs/n1-sources/batch-191-jmdict.xml
+index 0917f222..5877b748 100644
+--- a/docs/n1-sources/batch-191-jmdict.xml
++++ b/docs/n1-sources/batch-191-jmdict.xml
+@@ -569,6 +569,98 @@
+       <gloss xml:lang="eng">(Okinawa) bamboo poles with an attached vertical flag and an elaborate display at the top that are used during the annual fertility and thanks-giving festivals</gloss>
+     </sense>
+   </entry>
++  <entry>
++    <ent_seq>1221520</ent_seq>
++    <k_ele>
++      <keb>気</keb>
++      <ke_pri>ichi1</ke_pri>
++      <ke_pri>news1</ke_pri>
++      <ke_pri>nf01</ke_pri>
++    </k_ele>
++    <k_ele>
++      <keb>氣</keb>
++      <ke_inf>word containing out-dated kanji or kanji usage</ke_inf>
++    </k_ele>
++    <r_ele>
++      <reb>き</reb>
++      <re_pri>ichi1</re_pri>
++      <re_pri>news1</re_pri>
++      <re_pri>nf01</re_pri>
++    </r_ele>
++    <sense>
++      <pos>noun (common) (futsuumeishi)</pos>
++      <xref>気が大きい</xref>
++      <gloss xml:lang="eng">spirit</gloss>
++      <gloss xml:lang="eng">mind</gloss>
++      <gloss xml:lang="eng">heart</gloss>
++    </sense>
++    <sense>
++      <pos>noun (common) (futsuumeishi)</pos>
++      <xref>気が短い</xref>
++      <gloss xml:lang="eng">nature</gloss>
++      <gloss xml:lang="eng">disposition</gloss>
++    </sense>
++    <sense>
++      <pos>noun (common) (futsuumeishi)</pos>
++      <xref>やる気</xref>
++      <xref>気がない・1</xref>
++      <s_inf>oft. after a verb</s_inf>
++      <gloss xml:lang="eng">intention</gloss>
++      <gloss xml:lang="eng">mind</gloss>
++      <gloss xml:lang="eng">will</gloss>
++      <gloss xml:lang="eng">motivation</gloss>
++    </sense>
++    <sense>
++      <pos>noun (common) (futsuumeishi)</pos>
++      <xref>気が変わる</xref>
++      <xref>気が重い</xref>
++      <gloss xml:lang="eng">mood</gloss>
++      <gloss xml:lang="eng">feelings</gloss>
++    </sense>
++    <sense>
++      <pos>noun (common) (futsuumeishi)</pos>
++      <xref>気を失う・1</xref>
++      <gloss xml:lang="eng">consciousness</gloss>
++    </sense>
++    <sense>
++      <pos>noun (common) (futsuumeishi)</pos>
++      <xref>気を使う</xref>
++      <gloss xml:lang="eng">care</gloss>
++      <gloss xml:lang="eng">attention</gloss>
++      <gloss xml:lang="eng">consideration</gloss>
++      <gloss xml:lang="eng">worry</gloss>
++    </sense>
++    <sense>
++      <pos>noun (common) (futsuumeishi)</pos>
++      <xref>気を引く・1</xref>
++      <gloss xml:lang="eng">interest</gloss>
++    </sense>
++    <sense>
++      <pos>noun (common) (futsuumeishi)</pos>
++      <gloss xml:lang="eng">(the) air</gloss>
++      <gloss xml:lang="eng">atmosphere</gloss>
++    </sense>
++    <sense>
++      <pos>noun (common) (futsuumeishi)</pos>
++      <gloss xml:lang="eng">ambience</gloss>
++      <gloss xml:lang="eng">atmosphere (of)</gloss>
++      <gloss xml:lang="eng">air (of)</gloss>
++      <gloss xml:lang="eng">mood</gloss>
++    </sense>
++    <sense>
++      <pos>noun (common) (futsuumeishi)</pos>
++      <gloss xml:lang="eng">fragrance</gloss>
++      <gloss xml:lang="eng">aroma</gloss>
++      <gloss xml:lang="eng">flavour</gloss>
++      <gloss xml:lang="eng">taste</gloss>
++    </sense>
++    <sense>
++      <pos>noun (common) (futsuumeishi)</pos>
++      <gloss xml:lang="eng">qi (in traditional Chinese philosophy and medicine)</gloss>
++      <gloss xml:lang="eng">chi</gloss>
++      <gloss xml:lang="eng">ki</gloss>
++    </sense>
++  </entry>
+   <entry>
+     <ent_seq>1223840</ent_seq>
+     <k_ele>
+@@ -2340,6 +2432,75 @@
+       <gloss xml:lang="eng">divine message</gloss>
+     </sense>
+   </entry>
++  <entry>
++    <ent_seq>1416170</ent_seq>
++    <k_ele>
++      <keb>叩く</keb>
++      <ke_pri>ichi1</ke_pri>
++    </k_ele>
++    <k_ele>
++      <keb>敲く</keb>
++      <ke_inf>rarely used kanji form</ke_inf>
++    </k_ele>
++    <r_ele>
++      <reb>たたく</reb>
++      <re_pri>ichi1</re_pri>
++    </r_ele>
++    <sense>
++      <pos>Godan verb with 'ku' ending</pos>
++      <pos>transitive verb</pos>
++      <gloss xml:lang="eng">to strike</gloss>
++      <gloss xml:lang="eng">to hit</gloss>
++      <gloss xml:lang="eng">to beat</gloss>
++      <gloss xml:lang="eng">to knock</gloss>
++      <gloss xml:lang="eng">to pound</gloss>
++      <gloss xml:lang="eng">to bang</gloss>
++      <gloss xml:lang="eng">to slap</gloss>
++      <gloss xml:lang="eng">to spank</gloss>
++      <gloss xml:lang="eng">to tap</gloss>
++      <gloss xml:lang="eng">to pat</gloss>
++      <gloss xml:lang="eng">to clap (one's hands)</gloss>
++      <gloss xml:lang="eng">to play (the drums)</gloss>
++    </sense>
++    <sense>
++      <pos>Godan verb with 'ku' ending</pos>
++      <pos>transitive verb</pos>
++      <gloss xml:lang="eng">to attack</gloss>
++      <gloss xml:lang="eng">to bash</gloss>
++      <gloss xml:lang="eng">to criticize</gloss>
++      <gloss xml:lang="eng">to censure</gloss>
++      <gloss xml:lang="eng">to flame (on the Internet)</gloss>
++    </sense>
++    <sense>
++      <pos>Godan verb with 'ku' ending</pos>
++      <pos>transitive verb</pos>
++      <gloss xml:lang="eng">to sound out (someone's views)</gloss>
++    </sense>
++    <sense>
++      <pos>Godan verb with 'ku' ending</pos>
++      <pos>transitive verb</pos>
++      <gloss xml:lang="eng">to pound (meat or fish)</gloss>
++      <gloss xml:lang="eng">to chop into small pieces</gloss>
++    </sense>
++    <sense>
++      <pos>Godan verb with 'ku' ending</pos>
++      <pos>transitive verb</pos>
++      <gloss xml:lang="eng">to beat down the price</gloss>
++    </sense>
++    <sense>
++      <pos>Godan verb with 'ku' ending</pos>
++      <pos>transitive verb</pos>
++      <s_inf>as ...口を叩く</s_inf>
++      <gloss xml:lang="eng">to talk (big, bad, idly, etc.)</gloss>
++    </sense>
++    <sense>
++      <pos>Godan verb with 'ku' ending</pos>
++      <pos>transitive verb</pos>
++      <field>computing</field>
++      <gloss xml:lang="eng">to call</gloss>
++      <gloss xml:lang="eng">to invoke (e.g. a function)</gloss>
++    </sense>
++  </entry>
+   <entry>
+     <ent_seq>1418630</ent_seq>
+     <k_ele>
+@@ -2574,6 +2735,60 @@
+       <gloss xml:lang="eng">to read (a kanji) with its native Japanese reading</gloss>
+     </sense>
+   </entry>
++  <entry>
++    <ent_seq>1456890</ent_seq>
++    <k_ele>
++      <keb>突く</keb>
++      <ke_pri>ichi1</ke_pri>
++    </k_ele>
++    <k_ele>
++      <keb>衝く</keb>
++    </k_ele>
++    <k_ele>
++      <keb>撞く</keb>
++    </k_ele>
++    <k_ele>
++      <keb>捺く</keb>
++    </k_ele>
++    <r_ele>
++      <reb>つく</reb>
++      <re_pri>ichi1</re_pri>
++    </r_ele>
++    <sense>
++      <pos>Godan verb with 'ku' ending</pos>
++      <pos>transitive verb</pos>
++      <gloss xml:lang="eng">to prick</gloss>
++      <gloss xml:lang="eng">to stab</gloss>
++    </sense>
++    <sense>
++      <pos>Godan verb with 'ku' ending</pos>
++      <pos>transitive verb</pos>
++      <gloss xml:lang="eng">to poke</gloss>
++      <gloss xml:lang="eng">to prod</gloss>
++      <gloss xml:lang="eng">to push</gloss>
++      <gloss xml:lang="eng">to thrust</gloss>
++      <gloss xml:lang="eng">to nudge</gloss>
++      <gloss xml:lang="eng">to hit</gloss>
++      <gloss xml:lang="eng">to strike</gloss>
++    </sense>
++    <sense>
++      <pos>Godan verb with 'ku' ending</pos>
++      <pos>transitive verb</pos>
++      <gloss xml:lang="eng">to use (a cane)</gloss>
++      <gloss xml:lang="eng">to prop oneself up with</gloss>
++      <gloss xml:lang="eng">to press against (the floor, etc.)</gloss>
++    </sense>
++    <sense>
++      <pos>Godan verb with 'ku' ending</pos>
++      <pos>transitive verb</pos>
++      <gloss xml:lang="eng">to attack</gloss>
++    </sense>
++    <sense>
++      <pos>Godan verb with 'ku' ending</pos>
++      <pos>transitive verb</pos>
++      <gloss xml:lang="eng">to brave (the rain, etc.)</gloss>
++    </sense>
++  </entry>
+   <entry>
+     <ent_seq>1467150</ent_seq>
+     <k_ele>
+diff --git a/docs/n1-sources/batch-191-progress.json b/docs/n1-sources/batch-191-progress.json
+index 4cfbf653..c8a086e4 100644
+--- a/docs/n1-sources/batch-191-progress.json
++++ b/docs/n1-sources/batch-191-progress.json
+@@ -1122,7 +1122,8 @@
+           "胸",
+           "気持ち",
+           "感情",
+-          "衷心"
++          "衷心",
++          "気"
+         ]
+       },
+       {
+@@ -1134,7 +1135,9 @@
+           "相続",
+           "引き受ける",
+           "訪問",
+-          "訪ねる"
++          "訪ねる",
++          "叩く",
++          "突く"
+         ]
+       },
+       {
+@@ -1895,7 +1898,7 @@
+   },
+   "sources": {
+     "dictionaryPin": "continuation-20261201-inputs.json",
+-    "dictionaryChecks": "All 172 complete families inspected in six initial parts, three expansion parts and one complete final supplement (1251750). All 76 initially inventoried baseline kanji were read completely, plus 雪, 打, 灯, 休, 社 and 木 while checking choice corrections. All 51 initially referenced baseline word articles, including three reuses, were read completely; the later review correction also inspected the complete 送る article at the accepted base, bringing the recorded word articles to 52. This is author inspection, not independent review.",
++    "dictionaryChecks": "All 172 complete families inspected in six initial parts, three expansion parts and one complete final supplement (1251750). All 76 initially inventoried baseline kanji were read completely, plus 雪, 打, 灯, 休, 社 and 木 while checking choice corrections. All 51 initially referenced baseline word articles, including three reuses, were read completely; the later review correction also inspected the complete 送る article at the accepted base, bringing the recorded word articles to 52. This is author inspection, not independent review. The narrowed semantic review added complete inspections of 気/1221520, 叩く/1416170 and 突く/1456890 from the same December 1 pin. All three complete entries and baseline articles were then independently inspected by the author: 175 recorded families and 55 baseline word articles in total.",
+     "baselineKanjiInspected": [
+       "丁",
+       "世",
+@@ -2075,6 +2078,7 @@
+       "勝ち",
+       "勝つ",
+       "口実",
++      "叩く",
+       "命令",
+       "嘘",
+       "変更",
+@@ -2090,11 +2094,13 @@
+       "攻撃",
+       "欺く",
+       "歌う",
++      "気",
+       "気持ち",
+       "獲得",
+       "直す",
+       "相続",
+       "矯正",
++      "突く",
+       "胸",
+       "表す",
+       "表現",
+@@ -2249,7 +2255,10 @@
+       "words/送る.md": "fd7ebbbb8af7b1383f05f658c69f0fce00ba9a569001a7ee36679f72539802d9",
+       "words/遺産.md": "44b6bb47959aa6fe664b4195623f9687c876d1da2e1e79e06642dd681b66139f",
+       "words/預ける.md": "8d479ed42aaad7faad0b4e81d879329cc03c9b15e43f9d8c217a8f96447b47f8",
+-      "words/首.md": "ae0e379d74f5eaa566a50fedb3fdb62334f80e3203f924af026af0c7ad800291"
++      "words/首.md": "ae0e379d74f5eaa566a50fedb3fdb62334f80e3203f924af026af0c7ad800291",
++      "words/気.md": "0755d6bd8fd6fd8aec4f2c16bea9a0b20d6fdbb6623adb2f8e202d33cee2a7dd",
++      "words/叩く.md": "ef7a3a5861bc1a7bd37936526429c79f605bd6f7bb1dc9284b907266ed99e001",
++      "words/突く.md": "bb1ea7c913a1d0b759737c3e554e8740c5e37a39909a89e78af530b833f7d474"
+     },
+     "externalEvidence": "batch-191-external-evidence.json",
+     "strokeEvidence": "batch-191-stroke-evidence.json",
+@@ -2573,6 +2582,99 @@
+           "ながめる"
+         ]
+       }
++    },
++    "semanticReviewCorrection": {
++      "initialReviewedSnapshot": "6addb7535f4eed4299e389316620d6cf31bc8fec",
++      "report": "gpt-semantic-addendum-1.md",
++      "reportSha256": "2f7360e48b00e295cc8b29a178384e23a391c72e624decd51014ad6ed257eda0",
++      "pairs": [
++        {
++          "words": [
++            "襲う",
++            "叩く"
++          ],
++          "entries": [
++            "1333330",
++            "1416170"
++          ],
++          "claim": "The unqualified attack gloss overlaps 叩く's documented attack/criticism sense."
++        },
++        {
++          "words": [
++            "襲う",
++            "突く"
++          ],
++          "entries": [
++            "1333330",
++            "1456890"
++          ],
++          "claim": "突く sense 4 explicitly permits attack without a different-spelling restriction."
++        },
++        {
++          "words": [
++            "胸襟",
++            "気"
++          ],
++          "entries": [
++            "1237860",
++            "1221520"
++          ],
++          "claim": "The unqualified feelings component overlaps 気 sense 4; idiom substitution is not claimed."
++        }
++      ],

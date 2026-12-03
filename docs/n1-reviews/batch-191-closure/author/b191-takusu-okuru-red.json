@@ -1,0 +1,77 @@
+{
+  "label": "red",
+  "head": "fca8ad2e48d4a892fa5272d3510eb670d62a1e45",
+  "runtimePaths": {
+    "words/託す.md": "c9847eff08ce02c81c43a9127c18186222c08e19350fa97391e8ce86031b4444",
+    "words/送る.md": "977a6d2ff4f589b64a0c4a896ac7ea345ac2c71dc69131d45994fb5c386d6754"
+  },
+  "wordCorpusMetadataSha256": "d37e99b0e8754f3e24a10e411dd473eec8fb7528bca12967d9ce4307dda5738d",
+  "nativeRevision": "3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5",
+  "nativeWordsSha256": "bc809b348125c56d88ee454965ac316c76d2091e35cd25631d082569fb36c311",
+  "directExclusion": false,
+  "partialPool": [
+    "カメラ",
+    "ホテル",
+    "託す",
+    "送る"
+  ],
+  "fullPoolWords": 5650,
+  "cases": [
+    {
+      "pool": "partial",
+      "target": "託す",
+      "forbidden": "送る",
+      "drawsPerSnapshot": 100,
+      "counterfactualHits": 100,
+      "currentHits": 100,
+      "currentWrongChoiceCounts": [
+        3
+      ],
+      "newObservedLabels": []
+    },
+    {
+      "pool": "full",
+      "target": "託す",
+      "forbidden": "送る",
+      "drawsPerSnapshot": 100,
+      "counterfactualHits": 0,
+      "currentHits": 0,
+      "currentWrongChoiceCounts": [
+        3
+      ],
+      "newObservedLabels": []
+    },
+    {
+      "pool": "partial",
+      "target": "送る",
+      "forbidden": "託す",
+      "drawsPerSnapshot": 100,
+      "counterfactualHits": 100,
+      "currentHits": 100,
+      "currentWrongChoiceCounts": [
+        3
+      ],
+      "newObservedLabels": []
+    },
+    {
+      "pool": "full",
+      "target": "送る",
+      "forbidden": "託す",
+      "drawsPerSnapshot": 100,
+      "counterfactualHits": 0,
+      "currentHits": 0,
+      "currentWrongChoiceCounts": [
+        3
+      ],
+      "newObservedLabels": []
+    }
+  ],
+  "wrongChoicePair": {
+    "target": "カメラ",
+    "drawsPerSnapshot": 100,
+    "counterfactualBothHits": 100,
+    "currentBothHits": 100
+  },
+  "counterfactual": "Current metadata with only the direct 託す/送る exclusion removed. Red current tree is the initial reviewed candidate; green current tree is the working correction.",
+  "limits": "Meaning-only Python port of inspected native selection order, not native execution or arbitrary-pool certification. Full-pool draws use seeds 0..99; the partial fixture has exactly the four named cards."
+}

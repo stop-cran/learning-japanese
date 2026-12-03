@@ -1,0 +1,93 @@
+{
+  "currentSnapshot": "6addb7535f4eed4299e389316620d6cf31bc8fec",
+  "greenRecord": {
+    "label": "green",
+    "head": "fca8ad2e48d4a892fa5272d3510eb670d62a1e45",
+    "runtimePaths": {
+      "words/託す.md": "143ac4690dbecdc79090e20b5055f7ef6e654a776255fed8a291aa3864921bdb",
+      "words/送る.md": "977a6d2ff4f589b64a0c4a896ac7ea345ac2c71dc69131d45994fb5c386d6754"
+    },
+    "wordCorpusMetadataSha256": "dc4d53228accbf23ad6f2883eaeea87494a5ff43193ff894e73237737337f31f",
+    "nativeRevision": "3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5",
+    "nativeWordsSha256": "bc809b348125c56d88ee454965ac316c76d2091e35cd25631d082569fb36c311",
+    "directExclusion": true,
+    "partialPool": [
+      "カメラ",
+      "ホテル",
+      "託す",
+      "送る"
+    ],
+    "fullPoolWords": 5650,
+    "cases": [
+      {
+        "pool": "partial",
+        "target": "託す",
+        "forbidden": "送る",
+        "drawsPerSnapshot": 100,
+        "counterfactualHits": 100,
+        "currentHits": 0,
+        "currentWrongChoiceCounts": [
+          2
+        ],
+        "newObservedLabels": []
+      },
+      {
+        "pool": "full",
+        "target": "託す",
+        "forbidden": "送る",
+        "drawsPerSnapshot": 100,
+        "counterfactualHits": 0,
+        "currentHits": 0,
+        "currentWrongChoiceCounts": [
+          3
+        ],
+        "newObservedLabels": []
+      },
+      {
+        "pool": "partial",
+        "target": "送る",
+        "forbidden": "託す",
+        "drawsPerSnapshot": 100,
+        "counterfactualHits": 100,
+        "currentHits": 0,
+        "currentWrongChoiceCounts": [
+          2
+        ],
+        "newObservedLabels": []
+      },
+      {
+        "pool": "full",
+        "target": "送る",
+        "forbidden": "託す",
+        "drawsPerSnapshot": 100,
+        "counterfactualHits": 0,
+        "currentHits": 0,
+        "currentWrongChoiceCounts": [
+          3
+        ],
+        "newObservedLabels": []
+      }
+    ],
+    "wrongChoicePair": {
+      "target": "カメラ",
+      "drawsPerSnapshot": 100,
+      "counterfactualBothHits": 100,
+      "currentBothHits": 0
+    },
+    "counterfactual": "Current metadata with only the direct 託す/送る exclusion removed. Red current tree is the initial reviewed candidate; green current tree is the working correction.",
+    "limits": "Meaning-only Python port of inspected native selection order, not native execution or arbitrary-pool certification. Full-pool draws use seeds 0..99; the partial fixture has exactly the four named cards."
+  },
+  "byteContinuity": {
+    "words/託す.md": {
+      "greenAndCurrentCheckoutSha256": "143ac4690dbecdc79090e20b5055f7ef6e654a776255fed8a291aa3864921bdb",
+      "committedBlobSha256": "143ac4690dbecdc79090e20b5055f7ef6e654a776255fed8a291aa3864921bdb",
+      "manifestHash": "143ac4690dbecdc79090e20b5055f7ef6e654a776255fed8a291aa3864921bdb"
+    },
+    "words/送る.md": {
+      "greenAndCurrentCheckoutSha256": "977a6d2ff4f589b64a0c4a896ac7ea345ac2c71dc69131d45994fb5c386d6754",
+      "committedBlobSha256": "fd7ebbbb8af7b1383f05f658c69f0fce00ba9a569001a7ee36679f72539802d9",
+      "manifestHash": "fd7ebbbb8af7b1383f05f658c69f0fce00ba9a569001a7ee36679f72539802d9"
+    }
+  },
+  "limits": "The original green record names its then-HEAD and working-tree hashes; exact byte continuity to the current signed commit is established above. It is not relabeled as a newly run native test."
+}

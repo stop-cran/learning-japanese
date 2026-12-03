@@ -1,0 +1,190 @@
+# Word-quiz option audit
+command: python word_quiz_audit.py <repo at the candidate> 褒美 胸襟 襟 世襲 襲う 制覇 改訂 訂正 託す 委託 訴訟 詐欺 詐称 詔書 詔 朗詠 詠む
+pool: 5650 word articles (the app's All word stack); reading-quiz pool: 4563 words with a reading to learn
+JMdict: pinned JMdict_e.gz (lean cache)
+Python port of WordQuizBuilder.select (meaning quizzes) and ReadingOptions.build (reading quiz) in evidence\app-code\Words.kt.
+A word in a tier that ties at the last needed slot is drawn at random; every listed tier member can appear.
+
+## 褒美 (ほうび) "reward; prize"
+type=kango tags=[kango, noun, achievement] kanji=[褒, 美]
+quiz_exclusions (4): 賞 "prize; award"; 賞品 "prize item; trophy"; 賞金 "prize money; monetary award"; ボーナス "bonus"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 7; 0 candidates above it, 3 tie at it
+  7  功績 (こうせき) "achievement; meritorious contribution"  shared tags=[kango, noun, achievement]
+  7  勲章 (くんしょう) "decoration; order; medal"  shared tags=[kango, noun, achievement]
+  7  獲得 (かくとく) "acquisition; winning"  shared tags=[kango, noun, achievement]
+### reading quiz
+JMdict readings of the written form 褒美: ほうび
+generated look-alikes (2 of these 4 are drawn at random; any left over fill a short corpus tier): ぼうび, ぽうび, ほび, ほうひ
+corpus slots: 1; reachable closeness tier >= 5 (2 words): 美人 びじん, 美容 びよう
+
+## 胸襟 (きょうきん) "inner thoughts; feelings"
+type=kango tags=[kango, noun, feelings] kanji=[胸, 襟]
+quiz_exclusions (5): 心 "heart; mind"; 胸 "chest; breast; feelings"; 気持ち "feeling; state of mind"; 感情 "emotion; feelings"; 衷心 "innermost feelings; sincerity"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 7; 0 candidates above it, 24 tie at it
+  7  不幸 (ふこう) "misfortune; unhappiness"  shared tags=[kango, noun, feelings]
+  7  不満 (ふまん) "dissatisfaction; discontent"  shared tags=[kango, noun, feelings]
+  7  余裕 (よゆう) "leeway; room to spare; composure"  shared tags=[kango, noun, feelings]
+  7  冷静 (れいせい) "calm; composed"  shared tags=[kango, noun, feelings]
+  7  勇気 (ゆうき) "courage; bravery"  shared tags=[kango, noun, feelings]
+  7  叙情 (じょじょう) "lyricism; description of one's feelings"  shared tags=[kango, noun, feelings]
+  7  孤独 (こどく) "loneliness; solitude"  shared tags=[kango, noun, feelings]
+  7  愚痴 (ぐち) "grumbling; idle complaint"  shared tags=[kango, noun, feelings]
+  7  感想 (かんそう) "impressions; personal reactions"  shared tags=[kango, noun, feelings]
+  7  感慨 (かんがい) "deep emotion; strong feelings"  shared tags=[kango, noun, feelings]
+  7  感激 (かんげき) "being profoundly moved; deep emotion"  shared tags=[kango, noun, feelings]
+  7  憂慮 (ゆうりょ) "anxiety; concern; fear"  shared tags=[kango, noun, feelings]
+  7  憤慨 (ふんがい) "indignation; resentment"  shared tags=[kango, noun, feelings]
+  7  気 (き) "spirit; mood"  shared tags=[noun, kango, feelings]
+  7  気分 (きぶん) "mood; how one feels"  shared tags=[noun, kango, feelings]
+  7  気味 (きみ) "sensation; feeling"  shared tags=[kango, noun, feelings]
+  7  満悦 (まんえつ) "great delight; deep satisfaction"  shared tags=[kango, noun, feelings]
+  7  爽快 (そうかい) "refreshing; exhilarating"  shared tags=[kango, noun, feelings]
+  7  窮屈 (きゅうくつ) "cramped; constrained"  shared tags=[kango, noun, feelings]
+  7  緊張 (きんちょう) "tension; nervousness"  shared tags=[kango, noun, feelings]
+  7  繊細 (せんさい) "delicate; sensitive"  shared tags=[kango, noun, feelings]
+  7  苦痛 (くつう) "pain; suffering"  shared tags=[kango, noun, feelings]
+  7  落胆 (らくたん) "disappointment; discouragement"  shared tags=[kango, noun, feelings]
+  7  郷愁 (きょうしゅう) "nostalgia; homesickness"  shared tags=[kango, noun, feelings]
+### reading quiz
+JMdict readings of the written form 胸襟: きょうきん
+generated look-alikes (2 of these 4 are drawn at random; any left over fill a short corpus tier): ぎょうきん, きょきん, きょうぎん, きょうっきん
+corpus slots: 1; reachable closeness tier >= 4 (8 words): 去年 きょねん, 喫茶店 きっさてん, 基準 きじゅん, 曲線 きょくせん, 禁煙 きんえん, 糾弾 きゅうだん, 脚本 きゃくほん, 金銭 きんせん
+
+## 襟 (えり) "collar; lapel"
+type=wago tags=[wago, noun, clothing] kanji=[襟]
+quiz_exclusions (2): カラー "color; character; collar"; 首 "neck"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 7; 0 candidates above it, 10 tie at it
+  7  上着 (うわぎ) "jacket; upper-body outerwear"  shared tags=[wago, noun, clothing]
+  7  下着 (したぎ) "underwear"  shared tags=[wago, noun, clothing]
+  7  寝間着 (ねまき) "nightclothes; sleepwear"  shared tags=[wago, noun, clothing]
+  7  手袋 (てぶくろ) "gloves; mittens"  shared tags=[wago, noun, clothing]
+  7  指輪 (ゆびわ) "finger ring"  shared tags=[wago, noun, clothing]
+  7  着物 (きもの) "kimono"  shared tags=[wago, noun, clothing]
+  7  絹 (きぬ) "silk"  shared tags=[wago, noun, clothing]
+  7  縞 (しま) "stripe; striped pattern"  shared tags=[wago, noun, clothing]
+  7  肌着 (はだぎ) "next-to-skin underclothes"  shared tags=[wago, noun, clothing]
+  7  背広 (せびろ) "business suit"  shared tags=[wago, noun, clothing]
+### reading quiz
+JMdict readings of the written form 襟: えり
+generated look-alikes (0 of these 0 are drawn at random; any left over fill a short corpus tier): none
+corpus slots: 3; reachable closeness tier >= 3 (86 words): 一人 ひとり, 上り のぼり, 下り くだり, 下痢 げり, 不利 ふり, 二人 ふたり, 代わり かわり, 代理 だいり, 便り たより, 便利 べんり, 係 かかり, 倫理 りんり, 偉い えらい, 光 ひかり, 円 えん, 処理 しょり, 出入り でいり, 原理 げんり, 合理 ごうり, 周り まわり, 回り まわり, 地理 ちり, 埃 ほこり, 官吏 かんり, 小鳥 ことり, 尻 しり, 左 ひだり, 帰り かえり, 延期 えんき, 得る える, 心理 しんり, 描く えがく, 整理 せいり, 明かり あかり, 映画 えいが, 曇り くもり, 有利 ゆうり, 枝 えだ, 柄 え, 栗 くり, 栞 しおり, 桐 きり, 森 もり, 権利 けんり, 残り のこり, 氷 こおり, 江戸 えど, 決まり きまり, 演技 えんぎ, 濠 ほり, 無理 むり, 煙 けむり, 物理 ぶつり, 獲物 えもの, 瑠璃 るり, 盛り さかり, 祭 まつり, 秤 はかり, 笑顔 えがお, 管理 かんり, 糊 のり, 終わり おわり, 絵 え, 絵の具 えのぐ, 緑 みどり, 胸襟 きょうきん, 英和 えいわ, 英語 えいご, 草履 ぞうり, 薬 くすり, 誇り ほこり, 踊り おどり, 辺り あたり, 通り とおり, 選ぶ えらぶ, 酉 とり, 針 はり, 釣り つり, 鎖 くさり, 隣 となり ...
+
+## 世襲 (せしゅう) "hereditary succession"
+type=kango tags=[kango, noun, suru-verb, family, history] kanji=[世, 襲]
+quiz_exclusions (2): 相続 "inheritance; succession"; 遺産 "inheritance; legacy; heritage"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 9; 0 candidates above it, 7 tie at it
+  9  婚姻 (こんいん) "marriage; matrimony"  shared tags=[kango, noun, suru-verb, family]
+  9  幽閉 (ゆうへい) "confinement; imprisonment"  shared tags=[kango, noun, suru-verb, history]
+  9  征服 (せいふく) "conquest; overcoming"  shared tags=[kango, noun, suru-verb, history]
+  9  扶養 (ふよう) "supporting dependents"  shared tags=[kango, noun, suru-verb, family]
+  9  種痘 (しゅとう) "smallpox vaccination"  shared tags=[kango, noun, suru-verb, history]
+  9  育児 (いくじ) "childcare; child-rearing"  shared tags=[kango, noun, suru-verb, family]
+  9  駐屯 (ちゅうとん) "being stationed (of troops)"  shared tags=[kango, noun, suru-verb, history]
+### reading quiz
+JMdict readings of the written form 世襲: せしゅう
+generated look-alikes (2 of these 4 are drawn at random; any left over fill a short corpus tier): ぜしゅう, せじゅう, せっしゅう, せしゅ
+corpus slots: 1; reachable closeness tier >= 6 (4 words): 世界 せかい, 世紀 せいき, 世間 せけん, 襲う おそう
+
+## 襲う (おそう) "attack; assail"
+type=wago tags=[wago, godan-verb, transitive, events] kanji=[襲]
+quiz_exclusions (7): 攻める "attack; take on; act boldly"; 攻撃 "attack; offensive"; 討つ "attack; defeat; avenge"; 相続 "inheritance; succession"; 引き受ける "undertake; take over"; 訪問 "visit; call on"; 訪ねる "visit; call on"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 7; 0 candidates above it, 38 tie at it
+  7  だます (だます) "deceive; trick; coax"  shared tags=[wago, godan-verb, transitive]
+  7  冒す (おかす) "brave danger; take a risk"  shared tags=[wago, godan-verb, transitive]
+  7  刺す (さす) "pierce; prick; sting"  shared tags=[wago, godan-verb, transitive]
+  7  剃る (そる) "shave hair"  shared tags=[wago, godan-verb, transitive]
+  7  割る (わる) "split; break"  shared tags=[wago, godan-verb, transitive]
+  7  励ます (はげます) "encourage; cheer someone on"  shared tags=[wago, godan-verb, transitive]
+  7  千切る (ちぎる) "tear off; rip to pieces"  shared tags=[wago, godan-verb, transitive]
+  7  叩く (たたく) "hit; tap; clap"  shared tags=[wago, godan-verb, transitive]
+  7  吊る (つる) "hang; suspend"  shared tags=[wago, godan-verb, transitive]
+  7  吊るす (つるす) "hang up; suspend"  shared tags=[wago, godan-verb, transitive]
+  7  増やす (ふやす) "increase something; add more"  shared tags=[wago, godan-verb, transitive]
+  7  憎む (にくむ) "hate; detest"  shared tags=[wago, godan-verb, transitive]
+  7  払い戻す (はらいもどす) "refund; reimburse"  shared tags=[wago, godan-verb, transitive]
+  7  払い込む (はらいこむ) "pay in; deposit money"  shared tags=[wago, godan-verb, transitive]
+  7  拒む (こばむ) "refuse; block"  shared tags=[wago, godan-verb, transitive]
+  7  指す (さす) "point; indicate"  shared tags=[wago, godan-verb, transitive]
+  7  挿す (さす) "insert; plant a cutting"  shared tags=[wago, godan-verb, transitive]
+  7  探る (さぐる) "feel around; investigate"  shared tags=[wago, godan-verb, transitive]
+  7  搾る (しぼる) "squeeze out juice; milk"  shared tags=[wago, godan-verb, transitive]
+  7  摂る (とる) "have food; take nutrients"  shared tags=[wago, godan-verb, transitive]
+  7  摘む (つむ) "pluck; snip off"  shared tags=[wago, godan-verb, transitive]
+  7  散らかす (ちらかす) "scatter around; make a mess"  shared tags=[wago, godan-verb, transitive]
+  7  散らす (ちらす) "scatter; disperse"  shared tags=[wago, godan-verb, transitive]
+  7  注す (さす) "pour; add drops of liquid"  shared tags=[wago, godan-verb, transitive]
+  7  減らす (へらす) "reduce; decrease"  shared tags=[wago, godan-verb, transitive]
+  7  漏らす (もらす) "let out; leak; omit"  shared tags=[wago, godan-verb, transitive]
+  7  潤す (うるおす) "moisten; enrich; benefit"  shared tags=[wago, godan-verb, transitive]
+  7  炊く (たく) "cook rice or grains"  shared tags=[wago, godan-verb, transitive]
+  7  焚く (たく) "burn fuel; stoke a fire"  shared tags=[wago, godan-verb, transitive]
+  7  畳む (たたむ) "fold; close a business"  shared tags=[wago, godan-verb, transitive]
+  7  突く (つく) "poke; thrust; stab"  shared tags=[wago, godan-verb, transitive]
+  7  紛らす (まぎらす) "distract; relieve boredom or sorrow"  shared tags=[wago, godan-verb, transitive]
+  7  紡ぐ (つむぐ) "spin yarn; weave a tale"  shared tags=[wago, godan-verb, transitive]
+  7  裂く (さく) "tear apart; split open"  shared tags=[wago, godan-verb, transitive]
+  7  詠む (よむ) "compose or recite poetry"  shared tags=[wago, godan-verb, transitive]
+  7  話し合う (はなしあう) "discuss; talk together"  shared tags=[wago, godan-verb, transitive]
+  7  誓う (ちかう) "swear an oath; vow"  shared tags=[wago, godan-verb, transitive]
+  7  逃がす (にがす) "let go; let get away"  shared tags=[wago, godan-verb, transitive]
+### reading quiz
+JMdict readings of the written form 襲う: おそう
+generated look-alikes (2 of these 4 are drawn at random; any left over fill a short corpus tier): おうそう, おぞう, おっそう, おそ
+corpus slots: 1; reachable closeness tier >= 6 (1 words): 世襲 せしゅう
+
+## 制覇 (せいは) "conquest; championship victory"
+type=kango tags=[kango, noun, suru-verb, competition] kanji=[制, 覇]
+quiz_exclusions (6): 征服 "conquest; overcoming"; 支配 "rule; domination; control"; 優勝 "championship victory"; 勝ち "a win; victory"; 勝つ "win"; 獲得 "acquisition; winning"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 8; 1 candidates above it, 2 tie at it
+  9  勝負 (しょうぶ) "match; contest; victory or defeat"  shared tags=[kango, noun, suru-verb, competition]
+  8  制作 (せいさく) "artistic production; creation"  shared tags=[kango, noun, suru-verb]
+  8  抑制 (よくせい) "restraint; control"  shared tags=[kango, noun, suru-verb]
+### reading quiz
+JMdict readings of the written form 制覇: せいは
+generated look-alikes (2 of these 3 are drawn at random; any left over fill a short corpus tier): ぜいは, せいば, せいぱ
+corpus slots: 1; reachable closeness tier >= 6 (4 words): 制作 せいさく, 制度 せいど, 制限 せいげん, 専制 せんせい
+
+## 改訂 (かいてい) "revision of a text"
+type=kango tags=[kango, noun, suru-verb, writing] kanji=[改, 訂]
+quiz_exclusions (6): 訂正 "correction; amendment"; 修正 "correction; revision"; 改正 "revision; amendment"; 変更 "change; revision"; 改める "revise; reform; inspect"; 直す "repair; correct"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 9; 0 candidates above it, 8 tie at it
+  9  作文 (さくぶん) "composition; essay writing"  shared tags=[kango, noun, suru-verb, writing]
+  9  創作 (そうさく) "creative production; original work; fabrication"  shared tags=[kango, noun, suru-verb, writing]
+  9  執筆 (しっぴつ) "writing; authoring"  shared tags=[kango, noun, suru-verb, writing]
+  9  引用 (いんよう) "quotation; citation"  shared tags=[kango, noun, suru-verb, writing]
+  9  投書 (とうしょ) "letter to the editor; written complaint"  shared tags=[kango, noun, suru-verb, writing]
+  9  清書 (せいしょ) "fair copy; neatly rewrite"  shared tags=[kango, noun, suru-verb, writing]
+  9  筆記 (ひっき) "writing down; taking notes"  shared tags=[kango, noun, suru-verb, writing]
+  9  評論 (ひょうろん) "critique; critical essay"  shared tags=[kango, noun, suru-verb, writing]
+### reading quiz
+JMdict readings of the written form 改訂: かいてい
+generated look-alikes (2 of these 3 are drawn at random; any left over fill a short corpus tier): がいてい, かいでい, かいってい
+corpus slots: 1; reachable closeness tier >= 7 (1 words): 改正 かいせい
+
+## 訂正 (ていせい) "correction; amendment"
+type=kango tags=[kango, noun, suru-verb, writing] kanji=[訂, 正]
+quiz_exclusions (6): 修正 "correction; revision"; 改正 "revision; amendment"; 変更 "change; revision"; 改める "revise; reform; inspect"; 直す "repair; correct"; 矯正 "correction; straightening"
+excluded from the other side: 改訂
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
