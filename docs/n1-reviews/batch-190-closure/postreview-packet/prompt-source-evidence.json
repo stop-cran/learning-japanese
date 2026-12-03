@@ -1,0 +1,38 @@
+{
+  "source": "Android repository stop-cran/kanji-cards-android",
+  "commit": "3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5",
+  "snippets": [
+    {
+      "file": "app/src/main/java/io/github/stopcran/kanji/ui/WordQuizScreen.kt",
+      "lines": "117-124",
+      "url": "https://github.com/stop-cran/kanji-cards-android/blob/3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5/app/src/main/java/io/github/stopcran/kanji/ui/WordQuizScreen.kt#L117-L124",
+      "excerpt": "119: } else WordQuizPrompt(s.word, s.direction, s.font, big = true,\n120:     help = s.kanjiHelp[s.word.word], onRead = { vm.openReadingTip(s) })\n123:     WordDirection.JpToEn -> stringResource(R.string.word_question_meaning)"
+    },
+    {
+      "file": "app/src/main/java/io/github/stopcran/kanji/ui/WordQuizScreen.kt",
+      "lines": "165-172",
+      "url": "https://github.com/stop-cran/kanji-cards-android/blob/3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5/app/src/main/java/io/github/stopcran/kanji/ui/WordQuizScreen.kt#L165-L172",
+      "excerpt": "169: val wordFirst = direction == WordDirection.JpToEn || direction == WordDirection.Reading || direction.usesPictures\n170: if (wordFirst || !big) {\n171:     WordQuizWord(wordKanjiText(word.word, help, onRead), font, if (big) 64.sp else 48.sp)\n172:     if (help != null && onRead != null) WordReadingHelp(help, onRead)"
+    },
+    {
+      "file": "app/src/main/java/io/github/stopcran/kanji/ui/WordKanjiHelpView.kt",
+      "lines": "28-36",
+      "url": "https://github.com/stop-cran/kanji-cards-android/blob/3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5/app/src/main/java/io/github/stopcran/kanji/ui/WordKanjiHelpView.kt#L28-L36",
+      "excerpt": "28: internal fun wordKanjiText(text: String, help: WordKanjiHelp?, onRead: (() -> Unit)? = null): AnnotatedString {\n30: return buildAnnotatedString {\n31:     with(RareHan) { appendWithRare(text) }\n32:     help?.ranges?.forEach { range ->\n33:         val style = SpanStyle("
+    },
+    {
+      "file": "app/src/main/java/io/github/stopcran/kanji/ui/WordKanjiHelpView.kt",
+      "lines": "65-71",
+      "url": "https://github.com/stop-cran/kanji-cards-android/blob/3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5/app/src/main/java/io/github/stopcran/kanji/ui/WordKanjiHelpView.kt#L65-L71",
+      "excerpt": "65: internal fun WordReadingHelp(help: WordKanjiHelp, onRead: () -> Unit) {\n66: Text(stringResource(R.string.word_kanji_prompt_legend), style = MaterialTheme.typography.bodySmall)\n67: val label = stringResource(R.string.word_reading_show)\n69: OutlinedButton(onClick = onRead, modifier = Modifier.fillMaxWidth().semantics { contentDescription = description }) {\n70:     Text(label)"
+    },
+    {
+      "file": "app/src/main/java/io/github/stopcran/kanji/ui/WordQuizScreen.kt",
+      "lines": "89-94",
+      "url": "https://github.com/stop-cran/kanji-cards-android/blob/3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5/app/src/main/java/io/github/stopcran/kanji/ui/WordQuizScreen.kt#L89-L94",
+      "excerpt": "91: WordQuizPrompt(s.word, WordDirection.JpToEn, s.font, big = true, help = s.help, onRead = { vm.openReadingTip(s) })\n92: Text(s.word.reading, style = MaterialTheme.typography.titleMedium,\n93:     textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())",
+      "note": "The separate reading display is in the new-word study state, not the question state."
+    }
+  ],
+  "qualifiedObservation": "The Japanese-to-English question renders the written word; a separate reading-help control may be present when kanji help is supplied. The reading is not shown in the prompt itself, but may be revealed on request."
+}

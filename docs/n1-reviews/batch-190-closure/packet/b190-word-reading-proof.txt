@@ -1,0 +1,539 @@
+{
+ "snapshot": "b5c7955c2f3854b0449bcbd9271ca4828701a323",
+ "nativeRevision": "3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5",
+ "nativeFile": "core/src/main/kotlin/io/github/stopcran/kanji/core/words/Words.kt",
+ "nativeFileSha256": "bc809b348125c56d88ee454965ac316c76d2091e35cd25631d082569fb36c311",
+ "algorithm": "Enumerate all initial generated pairs. For each, remove used strings before counting distinct corpus strings; a duplicated reading is ranked by its highest-scoring provider. Include every tie at the actual last needed score. Assert sufficient corpus. Crosscheck with 100 native-order Python-port samples per new target.",
+ "newTargets": [
+  {
+   "word": "均衡",
+   "attestedReadings": [
+    "きんこう"
+   ],
+   "reachableWrongKeys": [
+    "きんこ",
+    "きんごう",
+    "きんっこう",
+    "ぎんこう",
+    "へいこう"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 6
+  },
+  {
+   "word": "平衡",
+   "attestedReadings": [
+    "へいこう"
+   ],
+   "reachableWrongKeys": [
+    "きんこう",
+    "びょうどう",
+    "へいき",
+    "へいきん",
+    "へいこ",
+    "へいごう",
+    "へいじつ",
+    "へいっこう",
+    "へいぼん",
+    "へいや",
+    "へいわ",
+    "べいこう",
+    "ぺいこう"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 10
+  },
+  {
+   "word": "恐れ",
+   "attestedReadings": [
+    "おそれ"
+   ],
+   "reachableWrongKeys": [
+    "おうそれ",
+    "おそうれ",
+    "おそれる",
+    "おぞれ",
+    "おっそれ"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 6,
+   "exactOutcomes": [
+    {
+     "initialGenerated": [
+      "おうそれ",
+      "おぞれ"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "おそれる"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "おうそれ",
+      "おっそれ"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "おそれる"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "おうそれ",
+      "おそうれ"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "おそれる"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "おぞれ",
+      "おっそれ"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "おそれる"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "おぞれ",
+      "おそうれ"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "おそれる"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "おっそれ",
+      "おそうれ"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "おそれる"
+     ]
+    }
+   ]
+  },
+  {
+   "word": "折衷",
+   "attestedReadings": [
+    "せっちゅう"
+   ],
+   "reachableWrongKeys": [
+    "こっせつ",
+    "せちゅう",
+    "せっじゅう",
+    "せっちゅ",
+    "ぜっちゅう",
+    "ちゅうしん"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 6
+  },
+  {
+   "word": "捕虜",
+   "attestedReadings": [
+    "ほりょ"
+   ],
+   "reachableWrongKeys": [
+    "ほうりょ",
+    "ほげい",
+    "ほりょう",
+    "ぼりょ",
+    "ぽりょ"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 6
+  },
+  {
+   "word": "海藻",
+   "attestedReadings": [
+    "かいそう"
+   ],
+   "reachableWrongKeys": [
+    "かいきょう",
+    "かいこう",
+    "かいそ",
+    "かいぞう",
+    "かいっそう",
+    "かいよう",
+    "がいそう"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 6
+  },
+  {
+   "word": "藩",
+   "attestedReadings": [
+    "はん"
+   ],
+   "reachableWrongKeys": [
+    "はさん",
+    "はへん",
+    "はんしゅ",
+    "ばん",
+    "ぱん"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 1,
+   "exactOutcomes": [
+    {
+     "initialGenerated": [
+      "ばん",
+      "ぱん"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 4,
+     "corpusKeys": [
+      "はさん",
+      "はへん",
+      "はんしゅ"
+     ]
+    }
+   ]
+  },
+  {
+   "word": "藩主",
+   "attestedReadings": [
+    "はんしゅ"
+   ],
+   "reachableWrongKeys": [
+    "おもに",
+    "ごしゅじん",
+    "しゅぎ",
+    "しゅご",
+    "しゅさい",
+    "しゅじん",
+    "しゅちょう",
+    "しゅふ",
+    "しゅやく",
+    "しゅよう",
+    "はんじゅ",
+    "はんっしゅ",
+    "ばんしゅ",
+    "ぱんしゅ",
+    "やぬし"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 6
+  },
+  {
+   "word": "藻",
+   "attestedReadings": [
+    "も"
+   ],
+   "reachableWrongKeys": [
+    "いも",
+    "かいそう",
+    "きも",
+    "くも",
+    "しも",
+    "とも",
+    "ひも",
+    "もう",
+    "もぎ",
+    "もじ",
+    "もち",
+    "もつ",
+    "もと",
+    "もの",
+    "もむ",
+    "もも",
+    "もり",
+    "もる",
+    "もん"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 1
+  },
+  {
+   "word": "虐げる",
+   "attestedReadings": [
+    "しいたげる"
+   ],
+   "reachableWrongKeys": [
+    "ぎゃくたい",
+    "しいたける",
+    "しいだげる",
+    "しいったげる",
+    "じいたげる"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 6
+  },
+  {
+   "word": "虐待",
+   "attestedReadings": [
+    "ぎゃくたい"
+   ],
+   "reachableWrongKeys": [
+    "きゃくたい",
+    "ぎゃくだい",
+    "ぎゃくったい",
+    "ぎゃぐたい",
+    "ぎゃっくたい",
+    "しょうたい"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 10
+  },
+  {
+   "word": "虜",
+   "attestedReadings": [
+    "とりこ",
+    "りょ"
+   ],
+   "reachableWrongKeys": [
+    "とうりこ",
+    "とりこう",
+    "とりご",
+    "どりこ",
+    "ほりょ"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 6
+  },
+  {
+   "word": "蛮勇",
+   "attestedReadings": [
+    "ばんゆう"
+   ],
+   "reachableWrongKeys": [
+    "いさましい",
+    "はんゆう",
+    "ばんゆ",
+    "やばん",
+    "ゆうかん",
+    "ゆうき"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 1
+  },
+  {
+   "word": "衰える",
+   "attestedReadings": [
+    "おとろえる"
+   ],
+   "reachableWrongKeys": [
+    "おうとろえる",
+    "おっとろえる",
+    "おとうろえる",
+    "おとろうえる",
+    "おどろえる",
+    "すいたい"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 10
+  },
+  {
+   "word": "衰退",
+   "attestedReadings": [
+    "すいたい"
+   ],
+   "reachableWrongKeys": [
+    "いんたい",
+    "すいだい",
+    "すいったい",
+    "ずいたい"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 3
+  },
+  {
+   "word": "衷心",
+   "attestedReadings": [
+    "ちゅうしん"
+   ],
+   "reachableWrongKeys": [
+    "あんしん",
+    "かんしん",
+    "かんじん",
+    "けっしん",
+    "しんしん",
+    "じゅうしん",
+    "ちゅうじん",
+    "ちゅうっしん",
+    "ちゅしん",
+    "ようじん"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 6
+  },
+  {
+   "word": "褐色",
+   "attestedReadings": [
+    "かちいろ",
+    "かちんいろ",
+    "かっしょく",
+    "かついろ"
+   ],
+   "reachableWrongKeys": [
+    "かしょく",
+    "かっしょうく",
+    "かっしょぐ",
+    "かっじょく",
+    "がっしょく",
+    "とくしょく"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 10,
+   "exactOutcomes": [
+    {
+     "initialGenerated": [
+      "がっしょく",
+      "かしょく"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "とくしょく"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "がっしょく",
+      "かっじょく"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "とくしょく"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "がっしょく",
+      "かっしょうく"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "とくしょく"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "がっしょく",
+      "かっしょぐ"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "とくしょく"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "かしょく",
+      "かっじょく"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "とくしょく"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "かしょく",
+      "かっしょうく"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "とくしょく"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "かしょく",
+      "かっしょぐ"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "とくしょく"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "かっじょく",
+      "かっしょうく"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "とくしょく"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "かっじょく",
+      "かっしょぐ"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "とくしょく"
+     ]
+    },
+    {
+     "initialGenerated": [
+      "かっしょうく",
+      "かっしょぐ"
+     ],
+     "corpusNeeded": 1,
+     "lastScore": 6,
+     "corpusKeys": [
+      "とくしょく"
+     ]
+    }
+   ]
+  },
+  {
+   "word": "野蛮",
+   "attestedReadings": [
+    "やばん"
+   ],
+   "reachableWrongKeys": [
+    "ばんゆう",
+    "ぶんや",
+    "へいや",
+    "やさい",
+    "やはん"
+   ],
+   "attestedWrongKeys": [],
+   "generatedOutcomes": 1
+  }
+ ],
+ "reverseAttestedChecks": [
+  {
+   "target": "面",
+   "attestedKey": "も",
+   "beforeDrawable": false,
+   "afterDrawable": false,
+   "newlyDrawable": false
+  }
+ ],
+ "problems": [],
+ "limits": "Bounded Python model, not native execution. Reuses retained mutation, closeness, pool-predicate and pinned JMdict inventory functions. Exact-string handling corrects the retained printed cutoff; does not certify every future stack, arbitrary pool or word-meaning pair.",
+ "baseCommit": "d6e1c4d7de940ce1088e31ed6c13880c8dacb6a8",
+ "candidateCommit": "b5c7955c2f3854b0449bcbd9271ca4828701a323",
+ "candidateManifestSha256": "b2094efd515e9f46a41a3d16b0abbd0f14586ec709060dbe2d960c32c8eb42cc",
+ "candidateContentVersion": "1fd06478e545e3db",
+ "verifiedWordCorpusFiles": 5633,
+ "wordCorpusDigest": "d5f796f874f8a89285cac0c107bf3f3ccd98a75098e0d35b44bb4389ef5e8533",
+ "inputBinding": "Clean committed candidate; every runtime hash verified against that exact Git archive before this run. Base and candidate are distinct fields."
+}

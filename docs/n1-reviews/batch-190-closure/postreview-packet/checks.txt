@@ -1,0 +1,33 @@
+Candidate: c825cd88c7d78d6e56ef4ccf05e4580426278c5a
+Signature: G 9D94B9D311BD26A7
+Author: stop-cran <19759705+stop-cran@users.noreply.github.com>
+Committer: stop-cran <19759705+stop-cran@users.noreply.github.com>
+--- python tools/validate.py ---
+0 error(s)
+--- python tools/audit_n1_batch.py --batch 190 ---
+{
+  "batch": "190",
+  "baseCommit": "d6e1c4d7de940ce1088e31ed6c13880c8dacb6a8",
+  "draftKanji": 10,
+  "newWords": 18,
+  "changedReusedArticles": 14,
+  "requiredReciprocalPairs": 32,
+  "activatedBaselinePairs": 0,
+  "readingDispositions": 25,
+  "curatedOfferedKeys": 14,
+  "sourceOnlyOfferedKeys": 0,
+  "dictionaryFamilies": 177,
+  "exactBaseRuntimePreservedOutsideRecordedChanges": true,
+  "manifestFresh": true,
+  "contentVersion": "457b37df4e5fb8e0",
+  "limits": "Mechanical draft audit, not lexical-allocation/naturalness verification, independent review, native/phone acceptance or publication."
+}
+--- python tools/build_manifest.py --check ---
+manifest.json: 10880 files incl. 506 images, 307 scene catalogs, 36 listening passages, 1 curriculum catalogs, 40 listening tasks, version 457b37df4e5fb8e0
+--- python tools/content_packages.py check ---
+commit c825cd88c7d78d6e56ef4ccf05e4580426278c5a contentVersion 457b37df4e5fb8e0
+  core-01-82e1dbd387f9fc70.zip: 8000 files, 30924646 inflated, 11939233 compressed
+  core-02-4cfd0f108367a0e5.zip: 2200 files, 4070805 inflated, 2489535 compressed
+  images-01-dc0083f8c7a1656a.zip: 517 files, 14328848 inflated, 14406296 compressed
+  audio-01-8cf1420ab774a18d.zip: 164 files, 9653610 inflated, 9689830 compressed
+  total 10881 files, 38524894 compressed

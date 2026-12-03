@@ -1,0 +1,40 @@
+def summary(pool, target):
+    eligible = [w for w in pool[target]["cur"] if w in pool and w != target
+                and not namespace["excluded"](pool[target], pool[w])]
+    reached = set()
+    for selection in itertools.permutations(eligible, min(2, len(eligible))):
+        trial = dict(pool)
+        trial[target] = {**pool[target], "cur": list(selection)}
+        namespace["W"] = trial
+        cur, over, missing, need, threshold, candidates = namespace["meaning"](trial[target])
+        assert not over and not missing and threshold is not None, target
+        reached.update(c["word"] for c in cur)
+        reached.update(c["word"] for score, c in candidates if score >= threshold)
+    return reached
+
+
+def sampled(pool, target, seed):
+    rng = random.Random(seed)
+    target = pool[target]
+    chosen, used_words, used_titles = [], {target["word"]}, {target["title"]}
+    def add(candidate):
+        if len(chosen) == 3 or candidate["word"] in used_words or candidate["title"] in used_titles:
+            return
+        if namespace["excluded"](target, candidate) or any(namespace["excluded"](x, candidate) for x in chosen):
+            return
+        used_words.add(candidate["word"])
+        used_titles.add(candidate["title"])
+        chosen.append(candidate)
+    curated = list(target["cur"])
+    rng.shuffle(curated)
+    curated = [pool[w] for w in curated if w in pool and w != target["word"] and not namespace["excluded"](target, pool[w])]
+    for candidate in curated[:2]:
+        add(candidate)
+    candidates = [c for c in pool.values() if c["word"] != target["word"]]
+    rng.shuffle(candidates)
+    candidates.sort(key=lambda c: -namespace["score"](target, c))
+    for candidate in candidates:
+        add(candidate)
+    assert len(chosen) == 3
+    return {c["word"] for c in chosen}
+

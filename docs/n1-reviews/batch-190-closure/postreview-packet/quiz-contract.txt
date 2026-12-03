@@ -1,0 +1,42 @@
+docs/content-format.md lines 174-210:
+174: | `type` | `kango`, `wago`, `jukujikun` or `gairaigo`. Mixed on+kun words (e.g. 円高 えんだか) have no type of their own: use `kango` for an on-first compound and say in the body that it is mixed (jūbakoyomi). |
+175: | `kanji` | Every distinct kanji occurring in the written word, including characters whose cards have not been added. Use `[]` for a kana-only spelling. Do not omit a character merely to avoid a missing-card reference. |
+176: | `tags` | Free tags. |
+177: | `quiz_distractors` | Optional inline list of up to 3 other exact `word` IDs that make good wrong choices for this word (plausible but clearly different, e.g. 今日 vs 今朝). Used first, before the automatic tag/kanji scoring, in both directions. Must exist, must not repeat, include the word itself, or overlap `quiz_exclusions`. Omission means automatic choices only. |
+178: | `quiz_exclusions` | Optional inline list of other exact `word` IDs that must not appear together as quiz choices. Omission or `[]` means no curated exclusions. Use one top-level unquoted key; reject duplicate declarations, repeated/self IDs and missing targets. |
+179: | `image`, `image_scene` | Optional legacy fallback, given together. `image` is a flat `images/<name>.webp` path (WebP, at most 100 KiB, owned by one word only); `image_scene` is its English description. This fallback is always quiz-eligible and must contain no answer-bearing text. With a scene catalog, it must match an eligible scene and its description exactly. Omit both fields for an article-only image; see the catalog contract below. |
+180: 
+181: Body: meaning and usage, how the kanji combine, synonyms and antonyms, and the distinctive nuance.
+182: For kana-only words (`kanji: []`), the `## How the kanji combine` section is optional: omit it unless there is a spelling or
+183: word-formation point worth making. The other three sections remain required, in order.
+184: 
+185: Vocabulary-aware app versions use an explicit word `jlpt` first. For legacy articles without this field, they retain the previous
+186: fallback based on the hardest known written kanji; that fallback is not a vocabulary-level source. Earlier app versions ignore
+187: word `jlpt` and always use the kanji-based calculation. N4 word study includes N5; N3 word study includes N5 and N4.
+188: Unlike kanji cards, word articles do not require a matching JLPT tag; `tags` remain free study metadata.
+189: 
+190: The word quiz also uses `title` as the English answer label. The earlier
+191: [candidate builder](https://github.com/stop-cran/kanji-cards-android/blob/8c9713f77083a1ff8b10b5ccb4438b51f0231fec/app/src/main/java/io/github/stopcran/kanji/core/words/Words.kt)
+192: deduplicates exact titles and written forms, not semantic equivalents. Related tags, word type and shared kanji influence candidate
+193: selection. Check glosses against actual meaning and register; different English wording alone does not make two synonyms valid
+194: opposing choices. Do not distort a word's meaning merely to make its title look unique.
+195: 
+196: Exclusion-aware app versions additionally honor `quiz_exclusions`, for example `quiz_exclusions: [気分]` on 気.
+197: That pair is excluded in both directions even if only one article declares it. Exclusions also apply between other choices
+198: within a question, in both Japanese-to-English and English-to-Japanese quizzes. They are pairwise, not transitive:
+199: excluding A/B and B/C does not automatically exclude A/C. The app never restores an excluded choice just to fill four slots;
+200: a small pool can yield fewer options, as with exact-title deduplication.
+201: 
+202: Curate these pairs from actual overlapping meanings and register, not merely shared tags or similar spelling. This mechanism
+203: does not discover every synonym or guarantee semantic uniqueness for uncurated pairs. Earlier apps ignore this field.
+204: The validator checks declaration shape and reference integrity; editorial review establishes which pairs belong in the list.
+205: 
+206: When to add one: a pair needs an exclusion when a learner could reasonably accept either `title` as the answer for either word
+207: (for example あげる/くれる, 開く/開ける, 良い/いい). Titles that are exactly equal need none, because the app already keeps them apart.
+208: Homophones such as 暑い/熱い need none either: the reading quiz asks for the reading of a written word and compares readings, and
+209: the meaning quizzes show different titles. Work through the pairs in [confusable-words.md](confusable-words.md) when you add or
+210: reword a `title`; declare the exclusion on one of the two cards.
+
+.github/instructions/content-structure.instructions.md (quiz-authoring rule):
+22: - Follow the [quiz-authoring rule](../../docs/content-format.md#quiz-authoring): inspect answer meanings and account for the app's
+23:   fallback choices, rather than treating different title strings as proof that only one answer is defensible.
