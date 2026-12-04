@@ -1028,7 +1028,9 @@
       {
         "word": "醸造",
         "exclude": [
-          "作る"
+          "作る",
+          "製造",
+          "生産"
         ]
       },
       {
@@ -1036,7 +1038,8 @@
         "exclude": [
           "作る",
           "喚起",
-          "生ずる"
+          "生ずる",
+          "生じる"
         ]
       },
       {
@@ -1057,7 +1060,8 @@
           "感慨",
           "感激",
           "感心",
-          "響き"
+          "響き",
+          "感ずる"
         ]
       },
       {
@@ -1163,7 +1167,7 @@
         ]
       }
     ],
-    "evidence": "Actual comparison articles, labels and complete applicable JMdict families. Direct guards are not transitive cliques or claims of unrestricted substitution. Rendered-tree selector checks pending."
+    "evidence": "Complete applicable dictionary families and comparison bodies; original blind reports preserved. Nine new direct review guards are modeled before/after, including five kanji and four word pairs. Guards are symmetric safety controls, not transitive cliques or universal synonyms. Final confirmation pending."
   },
   "kanjiQuizAudit": {
     "directExclusions": [
@@ -1173,7 +1177,8 @@
           "惨",
           "虐",
           "厳",
-          "非"
+          "非",
+          "残"
         ]
       },
       {
@@ -1184,7 +1189,8 @@
           "作",
           "生",
           "起",
-          "成"
+          "成",
+          "致"
         ]
       },
       {
@@ -1227,7 +1233,9 @@
       {
         "kanji": "鋼",
         "exclude": [
-          "鉄"
+          "鉄",
+          "刀",
+          "剣"
         ]
       },
       {
@@ -1269,7 +1277,8 @@
           "交",
           "雑",
           "乱",
-          "紛"
+          "紛",
+          "非"
         ]
       }
     ]
@@ -2458,5 +2467,203 @@
     "Twenty-two frozen rows retained: fourteen selected, eight recognition-only. No selected example does not mean invalid.",
     "Rendered-tree meaning/reading/reverse, manifest, budget and viewport proofs pending.",
     "No native speaker, Android/phone or font acceptance claimed."
-  ]
+  ],
+  "reviewCorrections": {
+    "initialSnapshot": "76d44067bd16201e0c3f82b95dd9c040790925aa",
+    "status": "corrected local draft; confirmation pending",
+    "findings": [
+      {
+        "facet": "correctness",
+        "id": "F1",
+        "severity": "minor",
+        "articles": [
+          "words/錯誤.md"
+        ],
+        "change": "Use the Daijisen-attested 錯誤を犯す collocation in an original general-error example; narrow the legal boundary. The original sentence was not proven categorically wrong.",
+        "status": "corrected-awaiting-original-reviewer-confirmation"
+      },
+      {
+        "facet": "consistency",
+        "id": "F1",
+        "severity": "medium",
+        "pairs": [
+          [
+            "酷",
+            "残"
+          ]
+        ],
+        "evidence": "Daijisen's 残 character sense 3 and the edited body establish cruelty; old-target partial pool reproduces the alternate answer.",
+        "status": "corrected-awaiting-original-reviewer-confirmation"
+      },
+      {
+        "facet": "consistency",
+        "id": "F2",
+        "severity": "medium",
+        "pairs": [
+          [
+            "醸",
+            "致"
+          ]
+        ],
+        "evidence": "Both displayed labels explicitly include bring about; complete articles support both causative uses.",
+        "status": "corrected-awaiting-original-reviewer-confirmation"
+      },
+      {
+        "facet": "consistency",
+        "id": "F3",
+        "severity": "medium",
+        "wordPairs": [
+          [
+            "感銘",
+            "感ずる"
+          ]
+        ],
+        "evidence": "Complete 感ずる article and pinned family 1609650 sense 2 confirm being emotionally moved/impressed.",
+        "status": "corrected-awaiting-original-reviewer-confirmation"
+      },
+      {
+        "facet": "consistency",
+        "id": "F4",
+        "severity": "medium",
+        "pairs": [
+          [
+            "鋼",
+            "刀"
+          ],
+          [
+            "鋼",
+            "剣"
+          ]
+        ],
+        "evidence": "Pinned 1282680 sense 2 includes sword as well as sword steel, without a sense-local spelling/reading restriction. Forward bare-鋼 ambiguity; not a claim that steel defines sword targets.",
+        "status": "corrected-awaiting-original-reviewer-confirmation"
+      },
+      {
+        "facet": "consistency",
+        "id": "F5",
+        "severity": "medium",
+        "pairs": [
+          [
+            "錯",
+            "非"
+          ]
+        ],
+        "evidence": "The two complete articles explicitly teach mistaken/wrong senses. Existing unrelated edges cannot protect this pair.",
+        "status": "corrected-awaiting-original-reviewer-confirmation"
+      },
+      {
+        "facet": "consistency",
+        "id": "F6",
+        "severity": "medium",
+        "wordPairs": [
+          [
+            "醸造",
+            "製造"
+          ],
+          [
+            "醸造",
+            "生産"
+          ]
+        ],
+        "evidence": "Brewing is a production method for food/drink; the complete manufacturing and production articles and families 1380690/1378990 support broader labels. Forward ambiguity, not interchangeability or a manufacturing clique.",
+        "status": "corrected-awaiting-original-reviewer-confirmation"
+      },
+      {
+        "facet": "consistency",
+        "id": "F7",
+        "severity": "medium",
+        "wordPairs": [
+          [
+            "醸し出す",
+            "生じる"
+          ]
+        ],
+        "evidence": "生じる has the same displayed label as already-guarded 生ずる; complete family 1378650 sense 1 confirms transitive produce/cause.",
+        "status": "corrected-awaiting-original-reviewer-confirmation"
+      },
+      {
+        "facet": "comprehensibility",
+        "id": "F1",
+        "severity": "minor",
+        "articles": [
+          "kanji/采.md",
+          "kanji/錦.md"
+        ],
+        "change": "Point to the Readings table above, not below.",
+        "status": "corrected-awaiting-original-reviewer-confirmation"
+      },
+      {
+        "facet": "comprehensibility",
+        "id": "F2",
+        "severity": "minor",
+        "articles": [
+          "kanji/采.md",
+          "kanji/鋳.md",
+          "kanji/錠.md",
+          "kanji/錦.md",
+          "kanji/錬.md",
+          "kanji/錯.md"
+        ],
+        "change": "Replace pipeline jargon with recognition/practice explanations, without inferring rarity from absent priority tags.",
+        "status": "corrected-awaiting-original-reviewer-confirmation"
+      },
+      {
+        "facet": "comprehensibility",
+        "id": "F3",
+        "severity": "minor",
+        "articles": [
+          "words/精錬.md"
+        ],
+        "change": "Supply せいれん for 製錬 and 精煉 and clarify the dictionary-grouping explanation.",
+        "status": "corrected-awaiting-original-reviewer-confirmation"
+      },
+      {
+        "facet": "comprehensibility",
+        "id": "F4",
+        "severity": "minor",
+        "articles": [
+          "kanji/錠.md"
+        ],
+        "change": "Identify 字通 as Jitsū.",
+        "status": "corrected-awaiting-original-reviewer-confirmation"
+      }
+    ],
+    "initialReviews": {
+      "correctness": {
+        "actualModel": "claude-opus-5.5",
+        "responses": 61,
+        "limits": "Original batched/overlapping reads remain disclosed; serial rereads recovered gaps."
+      },
+      "consistency": {
+        "actualModel": "gpt-6.2-sol",
+        "responses": 153,
+        "scope": "141/141 declared counterpart bodies, 119/119 original families, 22/22 dispositions; three preserved reports, serial throughout."
+      },
+      "comprehensibility": {
+        "actualModel": "gemini-4-neon",
+        "responses": 50,
+        "scope": "All 26 new and 15 reused articles; supplied desktop/mobile images for ten new kanji and 施, three right-scrolled tables; serial throughout."
+      }
+    },
+    "directPairsBefore": {
+      "kanji": 55,
+      "word": 63
+    },
+    "directPairsAfter": {
+      "kanji": 60,
+      "word": 67
+    },
+    "regressions": {
+      "firstFiveFindings": "18 reduced-pool cases / 576 pair co-presences before, zero after; 352 full-pool draws retain three wrong choices.",
+      "lastTwoFindings": "Nine reduced-pool cases / 288 pair co-presences before, zero after; 160 full-pool draws retain three wrong choices.",
+      "qualification": "unsafeDraws in raw receipts is a pair-co-presence predicate, not a linguistic claim in every direction. Reverse/wrong-choice controls test the conservative symmetric guard. The 21 reverse full-pool 製造 co-presences are not proof that brewing defines all manufacturing."
+    },
+    "readingObservations": {
+      "status": "current-complete-content caller reachability resolved; custom/incomplete-pool limitation retained",
+      "androidCommit": "3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5",
+      "evidence": "Current word callers use the full offered stack, retaining 鉄鋼 with 鋼 in All. Kanji padding is disabled for All and every JLPT stack; Starter borrowing retains 銀/白/古, filling all 錯 slots. The reduced four-card witnesses still reproduce, but are not these supported complete pools.",
+      "limits": "Source trace and retained selector models, not fresh native/device execution. No guarantee for custom or incomplete imports, changed callers or future content."
+    },
+    "optional": "Inline kana on 鋳造 comparison links and the ひどい link span are nonblocking polish, not included. Native Android/device rendering and touch-scroll discovery remain unverified."
+  }
 }
