@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "issue": "https://github.com/stop-cran/learning-japanese/issues/71",
+  "kind": "forward support correction",
+  "baseCommit": "77ef93f46d47e922c18170c961f77454fe8422e3",
+  "historicalBatch": 190,
+  "newKanjiCount": 0,
+  "newWordCount": 1,
+  "scope": "Add an eligible support for already-delivered 虞; do not recount it, change B195 membership, or rewrite B190's ledger, receipt, HTTP failure or review evidence.",
+  "supportMappings": [
+    {
+      "kanji": "虞",
+      "article": "words/虞美人草.md",
+      "spelling": "虞美人草",
+      "newArticle": true,
+      "primaryReading": "ぐびじんそう",
+      "characterReading": "グ",
+      "entryIds": ["1245270"],
+      "senseNumbers": [1],
+      "recognitionOnly": false,
+      "spellingFlags": [],
+      "readingFlags": [],
+      "priorityTags": [],
+      "readingPriorityTags": [],
+      "priorityException": "The complete pinned scan finds no 虞-containing written form with news1/news2/ichi1/spec1/spec2/gai1. Unlike rare-spelling 虞 in 1236660, 虞美人草 and its applicable hiragana reading are unmarked and unrestricted, with an unmarked plant sense. It illustrates frozen グ using already-carded 美, 人 and 草. Kanjipedia and Digital Daijisen independently verify the reading and plant identity. Choose this bounded botanical example rather than transfer priority from 恐れ, teach a search-only form, or imply everyday frequency. No word JLPT level is assigned."
+    }
+  ],
+  "supplementaryMappings": [
+    {"kanji": "美", "article": "words/虞美人草.md", "characterReading": "ビ", "primaryReading": "ぐびじんそう", "entryIds": ["1245270"], "senseNumbers": [1]},
+    {"kanji": "人", "article": "words/虞美人草.md", "characterReading": "ジン", "primaryReading": "ぐびじんそう", "entryIds": ["1245270"], "senseNumbers": [1]},
+    {"kanji": "草", "article": "words/虞美人草.md", "characterReading": "ソウ", "primaryReading": "ぐびじんそう", "entryIds": ["1245270"], "senseNumbers": [1]}
+  ],
+  "requiredReciprocalPairs": [
+    ["虞", "words/虞美人草.md"],
+    ["美", "words/虞美人草.md"],
+    ["人", "words/虞美人草.md"],
+    ["草", "words/虞美人草.md"]
+  ],
+  "preservation": {
+    "words/恐れ.md": "Byte-identical after LF normalization; identity, study keys, meaning and rare-spelling guidance retained.",
+    "kanji/虞.md": "Full readings, title, level, distractors, exclusions and quizKunyomi remain unchanged. quizOnyomi changes from [] to [グ], adding one on-reading prompt.",
+    "historicalRecords": "B190 supportMappings still describe B190 as delivered. For present acceptance, supplement that historical row with this forward supportMappings record; the new article is not retroactive B190 delivery.",
+    "B195": "All batch-195 source files and the immutable ff8843d33e3d review packet are preserved. Its pending confirmation/publication must account for the later changed corpus and manifest."
+  },
+  "sources": {
+    "dictionaryPin": "continuation-20261201-inputs.json",
+    "dictionaryPacket": "issue-071-jmdict.xml",
+    "verificationEvidence": "../n1-reviews/issue-071-forward",
+    "gzipSha256": "b73d8e46647f8183fa92ebe419f016b278223fb4db2b7458edfffc2bb0a86417",
+    "completeFamilies": ["1236660", "1245270", "1373470", "1492050", "1591130", "1913690", "2621360", "2621370", "2651380"],
+    "pairRestrictions": "1245270: 虞美人草 + ぐびじんそう, sense 1, no ke_inf/re_inf/stagk/stagr/re_restr or priority tags. グビジンソウ has re_nokanji: it is a kana-only representation, not a second written-form reading.",
+    "aliasCheck": {
+      "baseCommit": "77ef93f46d47e922c18170c961f77454fe8422e3",
+      "wordArticles": 5703,
+      "matches": [],
+      "method": "Search every complete committed word article for target and direct-synonym spellings, hiragana/katakana readings, entry IDs, poppy/poppies and Papaver rhoeas; no existing reusable identity found."
+    },
+    "external": [
+      {
+        "url": "https://www.kanjipedia.jp/kotoba/0000573900",
+        "checkedDate": "2026-12-04",
+        "outcome": "HTTP 200; actual 虞美人草 entry read",
+        "supports": "グビジンソウ; another name for hinageshi; the name is associated with a Lady Yu legend. Eligibility flags are checked separately in the pinned JMdict."
+      },
+      {
+        "url": "https://kotobank.jp/word/%E8%99%9E%E7%BE%8E%E4%BA%BA%E8%8D%89-484754",
+        "checkedDate": "2026-12-04",
+        "outcome": "HTTP 200; Digital Daijisen article inspected in HTML because simplified extraction returned only encyclopedia mentions",
+        "supports": "ぐびじんそう as the plant's alternative name; Lady Yu legend; a separate same-spelling novel-title entry naming Natsume Soseki.",
+        "limit": "Not a frequency measurement; encyclopedia mentions and Daijisen Plus entries are not substituted for the actual Daijisen plant entry."
+      }
+    ]
+  },
+  "quiz": {
+    "newKanjiPrompt": "虞/on/ぐ",
+    "preservedKanjiPrompt": "虞/kun/おそれ",
+    "newWord": "虞美人草",
+    "meaningTitle": "corn poppy",
+    "curatedWrongWords": ["椿", "桜", "菊"],
+    "directExclusions": ["花", "草", "植物", "植える", "植木"],
+    "rationale": "Different plant species are distinct wrong labels. Broad flower/plant/herb/potted-plant labels can fit this botanical noun; English plant also appears as the title of verb 植える. Direct guards do not assert Japanese synonymy, nor make fear/risk part of the plant meaning."
+  },
+  "limits": [
+    "No frequency ranking, word JLPT level, native-speaker certification or device acceptance.",
+    "The earlier Kanjipedia HTTP 500 remains true historical evidence, superseded only for this later lookup.",
+    "This correction adds no kanji and does not complete or publish B195."
+  ]
+}
