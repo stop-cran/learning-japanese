@@ -1,0 +1,38 @@
+"""Reconcile legacy diagnostics without changing the validators."""
+import sys
+from pathlib import Path
+
+files = Path(__file__).parent
+kind = sys.argv.pop(1)
+if kind == "local":
+    s = (files / "b192-local-effective.py").read_text("utf-8")
+    s = s.replace("b192-", "b196-").replace("batch-192", "batch-196")
+    a = s.index("expected_aliases =")
+    b = s.index("assert set(expected_components)", a)
+    s = s[:a] + '''
+expected_aliases = {"邪": ("じゃま", "邪魔", "ジャ")}
+expected_warnings = {
+    f"kanji/{ch}.md: {raw} example {word} does not declare {ch} in kanji:"
+    for ch, (word, spelling, raw) in expected_aliases.items()
+}
+expected_components = dict(zip("還那邦邪邸郎郭酪酬酵",
+                               ["睘", "冄", "丰", "牙", "氐", None, None, "各", "州", "孝"], strict=True))
+''' + s[b:]
+    a = s.index("    structure = {")
+    b = s.index("    grade =", a)
+    s = s[:a] + '    structure = ["phonetic-compound"]\n' + s[b:]
+    s = s.replace('entry["formation"]',
+                  '"See the inspected Kanjipedia formation account in batch-196-external-evidence.json."')
+    s = s.replace("== 15", "== 18")
+    a = s.index("resolved_baseline_errors =")
+    b = s.index('assert set(baseline_reports["draft"]["warnings"])', a)
+    s = s[:a] + '''
+resolved_baseline_errors = []
+assert baseline_reports["base"]["errors"] == baseline_reports["draft"]["errors"], baseline_reports
+''' + s[b:]
+elif kind == "meta":
+    s = (files / "b193_meta_delta.py").read_text("utf-8")
+    s = s.replace("b193", "b196").replace("batch-193", "batch-196")
+else:
+    raise ValueError(kind)
+exec(compile(s, "B196 " + kind + " analysis", "exec"))

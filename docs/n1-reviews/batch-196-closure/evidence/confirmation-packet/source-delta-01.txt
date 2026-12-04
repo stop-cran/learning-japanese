@@ -1,0 +1,135 @@
+diff --git a/docs/n1-sources/batch-196-external-evidence.json b/docs/n1-sources/batch-196-external-evidence.json
+index 3efa6d401..6ba6f8299 100644
+--- a/docs/n1-sources/batch-196-external-evidence.json
++++ b/docs/n1-sources/batch-196-external-evidence.json
+@@ -436,5 +436,5 @@
+   "limits": [
+     "Actual Kanjipedia entries were inspected; inline formation images not independently identified.",
+-    "Initial discovery comprised 167 families, not all read. The applicable packet now has 126 complete inspected families, including the separately inspected 太郎 family.",
++    "Initial discovery comprised 167 families, not all read. The final applicable packet has 128 complete inspected families: the pre-review 126, including 太郎, and two review-driven comparison families, 要領 and 返却.",
+     "酬酢 has no exact pinned JMdict match; external attestation does not turn it into a selected practice word."
+   ],
+@@ -445,4 +445,13 @@
+     "externalSource": "https://www.kanjipedia.jp/kanji/0007353100",
+     "scope": "Source attribution only: no new article, selected reading, practice word, membership or quiz change."
++  },
++  "reviewComparisonEvidence": {
++    "entryIds": [
++      "1512180",
++      "1546850"
++    ],
++    "completeFamiliesRead": 2,
++    "evidence": "The complete continuation-20261201 families were inspected after the blind reviews. 要領 sense 1 includes gist and outline; 返却 sense 1 includes returning something borrowed or entrusted and giving back.",
++    "scope": "Two existing comparison articles and two direct meaning-quiz exclusions. No new word identity, reading, JLPT level or kanji membership."
+   }
+ }
+diff --git a/docs/n1-sources/batch-196-jmdict-selection.json b/docs/n1-sources/batch-196-jmdict-selection.json
+index 1c3ba6b54..38b9adad5 100644
+--- a/docs/n1-sources/batch-196-jmdict-selection.json
++++ b/docs/n1-sources/batch-196-jmdict-selection.json
+@@ -74,4 +74,5 @@
+     "1512130",
+     "1512150",
++    "1512180",
+     "1512220",
+     "1515280",
+@@ -90,4 +91,5 @@
+     "1546770",
+     "1546820",
++    "1546850",
+     "1548890",
+     "1548900",
+@@ -506,4 +508,10 @@
+     "太郎": [
+       "2862858"
++    ],
++    "返却": [
++      "1512180"
++    ],
++    "要領": [
++      "1546850"
+     ]
+   },
+@@ -544,5 +552,5 @@
+     ],
+     "additionalInspection": "All 442 lines of supplemental-families.txt read completely: ten additional complete families.",
+-    "completeFamiliesRead": 126,
++    "completeFamiliesRead": 128,
+     "limits": "Author source inspection, not independent review, frequency measurement or native acceptance.",
+     "postDraftInspection": {
+@@ -552,4 +560,13 @@
+       "externalSource": "https://www.kanjipedia.jp/kanji/0007353100",
+       "scope": "Source attribution only: no new article, selected reading, practice word, membership or quiz change."
++    },
++    "postReviewInspection": {
++      "entryIds": [
++        "1512180",
++        "1546850"
++      ],
++      "completeFamiliesRead": 2,
++      "evidence": "The complete continuation-20261201 families were inspected after the blind reviews. 要領 sense 1 includes gist and outline; 返却 sense 1 includes returning something borrowed or entrusted and giving back.",
++      "scope": "Two existing comparison articles and two direct meaning-quiz exclusions. No new word identity, reading, JLPT level or kanji membership."
+     }
+   }
+diff --git a/docs/n1-sources/batch-196-progress.json b/docs/n1-sources/batch-196-progress.json
+index 0d918f2d3..7acbeb6e9 100644
+--- a/docs/n1-sources/batch-196-progress.json
++++ b/docs/n1-sources/batch-196-progress.json
+@@ -1093,4 +1093,14 @@
+       "before": "Metadata: Word pairs: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1247370.\n",
+       "after": "Metadata: Word pairs: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1247370. Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1583720."
++    },
++    {
++      "article": "kanji/応.md",
++      "before": "- The other kanji in the common words are [一](一.md), \"one,\" in 一応, [対](対.md), \"oppose; face,\" in 応対, [接](接.md), \"touch; join,\" in 応接, [援](援.md), \"aid; assistance,\" in 応援 and [用](用.md), \"use, purpose,\" in 応用.",
++      "after": "- The other kanji in the common words are [一](一.md), \"one,\" in 一応, [対](対.md), \"oppose; face,\" in 応対, [接](接.md), \"touch; join,\" in 応接, [援](援.md), \"aid; assistance,\" in 応援, [用](用.md), \"use, purpose,\" in 応用, and [酬](酬.md), \"repay; reward; respond,\" in 応酬."
++    },
++    {
++      "article": "kanji/素.md",
++      "before": "- The other kanji in the common words are [要](要.md), \"necessity; essentials,\" in 要素, [水](水.md), \"water,\" in 水素, [質](質.md), \"quality; substance,\" in 素質, [直](直.md), \"direct; repair,\" in 素直, [人](人.md), \"person,\" in 素人, [酸](酸.md), \"acid; sour,\" in 酸素, [朴](朴.md), \"plain; unadorned,\" in 素朴, and [窒](窒.md), blockage, in 窒素.",
++      "after": "- The other kanji in the common words are [要](要.md), \"necessity; essentials,\" in 要素, [水](水.md), \"water,\" in 水素, [質](質.md), \"quality; substance,\" in 素質, [直](直.md), \"direct; repair,\" in 素直, [人](人.md), \"person,\" in 素人, [酸](酸.md), \"acid; sour,\" in 酸素, [朴](朴.md), \"plain; unadorned,\" in 素朴, [窒](窒.md), blockage, in 窒素, and [酵](酵.md), fermentation, in 酵素."
+     }
+   ],
+@@ -1105,5 +1115,6 @@
+           "回復",
+           "返す",
+-          "返る"
++          "返る",
++          "返却"
+         ]
+       },
+@@ -1189,4 +1200,5 @@
+           "要旨",
+           "要点",
++          "要領",
+           "大体",
+           "筋"
+@@ -1491,6 +1503,5 @@
+       "selected": false,
+       "entryIds": [
+-        "1605460",
+-        "2723660"
++        "1605460"
+       ],
+       "reason": "邸 (やしき), a substantial residence or estate, is recognized by Kanjipedia and JMdict, which also writes it 屋敷 (やしき). It is not marked rare in JMdict. This card practices テイ in linked compounds rather than the standalone やしき word.",
+@@ -1890,5 +1901,5 @@
+       ],
+       "additionalInspection": "All 442 lines of supplemental-families.txt read completely: ten additional complete families.",
+-      "completeFamiliesRead": 126,
++      "completeFamiliesRead": 128,
+       "limits": "Author source inspection, not independent review, frequency measurement or native acceptance.",
+       "postDraftInspection": {
+@@ -1898,4 +1909,13 @@
+         "externalSource": "https://www.kanjipedia.jp/kanji/0007353100",
+         "scope": "Source attribution only: no new article, selected reading, practice word, membership or quiz change."
++      },
++      "postReviewInspection": {
++        "entryIds": [
++          "1512180",
++          "1546850"
++        ],
++        "completeFamiliesRead": 2,
++        "evidence": "The complete continuation-20261201 families were inspected after the blind reviews. 要領 sense 1 includes gist and outline; 返却 sense 1 includes returning something borrowed or entrusted and giving back.",
++        "scope": "Two existing comparison articles and two direct meaning-quiz exclusions. No new word identity, reading, JLPT level or kanji membership."
+       }
+     },

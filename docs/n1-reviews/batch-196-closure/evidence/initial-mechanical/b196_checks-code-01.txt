@@ -1,0 +1,11 @@
+"""Use the retained bounded checks with B196 membership and artifacts."""
+import sys
+from pathlib import Path
+
+files = Path(__file__).parent
+s = (files / "b193_checks.py").read_text("utf-8")
+s = s.replace("b193", "b196").replace("B193", "B196").replace("batch-193", "batch-196")
+s = s.replace('"193"', '"196"').replace('"batch": 193', '"batch": 196')
+s = s.replace("twelve new words", "fourteen new words")
+s = s.replace("貫き通す", "旦那").replace("貞節", "帰還")
+exec(compile(s, str(files / "b196-checks-effective.py"), "exec"))

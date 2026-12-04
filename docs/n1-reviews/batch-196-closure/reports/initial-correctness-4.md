@@ -1,0 +1,7 @@
+B196 correctness reviewer — serial-delivery remedy (CUMULATIVE serial evidence; not an all-serial initial review nor fresh blind review; my original reports and failed initial strict gate are preserved). Snapshot e153f59b6357 unchanged. Model: claude-sonnet-5.5.
+
+Reread, one tool request per response, each result inspected before the next: snapshot.txt 1–9; rubric-01.txt 1–69; inventory.json 1–270 and 271–532 (split); families-04.txt 285–345; families-05.txt 455–606; families-06.txt 1–40 and 375–420. All completed with no truncation or access denial. No other review, author rationale, unrelated ranges read; no files changed.
+
+Results: nothing in these ranges changes my evidence. Re-confirmed: 報いる/酬いる rare form (1515630), 酬う rare for 報う (2005410), 屋敷/邸 (1605460, no rare tag), 廓/郭/曲輪 くるわ with かく restricted to 廓/郭 (1872820), お帰り noun+greeting (1612780), 酪 (2844079), 郎 (2844238); inventory counts match the snapshot (24 new / 19 reused articles, 10 kanji files, 14 word files). Rubric report contract and facet separation satisfied.
+
+Verdicts UNCHANGED: Correctness CLEAN (no actionable defect; R1 withdrawn); Scoped coverage CLEAN. Remaining minor UNVERIFIED/optional items as in my third report (酌 wording and 酵 formation checked via supplied source records only; 邸 やしき disposition cites loosely-attached entry 2723660). Limits unchanged: no mechanical proof, release, or phone rendering certified.

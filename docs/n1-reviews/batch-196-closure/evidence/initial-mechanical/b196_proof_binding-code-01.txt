@@ -1,0 +1,95 @@
+"""Bind retained selector runs to the exact five bounded prose replacements."""
+import hashlib
+import json
+import subprocess
+from pathlib import Path
+
+import yaml
+
+root = Path.cwd()
+files = Path(__file__).parent
+old = json.loads((files / "b196-author-draft-prose.json").read_bytes())
+prior = files / "b196-author-draft-prose"
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def git(*args):
+    return subprocess.check_output(["git", "-c", "core.longpaths=true",
+                                   "-c", "core.autocrlf=false", *args])
+
+
+assert not git("status", "--porcelain").strip()
+snapshot = git("rev-parse", "HEAD").decode().strip()
+assert git("rev-parse", "HEAD^").decode().strip() == old["baseCommit"]
+replacements = {
+    "kanji/還.md": ("is an unflagged spelling in the [帰る](../words/帰る.md) family in JMdict.",
+                    "is listed as another spelling of [帰る](../words/帰る.md) in JMdict, without a rare-spelling label."),
+    "kanji/那.md": ("The question readings below are recognition information",
+                    "The question readings in the table are recognition information"),
+    "words/還元.md": ("That technical sense does not simply mean making an amount smaller.",
+                     "That technical sense is not a general term for making an amount smaller."),
+    "words/邦人.md": ("the word does not simply mean anyone with Japanese ancestry.",
+                     "Japanese ancestry alone is not the criterion."),
+    "words/邦画.md": ("it refers to Japanese production, not simply to the language of a soundtrack.",
+                     "it refers to Japanese production rather than the language of a soundtrack."),
+}
+changed = {p for p, h in old["files"].items() if sha((root / p).read_bytes()) != h}
+assert changed == set(replacements) | {"manifest.json", "docs/n1-sources/batch-196-progress.json"}
+for name, (before, after) in replacements.items():
+    source = (prior / name).read_bytes()
+    assert source.count(before.encode("utf-8")) == 1
+    assert source.replace(before.encode("utf-8"), after.encode("utf-8")) == git("show", snapshot + ":" + name)
+headers = {}
+for directory in ("kanji", "words"):
+    for path in sorted((root / directory).glob("*.md")):
+        meta = yaml.safe_load(path.read_text("utf-8").split("---", 2)[1])
+        headers[path.relative_to(root).as_posix()] = sha(
+            json.dumps(meta, ensure_ascii=False, sort_keys=True).encode("utf-8"))
+assert headers == old["selectorHeaders"]
+old_ledger = json.loads((prior / "docs/n1-sources/batch-196-progress.json").read_bytes())
+ledger = json.loads((root / "docs/n1-sources/batch-196-progress.json").read_bytes())
+for field in ("baseCommit", "membership", "supportMappings", "supplementaryMappings",
+              "curatedProjection", "quizAudit", "wordQuizAudit", "kanjiQuizAudit", "sources"):
+    assert old_ledger[field] == ledger[field], field
+assert len(old_ledger["readingDispositions"]) == len(ledger["readingDispositions"])
+for before, after in zip(old_ledger["readingDispositions"], ledger["readingDispositions"], strict=True):
+    if before != after:
+        assert before["kanji"] == after["kanji"] == "還"
+        assert not before["selected"] and not after["selected"]
+        raw_pair = [s.replace("[帰る](../words/帰る.md)", "&帰る")
+                    for s in replacements["kanji/還.md"]]
+        expected = json.loads(json.dumps(before, ensure_ascii=False).replace(*raw_pair))
+        assert expected == after
+proof_names = ["b196-reverse-kanji.json", "b196-word-reading-proof.json",
+               "b196-kanji-meaning-proof.json", "b196-meaning-regressions.json",
+               "b196-local-proofs.json"]
+manifest_bytes = git("show", snapshot + ":manifest.json")
+manifest = json.loads(manifest_bytes)
+old_manifest = json.loads((prior / "manifest.json").read_bytes())
+assert {n for n, h in manifest["files"].items() if old_manifest["files"].get(n) != h} == set(replacements)
+assert manifest["files"].keys() == old_manifest["files"].keys()
+record = {
+    "snapshot": snapshot,
+    "baseCommit": old["baseCommit"],
+    "contentVersion": manifest["contentVersion"],
+    "manifestSha256": sha(manifest_bytes),
+    "proofExecutionContentVersion": old["contentVersion"],
+    "proofExecutionSnapshot": None,
+    "uncommittedProofInputs": "b196-author-draft-prose.json and its immutable 60-path payload",
+    "exactProseReplacements": replacements,
+    "unchangedSelectorHeaders": len(headers),
+    "selectorHeadersDigest": old["selectorHeadersDigest"],
+    "sourceAndSelectorLedgerFieldsUnchanged": True,
+    "proofSha256": {name: sha((files / name).read_bytes()) for name in proof_names},
+    "limits": "The retained selector runs used the uncommitted 2f7a4aaa8348945d draft, not this commit. Exact prose replacements and all 7,696 card headers are checked here. Source inventories, mappings and selector fields are unchanged; only the matching unselected 還 recognition explanation changes in the ledger. This is input equivalence, not a relabelled execution, independent linguistic review or native/device acceptance."
+}
+output = files / ("b196-proof-binding-" + snapshot[:12] + ".json")
+assert not output.exists()
+output.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", "utf-8", newline="\n")
+print(json.dumps({"snapshot": snapshot, "headers": len(headers),
+                  "exactReplacements": len(replacements),
+                  "proofExecutionContentVersion": old["contentVersion"],
+                  "contentVersion": manifest["contentVersion"]}))

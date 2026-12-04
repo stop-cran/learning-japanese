@@ -1,0 +1,20 @@
+B196 correctness/scoped-coverage CONFIRMATION (original reviewer; not fresh blind; retains my four reports, withdrawn R1 and cumulative serial-recovery limits). Model: claude-sonnet-5.5. Candidate 9b8709dd (7e49c41f510e842b); initial e153f59b6357.
+
+SCOPE (one request per response; each result inspected before next; ends verified): overview.txt 1–27; learner.diff 1–171; articles-01.txt 1–173 (first view returned the whole file; its last lines are the 還 table row for カン — see Limits); articles-02.txt 1–220 (first range 1–110, then 111–220; begins with the 還 かえ.る row); families-01.txt 1–230; families-02.txt 1–89; source-delta-01.txt 1–135; destinations.txt 1–292 (1–150, 151–292). No other reviewer report, author rationale or other files read; nothing edited.
+
+DISPOSITIONS
+- R1 (応酬): remains WITHDRAWN. The 応/酬 note now lists 酬 "repay; reward; respond" in 応酬 — consistent with Kanjipedia 酬 (むくいる。こたえる。返礼する。「応酬」).
+- 旦那 address vs financial-patron: RESOLVED. JMdict 1418410 sense 3 (s_inf "used to address a male patron, customer, or person of high status": sir/boss/master) and sense 4 (patron of a mistress, geisha, bar or nightclub hostess; xref パトロン・2) are now correctly separated; sense 1 master of house/shop; Buddhist 檀那 note intact. Title "patron" still covered by the prose qualification.
+- 郎 dictionary-gloss explanation: RESOLVED. JMdict 2844238 gives "nth son" (名前 suffix); new wording attributes "son"/"counter for sons" to KANJIDIC2 and tells learners to think of name endings, not counting people. Accurate and not over-claimed (KANJIDIC2 gloss text itself not in this packet; consistent with prior evidence).
+- 邪 search-aid: RESOLVED. JMdict 1323420 marks 邪ま "search-only kanji form"; "dictionary search aid, not the spelling taught" is accurate. 輪郭: 輪廓 rare / 輪かく search-only (1555740) correctly reworded. Optional-concern about "search-only" wording is closed.
+- 輪郭/要領: RESOLVED. 要領 (1546850) sense 1 "point, gist, essentials, outline", sense 2 "knack"; the new sentence matches; 要領.md complete article is consistent (要領を得ない, 要領がいい, homophone 容量 caveat). 要領 added to 輪郭 exclusions and 1546850 to related entries.
+- 還元/返却: RESOLVED. 返却 (1512180) "return (of something borrowed or entrusted)", giving back, repayment; "more specific" is correct. 返却.md complete article consistent (返す 1512130, 貸し出し 1590240 as cited; 却 Daijisen sense taken from the supplied article, not independently checked). Exclusion added.
+- 応/素 partner notes: RESOLVED. 酬 added under 応酬; 酵 added under 酵素 ("fermentation"), matching 酵 formation record. Reciprocal listing now complete.
+- 還 direct comparison link: RESOLVED. Link ../articles/kaeru-change-replace-and-return.md exists; that article covers 帰る/還る/返る spelling and godan conjugation, consistent with the row's claims (還る not rare-tagged; 土に還る emphasis).
+- 邸/やしき suffix ID (optional): RESOLVED. 2723660 removed from the disposition; 1605460 alone supports the やしき spelling claim. Remaining 邸 reading (てい) evidence is unchanged.
+- Source-delta: 126→128 families, new entry IDs 1512180/1546850 in selection and progress, reciprocal selector changes (輪郭 +要領, 還元 +返却) are internally consistent with the diff and families. No regression found.
+- New regressions in changed passages: none found.
+
+VERDICTS (confirmation scope): Correctness CLEAN. Scoped coverage CLEAN. No remaining actionable defect; no new findings or optional items beyond the prior minor ones (酌 wording / 酵 formation verified via supplied source records only).
+
+LIMITS: Not a fresh blind review. articles-01.txt ends after the 還 カン row; the 還 かえ.る row begins articles-02.txt and the rest of 還.md is contiguous, so the packet is complete when read together. The 還/邪/郎 articles' full 邸/やしき disposition file (quiz-readingDispositions) was only seen through the source-delta diff. Mechanical proof, retained-test execution, raw legacy gates (reading_options 1 problem; lint 24 errors/69 warnings, as disclosed in overview) and phone/native rendering are not certified by me. Kanjipedia pages not refetched this round; earlier-round fetches stand.

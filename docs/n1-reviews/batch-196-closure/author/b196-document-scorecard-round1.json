@@ -1,0 +1,49 @@
+{
+  "snapshot": "e153f59b6357bb07226ff50cff7ff4c9e723d236",
+  "contentVersion": "42a50346b8cac72c",
+  "audience": "English-speaking Japanese learners using standalone kanji cards and linked vocabulary lessons.",
+  "scope": "Author rubric for 24 new articles; bounded edits and rendering of 19 reused articles. Independent facet review remains pending.",
+  "target": {"average": 4.5, "minimumDimension": 4},
+  "baseline": "b196-document-scorecard-initial.json",
+  "round": 1,
+  "scores": [
+    {"dimension": "Correctness", "score": 4.5, "evidence": "126 complete applicable pinned families and inspected Kanjipedia entries support the selected mappings and recognition qualifications. The final metadata-delta check has no new whole-token omission; this is author evidence, not independent linguistic approval."},
+    {"dimension": "Purpose and positioning", "score": 4.5, "evidence": "Titles and openings explain each character or word and connect it to useful compounds."},
+    {"dimension": "Readability", "score": 4.5, "evidence": "All 24 new articles pass the retained round-one lint. Three simply constructions were rephrased; 還 explains the absence of a rare-spelling label, and 那 points to its table. The later citation-only change adds one numeric dictionary ID."},
+    {"dimension": "Structure", "score": 5, "evidence": "All ten kanji and fourteen word articles retain the prescribed section order."},
+    {"dimension": "Time to first success", "score": 4.5, "evidence": "Each selected reading has its linked example; each new word has a Japanese sentence, reading and English translation."},
+    {"dimension": "Completeness", "score": 4.5, "evidence": "All 24 frozen reading rows are dispositioned: ten selected and fourteen recognition. The stock audit verifies 34 reciprocal mappings."},
+    {"dimension": "Scannability and visuals", "score": 4.5, "evidence": "86 fresh captures cover 43 articles at both widths. All 26 kanji tables reach their right edge with every last-column cell visible and return to start."},
+    {"dimension": "Economy", "score": 4.5, "evidence": "The clarity changes replace existing wording without expanding the lessons or adding vocabulary."},
+    {"dimension": "Maintainability", "score": 4.5, "evidence": "Pinned source identities, complete dictionary families, stroke receipts and the generated manifest remain separate from prose."},
+    {"dimension": "Consistency and accessibility", "score": 4.5, "evidence": "Current captures show no document overflow, malformed table, missing image or missing local anchor; radical positional forms remain explicit."}
+  ],
+  "average": 4.55,
+  "attempts": [
+    {
+      "round": 1,
+      "dimension": "Readability",
+      "edit": "Three filler rephrasings, an explanation of the rare-spelling-label distinction, and an accurate table pointer.",
+      "scores": [4.5, 4.5, 4.5, 5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5],
+      "decision": "keep",
+      "reason": "Average increases from 4.4 to 4.55; no dimension decreases. Selector-input equivalence is separately verified."
+    }
+  ],
+  "separateCorrection": "After the prose round, the complete 太郎 family and its ID were added to source evidence and the existing 郎 citation. Its example and all quiz fields were unchanged; no rubric gain is claimed for a numerical citation.",
+  "render": {
+    "renderer": "GitHub Markdown API plus local responsive CSS; headless Microsoft Edge",
+    "desktop": [1280, 900],
+    "mobile": [390, 844],
+    "currentRecord": "b196-render-citation/results.json",
+    "currentScrollRecord": "b196-scroll-citation/results.json",
+    "currentFullImagesVisuallyInspected": ["desktop-19.png", "mobile-19.png"],
+    "unchangedProseRoundFullImagesVisuallyInspected": ["desktop-14.png", "mobile-14.png", "desktop-15.png", "mobile-15.png", "desktop-36.png", "mobile-36.png", "desktop-37.png", "mobile-37.png", "desktop-38.png", "mobile-38.png"],
+    "priorWholeScopeContacts": "All ten initial contact sheets; see the preserved round-zero record. Contacts do not establish full-size reading of every image.",
+    "binding": "b196-citation-binding-e153f59b6357.json establishes that only the 郎 citation changed after the inspected prose-round screenshots.",
+    "limits": "Browser rendering, not native Android, phone, touch-discoverability or native-speaker acceptance."
+  },
+  "retainedBaselineLimits": "Five reused articles (報, 応, 発, 素, 魔) retain the same filler diagnostic as their exact-base versions. They are not represented as lint-clean.",
+  "stoppingReason": "Author rubric target met after one retained clarity round; required independent review is still in progress.",
+  "unverifiedClaims": "No consequential unsupported teaching claim identified by the author. Inline historical formation graphics were not independently identified or promoted into prose.",
+  "publication": false
+}

@@ -1,0 +1,56 @@
+# B196 review reconciliation
+
+Snapshot: initial `e153f59b6357bb07226ff50cff7ff4c9e723d236`; corrected candidate `9b8709dda7438272aade09b7ceab268fb994a261`, contentVersion `7e49c41f510e842b`. Committed content only; base and selection base `d63eadfadc0f2615c8266870c5c8a3d61ddf273f`.
+
+Scope: ten new kanji (還 那 邦 邪 邸 郎 郭 酪 酬 酵), fourteen new words and nineteen edited reuses: 43 complete learner articles in the initial common sample. Confirmations cover the actual eight-file correction delta and complete changed articles, not a second fresh 43-article review. The original source packet has 126 applicable complete JMdict families; the final packet retains all of them and adds the complete 返却/要領 families (128).
+
+## Review provenance
+
+| Facet, including scoped coverage | Actual response model | Initial responses | Confirmation responses |
+|---|---|---:|---:|
+| Correctness | `claude-sonnet-5.5` | 72 across the original report, supplements and serial recovery | 13 |
+| Consistency and quiz safety | `gpt-6.2-sol` | 66 | 27 |
+| Comprehensibility | `gemini-4-neon` | 35 | 19 |
+
+These are observed response identities in retained execution records, not inferred from launch labels. Initial reviewers did not read each other's findings. Original reports, including the initial NEEDS FIX verdicts, are retained unchanged. Confirmations reuse those original reviewers with the actual diff; they are not blind initial reviews.
+
+The original correctness pass failed the strict serial gate: seven participating calls, five overlapping starts and nine pairwise intersections. The two supplemental substantive reviews did not themselves repair all affected ranges. After the consistency reviewer finished, the original correctness reviewer reread all seven excluded intervals in eight serial requests: snapshot 1–9, rubric 1–69, inventory 1–532 (split), families-04 285–345, families-05 455–606, and families-06 1–40 and 375–420. Both retained audits exclude every batched/overlapping call and verify the later returned lines. The raw-event audit reports `originalPassSerial: false`, `allAffectedRangesRecovered: true`, no unhandled actions and no new non-serial calls. This is cumulative serial evidence, not a retroactively serial initial pass or a fresh independent review.
+
+The separate confirmation receipts slice only events after each reviewer's latest initial receipt. All three confirmations satisfy the strict one-request/no-overlap gate, with no missing common-delta lines. Cross-reviewer chronology is checked using actual tool intervals: Claude's cumulative initial receipt spans the intervening GPT review, so a min/max span is not a valid overlap test.
+
+## Findings and dispositions
+
+| Finding | Original severity/facet | Disposition and evidence |
+|---|---|---|
+| Objection to 応酬 as a letter reply | Correctness hypothesis | **Withdrawn** by the original reviewer after checking Kanjipedia sense 2. No teaching change was made to satisfy the unsupported objection. |
+| 輪郭–要領 competing meaning choices | Moderate, consistency/quiz safety | **Resolved.** `words/輪郭.md:8,25,31` adds the direct exclusion, scoped gist/knack comparison and entry 1546850. Figurative outline remains taught. Before/after native witnesses and the actual final committed guard are retained. |
+| 還元–返却 competing meaning choices | Moderate, consistency/quiz safety | **Resolved.** `words/還元.md:8,25,31` adds the direct exclusion and borrowed/entrusted-object distinction supported by 1512180. Original editorial-overlap confidence remains medium; native reachability and guard evidence are high-confidence. The words are not declared interchangeable. |
+| 旦那 address and financial-patron senses collapsed | Minor, scoped coverage | **Resolved.** `words/旦那.md:15–17` separates husband/master, addressing a male customer/patron/status figure, and the specific financial-patron relationships in 1418410 senses 3–4. The familiar husband, title and qualified Buddhist 檀那 note remain. |
+| 還's promised spelling comparison was only indirect | Minor, comprehensibility/coverage | **Resolved.** `kanji/還.md:35` links directly to the comparison article, checked against its actual content and confirmed by both assigned reviewers. |
+| 応/素 partner lists omitted 酬/酵 | Minor, scoped coverage | **Resolved.** `kanji/応.md:59` and `kanji/素.md:62` restore the complete common-word partner lists; confirmed in both text and renders. |
+| 郎 referred opaquely to hidden source glosses | Minor, comprehensibility | **Resolved.** `kanji/郎.md:23` explicitly attributes the glosses to KANJIDIC2 and explains the name-ending context. No new quiz reading or personal-name word card. |
+| 邪/輪郭 used unexplained search-only jargon | Minor, comprehensibility | **Resolved.** `kanji/邪.md:35` and `words/輪郭.md:29` use plain dictionary-search-aid wording; both assigned reviewers confirm the correction. |
+| 邸/やしき disposition included unrelated suffix ID | Optional precision | **Resolved.** Remove 2723660 from that disposition only; 1605460 supports the spelling. The separate てい suffix record and complete family remain. |
+
+Other initial comprehensibility suggestions (quiz-audit wording, 那's link wording, an additional surname or patron example, and recognition-table terminology) remain **optional**, not demonstrated defects. No speculative additions were made to prolong the batch.
+
+## Verification and limits
+
+- Exact-base audit: ten new kanji, fourteen words, nineteen changed reuses; 34 reciprocal pairs; 24 frozen reading dispositions; ten selected on keys and no selected kun. All reused headers, levels, IDs and curation are preserved. The intentional kana IDs and empty kanji arrays of じゃま/おじゃまします remain; 風邪 has no invented component reading.
+- Validator reports zero errors. The local committed archive verifies all 11,085 runtime hashes, +34 added /19 changed /0 removed. Deterministic indexed-package check builds twice and verifies 11,086 entries including the manifest: four packages, 38,806,019 compressed bytes. This is local evidence, not the later immutable GitHub ZIP or anonymous release receipt.
+- Both focused pair tests failed before the changes in both pair orientations and pass after. The pinned production Kotlin selector at Android `3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5` reproduces the two original forward full-pool hits (輪郭 seed 740; 還元 seed 155). The actual committed fixes replace them with 方針 and 育児. Explicit six-word fixtures cover both forward and reverse targets and both meaning directions, retaining four distinct choices. Reverse full-pool probes were not witnesses. The 16 logged fixed outputs match the earlier projection; 512 other full-pool samples show no guarded pair, but their unlogged labels are not a semantic-review corpus.
+- Production article parsing, entity/card mapping, unlocked-All filtering and desktop SQLite DAO ordering produce the same 5,718-word selector input digest. This does not certify Android installation, a live PRNG state, scheduling or arbitrary partial stacks.
+- Fresh bounded word-meaning evidence covers all fourteen new words and current direct-pair endpoints: 75 targets, 77 pairs and 15,000 before/after draws. No newly sampled labels; only the two forbidden labels disappear at printed cutoffs. The unchanged 払う/払い戻す outside-cutoff observation is an approximation limit. Fresh word-reading evidence covers fourteen targets and 1,400 samples, with no attested wrong key in its modeled reachability and no relevant reverse hit.
+- All 1,978 kanji headers and all 5,718 word-reading inputs equal the retained native-input snapshot. The twelve kanji JVM jobs/3,226 questions still ran at `51f39be8`, not at the corrected commit. Input equivalence is explicitly distinguished from new execution.
+- **Raw legacy gates remain red:** `reading_options` exits 1 for the documented 還/げん approximation; `lint` exits 1 with 24 errors and 69 warnings. Eighteen errors assume obsolete structure/phonetic schema, six are retained baseline missing rows. The 邪/じゃま array warning does not justify changing the kana card's identity. Other final gates pass. Three curated wrong choices fill examined 還 N1/All/padded-Starter slots, but arbitrary sparse pools are not certified. 邪/シャ is mutation-protected, ヤ was not observed in examined slots, and 郎/トウ is a name-only control, not an ordinary alternative.
+- Earlier gate executions retain their actual inputs: the first author draft also had a `quiz_safety` failure; the corrected full run at `2f7a4aaa8348945d` no longer did. The later initial-freeze citation check ran only `audit` and `meta_scan`, not the complete suite. Its two zeroes are not represented as a fresh full-gate run; the corrected final candidate has a fresh full run.
+- Metadata audit has no new whole-token omissions. Substring hits inside お邪魔します and 報いる/酬いる are not independent lexical claims. No changed Markdown introduces a codepoint in the four audited rare-Han ranges; this does not repair or certify Android #147.
+- Fresh browser evidence: 43 articles at desktop 1280×900/mobile 390×844, 86 captures, zero recorded overflow/table/image/local-anchor failures. All 26 kanji tables expose the final column and return to start. The author inspected ten full images covering all eight corrected files and three actual right-edge images; these are retained. Other captures were mechanically checked, not claimed as visual reads. GitHub Markdown plus local CSS/Edge is not Android WebView or phone acceptance.
+- The author rubric preserves its overoptimistic original round and the initial NEEDS FIX reports, then records an evidence-based reassessment and correction to 4.55. Fresh readability lint passes all 24 new articles; five reused bodies retain baseline filler diagnostics. A writing score is not linguistic certification.
+- Minor correctness limits remain: 酌 wording and 酵 formation were checked through supplied source records, not freshly fetched during confirmation. Uninterpreted historical inline graphics, native-speaker review, frequency measurement and device acceptance are not claimed.
+
+The comprehensibility confirmation additionally inspected eight actual full captures and two right-edge captures, including the corrected passages. Its remaining images are not represented as visual reads. All five original optional polish suggestions remain optional. No new actionable regression was established by any assigned confirmation.
+
+Verdicts: correctness CLEAN; consistency/quiz safety CLEAN; comprehensibility CLEAN. Each reviewer's scoped-coverage verdict is separately CLEAN on the bounded final delta, retaining the initial scope for unchanged passages. CLEAN means no established actionable defect within assigned scope, not exhaustive correctness.
+
+Publication: pending. The publisher must verify every new GitHub signature, exact-commit CI, immutable ZIP and anonymous packages, then save the publication receipt. The source accounting advances only after that evidence: 978→988 of 1,228 tracked additions, 972→982 N1 plus six retained N2; 250→240 unpublished (45 Joyo +195 name-use). Four pre-existing source members and 妖 remain separate. The whole N1 task is unfinished. Historical #72 maintenance and two-sided 搾る/絞る cue review follow the accepted B196 boundary; #70 and Android #147 remain separate.

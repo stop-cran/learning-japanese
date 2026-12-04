@@ -1,0 +1,47 @@
+test_giving_back_and_borrowed_return_do_not_compete (__main__.B196MeaningPairTests.test_giving_back_and_borrowed_return_do_not_compete) ... 
+  test_giving_back_and_borrowed_return_do_not_compete (__main__.B196MeaningPairTests.test_giving_back_and_borrowed_return_do_not_compete) (target='還元', forbidden='返却') ... FAIL
+  test_giving_back_and_borrowed_return_do_not_compete (__main__.B196MeaningPairTests.test_giving_back_and_borrowed_return_do_not_compete) (target='返却', forbidden='還元') ... FAIL
+test_outline_and_gist_do_not_compete (__main__.B196MeaningPairTests.test_outline_and_gist_do_not_compete) ... 
+  test_outline_and_gist_do_not_compete (__main__.B196MeaningPairTests.test_outline_and_gist_do_not_compete) (target='輪郭', forbidden='要領') ... FAIL
+  test_outline_and_gist_do_not_compete (__main__.B196MeaningPairTests.test_outline_and_gist_do_not_compete) (target='要領', forbidden='輪郭') ... FAIL
+
+======================================================================
+FAIL: test_giving_back_and_borrowed_return_do_not_compete (__main__.B196MeaningPairTests.test_giving_back_and_borrowed_return_do_not_compete) (target='還元', forbidden='返却')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b196_review_pair_tests.py", line 29, in assert_pair_kept_apart
+    self.assertNotIn(forbidden, choices, "An overlapping meaning remains a wrong answer")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '返却' unexpectedly found in {'ホテル', '返却', 'カメラ'} : An overlapping meaning remains a wrong answer
+
+======================================================================
+FAIL: test_giving_back_and_borrowed_return_do_not_compete (__main__.B196MeaningPairTests.test_giving_back_and_borrowed_return_do_not_compete) (target='返却', forbidden='還元')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b196_review_pair_tests.py", line 29, in assert_pair_kept_apart
+    self.assertNotIn(forbidden, choices, "An overlapping meaning remains a wrong answer")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '還元' unexpectedly found in {'還元', 'ホテル', 'カメラ'} : An overlapping meaning remains a wrong answer
+
+======================================================================
+FAIL: test_outline_and_gist_do_not_compete (__main__.B196MeaningPairTests.test_outline_and_gist_do_not_compete) (target='輪郭', forbidden='要領')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b196_review_pair_tests.py", line 29, in assert_pair_kept_apart
+    self.assertNotIn(forbidden, choices, "An overlapping meaning remains a wrong answer")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '要領' unexpectedly found in {'要領', 'ホテル', 'カメラ'} : An overlapping meaning remains a wrong answer
+
+======================================================================
+FAIL: test_outline_and_gist_do_not_compete (__main__.B196MeaningPairTests.test_outline_and_gist_do_not_compete) (target='要領', forbidden='輪郭')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b196_review_pair_tests.py", line 29, in assert_pair_kept_apart
+    self.assertNotIn(forbidden, choices, "An overlapping meaning remains a wrong answer")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '輪郭' unexpectedly found in {'輪郭', 'ホテル', 'カメラ'} : An overlapping meaning remains a wrong answer
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+FAILED (failures=4)

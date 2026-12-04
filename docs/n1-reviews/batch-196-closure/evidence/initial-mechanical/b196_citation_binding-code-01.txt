@@ -1,0 +1,74 @@
+"""Bind retained selector evidence through the citation-only follow-up."""
+import hashlib
+import json
+import subprocess
+from pathlib import Path
+
+root = Path.cwd()
+files = Path(__file__).parent
+old = "51f39be87eefc9f30a5a7f344ad8a1f8bcf26cea"
+git = lambda *a: subprocess.check_output(
+    ["git", "-c", "core.longpaths=true", "-c", "core.quotepath=false", *a])
+sha = lambda b: hashlib.sha256(b).hexdigest()
+assert not git("status", "--porcelain").strip()
+head = git("rev-parse", "HEAD").decode().strip()
+assert head == "e153f59b6357bb07226ff50cff7ff4c9e723d236"
+assert git("rev-parse", "HEAD^").decode().strip() == old
+delta = git("diff", "--name-only", old, head).decode("utf-8").splitlines()
+assert set(delta) == {
+    "docs/n1-sources/batch-196-external-evidence.json",
+    "docs/n1-sources/batch-196-jmdict-selection.json",
+    "docs/n1-sources/batch-196-jmdict.xml",
+    "docs/n1-sources/batch-196-progress.json",
+    "kanji/郎.md", "manifest.json",
+}
+blob = lambda rev, path: git("show", rev + ":" + path)
+before = blob(old, "kanji/郎.md")
+after = blob(head, "kanji/郎.md")
+assert after == before.replace(
+    b"entries 1362470, 2844238.", b"entries 1362470, 2844238, 2862858.")
+assert before.split(b"---", 2)[1] == after.split(b"---", 2)[1]
+manifest = json.loads(blob(head, "manifest.json"))
+previous = json.loads(blob(old, "manifest.json"))
+assert previous.keys() == manifest.keys()
+assert previous["files"].keys() == manifest["files"].keys()
+changed_hashes = [k for k in manifest["files"] if manifest["files"][k] != previous["files"][k]]
+assert changed_hashes == ["kanji/郎.md"]
+assert manifest["files"]["kanji/郎.md"] == sha(after.replace(b"\r\n", b"\n"))
+assert {k: v for k, v in previous.items() if k not in ("files", "contentVersion")} == {
+    k: v for k, v in manifest.items() if k not in ("files", "contentVersion")}
+old_ledger = json.loads(blob(old, "docs/n1-sources/batch-196-progress.json"))
+new_ledger = json.loads(blob(head, "docs/n1-sources/batch-196-progress.json"))
+old_ledger["sources"].pop("dictionaryChecks")
+new_ledger["sources"].pop("dictionaryChecks")
+assert old_ledger == new_ledger
+prior_path = files / "b196-proof-binding-51f39be87eef.json"
+native_path = Path(r"C:\Users\romanko\.copilot\session-state\08539ac5-45ce-40ef-908f-2cd9a0b6eda3\files\b196-pinned-kanji-witnesses-51f39be8.json")
+native_bytes = native_path.read_bytes()
+assert sha(native_bytes) == "716bfccd208ffcd1a0ee07beb4aa42d394e1d0066d65f27f9002f3d304d49ff1"
+native = json.loads(native_bytes)
+assert native["contentCommit"] == old
+native_copy = files / native_path.name
+assert not native_copy.exists() or native_copy.read_bytes() == native_bytes
+native_copy.write_bytes(native_bytes)
+record = {
+    "snapshot": head,
+    "contentVersion": manifest["contentVersion"],
+    "previousSnapshot": old,
+    "previousContentVersion": previous["contentVersion"],
+    "changes": delta,
+    "runtimeDelta": "Only the 郎 Metadata footer gains the inspected JMdict ID 2862858. All card headers and the entire word tree are byte-identical; only that runtime hash and contentVersion change.",
+    "sourceDelta": "One complete pinned family plus its inspection record; original 125 families preserved by b196_complete_name_evidence.py. All ledger fields outside sources.dictionaryChecks are identical.",
+    "retainedProofBinding": {"file": prior_path.name, "sha256": sha(prior_path.read_bytes())},
+    "nativeEvidence": {
+        "file": native_copy.name, "sha256": sha(native_bytes),
+        "executedAt": old, "jobs": len(native["stages"]["snapshot"]),
+        "questions": sum(row["draws"] for row in native["stages"]["snapshot"]),
+        "limits": native["limits"],
+    },
+    "limits": "Input equivalence, not a new selector execution. Earlier retained-port runs remain attributed to the 2f7a4aaa8348945d draft; native runs remain attributed to 51f39be8. No Android/device, publication or universal custom-pool claim.",
+}
+out = files / f"b196-citation-binding-{head[:12]}.json"
+assert not out.exists()
+out.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", "utf-8", newline="\n")
+print(json.dumps(record, ensure_ascii=False))
