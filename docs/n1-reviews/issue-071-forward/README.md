@@ -161,14 +161,14 @@ ten table rows. The other three cards' six captures were structurally measured,
 not independently visually inspected. There is no unresolved browser-render
 failure in the inspected scope; physical touch discoverability was not tested.
 
-## Remaining release boundary
+## Historical release boundary
 
-This correction is locally reviewed, not shipped. Before publishing the local
-chain, resume and confirm B195 explicitly, adapt hard-coded snapshot/version
-assumptions, and regenerate corpus-sensitive option proofs on the integrated
-candidate including this extra word and enabled prompt. Keep the original blind
-packet and historical receipts immutable. Then run the normal signed
-fast-forward, exact-commit CI, package/ZIP and receipt process.
+At local review closure, this correction was not shipped: the branch still
+needed B195's integrated confirmations and corpus-sensitive option proofs.
+Those are now recorded in the [B195 closure](../batch-195-closure/reconciliation.md),
+including the final source-only correction and its exact input-equivalence
+check. The original blind packet and historical receipts remain immutable.
+The verified first release is recorded below.
 
 No claim here covers arbitrary future pools, exclusion-unaware clients, native
 Android importer/scheduler execution, a physical phone, whole-corpus cleanup or
