@@ -1,0 +1,36 @@
+{
+  "snapshot": "3beafeb0a4cec1329794c5465416943a75e44b9a",
+  "reviewIdentity": "issue72-all-facets-3beafeb0-claude-opus-5.5",
+  "actualResponseModels": {
+    "claude-opus-5.5": 46
+  },
+  "reviewAudit": "reviews/all-facets-95c416f114d1-receipt.json",
+  "reports": [
+    {
+      "report": "reviews/all-facets-report-1.md",
+      "sha256": "6cd34928879870f6039213b71d114a71016ab218b9665c8c1edbe2a578d94266"
+    },
+    {
+      "report": "reviews/all-facets-report-2.md",
+      "sha256": "817eff4a62c7cfc12d159367b1bb96ba87821af5eb0f8561e3646786980451ed"
+    }
+  ],
+  "reconciliation": "reconciliation.json",
+  "reconciliationSha256": "e0648f22e017c0a4fdda4e08c887e3eb8d2b81992a869ed83ba304b61042598c",
+  "packetInventory": "packet/inventory.json",
+  "auditPathAliases": {
+    "sources": "packet",
+    "render": "render"
+  },
+  "executableSource": "executable-source/provenance.json",
+  "sourceArchiveSha256": "5dbdf8b7befb08b50e433a6bddba5170e319a1dbdde41660aa3e9eaebe1ff12d",
+  "notes": [
+    "Original reports, their addendum, packet, captures and evidence are byte-preserved. Raw session events and private prompts are not published.",
+    "Native option sweeps and the source model executed at 75c1e034. Final input equality is not re-execution. The final JVM importer executed separately at 3beafeb0.",
+    "Author/code contains historical writer-local helpers with local path assumptions; it is not a portable CLI. The executable-source manifest gives the separate coordinator replay setup and dependencies.",
+    "The original integrity count label is superseded by v2; both reports are retained.",
+    "Unit fixture logs include deliberate 429 retries and a duplicate ZIP-name warning; all 488 tests passed.",
+    "Checkout budget figures include local line endings; publication uses immutable GitHub ZIP and package receipts.",
+    "Evidence hashes establish byte consistency, not linguistic correctness or review comprehension."
+  ]
+}

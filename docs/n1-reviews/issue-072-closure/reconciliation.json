@@ -1,0 +1,78 @@
+{
+  "snapshot": "3beafeb0a4cec1329794c5465416943a75e44b9a",
+  "base": "55f0e01814ffe56766b00faf4d07cfb8f56c6a4c",
+  "scope": ["kanji/冠.md", "kanji/刈.md", "kanji/惰.md", "kanji/慕.md", "kanji/鹿.md"],
+  "reviewer": {
+    "actualModel": "claude-opus-5.5",
+    "facets": ["correctness", "scoped coverage", "comprehensibility", "consistency and quiz safety"],
+    "verdict": "CLEAN for each facet on all five target articles",
+    "evidence": "Original report and correction addendum preserved separately, with actual response-model and returned-range audit.",
+    "meaning": "No actionable defect established within this bounded scope; not exhaustive correctness."
+  },
+  "items": [
+    {
+      "id": "five-attested-reading-exposures",
+      "status": "resolved",
+      "severity": "moderate",
+      "confidence": "high within the recorded pools and Starter bound",
+      "evidence": "Actual before run reproduces all five targets, six target/pool cases. Actual after run has 9,216 draws and no tracked wrong key, including every original bad seed. Final native inputs are byte-identical; final JVM import executes separately.",
+      "remedy": "Change only curated distractor providers and explain their modern shapes; retain raw metadata and useful reading practice."
+    },
+    {
+      "id": "meaning-fallback-regression",
+      "status": "resolved",
+      "severity": "validation concern, not an observed new defect",
+      "confidence": "high for the inspected Starter pool",
+      "evidence": "Reviewer read all 120 distinct after quartets and independently checked all 118 Starter titles. New curated titles are not defensible target answers; the 刈 and 惰 fallback slots retain no observed equivalent answer.",
+      "limit": "No arbitrary sparse-pool or explicit N2-plus-N1-target fixture claim."
+    },
+    {
+      "id": "duplicate-left-component-note",
+      "status": "resolved",
+      "severity": "minor editorial duplication found by author before independent review",
+      "evidence": "The second candidate removes only the redundant 惰 sentence and blank line; its original linked 左-above-月 mnemonic remains.",
+      "limit": "Native execution remains attributed to the first candidate, not the prose-only revision."
+    },
+    {
+      "id": "review-render-description",
+      "status": "resolved",
+      "severity": "minor report-accuracy correction; no learner-file defect",
+      "evidence": "The original report incorrectly said the new prose was a single unbroken rendered line. The original reviewer re-inspected and supplied an addendum: normal wrapping, no clipping; unchanged Readings tables scroll.",
+      "preservation": "Keep the original report unchanged and read it together with the separate addendum."
+    },
+    {
+      "id": "review-n2-limit",
+      "status": "resolved",
+      "severity": "scope clarification",
+      "evidence": "The addendum distinguishes an unsampled N2-plus-N1-target fixture from the ordinary N2 stack, which contains none of the five targets."
+    },
+    {
+      "id": "manifest-inventory-wording",
+      "status": "resolved",
+      "severity": "minor author-evidence labeling correction",
+      "evidence": "The original integrity report mislabeled the 10,017-entry files section as all runtime files. The v2 report uses content_packages.manifest_entries and verifies all 11,085 entries; only the same five hashes change.",
+      "preservation": "Both reports remain in the archive; v2 supersedes the earlier count label."
+    },
+    {
+      "id": "deer-left-shapes",
+      "status": "optional",
+      "evidence": "Reviewer suggests spelling out how 北 and 比 differ on their left sides.",
+      "decision": "No demonstrated learning defect; retain the bounded reviewed wording."
+    },
+    {
+      "id": "crown-paragraph-split",
+      "status": "optional",
+      "evidence": "Reviewer suggests separating the 学/安/先 comparison from the existing 冠 paragraph.",
+      "decision": "No clipping or actionable comprehension defect; retain the bounded reviewed wording."
+    }
+  ],
+  "limits": [
+    "Original reviewer used supplied sources, not fresh Kanjipedia retrieval; did not read the Python bound checker.",
+    "The 133-case source model is not 133 native tests or a whole-corpus linguistic review.",
+    "Four choices, all 118 Starter cards plus target, and same-snapshot extras are necessary for the recorded sufficient bound.",
+    "No Android screen, full Room/sync/scheduling, phone, native-speaker or older-APK acceptance.",
+    "The ten captures are Edge/GitHub-Markdown renders; prose wraps normally.",
+    "Historical word-reading #70 and two-sided spelling cues #73 remain separate.",
+    "Publication is recorded separately after exact-commit CI, immutable ZIP and indexed-package verification."
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "androidRevision": "3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5",
+  "kotlin": "2.0.21",
+  "jreSha256": "739d8f2fd286dc2736d55cc8c9260980baefd275ad48cda242335bb0f08e0795",
+  "compiledSourceSha256": "7db62dc735cff7cc29fa714141752c5bab2b388f8788129cf36fd97373adf17d",
+  "githubSourceSha256": {
+    "core/src/main/kotlin/io/github/stopcran/kanji/core/content/FrontMatter.kt": "e6b6ef9933b35bded49f489a067b6d5b387db0839a0b11438a27c85660e3a99f",
+    "core/src/main/kotlin/io/github/stopcran/kanji/core/content/Models.kt": "0e8946b5cd91fcd196400510e02c7f72fe134d779815dfabc6cfdad2850c412a",
+    "core/src/main/kotlin/io/github/stopcran/kanji/core/content/ContentParser.kt": "4986fff82f445a5e426f9a431f4aa62c43ddf613ea09467a51ea9b83be40c187",
+    "core/src/main/kotlin/io/github/stopcran/kanji/core/content/KanjiMeaningMetadata.kt": "8ac5db13e9a3ed186633c41136cdcf5fae4ce8631807fdd6ae3d96fc9e2c0766",
+    "core/src/main/kotlin/io/github/stopcran/kanji/core/srs/Stacks.kt": "041d124fb39e833d0fa7e50dbfb7edea7da98bd6ad500568680841f4bbcfb903",
+    "core/src/main/kotlin/io/github/stopcran/kanji/core/reading/KanjiReadings.kt": "0632fcbb014d8644fcf1ab8fe0bd7b22d89df70a4b6e3c4d0838b129f76e4d74",
+    "core/src/main/kotlin/io/github/stopcran/kanji/core/quiz/QuizBuilder.kt": "c3208d21958b053becfbb90fef78877f2ad67caf87b97924ee4f633c0e4c91ee",
+    "app/src/main/java/io/github/stopcran/kanji/data/Database.kt": "14d37b9dd16985a9c978a99f75c75aefe1814060cb967796a553c874bf166f50",
+    "app/src/main/java/io/github/stopcran/kanji/data/SrsMapping.kt": "660de449acb8a30a50f72787749355b70fd6ddf9f1db141a9e49cda4cd931a25",
+    "app/src/main/java/io/github/stopcran/kanji/data/ReadingData.kt": "55f9596274c5bfea2fd2a4bd692e42d8eb7f46406b7830eb6a52deda022e99be",
+    "app/src/main/java/io/github/stopcran/kanji/data/ContentSync.kt": "c658e45cb7025d46d4d1caba54c82acf2724b7ea6aecfa1842b50eedd7e99d15"
+  },
+  "actualDaoQuery": "SELECT * FROM kanji WHERE sourceId = :sourceId ORDER BY position",
+  "stages": {
+    "before": {
+      "contentCommit": "55f0e01814ffe56766b00faf4d07cfb8f56c6a4c",
+      "version": "7e49c41f510e842b",
+      "selectorInput": {
+        "reading": {
+          "bytes": 205519,
+          "sha256": "bc9733fcc714c72d6209879caf59e570a7127904d53d4845a84a33cdc66d7075"
+        },
+        "meaning": {
+          "bytes": 164693,
+          "sha256": "c6c66f8cdaf8d880320bcf92c85930f22a3f322f2ec32ed3ba471dda2799db21"
+        }
+      },
+      "stacks": {
+        "all": 1978,
+        "jlpt-n1": 1978,
+        "starter": 118
+      },
+      "sourceArticles": 1978
+    },
+    "final": {
+      "contentCommit": "3beafeb0a4cec1329794c5465416943a75e44b9a",
+      "version": "741354f166d88a72",
+      "selectorInput": {
+        "reading": {
+          "bytes": 205519,
+          "sha256": "1995af41808175a4ee8efe9c0bf07eb54332e3541dd620494df94c3382cbf677"
+        },
+        "meaning": {
+          "bytes": 164693,
+          "sha256": "683393e401b410b734d56d0dcc346deab5c732c642858865e3afd22212549ecf"
+        }
+      },
+      "stacks": {
+        "all": 1978,
+        "jlpt-n1": 1978,
+        "starter": 118
+      },
+      "sourceArticles": 1978
+    }
+  },
+  "changedImportedQuizField": {
+    "冠": {
+      "distractorsBefore": [
+        "冗",
+        "完",
+        "守"
+      ],
+      "distractorsAfter": [
+        "学",
+        "安",
+        "先"
+      ]
+    },
+    "刈": {
+      "distractorsBefore": [
+        "乃",
+        "凹",
+        "凸"
+      ],
+      "distractorsAfter": [
+        "乃",
+        "分",
+        "父"
+      ]
+    },
+    "惰": {
+      "distractorsBefore": [
+        "随",
+        "慣",
+        "怪"
+      ],
+      "distractorsAfter": [
+        "随",
+        "慣",
+        "左"
+      ]
+    },
+    "慕": {
+      "distractorsBefore": [
+        "募",
+        "墓",
+        "暮"
+      ],
+      "distractorsAfter": [
+        "花",
+        "日",
+        "大"
+      ]
+    },
+    "鹿": {
+      "distractorsBefore": [
+        "席",
+        "庭",
+        "底"
+      ],
+      "distractorsAfter": [
+        "店",
+        "北",
+        "京"
+      ]
+    }
+  },
+  "actualSelectorRunBefore": "55f0e01814ffe56766b00faf4d07cfb8f56c6a4c",
+  "actualSelectorRunAfter": "75c1e0341e31475412485b23b58bdd06625c8e61",
+  "limits": "Pinned Kotlin kanji parser, hash/identity/reference checks, extracted entity and stack mappings, desktop SQLite position sort. Stroke payload unused in either quiz was set to null. Not full Room, source syncing, padding, scheduling, option execution, semantic approval or device/physical-phone evidence."
+}

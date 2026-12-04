@@ -1,0 +1,103 @@
+{
+  "snapshot": "3beafeb0a4cec1329794c5465416943a75e44b9a",
+  "gates": [
+    {
+      "name": "unit-tests",
+      "command": [
+        "C:\\Users\\romanko\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_*.py"
+      ],
+      "exitCode": 0,
+      "outputSha256": "adbca6d1d81b7bab3eb13895cc833e30eba7b0cb7f75b982de4eb6de40ed66d3"
+    },
+    {
+      "name": "validate",
+      "command": [
+        "C:\\Users\\romanko\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\validate.py"
+      ],
+      "exitCode": 0,
+      "outputSha256": "7414dfc4f1e65df4f0d2dae1ba838483015688e6b5ab7bfbfc6a56ffbb350fdf"
+    },
+    {
+      "name": "budget",
+      "command": [
+        "C:\\Users\\romanko\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\check_content_budget.py"
+      ],
+      "exitCode": 0,
+      "outputSha256": "e0869e6c5a5a0489b832f57e6ffcfae0eeb34c7e92fa96618f68067fe6067220"
+    },
+    {
+      "name": "grammar",
+      "command": [
+        "C:\\Users\\romanko\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\grammar_vocabulary.py",
+        "check"
+      ],
+      "exitCode": 0,
+      "outputSha256": "a52fff0669eb53856109df945dd56a08aad02e5b37115ae3a359e152e6364b79"
+    },
+    {
+      "name": "manifest",
+      "command": [
+        "C:\\Users\\romanko\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\build_manifest.py"
+      ],
+      "exitCode": 0,
+      "outputSha256": "8f2c7a4c21144bef078239157bfdcd3f3320cacf6fb451d412d1450afd2cb63e"
+    },
+    {
+      "name": "manifest-unchanged",
+      "command": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "diff",
+        "--exit-code",
+        "--",
+        "manifest.json"
+      ],
+      "exitCode": 0,
+      "outputSha256": "abc30023955fb1415cb6df613a2f287897377fa4b0a607d322483e2bd51a91d1"
+    },
+    {
+      "name": "packages",
+      "command": [
+        "C:\\Users\\romanko\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\content_packages.py",
+        "check",
+        "--commit",
+        "3beafeb0a4cec1329794c5465416943a75e44b9a",
+        "--repository",
+        "stop-cran/learning-japanese"
+      ],
+      "exitCode": 0,
+      "outputSha256": "4fdb23db1292d35f181a647190929d18fe177af27e051b48c363bbc77fb29b1b"
+    }
+  ]
+}

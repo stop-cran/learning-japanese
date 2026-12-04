@@ -1,0 +1,235 @@
+{
+  "scope": "Byte-preserved historical entry points, local imports and optional after-report checker. No replay or packet edit during this collection. The 75c1e034 selector results remain distinct from the 55f0e018/3beafeb0 importer executions.",
+  "setup": "On Windows set PYTHONPATH to the extracted helpers directory. OWNER/COORDINATOR identify directories holding the separately hash-listed files; REPO must contain the cited Git objects. Run in a disposable scratch directory with output outside the checkout. The importer retrieves the listed Android revision through gh; the compiler retrieves the digest-verified Temurin JRE using curl.exe and locates the listed Kotlin jars in the normal Gradle cache. No tokens or local user paths are included.",
+  "executions": {
+    "actualSelector": {
+      "entry": "entry/replay_issue72_committed.py",
+      "output": "issue72-actual-native-75c1e0341e31.json",
+      "sha256": "5901cdd01d22720887da9da7c537ba3cfbc52f012bc555797ba1981d3829bac0",
+      "bytes": 166732,
+      "inputs": [
+        "owner/issue72-native-55f0e01814ff.json",
+        "owner/b192-native-source-full.json",
+        "coordinator/b196-issue72-native-patch-trial-51f39be8.json",
+        "owner/b192-native-Words.kt",
+        "owner/b192-native-QuizBuilder.kt",
+        "owner/b192-native-KanjiReadings.kt"
+      ],
+      "executedCommit": "75c1e0341e31475412485b23b58bdd06625c8e61",
+      "compiledKotlinSha256": "6a34d506d79990b54dadbf0c62d0cae524f9aaa891014bcd4c1e4a13ce8f41a9",
+      "invocation": "python -B entry\\replay_issue72_committed.py REPO OWNER COORDINATOR 75c1e0341e31475412485b23b58bdd06625c8e61 OUTPUT"
+    },
+    "importBinding": {
+      "entry": "entry/verify_issue72_import_pool.py",
+      "output": "issue72-parsed-production-inputs-3beafeb0a4ce.json",
+      "sha256": "6c0ace45419395fc3dd907efaed2fdc23ee7d117f70dff7bd7824d2516ff47d6",
+      "bytes": 4553,
+      "inputs": [
+        "owner/issue72-native-55f0e01814ff.json",
+        "coordinator/issue72-actual-native-75c1e0341e31.json",
+        "coordinator/issue72-final-input-source-binding-3beafeb0a4ce.json"
+      ],
+      "executedCommits": [
+        "55f0e01814ffe56766b00faf4d07cfb8f56c6a4c",
+        "3beafeb0a4cec1329794c5465416943a75e44b9a"
+      ],
+      "compiledKotlinSha256": "7db62dc735cff7cc29fa714141752c5bab2b388f8788129cf36fd97373adf17d",
+      "invocation": "python -B entry\\verify_issue72_import_pool.py REPO COORDINATOR OWNER 3beafeb0a4cec1329794c5465416943a75e44b9a OUTPUT"
+    }
+  },
+  "sourceFiles": {
+    "entry/replay_issue72_committed.py": {
+      "sha256": "7c065578ffff7f1724626b9da7664dcafcc2aa4e2f371974f558abfa3b94f7d2",
+      "bytes": 11930
+    },
+    "entry/verify_issue72_import_pool.py": {
+      "sha256": "49319ee9e5b1b30220391d65925658b3dd0dc9a9f8465caa1fc1a9094901725d",
+      "bytes": 11676
+    },
+    "helpers/witness_n1_kanji_choices.py": {
+      "sha256": "c08a9a7552b965346958b6e2897a99f96b55189cb7d526c036a4400411a2eeb1",
+      "bytes": 11019
+    },
+    "helpers/witness_n1_support_readings.py": {
+      "sha256": "fd13ce9c0b31d041d32bcd5c5ee0afbf97b03b9018df30ebe8ab13372fe4dc7c",
+      "bytes": 8553
+    },
+    "helpers/replay_n1_spelling_cues.py": {
+      "sha256": "7d0519ea098d5b0230fc70634892bb245ac364bc53d6ee0b974cad61bc37a648",
+      "bytes": 13446
+    },
+    "optional/verify_issue72_quartet_delivery.py": {
+      "sha256": "9d41d8083e751ad9df570262c89ed7b935bcf904e937568c968e19339c37cec8",
+      "bytes": 1778
+    }
+  },
+  "inputFilesNotDuplicated": {
+    "owner/issue72-native-55f0e01814ff.json": {
+      "sha256": "e493047d3f1793a1bf4c9c1525341928a6e626fe6e18f93f429fce9e58c8bb8d",
+      "bytes": 95042
+    },
+    "owner/b192-native-source-full.json": {
+      "sha256": "ffb880226a102ef54df6f53abf4b6107527a6d441e21160b8850b230d19777ea",
+      "bytes": 1530
+    },
+    "coordinator/b196-issue72-native-patch-trial-51f39be8.json": {
+      "sha256": "11767e9fd0afd63725d6b3f78921e7b16afd0f8eb1cad1d211f829d7bf493942",
+      "bytes": 18930
+    },
+    "owner/b192-native-Words.kt": {
+      "sha256": "bc809b348125c56d88ee454965ac316c76d2091e35cd25631d082569fb36c311",
+      "bytes": 16008
+    },
+    "owner/b192-native-QuizBuilder.kt": {
+      "sha256": "c3208d21958b053becfbb90fef78877f2ad67caf87b97924ee4f633c0e4c91ee",
+      "bytes": 1704
+    },
+    "owner/b192-native-KanjiReadings.kt": {
+      "sha256": "0632fcbb014d8644fcf1ab8fe0bd7b22d89df70a4b6e3c4d0838b129f76e4d74",
+      "bytes": 13346
+    },
+    "coordinator/issue72-actual-native-75c1e0341e31.json": {
+      "sha256": "5901cdd01d22720887da9da7c537ba3cfbc52f012bc555797ba1981d3829bac0",
+      "bytes": 166732
+    },
+    "coordinator/issue72-final-input-source-binding-3beafeb0a4ce.json": {
+      "sha256": "b78a3b3977d6d2ab809728fef4d5b28503212536ffd8f8bb58e4bf77bcc22bf4",
+      "bytes": 4180
+    }
+  },
+  "androidRevision": "3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5",
+  "upstreamSourceSha256": {
+    "core/src/main/kotlin/io/github/stopcran/kanji/core/content/FrontMatter.kt": "e6b6ef9933b35bded49f489a067b6d5b387db0839a0b11438a27c85660e3a99f",
+    "core/src/main/kotlin/io/github/stopcran/kanji/core/content/Models.kt": "0e8946b5cd91fcd196400510e02c7f72fe134d779815dfabc6cfdad2850c412a",
+    "core/src/main/kotlin/io/github/stopcran/kanji/core/content/ContentParser.kt": "4986fff82f445a5e426f9a431f4aa62c43ddf613ea09467a51ea9b83be40c187",
+    "core/src/main/kotlin/io/github/stopcran/kanji/core/content/KanjiMeaningMetadata.kt": "8ac5db13e9a3ed186633c41136cdcf5fae4ce8631807fdd6ae3d96fc9e2c0766",
+    "core/src/main/kotlin/io/github/stopcran/kanji/core/srs/Stacks.kt": "041d124fb39e833d0fa7e50dbfb7edea7da98bd6ad500568680841f4bbcfb903",
+    "core/src/main/kotlin/io/github/stopcran/kanji/core/reading/KanjiReadings.kt": "0632fcbb014d8644fcf1ab8fe0bd7b22d89df70a4b6e3c4d0838b129f76e4d74",
+    "core/src/main/kotlin/io/github/stopcran/kanji/core/quiz/QuizBuilder.kt": "c3208d21958b053becfbb90fef78877f2ad67caf87b97924ee4f633c0e4c91ee",
+    "app/src/main/java/io/github/stopcran/kanji/data/Database.kt": "14d37b9dd16985a9c978a99f75c75aefe1814060cb967796a553c874bf166f50",
+    "app/src/main/java/io/github/stopcran/kanji/data/SrsMapping.kt": "660de449acb8a30a50f72787749355b70fd6ddf9f1db141a9e49cda4cd931a25",
+    "app/src/main/java/io/github/stopcran/kanji/data/ReadingData.kt": "55f9596274c5bfea2fd2a4bd692e42d8eb7f46406b7830eb6a52deda022e99be",
+    "app/src/main/java/io/github/stopcran/kanji/data/ContentSync.kt": "c658e45cb7025d46d4d1caba54c82acf2724b7ea6aecfa1842b50eedd7e99d15"
+  },
+  "selectorSourceSha256": {
+    "Words.kt": "bc809b348125c56d88ee454965ac316c76d2091e35cd25631d082569fb36c311",
+    "QuizBuilder.kt": "c3208d21958b053becfbb90fef78877f2ad67caf87b97924ee4f633c0e4c91ee",
+    "KanjiReadings.kt": "0632fcbb014d8644fcf1ab8fe0bd7b22d89df70a4b6e3c4d0838b129f76e4d74"
+  },
+  "toolchain": {
+    "kotlin": "2.0.21",
+    "temurinJreZipSha256": "739d8f2fd286dc2736d55cc8c9260980baefd275ad48cda242335bb0f08e0795",
+    "localGradleJars": {
+      "org.jetbrains.kotlin:kotlin-compiler-embeddable:2.0.21": {
+        "bytes": 58272093,
+        "sha256": "9fa8cdd1de0dccffe154c997d423ec6b5f53cd6d9177e3a77a9b0de03fb1bc81"
+      },
+      "org.jetbrains.kotlin:kotlin-stdlib:2.0.21": {
+        "bytes": 1747660,
+        "sha256": "f31cc53f105a7e48c093683bbd5437561d1233920513774b470805641bedbc09"
+      },
+      "org.jetbrains.kotlin:kotlin-script-runtime:2.0.21": {
+        "bytes": 43371,
+        "sha256": "9c111f8d08ade455566272d561921adc2b2cb6b7a4ccee38d9829c5e3a1ca6a3"
+      },
+      "org.jetbrains.kotlin:kotlin-reflect:1.6.10": {
+        "bytes": 3038560,
+        "sha256": "3277ac102ae17aad10a55abec75ff5696c8d109790396434b496e75087854203"
+      },
+      "org.jetbrains.kotlin:kotlin-daemon-embeddable:2.0.21": {
+        "bytes": 345878,
+        "sha256": "b1a0a73c5022f8dd05a638c6b76b2bd7361818a1f3860ff2644133b1dd2bdb03"
+      },
+      "org.jetbrains.intellij.deps:trove4j:1.0.20200330": {
+        "bytes": 572985,
+        "sha256": "c5fd725bffab51846bf3c77db1383c60aaaebfe1b7fe2f00d23fe1b7df0a439d"
+      },
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.6.4": {
+        "bytes": 1476653,
+        "sha256": "c24c8bb27bb320c4a93871501a7e5e0c61607638907b197aef675513d4c820be"
+      },
+      "org.jetbrains:annotations:13.0": {
+        "bytes": 17536,
+        "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+      }
+    },
+    "python": "3.13.14",
+    "sqlite": "3.50.4",
+    "PyYAML": "6.0.2",
+    "pyYamlInstalledModuleHashes": {
+      "yaml/__init__.py": {
+        "sha256": "377e52d351cc7ac1537b469144c5a43e3d0f6bc2046c7a44f452bb72be4176dc",
+        "bytes": 12311
+      },
+      "yaml/_yaml.cp313-win_amd64.pyd": {
+        "sha256": "fe21a55b82fb7b11d0c5f8c58bcb91675143d9cbcc2c6667501f7b6f7b0f9f68",
+        "bytes": 263680
+      },
+      "yaml/composer.py": {
+        "sha256": "fcaa37d16afa783594794a5ab94193dcb720f503c19ce3d59539c8311189f453",
+        "bytes": 4883
+      },
+      "yaml/constructor.py": {
+        "sha256": "90d8247da78b524c10618fd0e857f54f3d97570fe91b5c5513d024ef3faf88b0",
+        "bytes": 28639
+      },
+      "yaml/cyaml.py": {
+        "sha256": "e99ac01bd7c062f7557b614aff0d21997a06ed962ca185306a91bc0a20bbd87d",
+        "bytes": 3851
+      },
+      "yaml/dumper.py": {
+        "sha256": "3cb72d66563064ba7b5e679477046ebf89d8399d940670c8532f3e94a7cb17ea",
+        "bytes": 2837
+      },
+      "yaml/emitter.py": {
+        "sha256": "8e086d694ede170837d5b1b407b45979aff6f40762f422a65eafd08e04290a44",
+        "bytes": 43006
+      },
+      "yaml/error.py": {
+        "sha256": "021f73fada072546c4f63f8cf18a7181244ce4280b09cc15cc980b2d1176171a",
+        "bytes": 2533
+      },
+      "yaml/events.py": {
+        "sha256": "e74fd392c810884e2ea7e94aa3f57e9c1cbeb402319083d0c58e6a0e1282787c",
+        "bytes": 2445
+      },
+      "yaml/loader.py": {
+        "sha256": "5156becc8aa6905482218abf3e04869b835226db4763645fff3438fdbd5f1cdd",
+        "bytes": 2061
+      },
+      "yaml/nodes.py": {
+        "sha256": "80f28d8fca4a09d87677882bde021820d9cf39a3b11a12405226211919cf13ce",
+        "bytes": 1440
+      },
+      "yaml/parser.py": {
+        "sha256": "8a55a9e6fbe0a07146cef3990c8b45a068c3e83e369e1959ad9ca30306b4a09a",
+        "bytes": 25495
+      },
+      "yaml/reader.py": {
+        "sha256": "d1d9b38ab3a20c6e17a38d519ee412ecaf6b918df18c78956ac7c330d4ea08dc",
+        "bytes": 6794
+      },
+      "yaml/representer.py": {
+        "sha256": "22e58ff9c016f6c1ca1274b4802a926bcf78935060e1c813c5a0f021c6d143e6",
+        "bytes": 14190
+      },
+      "yaml/resolver.py": {
+        "sha256": "f4bf9561f9b89961f1503d558385fbae30d12bfed565de9bf76c33abb63620a6",
+        "bytes": 9004
+      },
+      "yaml/scanner.py": {
+        "sha256": "60433788b652690c17710460da5d91e0c753d3318fd85f5e1e42862a71f25906",
+        "bytes": 51279
+      },
+      "yaml/serializer.py": {
+        "sha256": "0a1b85826854d35863e31808f0668abfabdf33606e8f06bd8bb7761401e3edc0",
+        "bytes": 4165
+      },
+      "yaml/tokens.py": {
+        "sha256": "953408cd2570f0c83dc2fe39f7e4e388e41eeb05738aa69196a5f6ffcf6ba79e",
+        "bytes": 2573
+      }
+    },
+    "attribution": "JRE archive and compiled harness hashes were recorded by the executions. Jar and Python installation fingerprints were measured now on this same host during packaging, not logged separately at run time."
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "issue": "https://github.com/stop-cran/learning-japanese/issues/72",
+  "status": "review closed; publication pending",
+  "runtimePublished": false,
+  "baseCommit": "55f0e01814ffe56766b00faf4d07cfb8f56c6a4c",
+  "firstCandidate": "75c1e0341e31475412485b23b58bdd06625c8e61",
+  "reviewedSnapshot": "3beafeb0a4cec1329794c5465416943a75e44b9a",
+  "contentVersion": "741354f166d88a72",
+  "manifestSha256": "2aaa674c4215c4d98a6879d5b1dd5cfdbb3209a731678520d669ade4c1b81d2d",
+  "scope": "Five existing kanji cards, their curated distractors and four modern-shape explanations. No new cards, reading practice, identity changes or historical batch rewrites.",
+  "closure": "docs/n1-reviews/issue-072-closure",
+  "publication": null,
+  "cards": [
+    {
+      "article": "kanji/冠.md",
+      "quizReading": "かんむり",
+      "attestedAlternate": "かぶり",
+      "source": "JMdict 2238280; preserve the family's archaic qualifications",
+      "before": ["冗", "完", "守"],
+      "after": ["学", "安", "先"],
+      "bound": "Three mandatory Starter curated keys fill the wrong-answer slots."
+    },
+    {
+      "article": "kanji/刈.md",
+      "quizReading": "かる",
+      "attestedAlternate": "かり",
+      "source": "JMdict 1209360",
+      "before": ["乃", "凹", "凸"],
+      "after": ["乃", "分", "父"],
+      "bound": "分 and 父 supply two keys. 語 かたる scores 4 ahead of 権 かり at 3. 乃 has no enabled kun practice."
+    },
+    {
+      "article": "kanji/惰.md",
+      "quizReading": "ダ",
+      "attestedAlternate": "タ",
+      "source": "https://www.kanjipedia.jp/kanji/0004418600",
+      "qualification": "Outside-table on reading; not added to practice.",
+      "before": ["随", "慣", "怪"],
+      "after": ["随", "慣", "左"],
+      "bound": "左 supplies one key. 内 ダイ and 男 ダン score 3 ahead of タ at 2; mutations do not pre-exclude the one-kana タ."
+    },
+    {
+      "article": "kanji/慕.md",
+      "quizReading": "したう",
+      "attestedAlternate": "しのぶ",
+      "source": "https://www.kanjipedia.jp/kanji/0006328400",
+      "qualification": "Outside-table kun reading; not added to practice.",
+      "before": ["募", "墓", "暮"],
+      "after": ["花", "日", "大"],
+      "bound": "Three mandatory Starter curated keys fill the wrong-answer slots."
+    },
+    {
+      "article": "kanji/鹿.md",
+      "quizReading": "しか",
+      "attestedAlternate": "しし",
+      "source": "JMdict 2203180; preserve the family's sense and register restrictions",
+      "before": ["席", "庭", "底"],
+      "after": ["店", "北", "京"],
+      "bound": "Three mandatory Starter curated keys fill the wrong-answer slots."
+    }
+  ],
+  "preserved": [
+    "All non-distractor header fields, including raw readings, selected readings, levels, titles, identities and exclusions",
+    "All earlier comparison prose; the existing 惰 mnemonic already explains 左 above 月",
+    "The source index, assignment records, historical batch evidence, word articles and stroke data"
+  ],
+  "accounting": {
+    "frozenAdditions": 1228,
+    "delivered": 988,
+    "deliveredN1": 982,
+    "retainedN2": 6,
+    "remaining": 240,
+    "remainingJoyo": 45,
+    "remainingNameUse": 195,
+    "runtimeManifestEntries": 11085,
+    "newRuntimeFiles": 0,
+    "removedRuntimeFiles": 0,
+    "changedRuntimeFiles": 5
+  },
+  "evidence": {
+    "androidRevision": "3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5",
+    "before": {
+      "commit": "55f0e01814ffe56766b00faf4d07cfb8f56c6a4c",
+      "readingDraws": 6307,
+      "trackedFailingTargetPoolCases": 6,
+      "meaningDraws": 640,
+      "distinctMeaningQuartets": 309,
+      "result": "Expected failure: all five targets expose a source-attested wrong key in at least one examined pool."
+    },
+    "nativeAfter": {
+      "commit": "75c1e0341e31475412485b23b58bdd06625c8e61",
+      "readingDraws": 9216,
+      "trackedWrongKeys": 0,
+      "meaningDraws": 640,
+      "distinctMeaningQuartets": 120,
+      "result": "All six original failing-seed quartets retained before/after; actual replacement titles retained for review."
+    },
+    "sourceModelAfter": {
+      "commit": "75c1e0341e31475412485b23b58bdd06625c8e61",
+      "offeredPrompts": 1183,
+      "promptsWithNonNameOverlap": 119,
+      "potentialPairs": 133,
+      "pairsBlockedByMandatoryStarterBound": 133,
+      "reachableHitsInExaminedPools": 0
+    },
+    "finalBinding": {
+      "commit": "3beafeb0a4cec1329794c5465416943a75e44b9a",
+      "readingInputSha256": "1995af41808175a4ee8efe9c0bf07eb54332e3541dd620494df94c3382cbf677",
+      "meaningInputSha256": "683393e401b410b734d56d0dcc346deab5c732c642858865e3afd22212549ecf",
+      "orderedKanjiHeaders": 1978,
+      "meaning": "Inputs and source/model dependencies equal the actual 75c1e034 execution; only duplicate 惰 prose was removed."
+    },
+    "finalImporter": {
+      "commit": "3beafeb0a4cec1329794c5465416943a75e44b9a",
+      "result": "New JVM parser, manifest/hash/reference, entity-to-quiz mapping and desktop SQLite position-order execution reproduces both input hashes.",
+      "allAndN1PoolSize": 1978,
+      "starterPoolSize": 118,
+      "limit": "Not another option sweep, full Room/sync run or device test."
+    },
+    "review": {
+      "session": "82d60a56-72ff-41cf-966e-403a0c182a63",
+      "selectedModel": "auto",
+      "actualResponseModel": "claude-opus-5.5",
+      "verifiedResponses": 46,
+      "scope": "All five full target cards, 15 comparison cards, all 120 after quartets and all ten desktop/mobile captures; correctness, scoped coverage, comprehensibility and consistency/quiz safety.",
+      "verdicts": {
+        "correctness": "CLEAN",
+        "scopedCoverage": "CLEAN",
+        "comprehensibility": "CLEAN",
+        "consistencyAndQuizSafety": "CLEAN"
+      },
+      "actionableFindings": 0,
+      "optionalSuggestions": 2,
+      "reportAddendum": "Corrects the original no-wrapping claim: prose wraps normally without clipping. Clarifies that unsampled N2 means an explicit N2-plus-N1-target fixture."
+    },
+    "gates": "All seven existing CI commands passed at the final content snapshot, including 488 unit tests, validation, budget, grammar, exact manifest regeneration and deterministic package verification.",
+    "render": "Five 1280px desktop and five 390px mobile Edge/GitHub-Markdown captures. No clipping; unchanged reading tables scroll to their right edge. Not Android renders."
+  },
+  "limits": [
+    "Reading recognition does not authorize unrestricted word substitution, a frequency claim, new metadata readings or broader practice.",
+    "The sufficient bound requires all 118 Starter cards plus the target, any same-snapshot extras, and four choices. It is not arbitrary sparse-pool or future-content safety.",
+    "The 133-pair source model is separate static/model evidence, not 133 native tests or a fresh linguistic review of the entire N1 inventory.",
+    "Native option sweeps and the source model ran at 75c1e034, not 3beafeb0. Final input equality and a new final JVM importer run are recorded separately.",
+    "No physical phone, Android screen, full Room/sync/scheduling, native-speaker or older-APK acceptance.",
+    "The independent reviewer did not freshly retrieve Kanjipedia or read the Python bound checker; its five-case proof uses the pinned Kotlin selector and supplied source records.",
+    "The ordinary N2 stack excludes these five N1 targets; an explicit N2-plus-target meaning fixture was not sampled.",
+    "Word-reading issue #70 and the two-sided 絞る/搾る cues are separate work."
+  ]
+}

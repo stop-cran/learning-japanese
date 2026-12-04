@@ -1,0 +1,63 @@
+{
+  "audience": "English-speaking learners using the existing five kanji reference cards and their reading/meaning quizzes",
+  "scope": "The five-card repair and its added comparison prose; not a new review of all inherited content",
+  "target": {"average": 4.5, "minimumDimension": 4},
+  "assessmentTiming": "Retrospective scoring against the preserved base and two signed candidate snapshots; not a claim that scores were recorded before editing.",
+  "dimensions": [
+    "Correctness", "Purpose and positioning", "Readability", "Structure",
+    "Time to first success", "Completeness", "Scannability and visuals",
+    "Economy", "Maintainability", "Consistency and accessibility"
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "snapshot": "55f0e01814ffe56766b00faf4d07cfb8f56c6a4c",
+      "scores": [3, 5, 4.5, 5, 4.5, 4.5, 4.5, 5, 5, 5],
+      "average": 4.6,
+      "decision": "Baseline fails the minimum-dimension condition.",
+      "evidence": "Actual Kotlin/JVM expect-clean reproduction fails on all five target cards, with six witnessed target/pool cases. The source-qualified alternatives must not be presented as simply wrong on bare-character prompts."
+    },
+    {
+      "round": 1,
+      "snapshot": "75c1e0341e31475412485b23b58bdd06625c8e61",
+      "scores": [4.5, 5, 4.5, 5, 4.5, 4.5, 4.5, 4, 5, 5],
+      "average": 4.65,
+      "decision": "Not retained as the final prose: economy regressed.",
+      "edit": "Change the five distractor lists and explain their modern-shape comparisons.",
+      "evidence": "Native reading and meaning runs and the source-bounded Starter proof pass. Desktop inspection exposes a newly repeated 惰/左-above-月 explanation already present in Meaning and origin."
+    },
+    {
+      "round": 2,
+      "snapshot": "3beafeb0a4cec1329794c5465416943a75e44b9a",
+      "scores": [4.5, 5, 4.5, 5, 4.5, 4.5, 4.5, 5, 5, 5],
+      "average": 4.75,
+      "decision": "Keep: average improves and no dimension falls below the baseline.",
+      "edit": "Remove only the duplicate 惰 note; retain its existing linked shape explanation.",
+      "evidence": "All 1,978 ordered headers and both complete native input streams equal the executed candidate. Actual source readings, practice selections, identities and all non-distractor metadata are unchanged."
+    }
+  ],
+  "dimensionEvidence": {
+    "Correctness": "Three complete pinned JMdict families, two actually fetched Kanjipedia entries, unchanged source metadata, native reproduction/after-run and exact final-input binding. Scoped source/selector guarantee, not every possible pool.",
+    "Purpose and positioning": "Each existing heading identifies its character and short English meaning; the first section supplies the useful sense and context.",
+    "Readability": "Existing ada_readability.py passes both checks on all five final files: 11.5 to 15.2 words per sentence; no detected filler.",
+    "Structure": "The established meaning, readings, common words and notes ordering is unchanged.",
+    "Time to first success": "Selected readings retain their linked word examples; the repair changes choices without adding new prerequisites or study prompts.",
+    "Completeness": "All five reported cases are addressed; replacement comparisons are explained in the new notes or the existing 惰 mnemonic.",
+    "Scannability and visuals": "Actual GitHub Markdown API plus local Edge CSS captures cover desktop and mobile; reading tables scroll horizontally rather than forcing page overflow.",
+    "Economy": "Final prose adds only useful new comparisons; the redundant 惰 sentence was removed.",
+    "Maintainability": "Source arrays and stable IDs are preserved; the manifest is generated. Measured evidence and its limits are kept separately from learner prose.",
+    "Consistency and accessibility": "Relative comparison links resolve; headings and existing table structures remain consistent, with no measured page overflow."
+  },
+  "stopped": "Target met in the bounded author assessment; independent review remains separately required.",
+  "render": {
+    "renderer": "GitHub Markdown API, mode=gfm; local responsive CSS; Playwright headless Microsoft Edge",
+    "desktop": "1280x900: author inspected all five first-candidate captures. Four learner bodies are byte-identical in the final tree; the changed 惰 final desktop capture was also inspected.",
+    "mobile": "390x844: author inspected all five final full-page captures.",
+    "machineChecks": "All ten final captures: no page overflow, malformed table rows, missing local anchors or failed images; every table reached its right scroll edge.",
+    "limits": "Not Android WebView or physical-phone evidence."
+  },
+  "unverifiedClaims": [
+    "No arbitrary reduced/custom-pool, future-content, omitted-source-reading or exhaustive RNG guarantee.",
+    "The 9,216 reading draws, 640 meaning draws and 133-case source model executed at 75c1e034, not again at the prose-only final revision."
+  ]
+}
