@@ -1,0 +1,22 @@
+SUPPLEMENT (candidate ff8843d33e3d; read-only; model claude-sonnet-5.5). Read families-01..11, external-01, source-record-01, quiz-readingDispositions-01 in full, plus grep of common-01..04 for the extra readings.
+
+Corrections to first report
+- F1 softened but not closed. Card text/dispositions: 迭 かわる/たがいに disposed in common-01:44 (card line, "practices テツ"); 逐 おう disposed in common-01:90; 遵 したがう disposed in common-02:146; 遇 グ/もてなす/たまたま disposed in common-01:240; 遇 あ.う has its own disposition row (1198180/1000300). Still NOT disposed anywhere in card text, dispositions, or source record beyond the raw readingSafetyAdditions list: 逐 ジク and 遵 シュン (greps for ジク/シュン in common-* returned nothing; no dispositions rows). Also 遇 もてな.す/たまたま and 迭 かわ.る/たが.いに have no quiz-readingDispositions rows (逓 does). Severity low; remedy: one-line card note for ジク/シュン (or on-yomi rows) and optional rows for the kun extras.
+- F3 confirmed, strengthened. 逝く (JMdict 2856718): no misc/register tag, no priority tags; only "to die/pass away", xref 行く sense 7 ("usu. written as 逝く"). Kanjipedia 逝く (kotoba 0003885800): "ゆく, to die; also いく", no register. "Literary" is supported only for 急逝 (misc formal/literary) and the sonkeigo tag on 逝去; 長逝 has no tag. So "It is literary" (common-01:179 disposition) and "respectful, literary" (common-01:190) are unsupported for 逝く itself. Remedy: drop "literary"/say "formal; mainly in set phrases" only if sourced, or just "a verb for dying". Also same issue (new, low): 遍く disposition (common-01:280) says "the word is literary"; 1497100 only tags usually-kana, no register. Remedy: "usually written in kana" instead.
+- F4 mostly resolved: Kanjipedia 遭難 = meeting life-threatening disaster in mountaineering or at sea, which supports the card's main sense (common-04:16) and 遭難者 note. The final sentence "not used for small everyday mishaps" (common-04:30) is an editorial inference but consistent with that scope; JMdict-side glosses (disaster/accident/mishap) are broader, so keep as "mainly". Remains informational/low.
+- F2 unchanged (stilted translation).
+
+Resolved entries
+- 1000300 遇う/あしらう: 遇う is a rarely-used kanji form of あしらう (treat/handle; arrange/garnish), usually kana, no priority. Consistent with card/dispositions (遇う meeting = rare spelling of 会う per 1198180; also noted as different verb). Verified.
+- 1198200: 会わせる/遭わせる (逢わせる rare); sense 2 "subject someone to something painful" noted. Supports the 遭 あ.わせる source-only row and 会う-card link. Verified. 2409950 会わす/遭わす also consistent.
+- 2856718: verified above (see F3).
+- 1497100 遍く/普く: plain spellings, usually kana, adverb widely/everywhere. Supports source-only. Verified.
+- 1158210/1158160: 遷る/遷す both "rarely used kanji form" of 移る/移す. Dispositions reason correct. Verified.
+
+Kanjipedia (via packet's external-01/source-record, no live access)
+- Ten character entries: on/kun and stroke counts all match (8/10/10/10/12/12/14/14/15/15). Old-form counts as the cards state: 迭 9, 逐 11, 逓(遞) 14, 逝 11, 遇 13, 遍 13, 遭 15, 遮 15, 遵 16, 遷 16 (遷 two-dot 辶 = 16 consistent). Formation notes match the card text as printed (辵 + sound element; 迭 turns/replacement; 逐 chasing game, 豖 shortened to 豕; 逓 changing places/relay with 遞 analysed 辵+虒; 逝 going away; 遇 coming across; 遍 reaching everywhere/counting times; 遭 coming across; 遮 blocking ahead; 遵 following/obeying; 遷 rising to a high place, moving later). Readings outside the table per packet: 迭 かわる/たがいに; 逐 ジク/おう; 逓 かわる/たがいに; 遇 グ/あう/もてなす/たまたま; 遍 あまねく; 遵 シュン/したがう; 遷 うつる/うつす. 逝, 遭, 遮 have none outside, so 逝 ゆく/いく, 遭 あう, 遮 さえぎる are in-table (matches practiced allocations).
+- Word entries match card senses: 遇う, 遮る, 遮断(機), 遵守(順守), 逝去 respectful, 逝く, 遷る, 遭う, 遭遇, 遭難, 逐う, 逐一 (also チクイツ), 逓減 (逓増/漸減), 遍く.
+- New minor inconsistency: quiz-readingDispositions has a 遷 みやこがえ row, but the packet's Kanjipedia 遷 entry/source-record lists only うつ.る/うつ.す; みやこがえ has no source in the packet. Low: confirm source or drop row.
+- Practice vs recognition: consistent with source-record (selected 14 words, recognitionOnly empty); 遭 あ.う practiced via 会う, others recognition.
+
+Still unverified / limits: dictionary data is the packet's port, not live JMdict/Kanjipedia; formation-note inline graphics (sound elements of 逐, 逓, 遷) not identified; native-speaker register/frequency not assessed; comparison-*, pin-01, inventory.json not read; no new blocking defects.
