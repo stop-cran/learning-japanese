@@ -1,6 +1,6 @@
 # Issue 71: reviewed forward support correction
 
-This closes the **local implementation and review**, not publication, of
+This records the independent implementation and review of
 [issue 71](https://github.com/stop-cran/learning-japanese/issues/71).
 The already-delivered 虞 gains one eligible botanical support word, 虞美人草
 (ぐびじんそう, corn poppy), without replacing 恐れ or crediting another kanji.
@@ -19,8 +19,9 @@ The already-delivered 虞 gains one eligible botanical support word, 虞美人�
 The [forward source record](../../n1-sources/issue-071-forward-correction.json)
 supplements present-day support. It does not rewrite B190's mappings, receipt,
 failed historical lookup or reviews. B195's source files, membership and original
-blind packet remain unchanged. The local branch still contains unconfirmed B195
-ancestors: **do not push this chain or treat this report as B195 acceptance**.
+blind packet remain unchanged. At the original local closure, B195's ancestors
+were still unconfirmed and the chain was not publishable. The later B195
+integrated confirmations and exact release receipt are separate evidence.
 
 The only existing-card quiz-selection change is `quizOnyomi: []` to `[グ]` on
 虞. Its full readings, existing selected おそれ question, title, level,
@@ -172,3 +173,14 @@ fast-forward, exact-commit CI, package/ZIP and receipt process.
 No claim here covers arbitrary future pools, exclusion-unaware clients, native
 Android importer/scheduler execution, a physical phone, whole-corpus cleanup or
 completion of the remaining N1 mission.
+
+## Verified publication
+
+The [first-release receipt](publication.json) records `848ac8ae4ae822270f031a81eb1693eec9b4bfc7` as the
+first published commit, with [successful exact-commit CI](https://github.com/stop-cran/learning-japanese/actions/runs/47356891951)
+and all 11,051 runtime hashes verified against its immutable ZIP. The public
+index and four packages were separately downloaded and verified. The five
+reviewed runtime files are byte-identical to the independently reviewed
+candidate. This is one separately owned support word and zero new kanji,
+not retroactive B190 or additional B195 authorship. Native/device acceptance
+remains outside the evidence.
