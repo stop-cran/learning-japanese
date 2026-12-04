@@ -1,0 +1,56 @@
+{
+  "audience": "English-speaking independent Japanese learner; recognize each kanji and use its selected vocabulary.",
+  "targetAverage": 4.5,
+  "targetMinimum": 4,
+  "round": 2,
+  "snapshot": "0b179ddb4f7031845972d83c7326d1be561b1b88",
+  "initialReviewSnapshot": "76d44067bd16201e0c3f82b95dd9c040790925aa",
+  "contentVersion": "457ee0351e52080b",
+  "scope": "The original ten new kanji and sixteen new support articles. All fourteen corrected learner articles belong to that set; the fifteen reused baseline articles did not change during this correction round.",
+  "dimensions": [
+    {"name": "Correctness", "score": 4.5, "evidence": "Replaced the legally salient sole example with an original sentence using the inspected Daijisen collocation 錯誤を犯す; narrowed the legal caveat. This is not a corpus-attestation claim for the complete sentence. Added two complete comparison families while preserving all119 originals. Independent correction confirmation is pending."},
+    {"name": "Purpose and positioning", "score": 5, "evidence": "Each title and opening meaning remains unchanged; every support article still offers an immediate Japanese construction and English translation."},
+    {"name": "Readability", "score": 4.5, "evidence": "All26 new articles pass the fresh checker at version457ee0351e52080b. Removed pipeline terminology from recognition explanations, supplied kana for 製錬/精煉 and identified 字通 as Jitsū. Recognition status is not recast as unsupported rarity."},
+    {"name": "Structure", "score": 5, "evidence": "The shared section sequence is preserved; two incorrect below pointers now explicitly identify the Readings table above."},
+    {"name": "Time to first success", "score": 4.5, "evidence": "Complete Japanese examples, kana and translations remain available. 錯誤 now models the attested verb construction without relying on a specialist term of art."},
+    {"name": "Completeness", "score": 4.5, "evidence": "All22 frozen dispositions,14 selected/8 recognition-only, and32 required reciprocal pairs remain. The correction adds nine direct meaning safeguards without removing readings or content identities."},
+    {"name": "Scannability and visuals", "score": 4.5, "evidence": "All eight changed bodies were rendered at1280x900 and390x844 and all16 full-page captures opened. All six affected reading tables were horizontally scrolled to their right edge and back; all six right-edge captures were opened."},
+    {"name": "Economy", "score": 4.5, "evidence": "Shorter learner-facing recognition explanations replace source-row, frozen, pinned and batch-selection narration without deleting reading distinctions. No new synonym taxonomy or teaching notes were added merely to appease the legacy exclusion-notes heuristic."},
+    {"name": "Maintainability", "score": 4.5, "evidence": "Exact integration, staged-blob and signed-commit receipts preserve canonical LF bytes and the two CRLF-normalized drafts. Source accounting and regenerated manifest remain traceable; no guessed JLPT or identity change."},
+    {"name": "Consistency and accessibility", "score": 4.5, "evidence": "Changed prose has desktop/mobile and right-edge evidence; body/header binding prevents guard-only changes from being misrepresented as new visual work. Current reading inputs are unchanged outside meaning exclusions. Native Android/device accessibility remains unverified."}
+  ],
+  "average": 4.6,
+  "previousAverage": 4.55,
+  "decision": "keep",
+  "changesSincePriorRound": [
+    "Correctness F1: use an attested general-error collocation and avoid conflating specialized legal senses.",
+    "Comprehensibility F1-F4: fix table pointers, remove internal curation jargon, add contrasting kana readings and correct the dictionary name.",
+    "Consistency F1-F7: add exactly five kanji and four word direct pairs, supported by complete relevant articles/families and before/after modeled witnesses."
+  ],
+  "roundAccounting": "One cumulative rescored correction round, not twelve invented individual score rounds. Preserve rounds0/1 and all failed/retained drafts and reviews. Earlier scores were author judgments, not proof that the later independent findings were absent.",
+  "stopped": "Author target met. Original reviewers must still confirm their corrections before publication.",
+  "render": {
+    "renderer": "GitHub Markdown API with local responsive CSS; Playwright headless Microsoft Edge",
+    "desktop": {"viewport": [1280, 900], "changedBodyCaptures": 8},
+    "mobile": {"viewport": [390, 844], "changedBodyCaptures": 8},
+    "captureRecords": [
+      "b197-review-prose-render-proposed/results.json",
+      "b197-sakugo-render-f1/results.json"
+    ],
+    "scrollRecord": "b197-review-prose-scroll/results.json",
+    "unresolvedRenderFailures": [],
+    "binding": "b197-review-integration.json records committed normalized bytes. Confirmation packet independently compares them with the rendered draft hashes. These images retain their original explicit off-path/base-version labels; they are not newly captured committed-page images."
+  },
+  "baselineReadability": {
+    "record": "b197-readability-457ee0351e52080b.json",
+    "totalPass": "39/41",
+    "unchangedFlags": ["kanji/残.md: simply", "words/ひどい.md: very"],
+    "disposition": "Retain inherited baseline prose; neither is hidden in the all26-new-articles result."
+  },
+  "limits": [
+    "Author judgment; independent confirmation and publication remain pending.",
+    "Raw legacy lint, conservative reading-options failure and five nonfatal exclusion-notes warnings remain explicit.",
+    "Python selector ports and browser captures do not certify native Android, phone, touch discovery, arbitrary incomplete pools or native-speaker naturalness.",
+    "No delivered source-row count advances from this local commit."
+  ]
+}

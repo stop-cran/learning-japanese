@@ -1,0 +1,234 @@
+ANDROID 3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5
+FILE Padding.kt sha256=32177ebf9bb9db4f2b7c0ddf1873925ab2eea02789215f7306ef28ebb60e0675 lines=1-50
+1: package io.github.stopcran.kanji.data
+2: 
+3: import io.github.stopcran.kanji.core.reading.ReadingId
+4: import io.github.stopcran.kanji.core.srs.PadCandidate
+5: import io.github.stopcran.kanji.core.srs.SimilarityIndex
+6: import io.github.stopcran.kanji.core.srs.Stacks
+7: import io.github.stopcran.kanji.core.srs.StudyMode
+8: 
+9: /** Smallest "Practice more" session: the batch size setting, never below the ordinary extra queue of 10. */
+10: fun Settings.practiceMinimum(): Int = maxOf(PRACTICE_BASE, focusSize.value)
+11: 
+12: private const val PRACTICE_BASE = 10
+13: 
+14: /**
+15:  * Started cards of [mode] from the source's other stacks, for padding a short "Practice more" session.
+16:  * Kanji that belong to the current stack are left out so its unlock rules are never bypassed; the "all" stack borrows nothing.
+17:  */
+18: suspend fun AppDatabase.padCandidates(sourceId: String, stack: String, mode: StudyMode, content: List<KanjiEntity>, inStack: Set<String>): List<PadCandidate> {
+19:     if (stack == Stacks.ALL || Stacks.jlptLevel(stack) != null) return emptyList()
+20:     val known = content.mapTo(HashSet()) { it.kanji }
+21:     val reading = mode == StudyMode.KanjiOn || mode == StudyMode.KanjiKun
+22:     return reviews().borrowable(sourceId, mode.name, stack)
+23:         .filter { it.kanji in known && it.kanji !in inStack }
+24:         .map { PadCandidate(if (reading) ReadingId.of(it.kanji, it.reading) else it.kanji, it.kanji, it.stack, it.toSrs()) }
+25: }
+26: 
+27: /**
+28:  * Started words of [mode] from the other word stacks, for padding a short "Practice more" session. Stacks keep separate states
+29:  * for the same word, so a word learned in N5 can be unstarted in N4; it qualifies when it is in [eligible] (this stack's words
+30:  * for the direction) and has no state here ([exclude]), which also keeps this stack's unlock rules intact.
+31:  */
+32: suspend fun AppDatabase.padWordCandidates(sourceId: String, stack: String, mode: StudyMode, eligible: Set<String>, exclude: Set<String>): List<PadCandidate> =
+33:     reviews().borrowable(sourceId, mode.name, stack)
+34:         .filter { it.kanji in eligible && it.kanji !in exclude }
+35:         .map { PadCandidate(it.kanji, it.kanji, it.stack, it.toSrs()) }
+36: 
+37: /** Words are alike when they share a kanji. */
+38: fun List<io.github.stopcran.kanji.data.WordEntity>.wordSimilarityIndex(): SimilarityIndex =
+39:     SimilarityIndex(associate { w -> w.word to w.toCard().kanji.toSet() })
+40: 
+41: /** Kanji are alike when they share a radical or a reading; structural tags (JLPT level, stack) do not count. */
+42: fun List<KanjiEntity>.similarityIndex(): SimilarityIndex = SimilarityIndex(
+43:     associate { k ->
+44:         k.kanji to buildSet {
+45:             k.radical?.takeIf { it.isNotBlank() }?.let { add("r:$it") }
+46:             (k.onyomi.splitSep() + k.kunyomi.splitSep()).map { io.github.stopcran.kanji.core.reading.ReadingKey.stem(it) }
+47:                 .filter { it.isNotEmpty() }.forEach { add("y:$it") }
+48:         }
+49:     },
+50: )
+
+ANDROID 3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5
+FILE Stacks.kt sha256=041d124fb39e833d0fa7e50dbfb7edea7da98bd6ad500568680841f4bbcfb903 lines=1-43
+1: package io.github.stopcran.kanji.core.srs
+2: 
+3: /** A named tag filter; JLPT selections additionally include started cards from easier levels. */
+4: data class Stack(val id: String, val label: String, val tag: String?) {
+5:     fun contains(tags: List<String>) = tag == null || tag in tags
+6: }
+7: 
+8: object Stacks {
+9:     const val ALL = "all"
+10:     const val JLPT_STATE = "kanji-jlpt"
+11:     val everything = Stack(ALL, "All", null)
+12: 
+13:     val jlpt = listOf(
+14:         Stack("jlpt-n5", "N5", "jlpt-n5"),
+15:         Stack("jlpt-n4", "N4", "jlpt-n4"),
+16:         Stack("jlpt-n3", "N3", "jlpt-n3"),
+17:         Stack("jlpt-n2", "N2", "jlpt-n2"),
+18:         Stack("jlpt-n1", "N1", "jlpt-n1"),
+19:     )
+20:     private val known = jlpt + listOf(
+21:         everything,
+22:         Stack("starter", "Starter", "starter"),
+23:     )
+24: 
+25:     fun jlptLevel(id: String): Int? = jlpt.indexOfFirst { it.id == id }.takeIf { it >= 0 }?.let { 5 - it }
+26: 
+27:     /** A card with conflicting level tags is not a reliable cross-level transition target. */
+28:     fun jlptLevel(tags: List<String>): Int? = jlpt.mapNotNull { s -> jlptLevel(s.id)?.takeIf { s.contains(tags) } }.singleOrNull()
+29: 
+30:     fun stateId(stackId: String): String = if (jlptLevel(stackId) != null) JLPT_STATE else stackId
+31: 
+32:     /** The full review and answer-option range; [Stack.contains] remains the exact new-card filter. */
+33:     fun includes(stack: Stack, tags: List<String>): Boolean {
+34:         val ceiling = jlptLevel(stack.id) ?: return stack.contains(tags)
+35:         return (ceiling..5).any { "jlpt-n$it" in tags }
+36:     }
+37: 
+38:     /** Available levels, All (even without cards), then thematic stacks. */
+39:     fun available(cardTags: List<List<String>>): List<Stack> =
+40:         known.filter { s -> s.tag == null || cardTags.any { s.contains(it) } }
+41: 
+42:     fun find(id: String, stacks: List<Stack>): Stack = stacks.firstOrNull { it.id == id } ?: everything
+43: }
+
+ANDROID 3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5
+FILE ReadingData.kt sha256=55f9596274c5bfea2fd2a4bd692e42d8eb7f46406b7830eb6a52deda022e99be lines=1-54
+1: package io.github.stopcran.kanji.data
+2: 
+3: import io.github.stopcran.kanji.core.reading.KanjiReadingQueue
+4: import io.github.stopcran.kanji.core.reading.ReadingCard
+5: import io.github.stopcran.kanji.core.reading.ReadingItem
+6: import io.github.stopcran.kanji.core.reading.ReadingKind
+7: import io.github.stopcran.kanji.core.srs.SrsState
+8: import io.github.stopcran.kanji.core.srs.Stacks
+9: import java.time.Instant
+10: import java.time.LocalDate
+11: import java.time.ZoneId
+12: 
+13: fun KanjiEntity.toReadingCard() = ReadingCard(
+14:     kanji, onyomi.splitSep(), kunyomi.splitSep(),
+15:     askOn = (quizOnyomi ?: onyomi).splitSep(),
+16:     askKun = (quizKunyomi ?: kunyomi).splitSep(),
+17:     distractors = distractors.splitSep(),
+18: )
+19: 
+20: /** Everything the readings quiz and reminders need for one stack: scheduling state per kind and the resulting queue. */
+21: class ReadingData(val cards: List<ReadingCard>, val states: Map<ReadingKind, Map<String, SrsState>>, val items: List<ReadingItem>)
+22: 
+23: /** Which stack the readings are built for, how many new cards may start, and whether this is the extra "practice more" queue. */
+24: /** Which stack the readings are built for, how many new cards may start, and whether this is the extra "practice more" queue (up to [extraLimit] cards). */
+25: data class ReadingRequest(
+26:     val sourceId: String, val stack: String, val newRemaining: Int, val now: Instant,
+27:     val extra: Boolean = false, val extraLimit: Int = KanjiReadingQueue.EXTRA_LIMIT,
+28: )
+29: 
+30: suspend fun AppDatabase.readingData(settings: Settings, kanji: List<KanjiEntity>, request: ReadingRequest): ReadingData {
+31:     val sourceId = request.sourceId
+32:     val stack = request.stack
+33:     val newRemaining = request.newRemaining
+34:     val now = request.now
+35:     val extra = request.extra
+36:     val cards = kanji.map { it.toReadingCard() }
+37:     val stateStack = Stacks.stateId(stack)
+38:     val states = ReadingKind.entries.associateWith { kind -> reviews().states(sourceId, stateStack, kind.mode.name).toReadingStates() }
+39:     val startOfDay = now.atZone(ZoneId.systemDefault()).toLocalDate().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+40:     val introducedToday = reviews().readingCardsIntroducedSince(sourceId, stateStack, startOfDay)
+41:     val newEligible = kanji.newKanjiInStack(stack)
+42:     val items = if (extra) {
+43:         KanjiReadingQueue.extraQueue(cards, states, meaningLearned(settings, sourceId, stack), now, request.extraLimit, newEligible)
+44:     } else {
+45:         KanjiReadingQueue.build(
+46:             cards, states,
+47:             unlocked = meaningLearned(settings, sourceId, stack),
+48:             introducedToday = introducedToday,
+49:             // The queue subtracts the reading cards already started today; the shared allowance has already accounted for them.
+50:             dailyNew = newRemaining + introducedToday, now = now, newEligible = newEligible,
+51:         )
+52:     }
+53:     return ReadingData(cards, states, items)
+54: }
+
+ANDROID 3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5
+FILE SrsMapping.kt sha256=660de449acb8a30a50f72787749355b70fd6ddf9f1db141a9e49cda4cd931a25 lines=1-75
+1: package io.github.stopcran.kanji.data
+2: 
+3: import io.github.stopcran.kanji.core.content.WordArticle
+4: import io.github.stopcran.kanji.core.content.WordScene
+5: import io.github.stopcran.kanji.core.quiz.QuizCard
+6: import io.github.stopcran.kanji.core.reading.ReadingId
+7: import io.github.stopcran.kanji.core.srs.CardPhase
+8: import io.github.stopcran.kanji.core.srs.SrsState
+9: import io.github.stopcran.kanji.core.srs.Stack
+10: import io.github.stopcran.kanji.core.srs.Stacks
+11: import io.github.stopcran.kanji.core.srs.StudyMode
+12: import io.github.stopcran.kanji.core.words.WordCard
+13: import io.github.stopcran.kanji.core.words.PictureScene
+14: import io.github.stopcran.kanji.core.words.WordDirection
+15: import io.github.stopcran.kanji.core.words.WordStack
+16: import io.github.stopcran.kanji.core.words.WordStacks
+17: import io.github.stopcran.kanji.core.words.hasReadingToLearn
+18: import io.github.stopcran.kanji.core.words.wordLevel
+19: import java.time.Instant
+20: 
+21: fun ReviewStateEntity.toSrs() = SrsState(
+22:     CardPhase.valueOf(phase), stability, difficulty, Instant.ofEpochMilli(dueMs), lastReviewMs?.let(Instant::ofEpochMilli), reps, lapses,
+23: )
+24: 
+25: fun SrsState.toEntity(source: String, stack: String, kanji: String, mode: StudyMode, reading: String = "") = ReviewStateEntity(
+26:     source, stack, kanji, mode.name, phase.name, stability, difficulty, due.toEpochMilli(), lastReview?.toEpochMilli(), reps, lapses, reading,
+27: )
+28: 
+29: /** Reading-mode states keyed by [ReadingId] (kanji + reading); other modes by kanji or word. */
+30: fun List<ReviewStateEntity>.toReadingStates(): Map<String, SrsState> = associate { ReadingId.of(it.kanji, it.reading) to it.toSrs() }
+31: 
+32: fun List<KanjiEntity>.stacks(): List<Stack> = Stacks.available(map { it.tags.splitSep() })
+33: 
+34: /** The cards of [stackId]; an unknown or empty stack falls back to all cards. */
+35: fun List<KanjiEntity>.inStack(stackId: String): List<KanjiEntity> {
+36:     val stack = Stacks.find(stackId, stacks())
+37:     return filter { Stacks.includes(stack, it.tags.splitSep()) }
+38: }
+39: 
+40: /** A JLPT selection reviews an inclusive range but introduces only its own level. */
+41: fun List<KanjiEntity>.newKanjiInStack(stackId: String): Set<String>? =
+42:     if (Stacks.jlptLevel(stackId) == null) null else filter { stackId in it.tags.splitSep() }.mapTo(HashSet()) { it.kanji }
+43: 
+44: fun List<KanjiEntity>.levels(): Map<String, Int?> = associate { it.kanji to it.jlpt }
+45: 
+46: fun KanjiEntity.toQuizCard() = QuizCard(kanji, title, tags.splitSep(), distractors.splitSep(), quizExclusions.splitSep())
+47: 
+48: fun WordArticle.toEntity(sourceId: String) = WordEntity(
+49:     sourceId, word, reading, title, type, kanji.joinSep(), tags.joinSep(), body, jlpt,
+50:     quizExclusions.joinSep(), quizDistractors.joinSep(), image, imageScene, quizImage,
+51: )
+52: 
+53: fun WordEntity.toCard() = WordCard(
+54:     word, reading, title, type, kanji.splitSep(), tags.splitSep(), jlpt,
+55:     quizExclusions.splitSep(), quizDistractors.splitSep(), quizImage,
+56: )
+57: 
+58: fun WordSceneEntity.toPictureScene() = PictureScene(
+59:     word, WordScene(id, sense, image, description, quizEligible), imageHash,
+60: )
+61: 
+62: /** Reading requires written kanji; kana-only words remain available in the other directions. */
+63: fun List<WordEntity>.forDirection(direction: WordDirection): List<WordEntity> = when (direction) {
+64:     WordDirection.Reading -> filter { hasReadingToLearn(it.word, it.reading) }
+65:     WordDirection.Picture, WordDirection.WordToPicture -> filter { it.quizImage != null }
+66:     else -> this
+67: }
+68: 
+69: /** Stacks to offer for this content, so the home screen, quizzes and reminders agree. */
+70: fun List<WordEntity>.offeredStacks(n4Unlocked: Boolean): List<WordStack> =
+71:     WordStacks.offered(n4Unlocked, WordStacks.onomatopoeiaCount(map { it.tags.splitSep() }))
+72: 
+73: /** Shared by quizzes, home counts/progression and reminders; explicit word levels take precedence over kanji. */
+74: fun List<WordEntity>.inWordStack(stack: WordStack, levels: Map<String, Int?>): List<WordEntity> =
+75:     filter { stack.matches(wordLevel(it.kanji.splitSep(), levels, it.jlpt), it.tags.splitSep()) }
+

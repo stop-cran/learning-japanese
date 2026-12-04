@@ -1,0 +1,193 @@
+# Word-quiz option audit
+command: python word_quiz_audit.py <repo at the candidate> 残酷 醸造 醸し出す 喝采 感銘 鋳造 鋳る 鉄鋼 鋼 錠剤 施錠 錦 精錬 錬金術 錯覚 錯誤
+pool: 5734 word articles (the app's All word stack); reading-quiz pool: 4646 words with a reading to learn
+JMdict: pinned JMdict_e.gz (lean cache)
+Python port of WordQuizBuilder.select (meaning quizzes) and ReadingOptions.build (reading quiz) in evidence\app-code\Words.kt.
+A word in a tier that ties at the last needed slot is drawn at random; every listed tier member can appear.
+
+## 残酷 (ざんこく) "cruel; brutal"
+type=kango tags=[kango, noun, na-adjective] kanji=[残, 酷]
+quiz_exclusions (2): ひどい "awful; severe"; 厳しい "strict; harsh"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 7; 0 candidates above it, 77 tie at it
+  7  じゃま (じゃま) "hindrance; interference"  shared tags=[kango, noun, na-adjective]
+  7  下品 (げひん) "vulgar; indecent"  shared tags=[kango, noun, na-adjective]
+  7  不便 (ふべん) "inconvenient"  shared tags=[kango, noun, na-adjective]
+  7  不吉 (ふきつ) "ominous; unlucky"  shared tags=[kango, noun, na-adjective]
+  7  不幸 (ふこう) "misfortune; unhappiness"  shared tags=[kango, noun, na-adjective]
+  7  不満 (ふまん) "dissatisfaction; discontent"  shared tags=[kango, noun, na-adjective]
+  7  不潔 (ふけつ) "unclean; unsanitary"  shared tags=[kango, noun, na-adjective]
+  7  不規則 (ふきそく) "irregular; unsystematic"  shared tags=[kango, noun, na-adjective]
+  7  不運 (ふうん) "bad luck; misfortune"  shared tags=[kango, noun, na-adjective]
+  7  丹念 (たんねん) "painstaking; meticulous"  shared tags=[kango, noun, na-adjective]
+  7  乱暴 (らんぼう) "violent; rough; reckless"  shared tags=[kango, noun, na-adjective]
+  7  倹約 (けんやく) "thrift; frugality"  shared tags=[kango, noun, na-adjective]
+  7  傑作 (けっさく) "masterpiece; hilarious absurdity"  shared tags=[kango, noun, na-adjective]
+  7  公正 (こうせい) "fairness; impartiality"  shared tags=[kango, noun, na-adjective]
+  7  冷静 (れいせい) "calm; composed"  shared tags=[kango, noun, na-adjective]
+  7  凡庸 (ぼんよう) "mediocre; unremarkable"  shared tags=[kango, noun, na-adjective]
+  7  別々 (べつべつ) "separate; individually"  shared tags=[kango, noun, na-adjective]
+  7  剛健 (ごうけん) "robust; vigorous"  shared tags=[kango, noun, na-adjective]
+  7  卑怯 (ひきょう) "cowardly; unfair"  shared tags=[kango, noun, na-adjective]
+  7  厳粛 (げんしゅく) "solemn; grave"  shared tags=[kango, noun, na-adjective]
+  7  厳重 (げんじゅう) "strict; rigorous; secure"  shared tags=[kango, noun, na-adjective]
+  7  名誉 (めいよ) "honor; reputation"  shared tags=[kango, noun, na-adjective]
+  7  地味 (じみ) "plain; unshowy"  shared tags=[kango, na-adjective, noun]
+  7  垂直 (すいちょく) "vertical; perpendicular"  shared tags=[kango, noun, na-adjective]
+  7  大事 (だいじ) "important; precious"  shared tags=[kango, na-adjective, noun]
+  7  大胆 (だいたん) "bold; daring"  shared tags=[kango, noun, na-adjective]
+  7  孤独 (こどく) "loneliness; solitude"  shared tags=[kango, noun, na-adjective]
+  7  安全 (あんぜん) "safety; safe"  shared tags=[noun, na-adjective, kango]
+  7  安泰 (あんたい) "security; peace; stability"  shared tags=[kango, noun, na-adjective]
+  7  寛大 (かんだい) "lenient; generous in judgment"  shared tags=[kango, noun, na-adjective]
+  7  平等 (びょうどう) "equality"  shared tags=[kango, noun, na-adjective]
+  7  幼稚 (ようち) "childish; immature; infancy"  shared tags=[kango, noun, na-adjective]
+  7  廉価 (れんか) "low price; inexpensive"  shared tags=[kango, noun, na-adjective]
+  7  強引 (ごういん) "pushy; coercive"  shared tags=[kango, noun, na-adjective]
+  7  意地悪 (いじわる) "unkind; malicious"  shared tags=[kango, noun, na-adjective]
+  7  明瞭 (めいりょう) "clear; distinct; articulate"  shared tags=[kango, noun, na-adjective]
+  7  普通 (ふつう) "ordinary; usually; local train"  shared tags=[kango, noun, na-adjective]
+  7  格別 (かくべつ) "exceptional; especially"  shared tags=[kango, noun, na-adjective]
+  7  欲張り (よくばり) "greedy; a greedy person"  shared tags=[kango, noun, na-adjective]
+  7  水平 (すいへい) "horizontal; level"  shared tags=[kango, noun, na-adjective]
+  7  無数 (むすう) "countless; innumerable"  shared tags=[kango, noun, na-adjective]
+  7  無理 (むり) "impossible; unreasonable"  shared tags=[noun, na-adjective, kango]
+  7  無限 (むげん) "infinity; limitless"  shared tags=[kango, noun, na-adjective]
+  7  爽快 (そうかい) "refreshing; exhilarating"  shared tags=[kango, na-adjective, noun]
+  7  物騒 (ぶっそう) "dangerous; unsafe; unsettled"  shared tags=[kango, na-adjective, noun]
+  7  特殊 (とくしゅ) "special; particular in kind"  shared tags=[kango, noun, na-adjective]
+  7  率直 (そっちょく) "frank; candid"  shared tags=[kango, noun, na-adjective]
+  7  異常 (いじょう) "abnormality; abnormal"  shared tags=[kango, noun, na-adjective]
+  7  疎遠 (そえん) "estrangement; loss of contact"  shared tags=[kango, noun, na-adjective]
+  7  皮肉 (ひにく) "irony; sarcasm; unexpected twist"  shared tags=[kango, noun, na-adjective]
+  7  神聖 (しんせい) "sacred; holy"  shared tags=[kango, noun, na-adjective]
+  7  稚拙 (ちせつ) "immature; unskillful"  shared tags=[kango, noun, na-adjective]
+  7  窮屈 (きゅうくつ) "cramped; constrained"  shared tags=[kango, noun, na-adjective]
+  7  純情 (じゅんじょう) "innocence; pure-heartedness; naivety"  shared tags=[kango, noun, na-adjective]
+  7  純粋 (じゅんすい) "pure; genuine; unmixed"  shared tags=[kango, noun, na-adjective]
+  7  繊細 (せんさい) "delicate; sensitive"  shared tags=[kango, noun, na-adjective]
+  7  肝心 (かんじん) "crucial; essential"  shared tags=[kango, noun, na-adjective]
+  7  膨大 (ぼうだい) "huge; vast"  shared tags=[kango, na-adjective, noun]
+  7  複雑 (ふくざつ) "complicated"  shared tags=[kango, noun, na-adjective]
+  7  親切 (しんせつ) "kind; considerate"  shared tags=[kango, noun, na-adjective]
+  7  誠実 (せいじつ) "sincere; honest; faithful"  shared tags=[kango, noun, na-adjective]
+  7  謙虚 (けんきょ) "modest; humble"  shared tags=[kango, noun, na-adjective]
+  7  謙遜 (けんそん) "modesty; self-deprecation"  shared tags=[kango, noun, na-adjective]
+  7  謹厳 (きんげん) "stern; solemn"  shared tags=[kango, noun, na-adjective]
+  7  貞節 (ていせつ) "fidelity to a partner; chastity"  shared tags=[kango, noun, na-adjective]
+  7  貧乏 (びんぼう) "poverty; being poor"  shared tags=[kango, noun, na-adjective]
+  7  贅沢 (ぜいたく) "luxury; extravagance"  shared tags=[kango, noun, na-adjective]
+  7  迅速 (じんそく) "swift; prompt"  shared tags=[kango, na-adjective, noun]
+  7  透明 (とうめい) "transparent; see-through"  shared tags=[kango, noun, na-adjective]
+  7  過剰 (かじょう) "excess; too much"  shared tags=[kango, noun, na-adjective]
+  7  遺憾 (いかん) "regrettable; deplorable"  shared tags=[kango, na-adjective, noun]
+  7  野蛮 (やばん) "barbaric; savage"  shared tags=[kango, noun, na-adjective]
+  7  雄勁 (ゆうけい) "vigorous style (art; prose)"  shared tags=[kango, noun, na-adjective]
+  7  音痴 (おんち) "tone-deafness"  shared tags=[kango, noun, na-adjective]
+  7  高度 (こうど) "altitude; advanced level"  shared tags=[kango, noun, na-adjective]
+  7  高等 (こうとう) "high class; high grade"  shared tags=[kango, noun, na-adjective]
+  7  高級 (こうきゅう) "high-grade; luxury"  shared tags=[kango, noun, na-adjective]
+### reading quiz
+JMdict readings of the written form 残酷: ざんこく
+generated look-alikes (2 of these 5 are drawn at random; any left over fill a short corpus tier): さんこく, ざんごく, ざんっこく, ざんこうく, ざんこぐ
+corpus slots: 1; reachable closeness tier >= 6 (1 words): 残念 ざんねん
+
+## 醸造 (じょうぞう) "brewing"
+type=kango tags=[kango, noun, suru-verb, food] kanji=[醸, 造]
+quiz_exclusions (1): 作る "make; prepare"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 9; 0 candidates above it, 4 tie at it
+  9  冷凍 (れいとう) "freezing; frozen storage"  shared tags=[kango, noun, suru-verb, food]
+  9  料理 (りょうり) "cooking; cuisine; dish"  shared tags=[kango, noun, suru-verb, food]
+  9  瓶詰 (びんづめ) "bottling; bottled"  shared tags=[kango, noun, suru-verb, food]
+  9  発酵 (はっこう) "fermentation"  shared tags=[kango, noun, suru-verb, food]
+### reading quiz
+JMdict readings of the written form 醸造: じょうぞう
+generated look-alikes (2 of these 4 are drawn at random; any left over fill a short corpus tier): しょうぞう, じょぞう, じょうそう, じょうぞ
+corpus slots: 1; reachable closeness tier >= 7 (1 words): 人造 じんぞう
+
+## 醸し出す (かもしだす) "create an atmosphere or feeling"
+type=wago tags=[wago, godan-verb, transitive] kanji=[醸, 出]
+quiz_exclusions (3): 作る "make; prepare"; 喚起 "call attention to; evoke"; 生ずる "arise; produce; cause"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 7; 0 candidates above it, 41 tie at it
+  7  だます (だます) "deceive; trick; coax"  shared tags=[wago, godan-verb, transitive]
+  7  冒す (おかす) "brave danger; take a risk"  shared tags=[wago, godan-verb, transitive]
+  7  刺す (さす) "pierce; prick; sting"  shared tags=[wago, godan-verb, transitive]
+  7  剃る (そる) "shave hair"  shared tags=[wago, godan-verb, transitive]
+  7  割る (わる) "split; break"  shared tags=[wago, godan-verb, transitive]
+  7  励ます (はげます) "encourage; cheer someone on"  shared tags=[wago, godan-verb, transitive]
+  7  千切る (ちぎる) "tear off; rip to pieces"  shared tags=[wago, godan-verb, transitive]
+  7  叩く (たたく) "hit; tap; clap"  shared tags=[wago, godan-verb, transitive]
+  7  吊る (つる) "hang; suspend"  shared tags=[wago, godan-verb, transitive]
+  7  吊るす (つるす) "hang up; suspend"  shared tags=[wago, godan-verb, transitive]
+  7  増やす (ふやす) "increase something; add more"  shared tags=[wago, godan-verb, transitive]
+  7  憎む (にくむ) "hate; detest"  shared tags=[wago, godan-verb, transitive]
+  7  払い戻す (はらいもどす) "refund; reimburse"  shared tags=[wago, godan-verb, transitive]
+  7  払い込む (はらいこむ) "pay in; deposit money"  shared tags=[wago, godan-verb, transitive]
+  7  拒む (こばむ) "refuse; block"  shared tags=[wago, godan-verb, transitive]
+  7  指す (さす) "point; indicate"  shared tags=[wago, godan-verb, transitive]
+  7  挿す (さす) "insert; plant a cutting"  shared tags=[wago, godan-verb, transitive]
+  7  探る (さぐる) "feel around; investigate"  shared tags=[wago, godan-verb, transitive]
+  7  搾る (しぼる) "squeeze out juice; milk"  shared tags=[wago, godan-verb, transitive]
+  7  摂る (とる) "have food; take nutrients"  shared tags=[wago, godan-verb, transitive]
+  7  摘む (つむ) "pluck; snip off"  shared tags=[wago, godan-verb, transitive]
+  7  散らかす (ちらかす) "scatter around; make a mess"  shared tags=[wago, godan-verb, transitive]
+  7  散らす (ちらす) "scatter; disperse"  shared tags=[wago, godan-verb, transitive]
+  7  注す (さす) "pour; add drops of liquid"  shared tags=[wago, godan-verb, transitive]
+  7  減らす (へらす) "reduce; decrease"  shared tags=[wago, godan-verb, transitive]
+  7  漏らす (もらす) "let out; leak; omit"  shared tags=[wago, godan-verb, transitive]
+  7  潤す (うるおす) "moisten; enrich; benefit"  shared tags=[wago, godan-verb, transitive]
+  7  炊く (たく) "cook rice or grains"  shared tags=[wago, godan-verb, transitive]
+  7  焚く (たく) "burn fuel; stoke a fire"  shared tags=[wago, godan-verb, transitive]
+  7  畳む (たたむ) "fold; close a business"  shared tags=[wago, godan-verb, transitive]
+  7  突く (つく) "poke; thrust; stab"  shared tags=[wago, godan-verb, transitive]
+  7  紛らす (まぎらす) "distract; relieve boredom or sorrow"  shared tags=[wago, godan-verb, transitive]
+  7  紡ぐ (つむぐ) "spin yarn; weave a tale"  shared tags=[wago, godan-verb, transitive]
+  7  裂く (さく) "tear apart; split open"  shared tags=[wago, godan-verb, transitive]
+  7  襲う (おそう) "attack; assail"  shared tags=[wago, godan-verb, transitive]
+  7  詠む (よむ) "compose or recite poetry"  shared tags=[wago, godan-verb, transitive]
+  7  話し合う (はなしあう) "discuss; talk together"  shared tags=[wago, godan-verb, transitive]
+  7  誓う (ちかう) "swear an oath; vow"  shared tags=[wago, godan-verb, transitive]
+  7  諭す (さとす) "reason with; admonish"  shared tags=[wago, godan-verb, transitive]
+  7  諮る (はかる) "consult; deliberate"  shared tags=[wago, godan-verb, transitive]
+  7  逃がす (にがす) "let go; let get away"  shared tags=[wago, godan-verb, transitive]
+### reading quiz
+JMdict readings of the written form 醸し出す: かもしだす
+generated look-alikes (2 of these 6 are drawn at random; any left over fill a short corpus tier): がもしだす, かもうしだす, かもじだす, かもっしだす, かもしたす, かもしだず
+corpus slots: 1; reachable closeness tier >= 6 (8 words): 取り出す とりだす, 呼び出す よびだす, 引き出す ひきだす, 思い出す おもいだす, 言い出す いいだす, 貸し出し かしだし, 降り出す ふりだす, 飛び出す とびだす
+
+## 喝采 (かっさい) "cheers; applause; ovation"
+type=kango tags=[kango, noun, suru-verb] kanji=[喝, 采]
+quiz_exclusions (3): 拍手 "applause; clapping"; 応援 "support; cheering"; 称賛 "praise; admiration"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 7; 0 candidates above it, 407 tie at it
+  7  お辞儀 (おじぎ) "bow; bowing"  shared tags=[kango, noun, suru-verb]
+  7  上京 (じょうきょう) "going to Tokyo"  shared tags=[kango, noun, suru-verb]
+  7  下痢 (げり) "diarrhea"  shared tags=[kango, noun, suru-verb]
+  7  下車 (げしゃ) "getting off a vehicle"  shared tags=[kango, noun, suru-verb]
+  7  下降 (かこう) "descent; decline"  shared tags=[kango, noun, suru-verb]
+  7  不足 (ふそく) "shortage; insufficiency"  shared tags=[kango, noun, suru-verb]
+  7  世襲 (せしゅう) "hereditary succession"  shared tags=[kango, noun, suru-verb]
+  7  両替 (りょうがえ) "currency exchange; changing money"  shared tags=[kango, noun, suru-verb]
+  7  並行 (へいこう) "moving side by side; concurrency"  shared tags=[kango, noun, suru-verb]
+  7  主宰 (しゅさい) "directing a group; its leader"  shared tags=[kango, noun, suru-verb]
+  7  乗車 (じょうしゃ) "boarding a vehicle"  shared tags=[kango, noun, suru-verb]
+  7  乾杯 (かんぱい) "cheers; celebratory toast"  shared tags=[kango, noun, suru-verb]
+  7  乾燥 (かんそう) "dryness; drying"  shared tags=[kango, noun, suru-verb]
+  7  予測 (よそく) "prediction; estimation"  shared tags=[kango, noun, suru-verb]
+  7  交渉 (こうしょう) "negotiation; dealings"  shared tags=[kango, noun, suru-verb]
+  7  享受 (きょうじゅ) "enjoyment of benefits or rights"  shared tags=[kango, noun, suru-verb]
+  7  伐採 (ばっさい) "felling trees; logging"  shared tags=[kango, noun, suru-verb]
+  7  休息 (きゅうそく) "rest; respite"  shared tags=[kango, noun, suru-verb]
+  7  休業 (きゅうぎょう) "temporary closure; suspension of business"  shared tags=[kango, noun, suru-verb]
+  7  休講 (きゅうこう) "cancellation of a class or lecture"  shared tags=[kango, noun, suru-verb]
+  7  休養 (きゅうよう) "recuperative rest; relaxation"  shared tags=[kango, noun, suru-verb]

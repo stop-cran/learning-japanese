@@ -1,0 +1,81 @@
+"""Replay B197's exact-edit ledger and its four observed padding collisions."""
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import n1lib
+import reading_exposure as exposure
+import reading_options as options
+
+root = Path.cwd()
+files = Path(__file__).parent
+sys.path.insert(0, str(root / "tools"))
+from audit_n1_batch import reused_changes
+
+phase = sys.argv[1]
+ledger_path = root / "docs/n1-sources/batch-197-progress.json"
+ledger = json.loads(ledger_path.read_bytes())
+failures, edits, reading_cases = [], [], []
+for name in dict.fromkeys(row["article"] for row in ledger["changedReusedPassages"]):
+    before = subprocess.check_output(
+        ["git", "show", ledger["baseCommit"] + ":" + name]).decode("utf-8")
+    after = (root / name).read_text("utf-8")
+    rows = [row for row in ledger["changedReusedPassages"] if row["article"] == name]
+    try:
+        reused_changes(before, after, rows)
+    except ValueError as error:
+        failures.append({"article": name, "error": str(error)})
+        edits.append({"article": name, "matches": False})
+    else:
+        edits.append({"article": name, "matches": True})
+
+kanji, _ = n1lib.load_cards()
+pool = [exposure.PCard(c, fm) for c, (fm, _) in kanji.items()]
+by_id = {c.kanji: c for c in pool}
+starter = [c for c in pool if "starter" in c.tags]
+for character, kind, prompt, attested, holder_ids in [
+    ("酷", "kun", "ひど.い", "きびしい", ["厳"]),
+    ("錯", "on", "サク", "おく", ["億", "屋", "憶"]),
+]:
+    target = by_id[character]
+    assert prompt in target.quiz_readings(kind)
+    padded = exposure.starter_pool(starter, target)
+    cases = exposure.pools_of(pool) + [("Starter plus target", padded)]
+    for holder_id in holder_ids:
+        holder = by_id[holder_id]
+        assert attested in {key for _, key in holder.usable(kind)}
+        cases.append(("Starter plus target and " + holder_id,
+                      padded if holder in padded else padded + [holder]))
+    for label, cards in cases:
+        result = exposure.reach(
+            target, kind, options.key(prompt), cards, options.excluded_keys(target))
+        row = {
+            "target": character, "kind": kind, "prompt": prompt,
+            "attestedReading": attested, "pool": label, "poolSize": len(cards),
+            "distractors": target.distractors, "deficits": result["deficits"],
+            "reachable": attested in result["reachable"],
+        }
+        reading_cases.append(row)
+        if row["reachable"]:
+            failures.append(row)
+
+record = {
+    "phase": phase, "baseCommit": ledger["baseCommit"],
+    "ledgerSha256": hashlib.sha256(ledger_path.read_bytes()).hexdigest(),
+    "inputHashes": {
+        f"kanji/{c}.md": hashlib.sha256((root / "kanji" / (c + ".md")).read_bytes()).hexdigest()
+        for c in ["酷", "錯", "厳", "億", "屋", "憶"]
+    },
+    "reusedEdits": edits, "readingCases": reading_cases, "failures": failures,
+    "limits": "Retained selector-port reachability, not native execution or device evidence.",
+}
+out = files / "b197-evidence" / ("draft-regressions-" + phase + ".json")
+assert not out.exists(), out
+out.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", "utf-8")
+print(json.dumps({
+    "phase": phase, "reusedArticles": len(edits),
+    "readingPools": len(reading_cases), "failures": failures,
+}, ensure_ascii=False))
+assert not failures, "B197 exact-edit or attested-reading regression"

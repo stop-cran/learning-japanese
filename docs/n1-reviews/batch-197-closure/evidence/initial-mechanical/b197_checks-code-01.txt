@@ -1,0 +1,10 @@
+"""Run retained bounded checks on the B197 tree, not on a historical batch."""
+from pathlib import Path
+
+F = Path(__file__).parent
+s = (F / "b193_checks.py").read_text("utf-8")
+s = s.replace("b193", "b197").replace("B193", "B197").replace("batch-193", "batch-197")
+s = s.replace('"193"', '"197"').replace('"batch": 193', '"batch": 197')
+s = s.replace("twelve new words", "sixteen new words")
+s = s.replace("貫き通す", "鋼").replace("貞節", "鋳る")
+exec(compile(s, str(F / "b197-checks-effective.py"), "exec"))

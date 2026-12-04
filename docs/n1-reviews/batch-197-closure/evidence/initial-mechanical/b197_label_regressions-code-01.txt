@@ -1,0 +1,51 @@
+"""Reproduce the reviewed secondary-sense label collisions in partial pools."""
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+root, files = Path.cwd(), Path(__file__).parent
+phase = sys.argv[1]
+pairs = [
+    ("喝采", "応援"), ("喝采", "称賛"), ("鋼", "刀"),
+    ("鋼", "剣"), ("鋼", "日本刀"), ("錠剤", "薬品"),
+    ("錦", "服"), ("錦", "衣服"), ("錦", "着物"), ("錦", "呉服"),
+    ("精錬", "浄化"), ("錯誤", "相違"), ("錯誤", "違い"),
+    ("錯覚", "妄想"), ("錯覚", "違い"), ("醸し出す", "喚起"),
+    ("醸し出す", "生ずる"), ("感銘", "響き"),
+]
+audit = root / "docs/n1-reviews/batch-156-closure/packet/evidence/audits/word_quiz_audit.py"
+source = audit.read_text("utf-8").split('print("# Word-quiz option audit")')[0]
+namespace = {"__name__": "b197_label_regressions", "__file__": str(audit)}
+sys.argv = [str(audit), str(root), *sorted({a for a, _ in pairs})]
+exec(compile(source, str(audit), "exec"), namespace)
+words = namespace["W"]
+rows = []
+for a, b in pairs:
+    for target, other in [(a, b), (b, a)]:
+        controls = [w for w in words.values()
+                    if w["word"].isascii() is False and w["type"] == "gairaigo"
+                    and w["title"] not in [words[target]["title"], words[other]["title"]]
+                    and namespace["score"](words[target], w) <= namespace["score"](words[target], words[other])
+                    and not namespace["excluded"](words[target], w)][:3]
+        assert len(controls) == 3, (target, other)
+        namespace["W"] = {w["word"]: w for w in [words[target], words[other], *controls]}
+        cur, over, missing, need, threshold, candidates = namespace["meaning"](words[target])
+        reachable = [c["word"] for score, c in candidates if threshold is None or score >= threshold]
+        rows.append({
+            "target": target, "other": other,
+            "targetLabel": words[target]["title"], "otherLabel": words[other]["title"],
+            "controls": [{"word": w["word"], "label": w["title"]} for w in controls],
+            "excluded": namespace["excluded"](words[target], words[other]),
+            "otherReachable": other in reachable, "reachable": reachable,
+        })
+namespace["W"] = words
+out = files / "b197-evidence" / ("label-regressions-" + phase + ".json")
+assert not out.exists(), out
+out.write_text(json.dumps({
+    "phase": phase, "selectorSha256": hashlib.sha256(audit.read_bytes()).hexdigest(),
+    "pairs": rows, "limits": "Retained Python selector port, five real-card partial pools; no field injection, native/device run, or population claim.",
+}, ensure_ascii=False, indent=2) + "\n", "utf-8")
+print(json.dumps({"directPairs": len(pairs), "directionalCases": len(rows),
+                  "reachableWrongLabels": sum(r["otherReachable"] for r in rows)}))
+assert all(row["excluded"] and not row["otherReachable"] for row in rows), "Reviewed overlaps remain selectable"

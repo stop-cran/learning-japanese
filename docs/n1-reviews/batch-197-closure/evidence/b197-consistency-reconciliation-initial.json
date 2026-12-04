@@ -1,0 +1,59 @@
+{
+  "snapshot": "76d44067bd16201e0c3f82b95dd9c040790925aa",
+  "reviewer": "9199331a-a00f-4aca-aaa5-48007441fc0d",
+  "actualResponseModel": "gpt-6.2-sol",
+  "responseCount": 86,
+  "maxCallsPerResponse": 1,
+  "overlappingCalls": 0,
+  "sharedSampleMissingRanges": {},
+  "publication": "Unpublished; initial snapshot remains unchanged while the third blind reviewer is active.",
+  "findings": [
+    {
+      "id": "consistency-F1",
+      "severity": "medium",
+      "status": "unresolved",
+      "decision": "Accepted. The retained native-order selector reproduces the old-target reverse ambiguity. A proposed single direct exclusion is prepared off-path, not integrated.",
+      "source": {
+        "url": "https://kotobank.jp/word/%E6%AE%8B-512789",
+        "retrievedDate": "2026-12-04",
+        "entry": "Digital Daijisen: ざん【残〔殘〕】, kanji entry, sense 3",
+        "shortClause": "むごい",
+        "observation": "The kanji sense is cruel, illustrated by 残虐, 残酷 and 残忍. This is separate from the preceding noun entry.",
+        "delivery": "Required Daijisen kanji entry delivered completely. The later unrelated 字通 compound list was truncated and not needed for this claim."
+      },
+      "reproduction": {
+        "file": "b197-evidence/review-meaning-before.json",
+        "target": "残",
+        "availableCards": ["残", "死", "歳", "酷"],
+        "missingCuratedCard": "代",
+        "wrongLabels": ["death", "years of age", "cruel; severe"],
+        "drawsShowingCruelAlternative": 32,
+        "draws": 32,
+        "limits": "Retained Python port with real committed card metadata; not an Android/device run. Full-pool draws did not show the pair."
+      },
+      "proposedChange": "Append 残 to 酷's quiz_exclusions. Preserve all other metadata and all teaching prose; one declaration is symmetric and also filters equivalent wrong choices.",
+      "remaining": "Integrate with the combined review corrections, update the exact ledger, rerun against the corrected commit and obtain original-reviewer confirmation."
+    }
+  ],
+  "conditionalRisks": [
+    {
+      "target": "kanji/錯.md",
+      "risk": "The reduced selector input 錯/銀/白/億 can expose オク when 古 is absent. おく is a documented out-of-table kun reading, not thereby a correct on reading.",
+      "status": "unresolved portability limit, not established production regression",
+      "remaining": "Bind the report to actual caller/pool evidence before calling it a shipped-stack defect. Meaning exclusions do not control reading choices."
+    },
+    {
+      "target": "words/鋼.md",
+      "risk": "The reduced selector input 鋼/請う/錬金術/醸し出す can expose the attested alternate こう when 鉄鋼 is absent.",
+      "status": "unresolved reachability limit, not established production regression",
+      "remaining": "Check supported caller/pool reachability; do not alter frozen readings or use a meaning exclusion as a reading fix."
+    }
+  ],
+  "coverage": {
+    "verdict": "UNVERIFIED",
+    "reportedComplete": "All 26 new and 15 reused articles, both diff slices, all 18 primary dictionary families, 14 additional complete families, roster, frozen rows, 32 reciprocal pairs, committed manifest and runtime deltas.",
+    "reportedLimits": "32/119 families read semantically; four full comparison articles plus selected headers; bounded reverse/partial meaning proof excerpts rather than all vectors.",
+    "remaining": "Complete a bounded semantic/support and partial/reverse continuation after the third initial reviewer is idle. Preserve this original report and its limitations; do not relabel it as complete."
+  },
+  "optional": []
+}

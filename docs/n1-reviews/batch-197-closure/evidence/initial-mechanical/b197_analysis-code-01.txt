@@ -1,0 +1,58 @@
+"""Reconcile exact B197 diagnostics without weakening the retained validators."""
+import sys
+from pathlib import Path
+
+files = Path(__file__).parent
+kind = sys.argv.pop(1)
+if kind == "local":
+    source = (files / "b192-local-effective.py").read_text("utf-8")
+    source = source.replace("b192-", "b197-").replace("batch-192", "batch-197")
+    start = source.index("expected_aliases =")
+    end = source.index("assert set(expected_components)", start)
+    source = source[:start] + '''
+expected_aliases = {"酷": ("ひどい", "酷い", "ひど.い")}
+expected_warnings = {
+    f"kanji/{ch}.md: {raw} example {word} does not declare {ch} in kanji:"
+    for ch, (word, spelling, raw) in expected_aliases.items()
+}
+expected_components = dict(zip("酷醸采銘鋳鋼錠錦錬錯",
+    ["告", None, None, "名", None, "岡", "定", "金", None, "昔"], strict=True))
+''' + source[end:]
+    start = source.index("    structure = {")
+    end = source.index("    grade =", start)
+    source = source[:start] + '    structure = ["compound"] if ch == "采" else ["phonetic-compound"]\n' + source[end:]
+    source = source.replace(
+        'entry["formation"]',
+        '"See the inspected Kanjipedia formation account in batch-197-external-evidence.json."')
+    source = source.replace("== 15", "== 16")
+    start = source.index("resolved_baseline_errors =")
+    end = source.index('assert set(baseline_reports["draft"]["warnings"])', start)
+    source = source[:start] + '''
+resolved_baseline_errors = []
+assert baseline_reports["base"]["errors"] == baseline_reports["draft"]["errors"], baseline_reports
+''' + source[end:]
+elif kind == "meta":
+    source = (files / "b193_meta_delta.py").read_text("utf-8")
+    source = source.replace("b193", "b197").replace("batch-193", "batch-197")
+    source = source.replace("b197-meta-delta-", "b197-meta-qualified-")
+    source = source.replace(
+        'record["snapshot"][:12]',
+        'json.loads((root / "manifest.json").read_bytes())["contentVersion"]')
+    source = source.replace(
+        "assert not new_whole",
+        '''expected_source_titles = {
+    "鋼.md: 世界大百科事典 5744231 not listed": ("kanji/鋼.md", "https://kotobank.jp/word/"),
+    "錠.md: 字通 5743792 not listed": ("kanji/錠.md", "https://kotobank.jp/word/"),
+}
+assert set(new_whole) == set(expected_source_titles), new_whole
+for diagnostic, (name, url) in expected_source_titles.items():
+    title = diagnostic.split(": ", 1)[1].split(" ", 1)[0]
+    links = re.findall(r"\\[([^\\]]+)\\]\\((https://[^)]+)\\)", (root / name).read_text("utf-8"))
+    assert any(title in label and destination.startswith(url) for label, destination in links), diagnostic
+print("The two remaining new whole-run matches name cited reference works, not learner vocabulary; no dictionary IDs are fabricated for them.")''')
+else:
+    raise ValueError(kind)
+
+effective = files / ("b197-" + kind + "-effective.py")
+effective.write_text(source, encoding="utf-8", newline="\n")
+exec(compile(source, str(effective), "exec"))

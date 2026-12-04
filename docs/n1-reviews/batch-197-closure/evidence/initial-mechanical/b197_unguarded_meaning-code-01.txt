@@ -1,0 +1,13 @@
+"""Use the retained sampler for the two B197 words without exclusion pairs."""
+from pathlib import Path
+
+files = Path(__file__).parent
+source = (files / "b196_unguarded_meaning.py").read_text("utf-8")
+source = source.replace("b196", "b197").replace("batch-196", "batch-197")
+source = source.replace("e153f59b6357bb07226ff50cff7ff4c9e723d236",
+                        "76d44067bd16201e0c3f82b95dd9c040790925aa")
+source = source.replace('["発酵", "邦人", "酵素"]', '["施錠", "錬金術"]')
+source = source.replace('"totalDraws": 300', '"totalDraws": 200')
+source = source.replace('"draws": 300', '"draws": 200')
+source = source.replace("These three new words", "These two new words")
+exec(compile(source, str(files / "b197-unguarded-effective.py"), "exec"))

@@ -1,0 +1,130 @@
+{
+  "phase": "draft",
+  "snapshot": "76d44067bd16201e0c3f82b95dd9c040790925aa",
+  "nativeSha256": "c3208d21958b053becfbb90fef78877f2ad67caf87b97924ee4f633c0e4c91ee",
+  "retainedPortSha256": "cf61af44086ceb09f8de849e587dbd67e0aa1fc7ad62166da7d9012d2b01c2cf",
+  "baseCardHashes": {
+    "残": "26404e1670f0fc66ed9f6753a18c29141e29c717081c1b00fafcb9acb72e012b",
+    "死": "bb82ee942c5b6ef82af236b8e06fe9b41856c4c6bdefa56fd8906472c671e0fc",
+    "歳": "6b1210b568a5a26bff88df1feaf42e7cbe319a6a810defffeb8e813be4f80efb",
+    "酷": "8e34a710a63fac67693171ffd9aca0fb51418f376f31e67f0b3f91e7194d4e58"
+  },
+  "overrideSha256": "a1e4915c81eb96b827fe688431e7f390bb911c93e048a4f2da6f36c8602f89cb",
+  "partialChecks": [
+    {
+      "target": "残",
+      "targetLabel": "remain; leftover",
+      "forbidden": "酷",
+      "excludedWrongPair": null,
+      "pool": [
+        "残",
+        "死",
+        "歳",
+        "酷"
+      ],
+      "draws": 32,
+      "firstWrongOptions": [
+        {
+          "kanji": "死",
+          "title": "death"
+        },
+        {
+          "kanji": "歳",
+          "title": "years of age"
+        }
+      ],
+      "unsafeDraws": 0
+    },
+    {
+      "target": "酷",
+      "targetLabel": "cruel; severe",
+      "forbidden": "残",
+      "excludedWrongPair": null,
+      "pool": [
+        "残",
+        "死",
+        "歳",
+        "酷"
+      ],
+      "draws": 32,
+      "firstWrongOptions": [
+        {
+          "kanji": "歳",
+          "title": "years of age"
+        },
+        {
+          "kanji": "死",
+          "title": "death"
+        }
+      ],
+      "unsafeDraws": 0
+    },
+    {
+      "target": "死",
+      "targetLabel": "death",
+      "forbidden": null,
+      "excludedWrongPair": [
+        "残",
+        "酷"
+      ],
+      "pool": [
+        "残",
+        "死",
+        "歳",
+        "酷"
+      ],
+      "draws": 32,
+      "firstWrongOptions": [
+        {
+          "kanji": "残",
+          "title": "remain; leftover"
+        },
+        {
+          "kanji": "歳",
+          "title": "years of age"
+        }
+      ],
+      "unsafeDraws": 0
+    }
+  ],
+  "fullPoolChecks": [
+    {
+      "target": "残",
+      "draws": 32,
+      "observedWrongOptions": [
+        {
+          "kanji": "代",
+          "title": "replace, era"
+        },
+        {
+          "kanji": "歳",
+          "title": "years of age"
+        },
+        {
+          "kanji": "死",
+          "title": "death"
+        }
+      ]
+    },
+    {
+      "target": "酷",
+      "draws": 32,
+      "observedWrongOptions": [
+        {
+          "kanji": "古",
+          "title": "old"
+        },
+        {
+          "kanji": "白",
+          "title": "white"
+        },
+        {
+          "kanji": "西",
+          "title": "west"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "limits": "Retained native-order Python selector port, not native/device execution. Four real-card partial inputs with the original metadata; no synthetic fields. Full-pool sampling is bounded, not exhaustive reachability. Draft override, if present, changes only the pending exclusion metadata."
+}

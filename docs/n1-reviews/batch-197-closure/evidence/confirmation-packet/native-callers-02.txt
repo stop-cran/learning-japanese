@@ -1,0 +1,177 @@
+ANDROID 3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5
+FILE WordQuizViewModel.kt sha256=3874850a5778986ca73339e2daee9ae1d088c21368eca2baf81548b3de2992d0 lines=140-200
+140:     private var meaningUnlocked: Set<String> = emptySet()
+141:     private var session = QuizSession<String>(emptyList(), { it })
+142:     private var started = false
+143:     private var extra = false
+144:     private var lastFont: KanjiFont? = null
+145: 
+146:     fun ensureStarted(direction: WordDirection, extra: Boolean) {
+147:         if (started) return
+148:         started = true
+149:         this.direction = direction
+150:         this.extra = extra
+151:         viewModelScope.launch { start(extra) }
+152:     }
+153: 
+154:     private suspend fun start(extra: Boolean) {
+155:         val source = app.settings.source.value
+156:         val selectedStack = app.settings.wordStack.value
+157:         val n4Unlocked = app.settings.n4Unlocked.value
+158:         sourceId = source.id
+159:         if (direction == WordDirection.JpToEn) meaningUnlocked = app.db.wordMeaningUnlocked(app.settings, sourceId)
+160:         contentLanguage = app.settings.sync.baseLanguage(sourceId) ?: app.db.content().meta(sourceId)?.baseLanguage ?: "en"
+161:         val (allWords, storedScenes, levels) = app.db.withTransaction {
+162:             Triple(
+163:                 app.db.content().words(sourceId),
+164:                 if (direction.usesPictures) app.db.content().wordScenes(sourceId) else emptyList(),
+165:                 app.db.content().kanji(sourceId).levels(),
+166:             )
+167:         }
+168:         scenes = storedScenes.map { it.toPictureScene() }
+169:         val offered = allWords.offeredStacks(n4Unlocked)
+170:         val stack = WordStacks.find(selectedStack, offered)
+171:         stackId = stack.id
+172:         val all = allWords.inWordStack(stack, levels)
+173:         val selected = app.db.reading().wordIntents(sourceId)
+174:         selectedWordDeferrals = selected.map { SelectedWordDeferral(it.word, R.string.reading_selection_pool) }
+175:         kanjiHelp = allWords.mapNotNull { word ->
+176:             WordKanjiHelp.build(word.word, word.reading, stack, levels)?.let { word.word to it }
+177:         }.toMap()
+178:         if (all.size < 2) {
+179:             ui = WordQuizUi.Empty(R.string.word_quiz_no_words)
+180:             return
+181:         }
+182:         wordList = all
+183:         words = all.associateBy { it.word }
+184:         cards = all.forDirection(direction).map { it.toCard() }
+185:         app.db.reviews().states(sourceId, stackId, direction.mode.name).forEach { states[it.kanji] = it.toSrs() }
+186:         val other = app.db.reviews().states(sourceId, stackId, direction.gate.mode.name).associate { it.kanji to it.toSrs() }
+187: 
+188:         val budget = app.db.newAllowance(app.settings, sourceId, Instant.now()).remaining
+189:         val ids = all.forDirection(direction).map { it.word }
+190:         val minimum = app.settings.practiceMinimum()
+191:         val now = Instant.now()
+192:         val preferred = selected.map { it.word }
+193:         val base = WordQueues.build(direction, ids, states, other, now, budget, extra,
+194:             limit = if (extra) minimum else Int.MAX_VALUE, preferred = preferred).map { it.kanji }
+195:         selectedWordTokens = selected.filter { it.word in base }.associate { it.word to it.token }
+196:         val eligible = WordQueues.eligible(direction, ids, states, other).toSet()
+197:         selectedWordDeferrals = selectedDeferrals(selected, allWords, ids, eligible, now)
+198:         prepareSelectionReplacements(selected, base, eligible, budget, now)
+199:         val items = if (extra) base + pad(base, minimum - base.size, ids, all) else base
+200:         selectionReplacements.removeAll(items.toSet())
+
+ANDROID 3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5
+FILE WordQuizViewModel.kt sha256=3874850a5778986ca73339e2daee9ae1d088c21368eca2baf81548b3de2992d0 lines=290-320
+290:         if (direction.usesPictures) {
+291:             ui = WordQuizUi.Loading
+292:             viewModelScope.launch { showPicture(word) }
+293:             return
+294:         }
+295:         val font = nextFont(word)
+296:         if (direction == WordDirection.JpToEn && needsStudy(word)) {
+297:             studied += word
+298:             ui = WordQuizUi.Study(entity, session.pending + 1, font, kanjiHelp[word])
+299:             return
+300:         }
+301:         ask(entity, session.pending + 1, font)
+302:     }
+303: 
+304:     private fun needsStudy(word: String) =
+305:         isNew(word) && word !in studied && !canInferWordMeaning(word, meaningUnlocked)
+306: 
+307:     private fun ask(entity: WordEntity, remaining: Int, font: KanjiFont) {
+308:         val options = WordQuizBuilder.options(entity.toCard(), cards, direction, random)
+309:         ui = WordQuizUi.Question(entity, direction, options, remaining, font,
+310:             kanjiHelp = questionHelp(entity.word, options))
+311:     }
+312: 
+313:     fun startQuestion(origin: WordQuizUi.Study) {
+314:         if (ui !== origin || readingTip != null) return
+315:         ask(origin.word, origin.remaining, origin.font)
+316:     }
+317: 
+318:     private fun questionHelp(word: String, options: List<WordOption>): Map<String, WordKanjiHelp> {
+319:         val ids = when (direction) {
+320:             WordDirection.JpToEn, WordDirection.WordToPicture -> listOf(word)
+
+ANDROID 3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5
+FILE KanjiReadingViewModel.kt sha256=92a90bce8b6b8dcf292090086bb53455c8952ca8076cb1a873bf4e3be9e7bb76 lines=90-165
+90:         cards = all.associateBy { it.kanji }
+91:         val remaining = app.db.newAllowance(app.settings, sourceId, Instant.now()).remaining
+92:         val minimum = app.settings.practiceMinimum()
+93:         val request = ReadingRequest(sourceId, stack, remaining, Instant.now(), extra, maxOf(minimum, KanjiReadingQueue.EXTRA_LIMIT))
+94:         val data = app.db.readingData(app.settings, all, request)
+95:         readingCards = data.cards
+96:         data.states.forEach { (kind, m) -> states.getValue(kind) += m }
+97:         val items = if (extra && data.items.size < minimum) {
+98:             KanjiReadingQueue.interleave(data.items + pad(data.items, minimum - data.items.size, all))
+99:         } else {
+100:             data.items
+101:         }
+102:         session = trackSession(QuizSession(items, { it.id }), sourceId, stack, "KanjiReadings", extra)
+103:         showNext()
+104:     }
+105: 
+106:     private fun padKey(kind: ReadingKind, id: String) = "${kind.name}|$id"
+107: 
+108:     /** Tops a short extra session up with weak, already-learned readings of other stacks; they keep being scheduled in their own stack. */
+109:     private suspend fun pad(base: List<ReadingItem>, need: Int, inStack: List<KanjiEntity>): List<ReadingItem> {
+110:         val content = app.db.content().kanji(sourceId)
+111:         val inStackKanji = inStack.mapTo(HashSet()) { it.kanji }
+112:         val byKanji = content.associateBy { it.kanji }
+113:         val candidates = ReadingKind.entries.flatMap { kind ->
+114:             app.db.padCandidates(sourceId, stack, kind.mode, content, inStackKanji).filter { c ->
+115:                 byKanji[c.kanji]?.toReadingCard()?.quizKeys(kind)?.contains(ReadingId.key(c.id)) == true
+116:             }.map { it.copy(id = padKey(kind, it.id)) }
+117:         }
+118:         val exclude = base.map { padKey(it.kind, it.id) }.toSet() + states.flatMap { (kind, m) -> m.keys.map { padKey(kind, it) } }
+119:         val context = PadContext(exclude, base.map { it.kanji }, content.similarityIndex())
+120:         val fillers = PracticePadding.fill(candidates, context, need, Instant.now())
+121:         return fillers.map { f ->
+122:             val kind = ReadingKind.valueOf(f.id.substringBefore('|'))
+123:             val id = f.id.substringAfter('|')
+124:             val k = byKanji.getValue(f.kanji)
+125:             if (cards[k.kanji] == null) {
+126:                 cards = cards + (k.kanji to k)
+127:                 readingCards = readingCards + k.toReadingCard()
+128:             }
+129:             states.getValue(kind)[id] = f.state
+130:             owners[f.id] = f.owner
+131:             ReadingItem(f.kanji, kind, ReadingId.key(id), false)
+132:         }
+133:     }
+134: 
+135:     private fun nextFont(id: String, kind: ReadingKind): KanjiFont {
+136:         if (!app.settings.varyFonts.value) return KanjiFont.Gothic
+137:         val stability = states.getValue(kind)[id]?.takeIf { it.phase != CardPhase.New }?.stability ?: 0.0
+138:         return FontPolicy.pick(stability, random, lastFont).also { lastFont = it }
+139:     }
+140: 
+141:     private fun showNext() {
+142:         while (true) {
+143:             val item = session.take()
+144:             if (item == null) {
+145:                 finishSession()
+146:                 ui = if (session.answered == 0) ReadingUi.Empty(ReadingEmptyReason.UnlockBlocked) else ReadingUi.Done(session.answered, session.correct)
+147:                 return
+148:             }
+149:             val target = readingCards.first { it.kanji == item.kanji }
+150:             // A question with too few safe options is skipped rather than shown with a doubtful answer.
+151:             val q = KanjiReadingQuiz.question(target, item.kind, readingCards, random, reading = item.reading) ?: continue
+152:             ui = ReadingUi.Question(cards.getValue(item.kanji), q, session.pending + 1, nextFont(item.id, item.kind))
+153:             return
+154:         }
+155:     }
+156: 
+157:     fun pick(key: String) {
+158:         val q = ui as? ReadingUi.Question ?: return
+159:         val target = readingCards.first { it.kanji == q.card.kanji }
+160:         val all = (target.on.map { ReadingKey.key(it) to ReadingKey.display(it, ReadingKind.On) } + target.kun.map { ReadingKey.key(it) to ReadingKey.display(it, ReadingKind.Kun) })
+161:             .distinctBy { it.first }.map { it.second }
+162:         val belongsTo = if (key == NO_ANSWER) emptyList() else readingCards.filter { c ->
+163:             c.kanji != q.card.kanji && (c.on + c.kun).any { ReadingKey.key(it) == key }
+164:         }.map { it.kanji }.take(3)
+165:         ui = ReadingUi.Answer(q.card, q.question, key, q.remaining, q.font, all, belongsTo)
+
