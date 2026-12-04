@@ -1,0 +1,36 @@
+ISSUE #71 CORRECTNESS / SCOPED-COVERAGE REVIEW (read-only)
+
+SNAPSHOT
+- HEAD verified = dfa2fff356c5ee98123d3eb3b9d0d855e0aa2416; base 77ef93f46d47e922c18170c961f77454fe8422e3.
+- Read in full: words/虞美人草.md, kanji/虞.md, 美.md, 人.md, 草.md, words/恐れ.md (unchanged vs base per diff stat: not in changed list).
+- Read: diff of 虞.md and manifest, issue-071-forward-correction.json, issue-071-jmdict.xml (9 families), content-format field rules.
+
+SCOPE
+Spelling/reading/sense eligibility, source restrictions, per-kanji allocation, examples/English, plant vs novel/name vs risk meaning, proper-name composition, qualified claims, learner guidance. Comprehensibility not separately assessed.
+
+VERDICTS
+- Correctness: CLEAN
+- Scoped coverage: CLEAN
+- Comprehensibility: not assessed
+
+EVIDENCE CHECKS
+- JMdict 1245270: keb 虞美人草, reb ぐびじんそう (+ kana-only グビジンソウ), one sense, "common poppy (Papaver rhoeas) / corn poppy / field poppy / red poppy"; no ke_inf, re_inf, stagk/stagr, re_restr, priority tags in the packet. Article spelling, reading, sense, English and scientific name match. Not a rare/irregular/search-only form.
+- 1373470 (ひなげし, usually kana, same plant) and 2651380 (コクリコ) support the "same plant" synonym claim. 虞 in 1236660 (rare spelling of おそれ) is correctly kept separate; the article does not borrow risk sense and explicitly says reading is ぐびじんそう not おそれびじんそう. 恐れ.md unchanged and still carries the rare-spelling guidance.
+- Kanjipedia 0000573900 (fetched): グビジンソウ, ヒナゲシの別称, summer season word, origin = legend that the flower arose from the blood of 虞美人, a beauty favoured by 項羽, when she took her life surrounded by Han forces. Supports "another name for ひなげし" and "legend about Lady Yu".
+- Digital Daijisen (fetched real HTML of kotobank 484754, not just the encyclopedia mentions): plant entry "ヒナゲシの別名; 虞美人が自決したときの血が、この花になったという伝説" plus a SEPARATE [書名] entry: Natsume Soseki novel, 1907. Also Nihon Kokugo Daijiten: 異名 of ひなげし; novel separately. Supports the plant identity and the novel disclaimer in lines 39-41. Limit: I did not independently verify the cited JMdict gzip; I relied on the packet XML.
+- Composition: 虞 ぐ + 美 び + 人 じん + 草 そう. 虞美人 as a person (the consort Yu) with 草: correctly described as name-based, not "risk+beauty+person+grass" (line 25). Readings per kanji (虞グ, 美ビ, 人ジン, 草ソウ) are standard on-readings and the allocation in each card's Common words matches.
+- Examples: both are grammatical, natural, and English (corn poppies in the garden / this flower is a corn poppy) matches; they use the plant sense only (line 21).
+- Links/targets exist: 花, 草, 植物, 植木, 植える, 椿, 桜, 菊, 美しい, 褒美. Title "corn poppy" is unique among word titles. quiz_distractors (3) are different species and exist; quiz_exclusions (花,草,植物,植える,植木) are existing words and do not overlap distractors. kanji list [虞,美,人,草] matches the characters. type kango is correct (all on readings). 虞.md quizOnyomi [グ] is a subset of onyomi [グ]; quizKunyomi unchanged.
+- Qualified claims: no frequency/JLPT claim made for the word; learner guidance (treat as a specific plant name, not a replacement for 恐れ) is appropriate.
+
+FINDINGS
+No blocking or must-fix findings.
+
+OPTIONAL (non-blocking, low)
+1. kanji/美.md:30-34, kanji/人.md:28-33, kanji/草.md:29-32: the new word appears only in Common words, not in the reading tables' Typical words (ビ / ジン / ソウ rows). Acceptable and arguably deliberate (support-only), but 虞.md does add it to its table; if the project expects table/word parity, add it, otherwise leave.
+2. words/虞美人草.md:25: could add one clause that 虞 here is the consort's surname and 美人 an old courtly title/"beauty", and optionally the legend (flower from her blood) in a few words, since the sentence leaves the legend contents implicit. Kanjipedia and Daijisen both state it, so the claim would be supported. Purely a learner-clarity improvement.
+3. words/虞美人草.md:31: コクリコ is a loanword (coquelicot); "names for the same plant" is correct per JMdict 2651380, though it could note it is a French-derived katakana word. Cosmetic.
+
+LIMITS
+- Did not rescan the full JMdict gzip or other corpus words beyond title/alias greps (ひなげし/ポピー/雛罌粟 appear only in the new article). Did not run the repo validators or render checks; did not review quiz JSON/verify.py or manifest hash correctness beyond the diff stat. Author source hypotheses were checked directly against the two external pages and the JMdict packet only.
+- Daijisen was read via fetched HTML text; page layout may change.

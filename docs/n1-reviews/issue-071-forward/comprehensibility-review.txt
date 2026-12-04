@@ -1,0 +1,80 @@
+# Issue #71 Blind Facet Review: COMPREHENSIBILITY + SCOPED-COVERAGE
+
+Model: Gemini 4 Neon (model ID: gemini-4-neon)
+
+## Snapshot
+- Repository: `C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle`
+- Candidate commit verified (`git rev-parse HEAD`): `dfa2fff356c5ee98123d3eb3b9d0d855e0aa2416`
+- Base commit: `77ef93f46d47e922c18170c961f77454fe8422e3`
+- Working tree status (`git status --short`): clean
+- Manifest `contentVersion`: `c203eb8bfec93f04` (updated from `972edd4942f272bb`)
+- `words/恐れ.md`: verified unchanged between base and candidate
+
+## Scope and Rendered Images Inspected
+- Complete articles read:
+  - `words/虞美人草.md` (new, 41 lines)
+  - `kanji/虞.md` (changed: `quizOnyomi: [グ]`, `## Readings` intro & `グ` row, `## Common words`, plant-name citation)
+  - `kanji/美.md` (changed: `## Common words` entry, `Metadata` entry `1245270`)
+  - `kanji/人.md` (changed: `## Common words` entry, `Metadata` continuation entry `1245270`)
+  - `kanji/草.md` (changed: `## Common words` entry, `Metadata` entry `1245270`)
+  - `words/恐れ.md` (unchanged)
+- Exact diff inspected (`git diff 77ef93f46d47e922c18170c961f77454fe8422e3..dfa2fff356c5ee98123d3eb3b9d0d855e0aa2416 -- kanji/ words/ manifest.json`).
+- Repository conventions and linked comparison articles read:
+  - `docs/content-format.md` (lines 25–293: Repository teaching language, Kanji card, Curated reading questions, Word article)
+  - Linked exclusion targets: `words/花.md`, `words/草.md`, `words/植物.md`, `words/植える.md`, `words/植木.md`
+  - Distractor articles: `words/椿.md`, `words/桜.md`, `words/菊.md`
+- Source evidence inspected (no other reviewers' reports or author rationale consulted):
+  - `docs/n1-sources/issue-071-jmdict.xml` (9 complete families, including 1236660, 1245270, 1373470, 2651380)
+  - `docs/n1-sources/continuation-20261201-inputs.json`
+  - `docs/n1-reviews/issue-071-forward/issue71-sources.json`
+  - Live Kanjipedia entry: `https://www.kanjipedia.jp/kotoba/0000573900`
+  - Live Digital Daijisen entry on Kotobank: `https://kotobank.jp/word/%E8%99%9E%E7%BE%8E%E4%BA%BA%E8%8D%89-484754`
+- Actual rendered PNG bytes inspected with `view` (plus `results.json` and `issue71-scroll.json`):
+  - `F\issue71-render-candidate\desktop-04.png` (`words/虞美人草.md`, 1280px)
+  - `F\issue71-render-candidate\mobile-04.png` (`words/虞美人草.md`, 390px)
+  - `F\issue71-render-candidate\desktop-03.png` (`kanji/虞.md`, 1280px)
+  - `F\issue71-render-candidate\mobile-03.png` (`kanji/虞.md`, 390px)
+  - `F\issue71-render-candidate\mobile-gu-right.png` (`kanji/虞.md`, 390px table fully right-scrolled, `left=251/max=251`)
+
+## Verdicts
+- **COMPREHENSIBILITY**: `CLEAN`
+- **SCOPED-COVERAGE**: `CLEAN`
+
+## Detailed Verification Summary
+1. **Plant / name / risk boundary**: Clearly and consistently established without over-explaining. `words/虞美人草.md` states the plant meaning (`corn poppy` / `ひなげし`) and explicitly separates it from the `risk` sense of `虞` in `## Meaning` (line 21), `## How the kanji combine` (line 25), and `## Distinctive meaning` (line 37), and separates the botanical noun from Natsume Sōseki's novel `『虞美人草』` (line 39). `kanji/虞.md` reinforces the same boundary in both `## Readings` (line 35) and `## Common words` (line 47).
+2. **Compound reading and per-kanji explanation**: `words/虞美人草.md` gives `ぐびじんそう` in front matter, H1, both examples, and `## How the kanji combine`, breaks down all four kanji with links (`虞 グ + 美 ビ + 人 ジン + 草 ソウ`), explains the Lady Yu name-based formation, and explicitly warns against reading it as `おそれびじんそう`. All four constituent kanji cards (`虞.md`, `美.md`, `人.md`, `草.md`) explicitly state which reading each character supplies in `虞美人草`.
+3. **Naturality and comprehensibility of examples and translations**: Both example sentences (`庭に虞美人草が咲いています。` and `この花は虞美人草です。`) are natural, grammatical, paired with complete hiragana readings, and translated into clear, idiomatic English.
+4. **Register qualifications**: Accurate to the inspected sources. Neither JMdict 1245270 nor Kanjipedia/Digital Daijisen marks `虞美人草` as archaic/slang/rare; presenting it as another name for `ひなげし` (alongside `コクリコ`) and separating the novel title matches the entries. `kanji/虞.md` and unchanged `words/恐れ.md` preserve the rare-spelling qualification for `虞` = `おそれ`.
+5. **Unexplained jargon**: None. `*Papaver rhoeas*` appears parenthetically beside plain English "corn poppy" and "common poppy"; "nonwoody plants" is plain English matching `words/草.md`; `夏目漱石` includes its kana reading and English romanization.
+6. **Quiz-label explanations**: All five `quiz_exclusions` (`花`, `草`, `植物`, `植える`, `植木`) are clearly explained in `## Synonyms and antonyms`, including the specific explanation that `植える` has an English quiz label (`plant` in `words/植える.md`) overlapping the noun "plant" while being a verb. All three `quiz_distractors` (`椿`, `桜`, `菊`) are distinct flower/plant nouns.
+7. **Rendered layout**: All five inspected PNGs preserve the instruction cleanly. `words/虞美人草.md` renders with zero horizontal overflow at both 1280px (`desktop-04.png`) and 390px (`mobile-04.png`), clean heading/list/link formatting, and no raw Markdown artifacts. `kanji/虞.md` renders its full 10-row readings table cleanly at 1280px (`desktop-03.png`) and scrolls cleanly inside its table container on mobile (`mobile-03.png` → `mobile-gu-right.png`) without page-level overflow; the `Common words` list below the table also repeats the `虞美人草` entry at full mobile width.
+
+## Findings
+None (0 blocking findings; 0 non-blocking defect findings).
+
+## Optional (Non-blocking)
+- `words/虞美人草.md` (`## Meaning` or `## How the kanji combine`): Optionally note that botanical katakana `グビジンソウ` also occurs (listed as `re_nokanji` in JMdict 1245270 and shown on Kanjipedia). Not required for this kanji-compound lesson.
+- `words/虞美人草.md` (`## How the kanji combine`, line 25): Optionally add a brief appositive such as "Lady Yu, a figure from Chinese legend" on first mention, though the immediately following clause ("a legend about Lady Yu") is already clear.
+
+## Limits
+- **Source-check scope vs. independent correctness verification**: This review verified lexical claims, readings, plant/novel distinctions, and citations against `docs/n1-sources/issue-071-jmdict.xml`, `docs/n1-sources/continuation-20261201-inputs.json`, `docs/n1-reviews/issue-071-forward/issue71-sources.json`, live Kanjipedia `0000573900`, and live Digital Daijisen `484754`. It did **not** rescan the full `JMdict_e.gz` archive, re-run native Android quiz/selector code (`selector-replay.kt` / `verify.py`), or perform independent corpus-frequency or native-speaker acceptability testing.
+- **Render-check scope**: Inspected the 5 provided PNG captures for `words/虞美人草.md` and `kanji/虞.md` (and `results.json` / `issue71-scroll.json` metadata for all 10 captures); did not open the optional `desktop/mobile-00,01,02.png` captures for `人`, `美`, `草`. The captures reflect GitHub Markdown API GFM output with local responsive CSS in headless Microsoft Edge — browser layout evidence only, not native Android or physical-phone acceptance.
+- **Blindness**: Did not consult any other reviewer's report or the author's review rationale.
+
+## Bounded Documentation Scorecard (1–5 scale; target avg >= 4.5, min >= 4)
+Adaptations: "Time to first success" is adapted for an English-speaking Japanese learner recognizing, pronouncing, and correctly placing `虞美人草` (rather than running CLI commands). "Correctness" is bounded to inspected source evidence as stated in Limits.
+
+| Dimension | Score | One-line evidence |
+| --- | --- | --- |
+| Correctness (within inspected evidence) | 5/5 | All inspected readings, glosses, plant/novel distinctions, and citations match pinned JMdict XML and live Kanjipedia/Digital Daijisen entries. |
+| Purpose / positioning | 5/5 | Immediately positions `虞美人草` as a specific corn-poppy name distinct from general flower terms, `恐れ`, and Sōseki's novel. |
+| Readability | 5/5 | Plain, natural English prose with idiomatic example translations, complete kana readings, and no unexplained jargon. |
+| Structure | 5/5 | Follows the repository's four-section word-article structure and reciprocal kanji-card `Readings` / `Common words` / `Metadata` conventions. |
+| Time to first success (learner-adapted) | 5/5 | H1 + `## Meaning` deliver kanji, `ぐびじんそう`, gloss, and two examples immediately; `## How the kanji combine` preempts the `おそれびじんそう` trap. |
+| Completeness within scope | 5/5 | Covers plant/name/risk boundary, 4-kanji reading breakdown, all 5 `quiz_exclusions`, novel disambiguation, and reciprocal updates across `虞`/`美`/`人`/`草` while preserving `恐れ.md`. |
+| Scannability / visuals | 5/5 | Inspected 1280px and 390px PNGs show clean hierarchy, zero page overflow, styled links, and legible right-scrolled mobile table on `kanji/虞.md`. |
+| Economy | 5/5 | Tight 41-line word article and surgical 2–9 line kanji-card diffs with no botanical or historical bloat. |
+| Maintainability | 5/5 | Flat YAML front matter, valid relative links, and explicit pinned JMdict snapshot + live dictionary citations. |
+| Consistency / accessibility | 5/5 | Matches `docs/content-format.md` and peer plant articles (`菊.md`, `椿.md`), supplies inline kana readings, and stays readable at 1280px and 390px. |
+
+**Average score:** 5.0 / 5.0 (all dimensions >= 4).
