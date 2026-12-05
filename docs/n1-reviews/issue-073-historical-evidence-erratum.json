@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "issue": 73,
+  "verifiedAtCommit": "07b940e6fa74080a213b242ed3933f0698a1aae4",
+  "affectedRecord": "docs/n1-reviews/issue-073-closure/reconciliation.json",
+  "affectedField": "historicalFinding.originalReportSha256",
+  "correction": "The captured field is mislabeled: its hash identifies the later native EnToJp witness, not the original independent review. Use the two explicit bindings below. The frozen reconciliation and both original captures are preserved unchanged.",
+  "originalIndependentReview": {
+    "path": "docs/n1-reviews/issue-073-closure/history/rejected/reviews/all-facets-report-1.md",
+    "sha256": "b7313a85ebc3f216b501ed97d2bc9ff93e0d6cb18fa73bb1108cddc766de4d4d",
+    "alsoRecordedIn": "docs/n1-reviews/issue-073-closure/history/rejected/provenance.json"
+  },
+  "laterNativeWitness": {
+    "path": "docs/n1-reviews/issue-073-closure/history/rejected/entojp-native-source/result/entojp-choices.json",
+    "sha256": "2d40f2767bcf44d1b46ca98f13c6674d32172abd577fca0720ddad14491b02ef"
+  },
+  "verification": "Both SHA256 values were independently recomputed from committed Git blobs at verifiedAtCommit; the review hash agrees with the preserved historical provenance.",
+  "scope": "Evidence-label clarification only; no runtime, frozen review, original capture, finding disposition or publication receipt is changed."
+}
