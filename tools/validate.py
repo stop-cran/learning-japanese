@@ -41,6 +41,28 @@ KANJI_INTS = ("jlpt", "strokes", "radicalNumber")
 KANJI_SECTIONS = ["Meaning and origin", "Readings", "Common words", "Notes"]
 KANJI_COMBINE_SECTION = "How the kanji combine"
 WORD_SECTIONS = ["Meaning", KANJI_COMBINE_SECTION, "Synonyms and antonyms", "Distinctive meaning"]
+# Generated from Java 17 Character.isIdeographic(int), Unicode 13.0, as used by the app.
+IDEOGRAPHIC_RANGES = (
+    (0x3006, 0x3007),
+    (0x3021, 0x3029),
+    (0x3038, 0x303A),
+    (0x3400, 0x4DBF),
+    (0x4E00, 0x9FFC),
+    (0xF900, 0xFA6D),
+    (0xFA70, 0xFAD9),
+    (0x16FE4, 0x16FE4),
+    (0x17000, 0x187F7),
+    (0x18800, 0x18CD5),
+    (0x18D00, 0x18D08),
+    (0x1B170, 0x1B2FB),
+    (0x20000, 0x2A6DD),
+    (0x2A700, 0x2B734),
+    (0x2B740, 0x2B81D),
+    (0x2B820, 0x2CEA1),
+    (0x2CEB0, 0x2EBE0),
+    (0x2F800, 0x2FA1D),
+    (0x30000, 0x3134A),
+)
 
 errors: list[str] = []
 
@@ -265,6 +287,10 @@ def check_metadata(path: Path, meta: dict, required: list[str],
     return len(errors) == before
 
 
+def has_ideographic(text: str) -> bool:
+    return any(start <= ord(char) <= end for char in text for start, end in IDEOGRAPHIC_RANGES)
+
+
 def check_body(path: Path, meta: dict, body: str) -> None:
     visible = []
     fence = ""
@@ -298,6 +324,12 @@ def check_body(path: Path, meta: dict, body: str) -> None:
     actual = [title for _, level, title in headings if level == 2 and title in sections]
     if actual != sections:
         err(path, "body must contain these ## sections once each, in order: " + "; ".join(sections))
+    if path.parent.name == "words":
+        word = meta.get("word")
+        if isinstance(word, str) and word and word == meta.get("reading") and not has_ideographic(word):
+            repeated = re.compile(re.escape(word) + r"[ \t]+\(" + re.escape(word) + r"\)(?:[ \t]|$)")
+            if any(level == 1 and repeated.match(title) for _, level, title in headings):
+                err(path, f"H1 repeats the identical reading; use '# {word} \u2014 ...' and keep 'reading' metadata")
     if path.parent.name != "kanji":
         return
     if isinstance(meta.get("kanji"), str) and isinstance(meta.get("title"), str):

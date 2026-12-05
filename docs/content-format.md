@@ -183,6 +183,13 @@ Body: meaning and usage, how the kanji combine, synonyms and antonyms, and the d
 For kana-only words (`kanji: []`), the `## How the kanji combine` section is optional: omit it unless there is a spelling or
 word-formation point worth making. The other three sections remain required, in order.
 
+When `word` and `reading` are exactly the same string and the written word contains no ideographic code point,
+omit the redundant parenthetical reading from its H1: `# よく — often; well`, not `# よく (よく) — often; well`.
+Keep the required front-matter `reading`, the heading's spelling and gloss, and useful body examples and spelling notes.
+This is exact string equality, without trimming, kana conversion or Unicode normalization; a distinct reading remains useful.
+The heading validator uses the Unicode 13.0 Ideographic ranges from Java 17 `Character.isIdeographic(int)`, matching
+the app's code-point test rather than relying on the `kanji` list or broad Han blocks.
+
 Vocabulary-aware app versions use an explicit word `jlpt` first. For legacy articles without this field, they retain the previous
 fallback based on the hardest known written kanji; that fallback is not a vocabulary-level source. Earlier app versions ignore
 word `jlpt` and always use the kanji-based calculation. N4 word study includes N5; N3 word study includes N5 and N4.
