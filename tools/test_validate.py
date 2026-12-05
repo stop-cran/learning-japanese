@@ -531,6 +531,58 @@ class ValidateTests(unittest.TestCase):
         self.check_card(self.kanji_path)
         self.assertEqual([], validate.errors)
 
+    def test_word_typing_hint_preserves_plain_text_and_code_point_limit(self):
+        for raw, expected in (("扌", "扌"), ("糸", "糸"),
+                              ("radical 扌 (hand)", "radical 扌 (hand)"),
+                              ("true", "true"), ("42", "42"), ("2026-12-05", "2026-12-05"),
+                              ("\t扌 \t", "扌"), ("𠮷" * 32, "𠮷" * 32)):
+            with self.subTest(raw=raw):
+                validate.errors.clear()
+                self.write("words/土地.md", WORD_HEADER + f"\ntyping_hint: {raw}", WORD_BODY)
+                meta = self.check_card(self.word_path)
+                self.assertEqual([], validate.errors)
+                self.assertEqual(expected, meta["typing_hint"])
+
+    def test_word_typing_hint_rejects_empty_unsafe_and_overlong_values(self):
+        values = ("", "   ", "扌" * 33, "𠮷" * 33, "~", "null", "Null", "NULL",
+                  "- hand", "? hand", "hand\tcomponent", "hand\x85component")
+        values += tuple("hand" + char + "component" for char in "[]{}'\"#:&*!|>%@`\\")
+        for value in values:
+            with self.subTest(value=value):
+                validate.errors.clear()
+                self.write("words/土地.md", WORD_HEADER + f"\ntyping_hint: {value}", WORD_BODY)
+                validate.parse(self.word_path)
+                self.assert_error("'typing_hint'")
+
+    def test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations(self):
+        declarations = (
+            "typing_hint: 扌\ntyping_hint: 糸",
+            "typing_hint: 扌\ntyping_hint: 扌",
+            "'typing_hint': 扌", '"typing_hint": 扌',
+            "typing_hint: '扌'", 'typing_hint: "扌"',
+            " typing_hint: 扌", "\ttyping_hint: 扌", "\u00a0typing_hint: 扌",
+            "typing_hint: |\n  扌", "typing_hint: >-\n  扌", "typing_hint:\n  扌",
+            "notes: |\n  typing_hint: 扌",
+        )
+        for declaration in declarations:
+            with self.subTest(declaration=declaration):
+                validate.errors.clear()
+                self.write("words/土地.md", WORD_HEADER + "\n" + declaration, WORD_BODY)
+                validate.parse(self.word_path)
+                self.assert_error("'typing_hint'")
+
+    def test_word_typing_hint_ignores_comments_and_unrelated_scalar_text(self):
+        for extra in ("", "\n# typing_hint: 糸", "\n  # typing_hint: 糸",
+                      "\nnote: 'typing_hint: 糸'"):
+            with self.subTest(extra=extra):
+                validate.errors.clear()
+                self.write("words/土地.md", WORD_HEADER + extra, WORD_BODY)
+                self.assertNotIn("typing_hint", self.check_card(self.word_path))
+                self.assertEqual([], validate.errors)
+                self.write("words/土地.md", WORD_HEADER + extra + "\ntyping_hint: 扌", WORD_BODY)
+                self.assertEqual("扌", self.check_card(self.word_path)["typing_hint"])
+                self.assertEqual([], validate.errors)
+
     def test_word_quiz_exclusions_are_optional_and_allow_one_sided_references(self):
         other_header = WORD_HEADER.replace("土地", "場所").replace("とち", "ばしょ")
         other_header = other_header.replace("[土, 地]", "[場, 所]")

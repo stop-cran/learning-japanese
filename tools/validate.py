@@ -33,6 +33,8 @@ WORD_TYPES = {"kango", "wago", "jukujikun", "gairaigo"}
 KANJI_LISTS = ("tags", "onyomi", "kunyomi", "distractors", "quizOnyomi", "quizKunyomi", "quiz_exclusions")
 WORD_LISTS = ("kanji", "tags", "quiz_exclusions", "quiz_distractors")
 MAX_QUIZ_DISTRACTORS = 3
+MAX_TYPING_HINT_CODE_POINTS = 32
+TYPING_HINT_FORBIDDEN = set("[]{}'\"#:&*!|>%@`\\")
 MAX_IMAGE_BYTES = 100 * 1024
 MAX_IMAGES_TOTAL_BYTES = 25 * 1024 * 1024
 KANJI_INTS = ("jlpt", "strokes", "radicalNumber")
@@ -58,6 +60,7 @@ def parse(path: Path):
     if end < 0:
         return None, text
     header = text[4:end]
+    yaml_header = header
     after_marker = text.find("\n", end + 1)
     body = text[after_marker + 1:].lstrip("\n") if after_marker >= 0 else ""
     fields = parse_android_header(header)
@@ -75,11 +78,18 @@ def parse(path: Path):
         check_word_jlpt_declaration(path, header)
         check_word_quiz_exclusions_declaration(path, header)
         check_word_list_declaration(path, header, "quiz_distractors")
+        typing_hint = check_word_typing_hint_declaration(path, header)
+        if typing_hint is not None:
+            # Android retains this field as raw text, not a YAML boolean, number or date.
+            yaml_header = "\n".join(
+                "typing_hint: " + json.dumps(typing_hint, ensure_ascii=False)
+                if line.partition(":")[0].rstrip(KOTLIN_WHITESPACE) == "typing_hint" else line
+                for line in header.split("\n"))
     article = path.parent.name == "articles"
     try:
         if article and fields is None and not has_yaml_mapping_root(header):
             return None, text
-        meta = yaml.safe_load(header)
+        meta = yaml.safe_load(yaml_header)
     except RecursionError:
         err(path, "front matter YAML nesting is too deep")
         return None, text
@@ -163,6 +173,23 @@ def check_word_jlpt_declaration(path: Path, header: str) -> None:
         err(path, "'jlpt' must be a single top-level unquoted integer from 1 to 5")
 
 
+def check_word_typing_hint_declaration(path: Path, header: str) -> str | None:
+    declarations = word_declarations(header, "typing_hint")
+    if not declarations:
+        return None
+    if len(declarations) != 1 or declarations[0][0] != "typing_hint" or declarations[0][2]:
+        err(path, "'typing_hint' must be a single top-level unquoted key")
+        return None
+    hint = declarations[0][1]
+    if (not 1 <= len(hint) <= MAX_TYPING_HINT_CODE_POINTS
+            or any(unicodedata.category(char) == "Cc" or char in TYPING_HINT_FORBIDDEN for char in hint)
+            or hint in {"~", "null", "Null", "NULL"} or hint.startswith(("- ", "? "))):
+        err(path, "'typing_hint' must be 1-32 code points of plain, unquoted single-line text "
+            "without YAML syntax, null literals or control characters")
+        return None
+    return hint
+
+
 def check_word_list_declaration(path: Path, header: str, name: str) -> None:
     declarations = word_declarations(header, name)
     if declarations and (len(declarations) != 1 or declarations[0][0] != name
@@ -198,7 +225,8 @@ def check_android_front_matter(path: Path, fields: dict | None, meta: dict) -> N
     if path.parent.name == "kanji":
         known = KANJI_REQUIRED + ["phonetic", "distractors", "quizOnyomi", "quizKunyomi", "quiz_exclusions"]
     elif path.parent.name == "words":
-        known = WORD_REQUIRED + ["jlpt", "quiz_exclusions", "quiz_distractors", "image", "image_scene"]
+        known = WORD_REQUIRED + ["jlpt", "quiz_exclusions", "quiz_distractors", "image", "image_scene",
+                                 "typing_hint"]
     else:
         known = ["title"]
     for key in known:

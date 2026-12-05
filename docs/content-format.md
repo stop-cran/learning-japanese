@@ -174,6 +174,7 @@ inline comments on fields. A prefix such as `---notes` is not a closing delimite
 | `type` | `kango`, `wago`, `jukujikun` or `gairaigo`. Mixed on+kun words (e.g. 円高 えんだか) have no type of their own: use `kango` for an on-first compound and say in the body that it is mixed (jūbakoyomi). |
 | `kanji` | Every distinct kanji occurring in the written word, including characters whose cards have not been added. Use `[]` for a kana-only spelling. Do not omit a character merely to avoid a missing-card reference. |
 | `tags` | Free tags. |
+| `typing_hint` | Optional plain-text spelling cue shown only in Words → Type. It is not a tag, meaning label or multiple-choice hint. See [typing-only spelling hints](#typing-only-spelling-hints). |
 | `quiz_distractors` | Optional inline list of up to 3 other exact `word` IDs that make good wrong choices for this word (plausible but clearly different, e.g. 今日 vs 今朝). Used first, before the automatic tag/kanji scoring, in both directions. Must exist, must not repeat, include the word itself, or overlap `quiz_exclusions`. Omission means automatic choices only. |
 | `quiz_exclusions` | Optional inline list of other exact `word` IDs that must not appear together as quiz choices. Omission or `[]` means no curated exclusions. Use one top-level unquoted key; reject duplicate declarations, repeated/self IDs and missing targets. |
 | `image`, `image_scene` | Optional legacy fallback, given together. `image` is a flat `images/<name>.webp` path (WebP, at most 100 KiB, owned by one word only); `image_scene` is its English description. This fallback is always quiz-eligible and must contain no answer-bearing text. With a scene catalog, it must match an eligible scene and its description exactly. Omit both fields for an article-only image; see the catalog contract below. |
@@ -208,6 +209,29 @@ When to add one: a pair needs an exclusion when a learner could reasonably accep
 Homophones such as 暑い/熱い need none either: the reading quiz asks for the reading of a written word and compares readings, and
 the meaning quizzes show different titles. Work through the pairs in [confusable-words.md](confusable-words.md) when you add or
 reword a `title`; declare the exclusion on one of the two cards.
+
+### Typing-only spelling hints
+
+Use a hint when the meaning and reading do not identify the expected spelling. For example, 搾る uses `typing_hint: 扌`
+and 絞る uses `typing_hint: 糸`. Explain the two components in the articles too; the cue does not make the words
+interchangeable in every expression. Do not put these cues in shared `tags`, which also appear beside multiple-choice questions.
+
+Declare `typing_hint` once, with a top-level unquoted key and a plain, unquoted, single-line value of 1–32 Unicode code points
+after trimming surrounding whitespace. Prefer language-neutral values such as radicals: the app displays the value verbatim
+after a localized "Spelling hint" caption. These characters are forbidden:
+
+```text
+[]{}'"#:&*!|>%@`\
+```
+
+Control characters, the null literals `~`, `null`, `Null`, `NULL`, and prefixes `- ` or `? ` are also forbidden.
+The value is text even when it resembles a number, boolean or date. Other word-header rules still apply.
+
+Authoring validation rejects invalid or duplicate hints. A typing-hint-aware app
+([stop-cran/kanji-cards-android#153](https://github.com/stop-cran/kanji-cards-android/issues/153)) defensively drops only that hint
+from an otherwise valid word. Block or multiline values still reject the whole file under the existing header rules.
+Older apps ignore the new field. Updated apps show it only in Type, not in English→Japanese choices or other directions;
+it changes neither answer grading nor word identity. Keep both existing word IDs and their separate review histories.
 
 ### Named scene catalogs
 
