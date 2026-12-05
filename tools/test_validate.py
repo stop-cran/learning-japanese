@@ -953,6 +953,76 @@ class ValidateTests(unittest.TestCase):
                 validate.check_body(self.kanji_path, meta, KANJI_BODY.replace("# 日 — sun, day", heading))
                 self.assert_error("single H1 matching metadata")
 
+    def test_word_h1_rejects_exact_repeated_kana_reading(self):
+        for word in ("よく", "カレー", "ｶﾚｰ", "\U0001b001"):
+            for heading in (f"# {word} ({word}) — gloss", f"# {word} ({word}) - gloss",
+                            f"  #\t{word}\t({word}) — gloss ###", f"# {word} ({word})"):
+                with self.subTest(word=word, heading=heading):
+                    validate.errors.clear()
+                    meta = {"word": word, "reading": word, "kanji": []}
+                    body = WORD_BODY.replace("# 土地 (とち) — land", heading)
+                    validate.check_body(self.word_path, meta, body)
+                    self.assert_error("H1 repeats the identical reading")
+                    self.assertEqual(1, len(validate.errors))
+
+    def test_word_h1_ideographic_exemption_uses_code_points_not_kanji_metadata(self):
+        for char in ("\u3006", "\u3007", "\u3021", "\u3038", "\u3400", "土", "\uf900",
+                     "\ufa70", "\U00016fe4", "\U00017000", "\U00018800", "\U00018d00",
+                     "\U0001b170", "\U00020000", "\U0002f800", "\U00030000"):
+            with self.subTest(char=char):
+                validate.errors.clear()
+                word = "あ" + char
+                meta = {"word": word, "reading": word, "kanji": []}
+                body = WORD_BODY.replace("# 土地 (とち) — land", f"# {word} ({word}) — gloss")
+                validate.check_body(self.word_path, meta, body)
+                self.assertEqual([], validate.errors)
+        for char in ("々", "\u2e80", "\u2f00", "\u2ff0", "\u3005", "\u3020",
+                     "\u3037", "\ufa6e", "\U00016fe3", "\U0001b001", "\U0002a6de"):
+            with self.subTest(char=char):
+                validate.errors.clear()
+                word = "あ" + char
+                meta = {"word": word, "reading": word, "kanji": ["土"]}
+                body = WORD_BODY.replace("# 土地 (とち) — land", f"# {word} ({word}) — gloss")
+                validate.check_body(self.word_path, meta, body)
+                self.assert_error("H1 repeats the identical reading")
+
+    def test_word_h1_preserves_clean_headings_and_nonidentical_readings(self):
+        for word, reading, heading in (
+                ("よく", "よく", "# よく — often; well"),
+                ("は", "わ", "# は (わ) — topic"),
+                ("コーヒー", "こーひー", "# コーヒー (こーひー) — coffee"),
+                ("ｶﾚｰ", "カレー", "# ｶﾚｰ (カレー) — curry"),
+                ("が", "か\u3099", "# が (か\u3099) — gloss"),
+                ("よく", "よく ", "# よく (よく ) — gloss"),
+                ("よく", "よく", "# よく (良く) — often; well"),
+                ("よく", "よく", "# よく (よく; 良く) — often; well"),
+                ("よく", "よく", "# 別の語 (別の語) — gloss"),
+                ("土地", "とち", "# 土地 (とち) — land")):
+            with self.subTest(heading=heading):
+                validate.errors.clear()
+                meta = {"word": word, "reading": reading, "kanji": []}
+                body = WORD_BODY.replace("# 土地 (とち) — land", heading)
+                validate.check_body(self.word_path, meta, body)
+                self.assertEqual([], validate.errors)
+
+    def test_word_h1_guard_ignores_body_examples_and_fenced_headings(self):
+        meta = {"word": "よく", "reading": "よく", "kanji": []}
+        body = WORD_BODY.replace("# 土地 (とち) — land", "# よく — often; well")
+        body += ("\nよく (よく) — example.\n## よく (よく) — example\n"
+                 "```markdown\n# よく (よく) — example\n```\n"
+                 "~~~markdown\n# よく (よく) — example\n~~~\n"
+                 "    # よく (よく) — code\n")
+        validate.check_body(self.word_path, meta, body)
+        self.assertEqual([], validate.errors)
+
+    def test_word_h1_guard_tolerates_metadata_errors_checked_elsewhere(self):
+        for meta in ({}, {"word": None, "reading": None}, {"word": [], "reading": []},
+                     {"word": "", "reading": ""}, {"word": "よく", "reading": None}):
+            with self.subTest(meta=meta):
+                validate.errors.clear()
+                validate.check_body(self.word_path, meta, WORD_BODY)
+                self.assertEqual([], validate.errors)
+
     def test_placeholder_phonetic_is_rejected(self):
         meta, _ = validate.parse(self.kanji_path)
         for value in ("none", "not identified here"):
