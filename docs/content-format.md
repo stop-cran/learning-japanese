@@ -223,6 +223,12 @@ Use a hint when the meaning and reading do not identify the expected spelling. F
 and 絞る uses `typing_hint: 糸`. Explain the two components in the articles too; the cue does not make the words
 interchangeable in every expression. Do not put these cues in shared `tags`, which also appear beside multiple-choice questions.
 
+A hint may also separate a confirmed near-synonym collision, where the shown `title` and tags fit both words and no honest
+distinction can be put in the title. ちょっと uses `typing_hint: ち` and 少し uses `typing_hint: 少`, with a one-sided
+`quiz_exclusions` entry for the multiple-choice quizzes. First sharpen a meaning title when a real distinction exists, and use the
+smallest script cue, such as a first kana, a first character or a component. Do not add hints in bulk: a hint neither makes either word acceptable
+for the other nor makes a pair unique against other synonyms such as 少々 and 多少.
+
 Declare `typing_hint` once, with a top-level unquoted key and a plain, unquoted, single-line value of 1–32 Unicode code points
 after trimming surrounding whitespace. Prefer language-neutral values such as radicals: the app displays the value verbatim
 after a localized "Spelling hint" caption. These characters are forbidden:
