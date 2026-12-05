@@ -1,0 +1,121 @@
+FILE tools/test_validate.py | 1a6dd734e8ab53a38d227ee36e80af6098bbb155 | full-file sha256 bf970ce6ee5bbabcb54447517e2d6ef2e66d44e1f0fbf4faf5e25f4f6be02d6c
+1: """Regression tests for authoring rules and the Android front-matter subset."""
+2: import copy
+3: import io
+4: import json
+5: import sys
+6: import tempfile
+7: import unittest
+8: from contextlib import redirect_stdout
+9: from pathlib import Path
+10: from unittest.mock import patch
+11: 
+12: import validate
+13: 
+14: 
+15: REPO = validate.ROOT
+16: KANJI_HEADER = """kanji: 日
+17: title: sun, day
+18: jlpt: 5
+19: tags: [jlpt-n5, starter]
+20: strokes: 4
+21: radical: 日
+22: radicalNumber: 72
+23: onyomi: [ニチ, ジツ]
+24: kunyomi: [ひ, -び, -か]
+25: distractors: [月, 口]"""
+26: KANJI_BODY = """# 日 — sun, day
+27: 
+28: **Strokes:** 4 · **Key (radical):** 日 (no. 72) · **JLPT:** N5
+29: 
+30: ## Meaning and origin
+31: Meaning.
+32: ## Readings
+33: ひ (sun), -び (voiced), -か (day count).
+34: ## Common words
+35: Words.
+36: ## Notes
+37: Notes.
+38: """
+39: WORD_HEADER = """word: 土地
+40: reading: とち
+41: title: land; plot
+42: type: kango
+43: kanji: [土, 地]
+44: tags: [kango]"""
+45: WORD_BODY = """# 土地 (とち) — land
+46: 
+47: ## Meaning
+48: Meaning.
+49: ## How the kanji combine
+50: Combination.
+51: ## Synonyms and antonyms
+52: Synonyms.
+53: ## Distinctive meaning
+54: Nuance.
+55: """
+56: 
+57: 
+58: def webp(extra):
+59:     return b"RIFF" + (extra + 4).to_bytes(4, "little") + b"WEBP" + b"x" * extra
+60: 
+61: 
+62: class ValidateTests(unittest.TestCase):
+63:     def setUp(self):
+64:         temporary = tempfile.TemporaryDirectory()
+65:         self.addCleanup(temporary.cleanup)
+66:         self.root = Path(temporary.name)
+67:         for folder in ("kanji", "words", "articles", "strokes"):
+68:             (self.root / folder).mkdir()
+69:         self.root_patch = patch.object(validate, "ROOT", self.root)
+70:         self.root_patch.start()
+71:         self.addCleanup(self.root_patch.stop)
+72:         errors_patch = patch.object(validate, "errors", [])
+73:         errors_patch.start()
+74:         self.addCleanup(errors_patch.stop)
+75:         self.kanji_path = self.write("kanji/日.md", KANJI_HEADER, KANJI_BODY)
+76:         self.word_path = self.write("words/土地.md", WORD_HEADER, WORD_BODY)
+77:         for char in ("月", "口"):
+78:             (self.root / "kanji" / f"{char}.md").touch()
+79:         self.stroke_path = self.root / "strokes" / "日.json"
+80:         self.stroke_data = {
+81:             "schemaVersion": 1, "kanji": "日", "viewBox": [0, 0, 109, 109], "strokeCount": 4,
+82:             "strokes": [{"id": index, "points": [[0, 0], [1.5, 2]]} for index in range(1, 5)],
+83:         }
+84:         self.write_strokes(self.stroke_data)
+85: 
+86:     def write(self, name, header, body=""):
+87:         path = self.root / name
+88:         path.write_text(f"---\n{header}\n---\n{body}", encoding="utf-8")
+89:         return path
+90: 
+91:     def assert_error(self, text):
+92:         self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+93: 
+94:     def write_strokes(self, data):
+95:         self.stroke_path.write_text(json.dumps(data), encoding="utf-8")
+96: 
+97:     def check_card(self, path):
+98:         meta, body = validate.parse(path)
+99:         self.assertIsNotNone(meta, validate.errors)
+100:         if path.parent.name == "kanji":
+101:             validate.check_kanji(path, meta, {})
+102:         else:
+103:             validate.check_word(path, meta)
+104:         validate.check_body(path, meta, body)
+105:         validate.check_links(path, body)
+106:         return meta
+107: 
+108:     def test_valid_fixtures_and_optional_phonetic(self):
+109:         self.check_card(self.kanji_path)
+110:         self.check_card(self.word_path)
+111:         meta = self.check_card(self.kanji_path)
+112:         self.assertNotIn("phonetic", meta)
+113:         body = KANJI_BODY.replace("· **JLPT:**", "· **Phonetic:** 日 · **JLPT:**")
+114:         self.write("kanji/日.md", KANJI_HEADER + "\nphonetic: 日", body)
+115:         meta = self.check_card(self.kanji_path)
+116:         self.assertEqual("日", meta["phonetic"])
+117:         self.assertEqual([], validate.errors)
+118: 
+119:     def test_n5_kunyomi_must_be_explained_in_body(self):
+120:         self.write("kanji/日.md", KANJI_HEADER, KANJI_BODY.replace("-か (day count)", "day count"))

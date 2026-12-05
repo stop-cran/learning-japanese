@@ -1,0 +1,75 @@
+FILE app/src/main/java/io/github/stopcran/kanji/ui/WordQuizScreen.kt | Android 3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5 | full-file sha256 aa9bd205aec856fc6c62c9fbfa80e54147b035965d26b2c1da5ea0906aaf32f7
+
+LINES 51-51
+51: private val originTags = setOf("wago", "kango", "gairaigo")
+
+LINES 165-221
+165: internal fun WordQuizPrompt(
+166:     word: WordEntity, direction: WordDirection, font: io.github.stopcran.kanji.core.srs.KanjiFont, big: Boolean,
+167:     help: WordKanjiHelp? = null, onRead: (() -> Unit)? = null,
+168: ) {
+169:     val wordFirst = direction == WordDirection.JpToEn || direction == WordDirection.Reading || direction.usesPictures
+170:     if (wordFirst || !big) {
+171:         WordQuizWord(wordKanjiText(word.word, help, onRead), font, if (big) 64.sp else 48.sp)
+172:         if (help != null && onRead != null) WordReadingHelp(help, onRead)
+173:     } else {
+174:         Text(word.title, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+175:         val hint = (listOfNotNull(word.type) + word.tags.splitSep()).filter { it !in originTags }
+176:             .distinct().map { localizedWordPromptTag(it) }.joinToString(" · ")
+177:         if (hint.isNotEmpty()) Text(hint, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+178:     }
+179: }
+180: 
+181: @Composable
+182: private fun localizedWordPromptTag(tag: String): String {
+183:     val resource = when (tag) {
+184:         "adjective" -> R.string.word_tag_adjective
+185:         "appearance" -> R.string.word_tag_appearance
+186:         "body" -> R.string.word_tag_body
+187:         "compound" -> R.string.word_tag_compound
+188:         "conversation" -> R.string.word_tag_conversation
+189:         "daily-life" -> R.string.word_tag_daily_life
+190:         "drink" -> R.string.word_tag_drink
+191:         "expression" -> R.string.word_tag_expression
+192:         "feelings" -> R.string.word_tag_feelings
+193:         "giongo" -> R.string.word_tag_giongo
+194:         "giseigo" -> R.string.word_tag_giseigo
+195:         "gitaigo" -> R.string.word_tag_gitaigo
+196:         "godan" -> R.string.word_tag_godan
+197:         "intransitive" -> R.string.word_tag_intransitive
+198:         "jukujikun" -> R.string.word_tag_jukujikun
+199:         "light" -> R.string.word_tag_light
+200:         "literary" -> R.string.word_tag_literary
+201:         "mimetic" -> R.string.word_tag_mimetic
+202:         "movement" -> R.string.word_tag_movement
+203:         "nature" -> R.string.word_tag_nature
+204:         "noun" -> R.string.word_tag_noun
+205:         "onomatopoeia" -> R.string.word_tag_onomatopoeia
+206:         "people" -> R.string.word_tag_people
+207:         "personality" -> R.string.word_tag_personality
+208:         "reduplication" -> R.string.word_tag_reduplication
+209:         "ri-ending" -> R.string.word_tag_ri_ending
+210:         "size" -> R.string.word_tag_size
+211:         "sokuon" -> R.string.word_tag_sokuon
+212:         "texture" -> R.string.word_tag_texture
+213:         "time" -> R.string.word_tag_time
+214:         "verb" -> R.string.word_tag_verb
+215:         "voiced" -> R.string.word_tag_voiced
+216:         else -> return tag
+217:     }
+218:     return stringResource(resource)
+219: }
+220: 
+221: @Composable
+
+LINES 250-259
+250: @Composable
+251: private fun TypeQuestion(s: WordQuizUi.TypeQuestion, vm: WordQuizViewModel) {
+252:     val focus = androidx.compose.runtime.remember { androidx.compose.ui.focus.FocusRequester() }
+253:     LaunchedEffect(s) { runCatching { focus.requestFocus() } }
+254:     SessionRemaining(s.remaining)
+255:     WordQuizPrompt(s.word, WordDirection.Type, s.font, big = true)
+256:     Text(stringResource(R.string.word_type_spelling_prompt), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+257:     if (s.word.word != s.word.reading) {
+258:         Text(stringResource(R.string.word_type_reading_partial), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+259:     }

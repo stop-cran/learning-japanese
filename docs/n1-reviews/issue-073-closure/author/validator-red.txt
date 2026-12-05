@@ -1,0 +1,547 @@
+.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_word_typing_hint_preserves_plain_text_and_code_point_limit (test_validate.ValidateTests.test_word_typing_hint_preserves_plain_text_and_code_point_limit) (raw='true')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 544, in test_word_typing_hint_preserves_plain_text_and_code_point_limit
+    self.assertEqual(expected, meta["typing_hint"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'true' != True
+
+======================================================================
+FAIL: test_word_typing_hint_preserves_plain_text_and_code_point_limit (test_validate.ValidateTests.test_word_typing_hint_preserves_plain_text_and_code_point_limit) (raw='42')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 544, in test_word_typing_hint_preserves_plain_text_and_code_point_limit
+    self.assertEqual(expected, meta["typing_hint"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '42' != 42
+
+======================================================================
+FAIL: test_word_typing_hint_preserves_plain_text_and_code_point_limit (test_validate.ValidateTests.test_word_typing_hint_preserves_plain_text_and_code_point_limit) (raw='2026-12-05')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 544, in test_word_typing_hint_preserves_plain_text_and_code_point_limit
+    self.assertEqual(expected, meta["typing_hint"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2026-12-05' != datetime.date(2026, 12, 5)
+
+======================================================================
+FAIL: test_word_typing_hint_preserves_plain_text_and_code_point_limit (test_validate.ValidateTests.test_word_typing_hint_preserves_plain_text_and_code_point_limit) (raw='\t扌 \t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 542, in test_word_typing_hint_preserves_plain_text_and_code_point_limit
+    meta = self.check_card(self.word_path)
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 99, in check_card
+    self.assertIsNotNone(meta, validate.errors)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : ['words/土地.md: invalid front matter YAML: while scanning for the next token\nfound character \'\\t\' that cannot start any token\n  in "<unicode string>", line 7, column 14:\n    typing_hint: \t扌 \t\n                 ^']
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations (test_validate.ValidateTests.test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations) (declaration='typing_hint: 扌\ntyping_hint: 糸')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 572, in test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations (test_validate.ValidateTests.test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations) (declaration='typing_hint: 扌\ntyping_hint: 扌')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 572, in test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations (test_validate.ValidateTests.test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations) (declaration="'typing_hint': 扌")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 572, in test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ['words/土地.md: word front matter keys must be unquoted, unindented plain identifiers']
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations (test_validate.ValidateTests.test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations) (declaration='"typing_hint": 扌')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 572, in test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ['words/土地.md: word front matter keys must be unquoted, unindented plain identifiers']
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations (test_validate.ValidateTests.test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations) (declaration="typing_hint: '扌'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 572, in test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations (test_validate.ValidateTests.test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations) (declaration='typing_hint: "扌"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 572, in test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations (test_validate.ValidateTests.test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations) (declaration=' typing_hint: 扌')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 572, in test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ['words/土地.md: word front matter keys must be unquoted, unindented plain identifiers', 'words/土地.md: invalid front matter YAML: while parsing a block mapping\n  in "<unicode string>", line 1, column 1:\n    word: 土地\n    ^\nexpected <block end>, but found \'<block mapping start>\'\n  in "<unicode string>", line 7, column 2:\n     typing_hint: 扌\n     ^']
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations (test_validate.ValidateTests.test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations) (declaration='\ttyping_hint: 扌')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 572, in test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ['words/土地.md: word front matter keys must be unquoted, unindented plain identifiers', 'words/土地.md: invalid front matter YAML: while scanning for the next token\nfound character \'\\t\' that cannot start any token\n  in "<unicode string>", line 7, column 1:\n    \ttyping_hint: 扌\n    ^']
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations (test_validate.ValidateTests.test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations) (declaration='\xa0typing_hint: 扌')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 572, in test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ['words/土地.md: word front matter keys must be unquoted, unindented plain identifiers']
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations (test_validate.ValidateTests.test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations) (declaration='typing_hint: |\n  扌')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 572, in test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ["words/土地.md: Android front matter requires 'key: value' on each non-comment header line"]
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations (test_validate.ValidateTests.test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations) (declaration='typing_hint: >-\n  扌')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 572, in test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ["words/土地.md: Android front matter requires 'key: value' on each non-comment header line"]
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations (test_validate.ValidateTests.test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations) (declaration='typing_hint:\n  扌')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 572, in test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ["words/土地.md: Android front matter requires 'key: value' on each non-comment header line"]
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations (test_validate.ValidateTests.test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations) (declaration='notes: |\n  typing_hint: 扌')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 572, in test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ['words/土地.md: word front matter keys must be unquoted, unindented plain identifiers']
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='   ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌扌')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='~')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='Null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='NULL')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='- hand')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ['words/土地.md: invalid front matter YAML: sequence entries are not allowed here\n  in "<unicode string>", line 7, column 14:\n    typing_hint: - hand\n                 ^']
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='? hand')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ['words/土地.md: invalid front matter YAML: mapping keys are not allowed here\n  in "<unicode string>", line 7, column 14:\n    typing_hint: ? hand\n                 ^']
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand\tcomponent')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ['words/土地.md: invalid front matter YAML: while scanning for the next token\nfound character \'\\t\' that cannot start any token\n  in "<unicode string>", line 7, column 18:\n    typing_hint: hand\tcomponent\n                     ^']
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand\x85component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ['words/土地.md: invalid front matter YAML: while scanning a simple key\n  in "<unicode string>", line 8, column 1:\n    component\n    ^\ncould not find expected \':\'\n  in "<unicode string>", line 8, column 10:\n    component\n             ^']
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand[component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand]component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand{component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand}component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value="hand'component")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand"component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand#component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand:component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand&component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand*component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand!component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand|component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand>component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand%component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand@component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand`component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_typing_hint_rejects_empty_unsafe_and_overlong_values (test_validate.ValidateTests.test_word_typing_hint_rejects_empty_unsafe_and_overlong_values) (value='hand\\component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 555, in test_word_typing_hint_rejects_empty_unsafe_and_overlong_values
+    self.assert_error("'typing_hint'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.581s
+
+FAILED (failures=46)

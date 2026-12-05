@@ -1,0 +1,56 @@
+FILE app/src/main/java/io/github/stopcran/kanji/ui/WordQuizScreen.kt | c253e650ab5bdab2ceb1d20d2f5183dd7f40aa07 | full-file sha256 19aa44a28bb52973bb3cdf0964ad292217f7480f4123f7268f146ef05fed5eaf
+
+165: internal fun WordQuizPrompt(
+166:     word: WordEntity, direction: WordDirection, font: io.github.stopcran.kanji.core.srs.KanjiFont, big: Boolean,
+167:     help: WordKanjiHelp? = null, onRead: (() -> Unit)? = null,
+168: ) {
+169:     val wordFirst = direction == WordDirection.JpToEn || direction == WordDirection.Reading || direction.usesPictures
+170:     if (wordFirst || !big) {
+171:         WordQuizWord(wordKanjiText(word.word, help, onRead), font, if (big) 64.sp else 48.sp)
+172:         if (help != null && onRead != null) WordReadingHelp(help, onRead)
+173:     } else {
+174:         Text(word.title, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+175:         val hint = (listOfNotNull(word.type) + word.tags.splitSep()).filter { it !in originTags }
+176:             .distinct().map { localizedWordPromptTag(it) }.joinToString(" · ")
+177:         if (hint.isNotEmpty()) Text(hint, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+178:     }
+179: }
+
+255: internal fun WordTypingHint(word: WordEntity) {
+256:     val hint = word.typingHint ?: return
+257:     Text(
+258:         stringResource(R.string.word_type_spelling_hint, hint),
+259:         style = MaterialTheme.typography.bodyMedium,
+260:         textAlign = TextAlign.Center,
+261:         modifier = Modifier.fillMaxWidth(),
+262:     )
+263: }
+
+266: private fun TypeQuestion(s: WordQuizUi.TypeQuestion, vm: WordQuizViewModel) {
+267:     val focus = androidx.compose.runtime.remember { androidx.compose.ui.focus.FocusRequester() }
+268:     LaunchedEffect(s) { runCatching { focus.requestFocus() } }
+269:     SessionRemaining(s.remaining)
+270:     WordQuizPrompt(s.word, WordDirection.Type, s.font, big = true)
+271:     WordTypingHint(s.word)
+272:     Text(stringResource(R.string.word_type_spelling_prompt), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+273:     if (s.word.word != s.word.reading) {
+274:         Text(stringResource(R.string.word_type_reading_partial), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+275:     }
+276:     androidx.compose.material3.OutlinedTextField(
+277:         value = vm.draft,
+278:         onValueChange = vm::onDraft,
+279:         singleLine = true,
+280:         textStyle = MaterialTheme.typography.headlineSmall,
+281:         keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+282:             autoCorrectEnabled = false, imeAction = androidx.compose.ui.text.input.ImeAction.Done,
+283:         ),
+284:         keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { vm.submit() }),
+285:         modifier = Modifier.fillMaxWidth().focusRequester(focus),
+286:     )
+287:     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+288:         Button(onClick = { vm.submit() }, enabled = vm.draft.isNotBlank(), modifier = Modifier.weight(1f)) {
+289:             Text(stringResource(R.string.check))
+290:         }
+291:         DontKnowButton(Modifier.weight(1f)) { vm.submit(giveUp = true) }
+292:     }
+293: }

@@ -1,0 +1,23 @@
+### Typing-only spelling hints
+
+Use a hint when the meaning and reading do not identify the expected spelling. For example, 搾る uses `typing_hint: 扌`
+and 絞る uses `typing_hint: 糸`. Explain the two components in the articles too; the cue does not make the words
+interchangeable in every expression. Do not put these cues in shared `tags`, which also appear beside multiple-choice questions.
+
+Declare `typing_hint` once, with a top-level unquoted key and a plain, unquoted, single-line value of 1–32 Unicode code points
+after trimming surrounding whitespace. Prefer language-neutral values such as radicals: the app displays the value verbatim
+after a localized "Spelling hint" caption. These characters are forbidden:
+
+```text
+[]{}'"#:&*!|>%@`\
+```
+
+Control characters, the null literals `~`, `null`, `Null`, `NULL`, and prefixes `- ` or `? ` are also forbidden.
+The value is text even when it resembles a number, boolean or date. Other word-header rules still apply.
+
+Authoring validation rejects invalid or duplicate hints. A typing-hint-aware app
+([stop-cran/kanji-cards-android#153](https://github.com/stop-cran/kanji-cards-android/issues/153)) defensively drops only that hint
+from an otherwise valid word. Block or multiline values still reject the whole file under the existing header rules.
+Older apps ignore the new field. Updated apps show it only in Type, not in English→Japanese choices or other directions;
+it changes neither answer grading nor word identity. Keep both existing word IDs and their separate review histories.
+

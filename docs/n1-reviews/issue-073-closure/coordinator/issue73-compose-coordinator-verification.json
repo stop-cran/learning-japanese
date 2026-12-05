@@ -1,0 +1,167 @@
+{
+  "capturedUtc": "2026-12-05T05:53:11.435400+00:00",
+  "appCommit": "c253e650ab5bdab2ceb1d20d2f5183dd7f40aa07",
+  "appWorktreeCleanAtVerification": true,
+  "contentCommit": "1a6dd734e8ab53a38d227ee36e80af6098bbb155",
+  "contentVersion": "04177dff1efafbb3",
+  "articles": [
+    {
+      "path": "words/搾る.md",
+      "cue": "扌",
+      "baseBlob": "128c857613d16176d37abc9cb723811796124ab2",
+      "candidateBlob": "ca935397e4e33a64ba544a16a6de83c39db92e97",
+      "baseSha256": "3d4f383bb3fe6bb02924181558e123eb24f4b8111c2c1f16ae22732ebb02fe25",
+      "candidateSha256": "8a5a9173962eebee49a61b4aea08ee4194492770e1563295e6f74df332d36c1d",
+      "candidateBytes": 1922,
+      "allOtherFrontMatterBytesUnchanged": true
+    },
+    {
+      "path": "words/絞る.md",
+      "cue": "糸",
+      "baseBlob": "2d6ce3f43b06ffe72892b333e121e369fd05efe9",
+      "candidateBlob": "083f04f9fa0d2ae8333e947d6d49917120687cf0",
+      "baseSha256": "a96e6ffd39905381e5760a987d49a1c4ca031162b17b9b85167bcce51bd9c9f9",
+      "candidateSha256": "90912aae8dddab439201d1e6767b823382546b77bc2cc222286125feae975a23",
+      "candidateBytes": 3448,
+      "allOtherFrontMatterBytesUnchanged": true
+    }
+  ],
+  "artifactsCopied": 11,
+  "artifactSha256": {
+    "ContentTypingHintAcceptanceTest.kt": "2e8f833418b87ebae63799996af1e5c921a7cc8998805564947032ad50b4042f",
+    "final-green-run.log": "9be92d319c304b8d8f3409692574cb19121052e8b79060fe7a6f2af481ad631b",
+    "leak-mutation-run.log": "69bfe2c086547e17c25f5749e65c8f10a1942f086d1b758553e0fb7e6431864d",
+    "mutation-run.log": "c77f249c75041e7822f0c5198f7511de263b27c9c024e1fa847eceaa24507ece",
+    "SUMMARY.txt": "e65b2f96c84d788b19dbadf07bb22a47c2c08241c1793d630ef179fd1b1cc917",
+    "final-green\\TEST-io.github.stopcran.kanji.ui.ContentTypingHintAcceptanceTest.xml": "98e108fe5ec1224d1904eed1027e0715c533a48f8857efae0942e1cb6930dba5",
+    "inputs\\搾る.md": "8a5a9173962eebee49a61b4aea08ee4194492770e1563295e6f74df332d36c1d",
+    "inputs\\絞る.md": "90912aae8dddab439201d1e6767b823382546b77bc2cc222286125feae975a23",
+    "leak-mutation\\TEST-io.github.stopcran.kanji.ui.ContentTypingHintAcceptanceTest.xml": "f26df6b5358a6fb37b24c40e8f6a1d8b35ca81730ebde5481726ed873c02cae7",
+    "mutation\\TEST-io.github.stopcran.kanji.ui.ContentTypingHintAcceptanceTest.xml": "0ae225d7055c52f1e1ebc93d2afb059a6e4107484b7f7619309c1c2094a56881"
+  },
+  "results": {
+    "final-green": {
+      "suite": {
+        "name": "io.github.stopcran.kanji.ui.ContentTypingHintAcceptanceTest",
+        "tests": "7",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-05T05:50:09.949Z",
+        "hostname": "ROMANKO_LAPTOP",
+        "time": "16.524"
+      },
+      "testNames": [
+        "parsedArticlesKeepIdentityAndCarryOnlyTheHint",
+        "enToJpForRealSakuboShowsNoCue",
+        "enToJpForRealShiboruShowsNoCue",
+        "negativeControlShiboruWithoutHintLineShowsNoCaption",
+        "typeShowsRealShiboruHintInEnglishAndRussian",
+        "typeShowsRealSakuboHintInEnglishAndRussian",
+        "negativeControlSakuboWithoutHintLineShowsNoCaption"
+      ],
+      "failedTests": [],
+      "failures": []
+    },
+    "mutation": {
+      "suite": {
+        "name": "io.github.stopcran.kanji.ui.ContentTypingHintAcceptanceTest",
+        "tests": "7",
+        "skipped": "0",
+        "failures": "2",
+        "errors": "0",
+        "timestamp": "2026-12-05T05:48:19.919Z",
+        "hostname": "ROMANKO_LAPTOP",
+        "time": "16.45"
+      },
+      "testNames": [
+        "parsedArticlesKeepIdentityAndCarryOnlyTheHint",
+        "enToJpForRealSakuboShowsNoCue",
+        "enToJpForRealShiboruShowsNoCue",
+        "negativeControlShiboruWithoutHintLineShowsNoCaption",
+        "typeShowsRealShiboruHintInEnglishAndRussian",
+        "typeShowsRealSakuboHintInEnglishAndRussian",
+        "negativeControlSakuboWithoutHintLineShowsNoCaption"
+      ],
+      "failedTests": [
+        "typeShowsRealSakuboHintInEnglishAndRussian",
+        "typeShowsRealShiboruHintInEnglishAndRussian"
+      ],
+      "failures": [
+        {
+          "test": "typeShowsRealShiboruHintInEnglishAndRussian",
+          "message": "java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Spelling hint: 糸' (ignoreCase: false) is not displayed!"
+        },
+        {
+          "test": "typeShowsRealSakuboHintInEnglishAndRussian",
+          "message": "java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Spelling hint: 扌' (ignoreCase: false) is not displayed!"
+        }
+      ]
+    },
+    "leak-mutation": {
+      "suite": {
+        "name": "io.github.stopcran.kanji.ui.ContentTypingHintAcceptanceTest",
+        "tests": "7",
+        "skipped": "0",
+        "failures": "2",
+        "errors": "0",
+        "timestamp": "2026-12-05T05:49:21.108Z",
+        "hostname": "ROMANKO_LAPTOP",
+        "time": "16.525"
+      },
+      "testNames": [
+        "parsedArticlesKeepIdentityAndCarryOnlyTheHint",
+        "enToJpForRealSakuboShowsNoCue",
+        "enToJpForRealShiboruShowsNoCue",
+        "negativeControlShiboruWithoutHintLineShowsNoCaption",
+        "typeShowsRealShiboruHintInEnglishAndRussian",
+        "typeShowsRealSakuboHintInEnglishAndRussian",
+        "negativeControlSakuboWithoutHintLineShowsNoCaption"
+      ],
+      "failedTests": [
+        "enToJpForRealSakuboShowsNoCue",
+        "enToJpForRealShiboruShowsNoCue"
+      ],
+      "failures": [
+        {
+          "test": "enToJpForRealSakuboShowsNoCue",
+          "message": "java.lang.AssertionError: Failed: assertDoesNotExist.\nReason: Did not expect any node but found '1' node that satisfies: (Text + InputText + EditableText contains 'Spelling hint' (ignoreCase: false) as substring)\nNode found:\nNode #16 at (l=16.0, t=202.0, r=304.0, b=222.0)px\nText = '[Spelling hint: 扌]'\nActions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]\nHas 10 siblings\n"
+        },
+        {
+          "test": "enToJpForRealShiboruShowsNoCue",
+          "message": "java.lang.AssertionError: Failed: assertDoesNotExist.\nReason: Did not expect any node but found '1' node that satisfies: (Text + InputText + EditableText contains 'Spelling hint' (ignoreCase: false) as substring)\nNode found:\nNode #48 at (l=16.0, t=238.0, r=304.0, b=258.0)px\nText = '[Spelling hint: 糸]'\nActions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]\nHas 10 siblings\n"
+        }
+      ]
+    }
+  },
+  "logEvidence": {
+    "final-green-run.log": [
+      "BUILD SUCCESSFUL in 35s",
+      "exit=0"
+    ],
+    "mutation-run.log": [
+      "ContentTypingHintAcceptanceTest > typeShowsRealShiboruHintInEnglishAndRussian FAILED",
+      "ContentTypingHintAcceptanceTest > typeShowsRealSakuboHintInEnglishAndRussian FAILED",
+      "7 tests completed, 2 failed",
+      "FAILURE: Build failed with an exception.",
+      "BUILD FAILED in 59s",
+      "exit=1"
+    ],
+    "leak-mutation-run.log": [
+      "ContentTypingHintAcceptanceTest > enToJpForRealSakuboShowsNoCue FAILED",
+      "ContentTypingHintAcceptanceTest > enToJpForRealShiboruShowsNoCue FAILED",
+      "7 tests completed, 2 failed",
+      "FAILURE: Build failed with an exception.",
+      "BUILD FAILED in 37s",
+      "exit=1"
+    ]
+  },
+  "testSourceInspected": true,
+  "realDataPath": "ContentParser.parseWord -> WordArticle.toEntity -> Room native SQLite -> WordQuizViewModel -> WordQuizScreen",
+  "acceptance": "Both actual committed articles render English/Russian typing-only captions, absent in EnToJp and absent without the hint line. Both deletion and leakage mutation controls fail their exact two relevant tests.",
+  "limits": [
+    "Child executed JVM/Robolectric tests; coordinator inspected source, verified all hashes/XML/log outcomes, and independently matched exact input Git blobs.",
+    "Not a handset/emulator/learner test; full-tree options and grading belong to the writer checks.",
+    "No app commit, push, production change or release was requested."
+  ]
+}

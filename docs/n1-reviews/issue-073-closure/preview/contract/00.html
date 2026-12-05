@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typing-only spelling cues: docs/content-format.md</title><style>
+*{box-sizing:border-box}body{margin:0;color:#24292f;background:#fff;
+font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Yu Gothic",sans-serif}
+header,main{max-width:980px;margin:auto;padding:20px 28px}
+header{background:#f6f8fa;border-bottom:1px solid #d0d7de}
+nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+select{max-width:100%;padding:6px}a{color:#0969da}h1,h2{line-height:1.25;
+padding-bottom:.3em;border-bottom:1px solid #d8dee4}
+h1{font-size:2em}h2{font-size:1.5em;margin-top:24px}
+p,ul,ol{margin-top:0;margin-bottom:16px}li+li{margin-top:4px}
+code{background:#eff1f3;padding:.15em .3em;border-radius:4px}
+pre{overflow:auto;padding:16px;background:#f6f8fa}
+table{display:block;width:max-content;max-width:100%;overflow:auto;border-collapse:collapse;overflow-wrap:normal}
+th,td{padding:6px 13px;border:1px solid #d0d7de}
+th:first-child,td:first-child{min-width:8em;white-space:nowrap}
+th:nth-child(2),td:nth-child(2){min-width:8em}
+th:last-child,td:last-child{min-width:22em}
+tr:nth-child(2n){background:#f6f8fa}
+img{max-width:100%}main{overflow-wrap:anywhere}
+.meta{font-size:13px;color:#57606a}
+@media(max-width:600px){header,main{padding:16px}h1{font-size:1.7em}th,td{padding:6px 9px}}
+</style>
+<header><nav><strong>Typing-only spelling cues draft</strong>
+<select aria-label="Article" onchange="location.href=this.value"><option value="00.html" selected>docs/content-format.md</option></select></nav>
+<div class="meta">GitHub Markdown API; local layout, not Android.
+Content version 04177dff1efafbb3.
+docs/content-format.md</div></header><main><h1 dir="auto">Content format (EN manifest schema 1; RU manifest schema 2)</h1>
+<h3 dir="auto">Typing-only spelling hints</h3>
+<p dir="auto">Use a hint when the meaning and reading do not identify the expected spelling. For example, 搾る uses <code class="notranslate">typing_hint: 扌</code><br>
+and 絞る uses <code class="notranslate">typing_hint: 糸</code>. Explain the two components in the articles too; the cue does not make the words<br>
+interchangeable in every expression. Do not put these cues in shared <code class="notranslate">tags</code>, which also appear beside multiple-choice questions.</p>
+<p dir="auto">Declare <code class="notranslate">typing_hint</code> once, with a top-level unquoted key and a plain, unquoted, single-line value of 1–32 Unicode code points<br>
+after trimming surrounding whitespace. Prefer language-neutral values such as radicals: the app displays the value verbatim<br>
+after a localized "Spelling hint" caption. These characters are forbidden:</p>
+<pre lang="text" class="notranslate"><code class="notranslate">[]{}'"#:&amp;*!|&gt;%@`\
+</code></pre>
+<p dir="auto">Control characters, the null literals <code class="notranslate">~</code>, <code class="notranslate">null</code>, <code class="notranslate">Null</code>, <code class="notranslate">NULL</code>, and prefixes <code class="notranslate">- </code> or <code class="notranslate">? </code> are also forbidden.<br>
+The value is text even when it resembles a number, boolean or date. Other word-header rules still apply.</p>
+<p dir="auto">Authoring validation rejects invalid or duplicate hints. A typing-hint-aware app<br>
+(<a href="https://github.com/stop-cran/kanji-cards-android/issues/153" data-hovercard-type="issue" data-hovercard-url="/stop-cran/kanji-cards-android/issues/153/hovercard">stop-cran/kanji-cards-android#153</a>) defensively drops only that hint<br>
+from an otherwise valid word. Block or multiline values still reject the whole file under the existing header rules.<br>
+Older apps ignore the new field. Updated apps show it only in Type, not in English→Japanese choices or other directions;<br>
+it changes neither answer grading nor word identity. Keep both existing word IDs and their separate review histories.</p></main></html>

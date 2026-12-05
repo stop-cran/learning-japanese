@@ -1,0 +1,58 @@
+{
+  "snapshot": "1a6dd734e8ab53a38d227ee36e80af6098bbb155",
+  "rubric": "ada-document",
+  "targetAverage": 4.5,
+  "minimumDimension": 4,
+  "audience": [
+    "English-speaking learners using the existing 搾る and 絞る lessons",
+    "Content authors adding a typing-only spelling hint"
+  ],
+  "scope": "The two added spelling-cue paragraphs, the typing_hint metadata row and the complete new authoring-contract section. Complete word articles and the surrounding word contract were read and rendered for context; this score is not a new linguistic audit of every inherited statement.",
+  "rounds": [
+    {
+      "round": 0,
+      "scores": {
+        "correctness": 5,
+        "purposeAndPositioning": 5,
+        "readability": 5,
+        "structure": 5,
+        "timeToFirstSuccess": 4,
+        "completeness": 5,
+        "scannabilityAndVisuals": 4,
+        "economy": 5,
+        "maintainability": 4,
+        "consistencyAndAccessibility": 5
+      },
+      "average": 4.7,
+      "decision": "Keep the candidate without further prose edits.",
+      "evidence": {
+        "correctness": "Visible components match the two retained character cards. The exact native parser, full-tree replay and real Compose acceptance bind the two hints and Type-only behavior to the committed article bytes. The docs distinguish authoring rejection from defensive native handling.",
+        "purposeAndPositioning": "Both additions begin Spelling cue and state which spelling the hint requests. The contract opens with when and why to use the field.",
+        "readability": "Fresh checks pass for both complete articles and the new section: 11.9, 11.1 and 12.5 words per sentence; no flagged filler.",
+        "structure": "The cues sit under How the kanji combine. The field table points to the new section, which proceeds from purpose and examples to syntax and compatibility.",
+        "timeToFirstSuccess": "Two literal declarations show the working values. An updated app is required; this change does not supply or certify an installed APK.",
+        "completeness": "The bounded contract includes length, raw-text semantics, forbidden syntax, duplicate/invalid handling, older-reader behavior, Type-only visibility and stable identities.",
+        "scannabilityAndVisuals": "All changed teaching and documentation sections were viewed at desktop and mobile widths. The metadata table needs horizontal scrolling on a narrow screen; the new row and its right edge are reachable and aligned.",
+        "economy": "Each standalone lesson gains one short contrastive paragraph. No new examples, lexical categories or speculative origin story are added.",
+        "maintainability": "The central content-format reference links the app prerequisite, and focused tests exercise the field. The cross-repository parser contract still requires coordinated maintenance.",
+        "consistencyAndAccessibility": "The same two component cues appear in metadata, explanations and observed EN/RU captions. No new unreadable glyph, broken row or document overflow was observed."
+      }
+    }
+  ],
+  "stopped": "Target met at round zero of the reviewed candidate; no hill-climbing edit was needed.",
+  "render": {
+    "engine": "GitHub Markdown API, mode=gfm, local responsive CSS, Playwright headless Microsoft Edge",
+    "desktop": "1280x900; both complete lessons and the surrounding word contract inspected",
+    "mobile": "390x844; both complete lessons, the word contract and the table's right-edge viewport inspected",
+    "recovery": [
+      "The old preview helper rejected CRLF working-tree bytes. The replacement reads and hashes exact Git blobs after confirming only checkout line endings differ.",
+      "The Markdown API returned bare headings without IDs, so the local preview's table-to-section link initially had no target. The failed HTML is preserved. The bounded preview now supplies the tested section's standard heading anchor; Markdown source is unchanged."
+    ],
+    "remainingFailures": []
+  },
+  "unverified": [
+    "No physical phone, APK, touch-discoverability or native-speaker acceptance.",
+    "The broader document and inherited lexical claims are outside this bounded author score.",
+    "This author score does not replace the fresh independent whole-change review."
+  ]
+}

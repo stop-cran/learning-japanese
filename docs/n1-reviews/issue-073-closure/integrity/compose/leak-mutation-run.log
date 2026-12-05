@@ -1,0 +1,79 @@
+captured_utc=2026-12-05T05:49:00Z
+mutation=leak WordTypingHint(s.word) into WordQuizUi.Question prompt
+diff --git a/app/src/main/java/io/github/stopcran/kanji/ui/WordQuizScreen.kt b/app/src/main/java/io/github/stopcran/kanji/ui/WordQuizScreen.kt index 84b9658..a4b46ce 100644 --- a/app/src/main/java/io/github/stopcran/kanji/ui/WordQuizScreen.kt +++ b/app/src/main/java/io/github/stopcran/kanji/ui/WordQuizScreen.kt @@ -117,7 +117,8 @@ fun WordQuizScreen(sessionKey: String, onBack: () -> Unit, onOpenDoc: (String) -                      val target = picture.question.target.scene                      SceneBitmap(picture.images.getValue(target.image), target.description)                  } else WordQuizPrompt(s.word, s.direction, s.font, big = true, -                    help = s.kanjiHelp[s.word.word], onRead = { vm.openReadingTip(s) }) +                    help = s.kanjiHelp[s.word.word], onRead = { vm.openReadingTip(s) }) +                WordTypingHint(s.word) // MUTATION: leak into choice prompts                  Text(                      when (s.direction) {                          WordDirection.JpToEn -> stringResource(R.string.word_question_meaning)
+> Task :app:cleanTestDebugUnitTest
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compileKotlin UP-TO-DATE
+> Task :core:compileJava NO-SOURCE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :core:compileTestFixturesKotlin UP-TO-DATE
+> Task :core:compileTestFixturesJava NO-SOURCE
+> Task :core:processTestFixturesResources UP-TO-DATE
+> Task :core:testFixturesClasses UP-TO-DATE
+> Task :core:testFixturesJar UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:packageDebugUnitTestForUnitTest UP-TO-DATE
+> Task :app:processDebugUnitTestManifest UP-TO-DATE
+> Task :app:generateDebugUnitTestConfig UP-TO-DATE
+> Task :app:kspDebugKotlin
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:kspDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testDebugUnitTest
+
+ContentTypingHintAcceptanceTest > enToJpForRealSakuboShowsNoCue FAILED
+    java.lang.AssertionError at ContentTypingHintAcceptanceTest.kt:158
+
+ContentTypingHintAcceptanceTest > enToJpForRealShiboruShowsNoCue FAILED
+    java.lang.AssertionError at ContentTypingHintAcceptanceTest.kt:158
+
+7 tests completed, 2 failed
+
+> Task :app:testDebugUnitTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///C:/Users/romanko/repos/copilot-worktrees/kanji-cards-android/romanko-microsoft-improved-giggle/app/build/reports/tests/testDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 37s
+39 actionable tasks: 8 executed, 31 up-to-date
+exit=1

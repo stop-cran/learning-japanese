@@ -1,0 +1,151 @@
+FILE core/src/main/kotlin/io/github/stopcran/kanji/core/content/FrontMatter.kt | c253e650ab5bdab2ceb1d20d2f5183dd7f40aa07 | full-file sha256 e6b6ef9933b35bded49f489a067b6d5b387db0839a0b11438a27c85660e3a99f
+
+1: package io.github.stopcran.kanji.core.content
+2: 
+3: /** Minimal front-matter reader: `key: value` scalars and inline `[a, b]` lists. Content is untrusted, so no full YAML. */
+4: object FrontMatter {
+5:     data class Entry(val key: String, val rawValue: String, val indented: Boolean, val rawLine: String = "")
+6:     data class Parsed(val fields: Map<String, Any>, val body: String, val entries: List<Entry>)
+7:     private val plainKey = Regex("[A-Za-z_][A-Za-z0-9_-]*")
+8: 
+9:     fun parse(text: String, requirePlainKeys: Boolean = false): Parsed? {
+10:         val normalized = text.removePrefix("\uFEFF").replace("\r\n", "\n")
+11:         if (!normalized.startsWith("---\n")) return null
+12:         // Search from the newline that ends the opening delimiter so an empty header (`---\n---`) is recognised.
+13:         var end = normalized.indexOf("\n---", 3)
+14:         if (!requirePlainKeys) {
+15:             while (end >= 0) {
+16:                 val lineEnd = normalized.indexOf('\n', end + 1).let { if (it < 0) normalized.length else it }
+17:                 if (normalized.substring(end + 4, lineEnd).isBlank()) break
+18:                 end = normalized.indexOf("\n---", end + 1)
+19:             }
+20:         }
+21:         if (end < 0) return null
+22:         val header = if (end <= 4) "" else normalized.substring(4, end)
+23:         val markerEnd = normalized.indexOf('\n', end + 1).let { if (it < 0) normalized.length else it }
+24:         if (requirePlainKeys) {
+25:             // A delimiter prefix must not conceal unsupported keys from word-header validation.
+26:             val suffix = normalized.substring(end + 4, markerEnd)
+27:             if (suffix.isNotBlank() && (!suffix.first().isWhitespace() || !suffix.trimStart().startsWith("#"))) {
+28:                 throw ContentException("word front matter must end with a standalone '---' delimiter")
+29:             }
+30:         }
+31:         val afterMarker = if (markerEnd < normalized.length) markerEnd + 1 else markerEnd
+32:         val body = normalized.substring(afterMarker).trimStart('\n')
+33:         val entries = mutableListOf<Entry>()
+34:         for (line in header.split('\n')) {
+35:             if (line.isBlank() || line.trimStart().startsWith("#")) continue
+36:             val colon = line.indexOf(':')
+37:             if (requirePlainKeys && (colon <= 0 || !plainKey.matches(line.substring(0, colon).trimEnd()))) {
+38:                 throw ContentException("word header keys must be unquoted, unindented ASCII identifiers matching [A-Za-z_][A-Za-z0-9_-]*")
+39:             }
+40:             if (colon <= 0) return null
+41:             val key = line.substring(0, colon).trim()
+42:             val raw = line.substring(colon + 1).trim()
+43:             entries += Entry(key, raw, line.first().isWhitespace(), line)
+44:         }
+45:         val fields = LinkedHashMap<String, Any>()
+46:         for (entry in entries) fields[entry.key] = parseValue(entry.rawValue)
+47:         return Parsed(fields, body, entries)
+48:     }
+49: 
+50:     private fun parseValue(raw: String): Any {
+51:         if (raw.startsWith("[") && raw.endsWith("]")) {
+52:             return listItems(raw)?.map(::unquote) ?: raw
+53:         }
+54:         return unquote(raw)
+55:     }
+56: 
+57:     /** Strict string lists do not coerce YAML scalars or accept syntax this flat reader cannot interpret. */
+58:     fun parseStringList(raw: String): List<String>? {
+59:         if (!raw.startsWith("[") || !raw.endsWith("]")) return null
+60:         return (listItems(raw) ?: return null).map { item ->
+61:             val quoted = item.length >= 2 && (item.first() == '\'' && item.last() == '\'' || item.first() == '"' && item.last() == '"')
+62:             if (quoted) {
+63:                 val value = unquote(item)
+64:                 if (item.first() in value || '\\' in value) return null
+65:                 value
+66:             } else {
+67:                 if (item.isEmpty() || item.any { it in "[]{}'\",:&*!#?|>@`\\" } || nonStringScalar.matches(item)) return null
+68:                 item
+69:             }
+70:         }
+71:     }
+72: 
+73:     /** Splits on commas outside quotes; null when a quote is unterminated or text follows a closing quote. */
+74:     private fun listItems(raw: String): List<String>? {
+75:         val inner = raw.substring(1, raw.length - 1)
+76:         if (inner.isBlank()) return emptyList()
+77:         val items = mutableListOf<String>()
+78:         val cur = StringBuilder()
+79:         var quote: Char? = null
+80:         var closed = false
+81:         for (c in inner) {
+82:             when {
+83:                 quote != null -> {
+84:                     cur.append(c)
+85:                     if (c == quote) { quote = null; closed = true }
+86:                 }
+87:                 c == ',' -> { items += cur.toString().trim(); cur.clear(); closed = false }
+88:                 (c == '"' || c == '\'') && cur.isBlank() && !closed -> { quote = c; cur.append(c) }
+89:                 closed && !c.isWhitespace() -> return null
+90:                 else -> cur.append(c)
+91:             }
+92:         }
+93:         if (quote != null) return null
+94:         items += cur.toString().trim()
+95:         return items
+96:     }
+97: 
+98:     private val nonStringScalar = Regex(
+99:         "(?i:~|null|true|false|yes|no|on|off|[-+]?(?:[0-9][0-9_]*(?:\\.[0-9_]*)?|\\.[0-9_]+)(?:e[-+]?[0-9]+)?|" +
+100:             "[-+]?0(?:x[0-9a-f_]+|o[0-7_]+|b[01_]+)|[-+]?\\.(?:inf|nan)|[0-9]{4}-[0-9]{1,2}-[0-9]{1,2}(?:[Tt ].*)?)",
+101:     )
+102: 
+103:     private fun unquote(s: String): String =
+104:         if (s.length >= 2 && (s.first() == '"' && s.last() == '"' || s.first() == '\'' && s.last() == '\'')) s.substring(1, s.length - 1) else s
+105: }
+FILE core/src/main/kotlin/io/github/stopcran/kanji/core/content/ContentParser.kt | c253e650ab5bdab2ceb1d20d2f5183dd7f40aa07 | full-file sha256 35e46c58b63f0cfb2fa36266eede29c850a9add3c78032ab2a16e7bee08e72fa
+
+89:     const val MAX_TYPING_HINT_CODE_POINTS = 32
+
+91:     const val TYPING_HINT_FORBIDDEN = "[]{}'\"#:&*!|>%@`\\"
+
+92:     private val TYPING_HINT_YAML_NULLS = setOf("~", "null", "Null", "NULL")
+
+623:     fun parseWord(path: String, text: String): WordArticle {
+624:         val fm = FrontMatter.parse(text, requirePlainKeys = true) ?: throw ContentException("missing front matter")
+625:         val f = fm.fields
+626:         val word = f.str("word") ?: throw ContentException("missing 'word'")
+627:         if (word != path.substringAfterLast('/').removeSuffix(".md")) throw ContentException("'word' must match the file name")
+628:         // A malformed picture reference costs the word its picture only; the validator reports it to the author.
+629:         val image = f.str("image")?.takeIf { IMAGE_PATH.matches(it) && f.str("image_scene") != null }
+630:         val scene = f.str("image_scene")
+631:         return WordArticle(
+632:             word = word,
+633:             reading = f.str("reading") ?: throw ContentException("missing 'reading'"),
+634:             title = f.str("title") ?: throw ContentException("missing 'title'"),
+635:             type = f.str("type"),
+636:             kanji = f.list("kanji"),
+637:             tags = f.list("tags"),
+638:             body = fm.body,
+639:             jlpt = fm.wordJlpt(),
+640:             quizExclusions = fm.wordIdList("quiz_exclusions", word),
+641:             quizDistractors = fm.wordIdList("quiz_distractors", word).also {
+642:                 if (it.size > MAX_QUIZ_DISTRACTORS) throw ContentException("'quiz_distractors' may list at most $MAX_QUIZ_DISTRACTORS words")
+643:             },
+644:             image = image,
+645:             imageScene = if (image != null) scene else null,
+646:             typingHint = fm.wordTypingHint(),
+647:         )
+648:     }
+
+703:     private fun FrontMatter.Parsed.wordTypingHint(): String? {
+704:         val field = entries.filter { it.key == "typing_hint" }.singleOrNull()?.takeIf { !it.indented } ?: return null
+705:         val hint = field.rawValue
+706:         val codePoints = hint.codePointCount(0, hint.length)
+707:         val valid = hint.isNotBlank() && codePoints <= MAX_TYPING_HINT_CODE_POINTS &&
+708:             hint.none { it.isISOControl() || it in TYPING_HINT_FORBIDDEN } &&
+709:             hint !in TYPING_HINT_YAML_NULLS && !hint.startsWith("- ") && !hint.startsWith("? ")
+710:         return hint.takeIf { valid }
+711:     }

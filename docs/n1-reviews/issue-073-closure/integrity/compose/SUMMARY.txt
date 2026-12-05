@@ -1,0 +1,18 @@
+learning-japanese#73 / kanji-cards-android#153 content-integration acceptance (JVM/Robolectric only; no device/emulator)
+app: c253e650ab5bdab2ceb1d20d2f5183dd7f40aa07 tree d19c342555f4a2c174e30c3fef7f39d671598c44; temporary untracked test only, removed afterwards; no production change, commit or push; worktree clean after.
+content: 1a6dd734e8ab53a38d227ee36e80af6098bbb155 (parent 73eb93f96a7ff7ba9066bd473f1abccc828e457e, G 9D94B9D311BD26A7 stop-cran), read only via git show; content worktree clean, HEAD unchanged.
+inputs (exact committed bytes):
+  inputs/搾る.md blob ca935397e4e33a64ba544a16a6de83c39db92e97 sha256 8a5a9173962eebee49a61b4aea08ee4194492770e1563295e6f74df332d36c1d 1922 bytes
+  inputs/絞る.md blob 083f04f9fa0d2ae8333e947d6d49917120687cf0 sha256 90912aae8dddab439201d1e6767b823382546b77bc2cc222286125feae975a23 3448 bytes
+  (test re-hashes inputs and fails on mismatch or missing dir; no assumption skips)
+path: ContentParser.parseWord -> WordArticle.toEntity -> Room (in-memory, native SQLite) -> WordQuizViewModel -> WordQuizScreen
+command: .\gradlew.bat cleanTestDebugUnitTest testDebugUnitTest --tests '*ContentTypingHintAcceptanceTest*' --console=plain (env KANJI_CARDS_ACCEPTANCE_73_DIR=inputs)
+final green (final-green-run.log, final-green/*.xml): exit 0, 7 tests, 0 failures/errors/skips
+  parsedArticlesKeepIdentityAndCarryOnlyTheHint: 扌/糸 parsed; word/reading/title/type/kanji/tags/jlpt(null, 2)/quiz_exclusions as authored; stripping only typing_hint gives an equal article; hint not a tag; Room round trip equal
+  typeShowsRealSakuboHintInEnglishAndRussian / typeShowsRealShiboruHintInEnglishAndRussian: EN 'Spelling hint: X' / RU 'Подсказка к написанию: X', EN->RU->EN, other locale absent
+  negativeControl{Sakubo,Shiboru}WithoutHintLineShowsNoCaption: same bytes minus typing_hint line -> no caption, no radical
+  enToJpForReal{Sakubo,Shiboru}ShowsNoCue: real word is the EnToJp question; no caption in EN/RU; no 扌/糸 anywhere in prompt/options
+mutation controls (restored byte-exact afterwards):
+  mutation-run.log: WordTypingHint(s.word) removed from Type -> exit 1, exactly the 2 Type positive tests fail
+  leak-mutation-run.log: WordTypingHint added to choice prompt -> exit 1, exactly the 2 EnToJp tests fail
+limits: JVM/Robolectric only, not a handset; only these two files, not the full content tree (writer checks full-tree parse/grading/options); grading not exercised here.

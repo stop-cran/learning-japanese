@@ -1,0 +1,102 @@
+FILE tools/test_validate.py | 1a6dd734e8ab53a38d227ee36e80af6098bbb155 | full-file sha256 bf970ce6ee5bbabcb54447517e2d6ef2e66d44e1f0fbf4faf5e25f4f6be02d6c
+510: 
+511:     def test_word_jlpt_rejects_same_value_multiline_shadowing_and_quoted_keys(self):
+512:         for extra in ("\njlpt: 5\nnote: |\n  jlpt: 5",
+513:                       "\n'jlpt': 5", '\n"jlpt": 5'):
+514:             with self.subTest(extra=extra):
+515:                 validate.errors.clear()
+516:                 self.write("words/土地.md", WORD_HEADER + extra, WORD_BODY)
+517:                 self.check_card(self.word_path)
+518:                 self.assert_error("'jlpt' must be a single top-level unquoted integer")
+519: 
+520:     def test_word_jlpt_comments_and_unrelated_scalar_text_are_not_declarations(self):
+521:         for extra in ("\n# jlpt: 4\njlpt: 5", "\n  # jlpt: 4\njlpt: 5",
+522:                       "\nnote: 'jlpt: 4'\njlpt: 5"):
+523:             with self.subTest(extra=extra):
+524:                 validate.errors.clear()
+525:                 self.write("words/土地.md", WORD_HEADER + extra, WORD_BODY)
+526:                 self.check_card(self.word_path)
+527:                 self.assertEqual([], validate.errors)
+528: 
+529:     def test_word_jlpt_raw_declaration_rule_does_not_change_legacy_kanji_behavior(self):
+530:         self.write("kanji/日.md", KANJI_HEADER + "\njlpt: 5", KANJI_BODY)
+531:         self.check_card(self.kanji_path)
+532:         self.assertEqual([], validate.errors)
+533: 
+534:     def test_word_typing_hint_preserves_plain_text_and_code_point_limit(self):
+535:         for raw, expected in (("扌", "扌"), ("糸", "糸"),
+536:                               ("radical 扌 (hand)", "radical 扌 (hand)"),
+537:                               ("true", "true"), ("42", "42"), ("2026-12-05", "2026-12-05"),
+538:                               ("\t扌 \t", "扌"), ("𠮷" * 32, "𠮷" * 32)):
+539:             with self.subTest(raw=raw):
+540:                 validate.errors.clear()
+541:                 self.write("words/土地.md", WORD_HEADER + f"\ntyping_hint: {raw}", WORD_BODY)
+542:                 meta = self.check_card(self.word_path)
+543:                 self.assertEqual([], validate.errors)
+544:                 self.assertEqual(expected, meta["typing_hint"])
+545: 
+546:     def test_word_typing_hint_rejects_empty_unsafe_and_overlong_values(self):
+547:         values = ("", "   ", "扌" * 33, "𠮷" * 33, "~", "null", "Null", "NULL",
+548:                   "- hand", "? hand", "hand\tcomponent", "hand\x85component")
+549:         values += tuple("hand" + char + "component" for char in "[]{}'\"#:&*!|>%@`\\")
+550:         for value in values:
+551:             with self.subTest(value=value):
+552:                 validate.errors.clear()
+553:                 self.write("words/土地.md", WORD_HEADER + f"\ntyping_hint: {value}", WORD_BODY)
+554:                 validate.parse(self.word_path)
+555:                 self.assert_error("'typing_hint'")
+556: 
+557:     def test_word_typing_hint_rejects_duplicate_quoted_indented_and_multiline_declarations(self):
+558:         declarations = (
+559:             "typing_hint: 扌\ntyping_hint: 糸",
+560:             "typing_hint: 扌\ntyping_hint: 扌",
+561:             "'typing_hint': 扌", '"typing_hint": 扌',
+562:             "typing_hint: '扌'", 'typing_hint: "扌"',
+563:             " typing_hint: 扌", "\ttyping_hint: 扌", "\u00a0typing_hint: 扌",
+564:             "typing_hint: |\n  扌", "typing_hint: >-\n  扌", "typing_hint:\n  扌",
+565:             "notes: |\n  typing_hint: 扌",
+566:         )
+567:         for declaration in declarations:
+568:             with self.subTest(declaration=declaration):
+569:                 validate.errors.clear()
+570:                 self.write("words/土地.md", WORD_HEADER + "\n" + declaration, WORD_BODY)
+571:                 validate.parse(self.word_path)
+572:                 self.assert_error("'typing_hint'")
+573: 
+574:     def test_word_typing_hint_ignores_comments_and_unrelated_scalar_text(self):
+575:         for extra in ("", "\n# typing_hint: 糸", "\n  # typing_hint: 糸",
+576:                       "\nnote: 'typing_hint: 糸'"):
+577:             with self.subTest(extra=extra):
+578:                 validate.errors.clear()
+579:                 self.write("words/土地.md", WORD_HEADER + extra, WORD_BODY)
+580:                 self.assertNotIn("typing_hint", self.check_card(self.word_path))
+581:                 self.assertEqual([], validate.errors)
+582:                 self.write("words/土地.md", WORD_HEADER + extra + "\ntyping_hint: 扌", WORD_BODY)
+583:                 self.assertEqual("扌", self.check_card(self.word_path)["typing_hint"])
+584:                 self.assertEqual([], validate.errors)
+585: 
+586:     def test_word_quiz_exclusions_are_optional_and_allow_one_sided_references(self):
+587:         other_header = WORD_HEADER.replace("土地", "場所").replace("とち", "ばしょ")
+588:         other_header = other_header.replace("[土, 地]", "[場, 所]")
+589:         other = self.write("words/場所.md", other_header, WORD_BODY.replace("土地", "場所"))
+590:         self.check_card(other)
+591:         for extra in ("", "\nquiz_exclusions: []", "\nquiz_exclusions: [ ]",
+592:                       "\nquiz_exclusions: [場所]", "\nquiz_exclusions: ['場所']",
+593:                       '\nquiz_exclusions: ["場所"]'):
+594:             with self.subTest(extra=extra):
+595:                 self.write("words/土地.md", WORD_HEADER + extra, WORD_BODY)
+596:                 self.check_card(self.word_path)
+597:                 self.assertEqual([], validate.errors)
+598: 
+599:     def test_word_quiz_distractors_are_optional_and_validated(self):
+600:         other_header = WORD_HEADER.replace("土地", "場所").replace("とち", "ばしょ")
+601:         other_header = other_header.replace("[土, 地]", "[場, 所]")
+602:         other = self.write("words/場所.md", other_header, WORD_BODY.replace("土地", "場所"))
+603:         self.check_card(other)
+604:         for extra in ("", "\nquiz_distractors: []", "\nquiz_distractors: [場所]", "\nquiz_distractors: ['場所']"):
+605:             with self.subTest(extra=extra):
+606:                 self.write("words/土地.md", WORD_HEADER + extra, WORD_BODY)
+607:                 self.check_card(self.word_path)
+608:                 self.assertEqual([], validate.errors)
+609: 
+610:     def test_word_quiz_distractors_reject_bad_lists(self):

@@ -1,0 +1,1 @@
+Get-FileHash -Algorithm SHA256 -LiteralPath 'C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\issue73-supported-review-1a6dd734e8ab\inventory.json' | Format-List Algorithm,Hash,Path

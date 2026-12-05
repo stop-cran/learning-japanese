@@ -1,0 +1,102 @@
+{
+  "snapshot": "1a6dd734e8ab53a38d227ee36e80af6098bbb155",
+  "base": "73eb93f96a7ff7ba9066bd473f1abccc828e457e",
+  "appCommit": "c253e650ab5bdab2ceb1d20d2f5183dd7f40aa07",
+  "status": "accepted for bounded publication; publication verification pending",
+  "review": {
+    "session": "c8ba59c1-911c-431a-a6c5-ee037cf1e5aa",
+    "requestedModel": "inherited Auto",
+    "actualResponseModels": {
+      "gpt-6-astra": 69
+    },
+    "reportSha256": "6961a814352ef0f7ddd0f30238fde782560cfeb08e575a1500e3d3c0254eba6d",
+    "packetInventorySha256": "f795f9c5c740b8520d04bc89db7745f6c3b26e0048013865d4c3dda0534d40eb",
+    "toolCalls": 68,
+    "maxCallsPerResponse": 1,
+    "overlappingCalls": 0,
+    "requiredTextDeliveryGaps": 0,
+    "imagesViewed": 7,
+    "scope": "One fresh whole-change review of the six-file repair, two existing articles, relevant implementation and pinned evidence. Initial findings were blind to the author score and rejected candidate's review. No new-card or multi-model review is claimed.",
+    "identityLimit": "Concrete models are observed in assistant response events, not inferred from Auto or the reviewer's self-description. No separate dispatch identity is asserted.",
+    "probeResult": "Unchanged validator functions executed in memory: 26 accepted and 108 rejected as expected; zero failures. Probe commands and outputs are preserved."
+  },
+  "articleVerdicts": {
+    "words/搾る.md": {
+      "correctness": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "consistencyAndQuizSafety": "CLEAN"
+    },
+    "words/絞る.md": {
+      "correctness": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "consistencyAndQuizSafety": "CLEAN"
+    }
+  },
+  "findings": [],
+  "optional": [
+    {
+      "suggestion": "Permanent typing_hint-specific tests for whitespace before the colon and BOM/CRLF.",
+      "status": "optional",
+      "decision": "No additional test or implementation change. General-header tests and the reviewer's successful exact-parser probes cover these examples; no demonstrated defect or missing required behavior was identified."
+    }
+  ],
+  "historicalFinding": {
+    "snapshot": "997ddde7f05d2de8765e5b4a00e6e5f1abfb4ce2",
+    "preservedCheckpoint": "da21b4dfabb486942d13274d9100dd264ec9eef8",
+    "finding": "F1",
+    "originalReportSha256": "2d40f2767bcf44d1b46ca98f13c6674d32172abd577fca0720ddad14491b02ef",
+    "originalSeverity": "minor, localized to two cards but demonstrated in actual multiple choice",
+    "reconciliation": "resolved by the supported replacement, not by accepting the rejected shared-tag candidate",
+    "evidence": "The original generic tags disclosed spelling in EnToJp. The replacement leaves tags byte-identical to base and uses the separately implemented Type-only field. Actual-content Compose tests show the captions in Type and their absence in EnToJp; removing Type rendering or leaking it into the common prompt each fails the relevant two tests.",
+    "preservation": "The rejected checkpoint's complete 83-file capture and its inventory are retained as historical evidence. Its unresolved status remains unchanged within the original capture. Neither rejected commit enters the published ancestry or app-facing paths.",
+    "qualification": "The original review's approximate percentages were not measured exposure or learner rates and are not adopted. Its text-file count was corrected by the original event audit."
+  },
+  "rulingsAndLimits": [
+    {
+      "topic": "Source review versus execution",
+      "ruling": "Accept the fresh source review together with the writer's exact-candidate gates, full-tree JVM execution and separately verified actual-content Compose execution. Do not relabel supplied runs as fresh reviewer executions.",
+      "evidence": "The reviewer inspected all seven gate logs and native/Compose controls, then independently executed the parser edge probes. The coordinator independently reran the captured native core and obtained byte-identical stdout."
+    },
+    {
+      "topic": "Production import, migration and histories",
+      "ruling": "This content repair preserves both word IDs and every other pre-existing metadata/body byte apart from the two cue paragraphs. The app prerequisite is the separately accepted Android #153 implementation. The current content evidence does not certify network import, an existing-device migration or end-to-end upgrade history.",
+      "costIfWrong": "An unobserved app import or upgrade defect would require an app follow-up; the unchanged content identities do not by themselves prove the complete upgrade path."
+    },
+    {
+      "topic": "Older readers",
+      "ruling": "The retained pre-feature Android 3944f78a source accepts generic plain header identifiers and its parseWord selects known fields without rejecting the additional typing_hint key. This supports the documented backward-compatible field addition. The current review did not execute historical APKs, and no all-version binary certification is claimed.",
+      "evidence": "Retained FrontMatter.kt:7-48 and ContentParser.kt:617-641; their hashes and raw files remain in the historical native capture.",
+      "costIfWrong": "An unsupported older reader may lack the cue or retain older content; installing the supported app remains necessary for the new typing aid."
+    },
+    {
+      "topic": "Device and accessibility acceptance",
+      "ruling": "Keep handset/APK, real IME, font-scale, TalkBack, touch discoverability and human/native-speaker acceptance unverified. Browser captures and Robolectric semantic assertions are not substitutes.",
+      "costIfWrong": "A device-specific presentation or interaction problem remains possible and must be tested on that device."
+    },
+    {
+      "topic": "Quiz semantics and grading",
+      "ruling": "Preserve own-spelling Exact, alternate-spelling Wrong and kana KanaOnly outcomes, as required. The cue explains the spelling-specific task; it does not assert universal lexical interchangeability. Unchanged WordCard inputs, 23,042 directed scores and 144 seeded draws bound regression evidence, not all future pools or semantic distractor uniqueness."
+    },
+    {
+      "topic": "Linguistic scope",
+      "ruling": "No new frequency, origin, unrestricted-substitution or native-naturalness claim is introduced. Existing examples and the selected-sense scope remain unchanged. The full pinned JMdict family supports the recorded spelling preferences; inherited claims outside the edit are not newly certified."
+    },
+    {
+      "topic": "Localization and unusual Unicode",
+      "ruling": "EN/RU evidence concerns localized UI captions; the lessons remain English. Broader tag localization and unusual invisible-format/display-shaping behavior beyond the declared raw-text/code-point/control contract remain outside this repair."
+    },
+    {
+      "topic": "Rendering helper recoveries",
+      "ruling": "The working-tree CRLF guard and missing-anchor preview failures are preserved. Final previews use committed Git bytes; only the local documentation preview supplies the standard heading anchor missing from the Markdown API response. No learner or format-contract source was changed to satisfy the preview."
+    },
+    {
+      "topic": "Publication",
+      "ruling": "CLEAN means no actionable defect established in this bounded review, not publication approval. Require fresh signed fast-forward publication, exact CI and commit-bound archive/indexed-package verification before marking the repair delivered. No GitHub immutable-release guarantee is asserted."
+    }
+  ],
+  "postReviewContentEdits": [],
+  "newKanji": 0,
+  "newWords": 0
+}

@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typing-only spelling cues: docs/content-format.md</title><style>
+*{box-sizing:border-box}body{margin:0;color:#24292f;background:#fff;
+font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Yu Gothic",sans-serif}
+header,main{max-width:980px;margin:auto;padding:20px 28px}
+header{background:#f6f8fa;border-bottom:1px solid #d0d7de}
+nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+select{max-width:100%;padding:6px}a{color:#0969da}h1,h2{line-height:1.25;
+padding-bottom:.3em;border-bottom:1px solid #d8dee4}
+h1{font-size:2em}h2{font-size:1.5em;margin-top:24px}
+p,ul,ol{margin-top:0;margin-bottom:16px}li+li{margin-top:4px}
+code{background:#eff1f3;padding:.15em .3em;border-radius:4px}
+pre{overflow:auto;padding:16px;background:#f6f8fa}
+table{display:block;width:max-content;max-width:100%;overflow:auto;border-collapse:collapse;overflow-wrap:normal}
+th,td{padding:6px 13px;border:1px solid #d0d7de}
+th:first-child,td:first-child{min-width:8em;white-space:nowrap}
+th:nth-child(2),td:nth-child(2){min-width:8em}
+th:last-child,td:last-child{min-width:22em}
+tr:nth-child(2n){background:#f6f8fa}
+img{max-width:100%}main{overflow-wrap:anywhere}
+.meta{font-size:13px;color:#57606a}
+@media(max-width:600px){header,main{padding:16px}h1{font-size:1.7em}th,td{padding:6px 9px}}
+</style>
+<header><nav><strong>Typing-only spelling cues draft</strong>
+<select aria-label="Article" onchange="location.href=this.value"><option value="00.html" selected>docs/content-format.md</option></select></nav>
+<div class="meta">GitHub Markdown API; local layout, not Android.
+Content version 04177dff1efafbb3.
+docs/content-format.md</div></header><main><h1 dir="auto">Content format (EN manifest schema 1; RU manifest schema 2)</h1>
+<h2 dir="auto">Word article</h2>
+<p dir="auto">Word-header keys must be unquoted, unindented identifiers matching <code class="notranslate">[A-Za-z_][A-Za-z0-9_-]*</code>;<br>
+whitespace before the colon is allowed. Quoted, escaped, tagged and anchored keys are unsupported, even if a later plain<br>
+declaration repeats the same field. This is checked before YAML can decode or collapse duplicate names.<br>
+The closing <code class="notranslate">---</code> delimiter may have trailing whitespace or a whitespace-separated <code class="notranslate">#</code> comment; this exception does not allow<br>
+inline comments on fields. A prefix such as <code class="notranslate">---notes</code> is not a closing delimiter.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">word</code></td>
+<td>The word as written; must equal the file name.</td>
+</tr>
+<tr>
+<td><code class="notranslate">reading</code></td>
+<td>Kana reading.</td>
+</tr>
+<tr>
+<td><code class="notranslate">title</code></td>
+<td>Short English gloss.</td>
+</tr>
+<tr>
+<td><code class="notranslate">jlpt</code></td>
+<td>Optional integer 1–5 identifying the word's sourced community vocabulary level, independently of its kanji. Declare it once at the top level with an unquoted key and number. Omit when no level is established; do not use a blank, <code class="notranslate">null</code>, a quoted number, a duplicate declaration, or an inferred level.</td>
+</tr>
+<tr>
+<td><code class="notranslate">type</code></td>
+<td><code class="notranslate">kango</code>, <code class="notranslate">wago</code>, <code class="notranslate">jukujikun</code> or <code class="notranslate">gairaigo</code>. Mixed on+kun words (e.g. 円高 えんだか) have no type of their own: use <code class="notranslate">kango</code> for an on-first compound and say in the body that it is mixed (jūbakoyomi).</td>
+</tr>
+<tr>
+<td><code class="notranslate">kanji</code></td>
+<td>Every distinct kanji occurring in the written word, including characters whose cards have not been added. Use <code class="notranslate">[]</code> for a kana-only spelling. Do not omit a character merely to avoid a missing-card reference.</td>
+</tr>
+<tr>
+<td><code class="notranslate">tags</code></td>
+<td>Free tags.</td>
+</tr>
+<tr>
+<td><code class="notranslate">typing_hint</code></td>
+<td>Optional plain-text spelling cue shown only in Words → Type. It is not a tag, meaning label or multiple-choice hint. See <a href="#typing-only-spelling-hints">typing-only spelling hints</a>.</td>
+</tr>
+<tr>
+<td><code class="notranslate">quiz_distractors</code></td>
+<td>Optional inline list of up to 3 other exact <code class="notranslate">word</code> IDs that make good wrong choices for this word (plausible but clearly different, e.g. 今日 vs 今朝). Used first, before the automatic tag/kanji scoring, in both directions. Must exist, must not repeat, include the word itself, or overlap <code class="notranslate">quiz_exclusions</code>. Omission means automatic choices only.</td>
+</tr>
+<tr>
+<td><code class="notranslate">quiz_exclusions</code></td>
+<td>Optional inline list of other exact <code class="notranslate">word</code> IDs that must not appear together as quiz choices. Omission or <code class="notranslate">[]</code> means no curated exclusions. Use one top-level unquoted key; reject duplicate declarations, repeated/self IDs and missing targets.</td>
+</tr>
+<tr>
+<td><code class="notranslate">image</code>, <code class="notranslate">image_scene</code></td>
+<td>Optional legacy fallback, given together. <code class="notranslate">image</code> is a flat <code class="notranslate">images/&lt;name&gt;.webp</code> path (WebP, at most 100 KiB, owned by one word only); <code class="notranslate">image_scene</code> is its English description. This fallback is always quiz-eligible and must contain no answer-bearing text. With a scene catalog, it must match an eligible scene and its description exactly. Omit both fields for an article-only image; see the catalog contract below.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Body: meaning and usage, how the kanji combine, synonyms and antonyms, and the distinctive nuance.<br>
+For kana-only words (<code class="notranslate">kanji: []</code>), the <code class="notranslate">## How the kanji combine</code> section is optional: omit it unless there is a spelling or<br>
+word-formation point worth making. The other three sections remain required, in order.</p>
+<p dir="auto">Vocabulary-aware app versions use an explicit word <code class="notranslate">jlpt</code> first. For legacy articles without this field, they retain the previous<br>
+fallback based on the hardest known written kanji; that fallback is not a vocabulary-level source. Earlier app versions ignore<br>
+word <code class="notranslate">jlpt</code> and always use the kanji-based calculation. N4 word study includes N5; N3 word study includes N5 and N4.<br>
+Unlike kanji cards, word articles do not require a matching JLPT tag; <code class="notranslate">tags</code> remain free study metadata.</p>
+<p dir="auto">The word quiz also uses <code class="notranslate">title</code> as the English answer label. The earlier<br>
+<a href="https://github.com/stop-cran/kanji-cards-android/blob/8c9713f77083a1ff8b10b5ccb4438b51f0231fec/app/src/main/java/io/github/stopcran/kanji/core/words/Words.kt">candidate builder</a><br>
+deduplicates exact titles and written forms, not semantic equivalents. Related tags, word type and shared kanji influence candidate<br>
+selection. Check glosses against actual meaning and register; different English wording alone does not make two synonyms valid<br>
+opposing choices. Do not distort a word's meaning merely to make its title look unique.</p>
+<p dir="auto">Exclusion-aware app versions additionally honor <code class="notranslate">quiz_exclusions</code>, for example <code class="notranslate">quiz_exclusions: [気分]</code> on 気.<br>
+That pair is excluded in both directions even if only one article declares it. Exclusions also apply between other choices<br>
+within a question, in both Japanese-to-English and English-to-Japanese quizzes. They are pairwise, not transitive:<br>
+excluding A/B and B/C does not automatically exclude A/C. The app never restores an excluded choice just to fill four slots;<br>
+a small pool can yield fewer options, as with exact-title deduplication.</p>
+<p dir="auto">Curate these pairs from actual overlapping meanings and register, not merely shared tags or similar spelling. This mechanism<br>
+does not discover every synonym or guarantee semantic uniqueness for uncurated pairs. Earlier apps ignore this field.<br>
+The validator checks declaration shape and reference integrity; editorial review establishes which pairs belong in the list.</p>
+<p dir="auto">When to add one: a pair needs an exclusion when a learner could reasonably accept either <code class="notranslate">title</code> as the answer for either word<br>
+(for example あげる/くれる, 開く/開ける, 良い/いい). Titles that are exactly equal need none, because the app already keeps them apart.<br>
+Homophones such as 暑い/熱い need none either: the reading quiz asks for the reading of a written word and compares readings, and<br>
+the meaning quizzes show different titles. Work through the pairs in <a href="https://github.com/stop-cran/learning-japanese/blob/1a6dd734e8ab53a38d227ee36e80af6098bbb155/docs/confusable-words.md">confusable-words.md</a> when you add or<br>
+reword a <code class="notranslate">title</code>; declare the exclusion on one of the two cards.</p>
+<h3 id="typing-only-spelling-hints" dir="auto">Typing-only spelling hints</h3>
+<p dir="auto">Use a hint when the meaning and reading do not identify the expected spelling. For example, 搾る uses <code class="notranslate">typing_hint: 扌</code><br>
+and 絞る uses <code class="notranslate">typing_hint: 糸</code>. Explain the two components in the articles too; the cue does not make the words<br>
+interchangeable in every expression. Do not put these cues in shared <code class="notranslate">tags</code>, which also appear beside multiple-choice questions.</p>
+<p dir="auto">Declare <code class="notranslate">typing_hint</code> once, with a top-level unquoted key and a plain, unquoted, single-line value of 1–32 Unicode code points<br>
+after trimming surrounding whitespace. Prefer language-neutral values such as radicals: the app displays the value verbatim<br>
+after a localized "Spelling hint" caption. These characters are forbidden:</p>
+<pre lang="text" class="notranslate"><code class="notranslate">[]{}'"#:&amp;*!|&gt;%@`\
+</code></pre>
+<p dir="auto">Control characters, the null literals <code class="notranslate">~</code>, <code class="notranslate">null</code>, <code class="notranslate">Null</code>, <code class="notranslate">NULL</code>, and prefixes <code class="notranslate">- </code> or <code class="notranslate">? </code> are also forbidden.<br>
+The value is text even when it resembles a number, boolean or date. Other word-header rules still apply.</p>
+<p dir="auto">Authoring validation rejects invalid or duplicate hints. A typing-hint-aware app<br>
+(<a href="https://github.com/stop-cran/kanji-cards-android/issues/153" data-hovercard-type="issue" data-hovercard-url="/stop-cran/kanji-cards-android/issues/153/hovercard">stop-cran/kanji-cards-android#153</a>) defensively drops only that hint<br>
+from an otherwise valid word. Block or multiline values still reject the whole file under the existing header rules.<br>
+Older apps ignore the new field. Updated apps show it only in Type, not in English→Japanese choices or other directions;<br>
+it changes neither answer grading nor word identity. Keep both existing word IDs and their separate review histories.</p></main></html>

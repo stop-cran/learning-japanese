@@ -1,0 +1,296 @@
+FILE tools/validate.py | 1a6dd734e8ab53a38d227ee36e80af6098bbb155 | full-file sha256 b49bc80d8043b68dabafd50aef65d5eebc5835917b95283c8a1f032e26ca1fff
+1: #!/usr/bin/env python3
+2: """Validate kanji/, words/, articles/ and strokes/ of this content repo.
+3: 
+4: Usage: python tools/validate.py
+5: Requires: pip install pyyaml
+6: Exit code 1 when any error is found.
+7: """
+8: import json
+9: import math
+10: import re
+11: import sys
+12: import unicodedata
+13: from pathlib import Path
+14: from urllib.parse import unquote
+15: 
+16: import yaml
+17: 
+18: from validate_scenes import IMAGE_PATH, check_scenes
+19: from content_language import HEADINGS, read_language
+20: 
+21: ROOT = Path(__file__).resolve().parent.parent
+22: # Kotlin Char.isWhitespace includes Unicode separators, but not U+0085 (NEL).
+23: KOTLIN_WHITESPACE = ("\t\n\v\f\r\x1c\x1d\x1e\x1f \u00a0\u1680"
+24:                      "\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
+25:                      "\u2028\u2029\u202f\u205f\u3000")
+26: LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)")
+27: KANA = re.compile(r"^[ぁ-ゟァ-ヿー.\-]+$")
+28: RAW_HTML = re.compile(r"<\s*/?\s*(script|iframe|style|object|embed|img|a|div|span|svg)\b", re.I)
+29: 
+30: KANJI_REQUIRED = ["kanji", "title", "jlpt", "tags", "strokes", "radical", "radicalNumber", "onyomi", "kunyomi"]
+31: WORD_REQUIRED = ["word", "reading", "title", "type", "kanji", "tags"]
+32: WORD_TYPES = {"kango", "wago", "jukujikun", "gairaigo"}
+33: KANJI_LISTS = ("tags", "onyomi", "kunyomi", "distractors", "quizOnyomi", "quizKunyomi", "quiz_exclusions")
+34: WORD_LISTS = ("kanji", "tags", "quiz_exclusions", "quiz_distractors")
+35: MAX_QUIZ_DISTRACTORS = 3
+36: MAX_TYPING_HINT_CODE_POINTS = 32
+37: TYPING_HINT_FORBIDDEN = set("[]{}'\"#:&*!|>%@`\\")
+38: MAX_IMAGE_BYTES = 100 * 1024
+39: MAX_IMAGES_TOTAL_BYTES = 25 * 1024 * 1024
+40: KANJI_INTS = ("jlpt", "strokes", "radicalNumber")
+41: KANJI_SECTIONS = ["Meaning and origin", "Readings", "Common words", "Notes"]
+42: KANJI_COMBINE_SECTION = "How the kanji combine"
+43: WORD_SECTIONS = ["Meaning", KANJI_COMBINE_SECTION, "Synonyms and antonyms", "Distinctive meaning"]
+44: 
+45: errors: list[str] = []
+46: 
+47: 
+48: def err(path: Path, message: str) -> None:
+49:     errors.append(f"{path.relative_to(ROOT).as_posix()}: {message}")
+50: 
+51: 
+52: def parse(path: Path):
+53:     try:
+54:         text = path.read_bytes().decode("utf-8")
+55:     except UnicodeDecodeError as exc:
+56:         err(path, f"not valid UTF-8: {exc}")
+57:         return None, ""
+58:     text = text.removeprefix("\ufeff").replace("\r\n", "\n")
+59:     end = text.find("\n---", 4) if text.startswith("---\n") else -1
+60:     if end < 0:
+61:         return None, text
+62:     header = text[4:end]
+63:     yaml_header = header
+64:     after_marker = text.find("\n", end + 1)
+65:     body = text[after_marker + 1:].lstrip("\n") if after_marker >= 0 else ""
+66:     fields = parse_android_header(header)
+67:     if path.parent.name == "kanji":
+68:         for key in ("quizOnyomi", "quizKunyomi"):
+69:             check_word_list_declaration(path, header, key)
+70:         check_kanji_quiz_exclusions_declaration(path, header)
+71:     if path.parent.name == "words":
+72:         suffix = text[end + 4:after_marker] if after_marker >= 0 else text[end + 4:]
+73:         if suffix.strip(KOTLIN_WHITESPACE) and (
+74:                 suffix[0] not in KOTLIN_WHITESPACE
+75:                 or not suffix.lstrip(KOTLIN_WHITESPACE).startswith("#")):
+76:             err(path, "word front matter must end with a standalone '---' delimiter")
+77:         check_word_header_keys(path, header)
+78:         check_word_jlpt_declaration(path, header)
+79:         check_word_quiz_exclusions_declaration(path, header)
+80:         check_word_list_declaration(path, header, "quiz_distractors")
+81:         typing_hint = check_word_typing_hint_declaration(path, header)
+82:         if typing_hint is not None:
+83:             # Android retains this field as raw text, not a YAML boolean, number or date.
+84:             yaml_header = "\n".join(
+85:                 "typing_hint: " + json.dumps(typing_hint, ensure_ascii=False)
+86:                 if line.partition(":")[0].rstrip(KOTLIN_WHITESPACE) == "typing_hint" else line
+87:                 for line in header.split("\n"))
+88:     article = path.parent.name == "articles"
+89:     try:
+90:         if article and fields is None and not has_yaml_mapping_root(header):
+91:             return None, text
+92:         meta = yaml.safe_load(yaml_header)
+93:     except RecursionError:
+94:         err(path, "front matter YAML nesting is too deep")
+95:         return None, text
+96:     except (yaml.YAMLError, ValueError) as exc:
+97:         err(path, f"invalid front matter YAML: {exc}")
+98:         return None, text
+99:     if article and meta is None and fields == {}:
+100:         meta = {}
+101:     if not isinstance(meta, dict):
+102:         err(path, "front matter must be a mapping of field names to values")
+103:         return None, body
+104:     check_android_front_matter(path, fields, meta)
+105:     return meta, text if article and fields is None else body
+106: 
+107: 
+108: def has_yaml_mapping_root(header: str) -> bool:
+109:     """Distinguish intended article metadata from ordinary Markdown after a thematic break."""
+110:     try:
+111:         for event in yaml.parse(header):
+112:             if isinstance(event, (yaml.MappingStartEvent, yaml.SequenceStartEvent,
+113:                                   yaml.ScalarEvent, yaml.AliasEvent)):
+114:                 return isinstance(event, yaml.MappingStartEvent)
+115:     except yaml.YAMLError:
+116:         return False
+117:     return False
+118: 
+119: 
+120: def parse_android_header(header: str) -> dict[str, str | list[str]] | None:
+121:     """Mirror FrontMatter.kt at kanji-cards-android 8c130a25, including its whitespace."""
+122:     def unquote(value: str) -> str:
+123:         if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+124:             return value[1:-1]
+125:         return value
+126: 
+127:     fields: dict[str, str | list[str]] = {}
+128:     for line in header.split("\n"):
+129:         if not line.strip(KOTLIN_WHITESPACE) or line.lstrip(KOTLIN_WHITESPACE).startswith("#"):
+130:             continue
+131:         key, colon, raw = line.partition(":")
+132:         if not colon or not key:
+133:             return None
+134:         raw = raw.strip(KOTLIN_WHITESPACE)
+135:         if raw.startswith("[") and raw.endswith("]"):
+136:             inner = raw[1:-1]
+137:             value = ([unquote(item.strip(KOTLIN_WHITESPACE)) for item in inner.split(",")]
+138:                      if inner.strip(KOTLIN_WHITESPACE) else [])
+139:         else:
+140:             value = unquote(raw)
+141:         fields[key.strip(KOTLIN_WHITESPACE)] = value
+142:     return fields
+143: 
+144: 
+145: def check_word_header_keys(path: Path, header: str) -> None:
+146:     # Validate raw keys before YAML can decode aliases or collapse duplicate names.
+147:     for line in header.split("\n"):
+148:         if not line.strip(KOTLIN_WHITESPACE) or line.lstrip(KOTLIN_WHITESPACE).startswith("#"):
+149:             continue
+150:         key, colon, _ = line.partition(":")
+151:         if colon and (line[0] in KOTLIN_WHITESPACE
+152:                       or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]*", key.strip(KOTLIN_WHITESPACE))):
+153:             err(path, "word front matter keys must be unquoted, unindented plain identifiers")
+154: 
+155: 
+156: def word_declarations(header: str, name: str) -> list[tuple[str, str, bool]]:
+157:     declarations = []
+158:     for line in header.split("\n"):
+159:         if not line.strip(KOTLIN_WHITESPACE) or line.lstrip(KOTLIN_WHITESPACE).startswith("#"):
+160:             continue
+161:         key, colon, raw = line.partition(":")
+162:         key = key.strip(KOTLIN_WHITESPACE)
+163:         if colon and key.strip("'\"") == name:
+164:             declarations.append((key, raw.strip(KOTLIN_WHITESPACE), line[0] in KOTLIN_WHITESPACE))
+165:     return declarations
+166: 
+167: 
+168: def check_word_jlpt_declaration(path: Path, header: str) -> None:
+169:     # Last-value-wins parsing can hide duplicate or indented declarations.
+170:     declarations = word_declarations(header, "jlpt")
+171:     if declarations and (len(declarations) != 1 or declarations[0][0] != "jlpt"
+172:                          or declarations[0][2] or not re.fullmatch("[1-5]", declarations[0][1])):
+173:         err(path, "'jlpt' must be a single top-level unquoted integer from 1 to 5")
+174: 
+175: 
+176: def check_word_typing_hint_declaration(path: Path, header: str) -> str | None:
+177:     declarations = word_declarations(header, "typing_hint")
+178:     if not declarations:
+179:         return None
+180:     if len(declarations) != 1 or declarations[0][0] != "typing_hint" or declarations[0][2]:
+181:         err(path, "'typing_hint' must be a single top-level unquoted key")
+182:         return None
+183:     hint = declarations[0][1]
+184:     if (not 1 <= len(hint) <= MAX_TYPING_HINT_CODE_POINTS
+185:             or any(unicodedata.category(char) == "Cc" or char in TYPING_HINT_FORBIDDEN for char in hint)
+186:             or hint in {"~", "null", "Null", "NULL"} or hint.startswith(("- ", "? "))):
+187:         err(path, "'typing_hint' must be 1-32 code points of plain, unquoted single-line text "
+188:             "without YAML syntax, null literals or control characters")
+189:         return None
+190:     return hint
+191: 
+192: 
+193: def check_word_list_declaration(path: Path, header: str, name: str) -> None:
+194:     declarations = word_declarations(header, name)
+195:     if declarations and (len(declarations) != 1 or declarations[0][0] != name
+196:                          or declarations[0][2] or not declarations[0][1].startswith("[")
+197:                          or not declarations[0][1].endswith("]")):
+198:         err(path, f"'{name}' must be a single top-level unquoted key with an inline list")
+199: 
+200: 
+201: def check_word_quiz_exclusions_declaration(path: Path, header: str) -> None:
+202:     check_word_list_declaration(path, header, "quiz_exclusions")
+203: 
+204: 
+205: def check_kanji_quiz_exclusions_declaration(path: Path, header: str) -> None:
+206:     check_word_list_declaration(path, header, "quiz_exclusions")
+207:     # YAML decoding can conceal a quoted, escaped, tagged or anchored duplicate key.
+208:     try:
+209:         root = yaml.compose(header)
+210:     except (yaml.YAMLError, ValueError, RecursionError):
+211:         return  # The normal front-matter parse reports malformed YAML.
+212:     if not isinstance(root, yaml.MappingNode):
+213:         return
+214:     decoded = [key for key, _ in root.value
+215:                if isinstance(key, yaml.ScalarNode) and key.value == "quiz_exclusions"]
+216:     raw = word_declarations(header, "quiz_exclusions")
+217:     if len(decoded) != len(raw):
+218:         err(path, "'quiz_exclusions' must be a single top-level unquoted key with an inline list")
+219: 
+220: 
+221: def check_android_front_matter(path: Path, fields: dict | None, meta: dict) -> None:
+222:     if fields is None:
+223:         err(path, "Android front matter requires 'key: value' on each non-comment header line")
+224:         return
+225:     if path.parent.name == "kanji":
+226:         known = KANJI_REQUIRED + ["phonetic", "distractors", "quizOnyomi", "quizKunyomi", "quiz_exclusions"]
+227:     elif path.parent.name == "words":
+228:         known = WORD_REQUIRED + ["jlpt", "quiz_exclusions", "quiz_distractors", "image", "image_scene",
+229:                                  "typing_hint"]
+230:     else:
+231:         known = ["title"]
+232:     for key in known:
+233:         if key not in meta and key not in fields:
+234:             continue
+235:         yaml_value = meta.get(key)
+236:         expected = yaml_value if isinstance(yaml_value, list) else str(yaml_value)
+237:         if key not in meta or key not in fields or fields[key] != expected:
+238:             err(path, f"'{key}' is interpreted differently by YAML and Android; "
+239:                 "use flat scalars or inline lists without YAML escapes, inline comments, "
+240:                 "or commas inside list values")
+241: 
+242: 
+243: def check_metadata(path: Path, meta: dict, required: list[str],
+244:                    lists: tuple[str, ...], integers: tuple[str, ...] = (),
+245:                    optional: tuple[str, ...] = ()) -> bool:
+246:     if not isinstance(meta, dict):
+247:         err(path, "front matter must be a mapping of field names to values")
+248:         return False
+249:     before = len(errors)
+250:     for key in required:
+251:         if key not in meta:
+252:             err(path, f"missing field '{key}'")
+253:     for key in dict.fromkeys([*required, *lists, *optional]):
+254:         if key not in meta:
+255:             continue
+256:         value = meta[key]
+257:         if key in lists:
+258:             if not isinstance(value, list) or any(not isinstance(item, str) for item in value):
+259:                 err(path, f"'{key}' must be a list of strings")
+260:         elif key in integers:
+261:             if type(value) is not int:
+262:                 err(path, f"'{key}' must be a YAML integer (not a boolean or quoted string)")
+263:         elif not isinstance(value, str) or not value.strip():
+264:             err(path, f"'{key}' must be a nonempty string")
+265:     return len(errors) == before
+266: 
+267: 
+268: def check_body(path: Path, meta: dict, body: str) -> None:
+269:     visible = []
+270:     fence = ""
+271:     for number, line in enumerate(body.splitlines()):
+272:         marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+273:         if fence:
+274:             if re.fullmatch(r" {0,3}" + re.escape(fence[0]) + r"{" + str(len(fence)) + r",}\s*", line):
+275:                 fence = ""
+276:             continue
+277:         if marker:
+278:             fence = marker.group(1)
+279:             continue
+280:         visible.append((number, line))
+281:     headings = []
+282:     for number, line in visible:
+283:         match = re.match(r"^ {0,3}(#{1,6})[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$", line)
+284:         if match:
+285:             headings.append((number, len(match.group(1)), match.group(2)))
+286:     language = read_language(ROOT)["baseLanguage"]
+287:     localized = HEADINGS[language]
+288:     sections = localized["kanji"] if path.parent.name == "kanji" else localized["words"]
+289:     combine_section = localized["words"][1]
+290:     if path.parent.name == "words" and meta.get("kanji") == []:
+291:         # Kana-only words have no kanji to decompose, so this section may be omitted.
+292:         kana_only = [s for s in sections if s != combine_section]
+293:         actual = [title for _, level, title in headings if level == 2 and title in sections]
+294:         if actual not in (sections, kana_only):
+295:             err(path, "body must contain these ## sections once each, in order: " + "; ".join(kana_only)

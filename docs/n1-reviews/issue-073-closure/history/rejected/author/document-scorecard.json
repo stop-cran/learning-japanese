@@ -1,0 +1,45 @@
+{
+  "audience": "English-speaking learner studying the two existing しぼる word cards and answering a spelling-specific typing prompt",
+  "targetAverage": 4.5,
+  "targetMinimum": 4,
+  "dimensions": ["correctness", "purpose", "readability", "structure", "timeToFirstSuccess", "completeness", "scannability", "economy", "maintainability", "consistencyAndAccessibility"],
+  "rounds": [
+    {
+      "round": 0,
+      "snapshot": "0b071ffdd2aba7170dcf147d99d1d7ecdf17d482",
+      "scores": [3, 4.5, 4.5, 4.5, 3, 4, 4.5, 4.5, 4.5, 4.5],
+      "average": 4.15,
+      "evidence": [
+        "Published production prompt extraction gives 0/4 distinguishing component cues across the two words and two UI locales, while the strict grader rejects the other spelling.",
+        "Both articles state their meanings and qualified overlap; the complete pinned JMdict family preserves spelling preferences rather than absolute restrictions.",
+        "Readability: 搾る 11.9 and 絞る 11.0 words/sentence; each passes both lint checks.",
+        "The established four-section layout, reciprocal comparison links, source links and stable identities are retained; the missing prompt-to-spelling explanation is the bounded gap."
+      ],
+      "decision": "Improve the failed spelling-prompt checks with the two distinguishing tags and a brief explanation of each cue. No new examples, sense claims or grading changes."
+    },
+    {
+      "round": 1,
+      "snapshot": "997ddde7f05d2de8765e5b4a00e6e5f1abfb4ce2",
+      "scores": [4.8, 4.8, 4.5, 4.5, 4.8, 4.5, 4.5, 4.5, 4.5, 4.8],
+      "average": 4.62,
+      "edit": "Add the correct component tag to each word and one short spelling-cue paragraph to each existing lesson.",
+      "evidence": [
+        "Actual committed-article JVM execution changes distinguishing hints from 0/4 to 4/4 across both UI locales; the regression assertion passes on the actual after stage.",
+        "Both target identities, all non-tag header fields, typed verdicts, all 22,866 directed option-score comparisons and the 144-draw choice digest are unchanged.",
+        "The author independently reproduced both complete 5,718-word binary input hashes from Git and verified the 22 executable/source/result artifact hashes.",
+        "Final readability: 搾る 11.8 and 絞る 11.0 words/sentence; each passes both lint checks.",
+        "Author inspected all four full desktop/mobile captures: visible component glyphs, normal paragraph wrapping, no clipping; links resolve. No new diagrams or tables."
+      ],
+      "decision": "keep; target met without changing Japanese examples or spelling-overlap qualifications"
+    }
+  ],
+  "render": {
+    "renderer": "GitHub Markdown API with local responsive CSS; headless Microsoft Edge",
+    "desktop": "Both complete articles inspected at 1280px.",
+    "mobile": "Both complete articles inspected at 390px.",
+    "machineChecks": "Four captures; no document overflow, table, anchor or image failures.",
+    "limits": "Lesson renders, not Compose/Android prompt rendering or physical-phone acceptance."
+  },
+  "stoppingReason": "Target met after one retained edit round; no rejected rounds.",
+  "limits": "Author rubric, not independent review or native-speaker certification. JVM extraction tests the actual prompt expression and resources, not full Room/Compose. Existing lemma/sense restrictions are retained; the inherited lemon overlap statement is not newly corpus-attested."
+}

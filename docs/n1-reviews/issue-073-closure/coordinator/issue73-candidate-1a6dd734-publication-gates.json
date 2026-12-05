@@ -1,0 +1,52 @@
+{
+  "capturedUtc": "2026-12-05T05:59:15.408927+00:00",
+  "candidate": "1a6dd734e8ab53a38d227ee36e80af6098bbb155",
+  "runs": [
+    {
+      "label": "validate",
+      "command": [
+        "C:\\Users\\romanko\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\validate.py"
+      ],
+      "exitCode": 0,
+      "log": "issue73-candidate-1a6dd734-validate.log",
+      "sha256": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5"
+    },
+    {
+      "label": "budget",
+      "command": [
+        "C:\\Users\\romanko\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\check_content_budget.py"
+      ],
+      "exitCode": 0,
+      "log": "issue73-candidate-1a6dd734-budget.log",
+      "sha256": "e2b3c1636a52c6ebfba8030637b5eebf75af6fa2de2e3bf1e8edc610ce065a6d"
+    },
+    {
+      "label": "packages",
+      "command": [
+        "C:\\Users\\romanko\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\content_packages.py",
+        "check",
+        "--commit",
+        "1a6dd734e8ab53a38d227ee36e80af6098bbb155",
+        "--repository",
+        "stop-cran/learning-japanese"
+      ],
+      "exitCode": 0,
+      "log": "issue73-candidate-1a6dd734-packages.log",
+      "sha256": "eebefcb992754c08f381b73c39c3eb9390c5adb60435ed3bfda1f4153d219e70"
+    }
+  ],
+  "restoredHead": "73eb93f96a7ff7ba9066bd473f1abccc828e457e",
+  "worktreeClean": true
+}

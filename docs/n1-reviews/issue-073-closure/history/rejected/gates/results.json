@@ -1,0 +1,110 @@
+{
+  "snapshot": "997ddde7f05d2de8765e5b4a00e6e5f1abfb4ce2",
+  "gates": [
+    {
+      "name": "unit-tests",
+      "command": [
+        "python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_*.py"
+      ],
+      "commandExecutableNormalized": true,
+      "exitCode": 0,
+      "outputSha256": "31f722cb6812ef66f3f997a45131894518b57c69a2d1ecff53e5dfa272c6e21e"
+    },
+    {
+      "name": "validate",
+      "command": [
+        "python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\validate.py"
+      ],
+      "commandExecutableNormalized": true,
+      "exitCode": 0,
+      "outputSha256": "7414dfc4f1e65df4f0d2dae1ba838483015688e6b5ab7bfbfc6a56ffbb350fdf"
+    },
+    {
+      "name": "budget",
+      "command": [
+        "python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\check_content_budget.py"
+      ],
+      "commandExecutableNormalized": true,
+      "exitCode": 0,
+      "outputSha256": "c6fbbea4a42bae844a181412b1fd824b6e93f2c913d9313a49a2d01239e4ce76"
+    },
+    {
+      "name": "grammar",
+      "command": [
+        "python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\grammar_vocabulary.py",
+        "check"
+      ],
+      "commandExecutableNormalized": true,
+      "exitCode": 0,
+      "outputSha256": "a52fff0669eb53856109df945dd56a08aad02e5b37115ae3a359e152e6364b79"
+    },
+    {
+      "name": "manifest",
+      "command": [
+        "python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\build_manifest.py"
+      ],
+      "commandExecutableNormalized": true,
+      "exitCode": 0,
+      "outputSha256": "f00ca797304e81abd167dc08baaa9173ed233c0c4dffcc1a1f583929b2e86b60"
+    },
+    {
+      "name": "manifest-unchanged",
+      "command": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "diff",
+        "--exit-code",
+        "--",
+        "manifest.json"
+      ],
+      "commandExecutableNormalized": true,
+      "exitCode": 0,
+      "outputSha256": "abc30023955fb1415cb6df613a2f287897377fa4b0a607d322483e2bd51a91d1"
+    },
+    {
+      "name": "packages",
+      "command": [
+        "python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\content_packages.py",
+        "check",
+        "--commit",
+        "997ddde7f05d2de8765e5b4a00e6e5f1abfb4ce2",
+        "--repository",
+        "stop-cran/learning-japanese"
+      ],
+      "commandExecutableNormalized": true,
+      "exitCode": 0,
+      "outputSha256": "ad2e76ee34e8d2bc860bc52cc535d2797426c99cb53cd3bc198e1476b046a166"
+    }
+  ]
+}

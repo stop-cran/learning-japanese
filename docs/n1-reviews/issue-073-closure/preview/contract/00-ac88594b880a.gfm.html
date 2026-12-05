@@ -1,0 +1,17 @@
+<h1 dir="auto">Content format (EN manifest schema 1; RU manifest schema 2)</h1>
+<h3 dir="auto">Typing-only spelling hints</h3>
+<p dir="auto">Use a hint when the meaning and reading do not identify the expected spelling. For example, 搾る uses <code class="notranslate">typing_hint: 扌</code><br>
+and 絞る uses <code class="notranslate">typing_hint: 糸</code>. Explain the two components in the articles too; the cue does not make the words<br>
+interchangeable in every expression. Do not put these cues in shared <code class="notranslate">tags</code>, which also appear beside multiple-choice questions.</p>
+<p dir="auto">Declare <code class="notranslate">typing_hint</code> once, with a top-level unquoted key and a plain, unquoted, single-line value of 1–32 Unicode code points<br>
+after trimming surrounding whitespace. Prefer language-neutral values such as radicals: the app displays the value verbatim<br>
+after a localized "Spelling hint" caption. These characters are forbidden:</p>
+<pre lang="text" class="notranslate"><code class="notranslate">[]{}'"#:&amp;*!|&gt;%@`\
+</code></pre>
+<p dir="auto">Control characters, the null literals <code class="notranslate">~</code>, <code class="notranslate">null</code>, <code class="notranslate">Null</code>, <code class="notranslate">NULL</code>, and prefixes <code class="notranslate">- </code> or <code class="notranslate">? </code> are also forbidden.<br>
+The value is text even when it resembles a number, boolean or date. Other word-header rules still apply.</p>
+<p dir="auto">Authoring validation rejects invalid or duplicate hints. A typing-hint-aware app<br>
+(<a href="https://github.com/stop-cran/kanji-cards-android/issues/153" data-hovercard-type="issue" data-hovercard-url="/stop-cran/kanji-cards-android/issues/153/hovercard">stop-cran/kanji-cards-android#153</a>) defensively drops only that hint<br>
+from an otherwise valid word. Block or multiline values still reject the whole file under the existing header rules.<br>
+Older apps ignore the new field. Updated apps show it only in Type, not in English→Japanese choices or other directions;<br>
+it changes neither answer grading nor word identity. Keep both existing word IDs and their separate review histories.</p>
