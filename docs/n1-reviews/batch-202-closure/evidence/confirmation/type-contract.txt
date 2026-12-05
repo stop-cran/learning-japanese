@@ -1,0 +1,31 @@
+157: This requires a compatible updated APK: old clients ignore the optional fields and still ask full readings.
+158: This transport addition does not authorize or require bulk curation of existing levels.
+159: 
+160: ## Word article
+161: 
+162: Word-header keys must be unquoted, unindented identifiers matching `[A-Za-z_][A-Za-z0-9_-]*`;
+163: whitespace before the colon is allowed. Quoted, escaped, tagged and anchored keys are unsupported, even if a later plain
+164: declaration repeats the same field. This is checked before YAML can decode or collapse duplicate names.
+165: The closing `---` delimiter may have trailing whitespace or a whitespace-separated `#` comment; this exception does not allow
+166: inline comments on fields. A prefix such as `---notes` is not a closing delimiter.
+167: 
+168: | Field | Meaning |
+169: | --- | --- |
+170: | `word` | The word as written; must equal the file name. |
+171: | `reading` | Kana reading. |
+172: | `title` | Short English gloss. |
+173: | `jlpt` | Optional integer 1–5 identifying the word's sourced community vocabulary level, independently of its kanji. Declare it once at the top level with an unquoted key and number. Omit when no level is established; do not use a blank, `null`, a quoted number, a duplicate declaration, or an inferred level. |
+174: | `type` | `kango`, `wago`, `jukujikun` or `gairaigo`. Mixed on+kun words (e.g. 円高 えんだか) have no type of their own: use `kango` for an on-first compound and say in the body that it is mixed (jūbakoyomi). |
+175: | `kanji` | Every distinct kanji occurring in the written word, including characters whose cards have not been added. Use `[]` for a kana-only spelling. Do not omit a character merely to avoid a missing-card reference. |
+176: | `tags` | Free tags. |
+177: | `typing_hint` | Optional plain-text spelling cue shown only in Words → Type. It is not a tag, meaning label or multiple-choice hint. See [typing-only spelling hints](#typing-only-spelling-hints). |
+178: | `quiz_distractors` | Optional inline list of up to 3 other exact `word` IDs that make good wrong choices for this word (plausible but clearly different, e.g. 今日 vs 今朝). Used first, before the automatic tag/kanji scoring, in both directions. Must exist, must not repeat, include the word itself, or overlap `quiz_exclusions`. Omission means automatic choices only. |
+179: | `quiz_exclusions` | Optional inline list of other exact `word` IDs that must not appear together as quiz choices. Omission or `[]` means no curated exclusions. Use one top-level unquoted key; reject duplicate declarations, repeated/self IDs and missing targets. |
+180: | `image`, `image_scene` | Optional legacy fallback, given together. `image` is a flat `images/<name>.webp` path (WebP, at most 100 KiB, owned by one word only); `image_scene` is its English description. This fallback is always quiz-eligible and must contain no answer-bearing text. With a scene catalog, it must match an eligible scene and its description exactly. Omit both fields for an article-only image; see the catalog contract below. |
+181: 
+182: Body: meaning and usage, how the kanji combine, synonyms and antonyms, and the distinctive nuance.
+183: For kana-only words (`kanji: []`), the `## How the kanji combine` section is optional: omit it unless there is a spelling or
+184: word-formation point worth making. The other three sections remain required, in order.
+185: 
+186: When `word` and `reading` are exactly the same string and the written word contains no ideographic code point,
+187: omit the redundant parenthetical reading from its H1: `# よく — often; well`, not `# よく (よく) — often; well`.

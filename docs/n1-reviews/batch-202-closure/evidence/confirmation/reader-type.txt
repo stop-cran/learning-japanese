@@ -1,0 +1,80 @@
+FILE WordQuizScreen.kt
+51: private val originTags = setOf("wago", "kango", "gairaigo")
+85:         when (val s = vm.ui) {
+86:             WordQuizUi.Loading -> Text(stringResource(R.string.loading), Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
+87:             is WordQuizUi.Empty -> Text(stringResource(s.messageId))
+88:             is WordQuizUi.Study -> {
+89:                 SessionRemaining(s.remaining)
+90:                 Text(stringResource(R.string.new_word), style = MaterialTheme.typography.labelMedium)
+91:                 WordQuizPrompt(s.word, WordDirection.JpToEn, s.font, big = true, help = s.help, onRead = { vm.openReadingTip(s) })
+92:                 Text(s.word.reading, style = MaterialTheme.typography.titleMedium,
+93:                     textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+94:                 Text(s.word.title, style = MaterialTheme.typography.headlineSmall,
+95:                     textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().semantics { heading() })
+96:                 s.word.type?.takeIf { it.isNotBlank() }?.let {
+97:                     Text(localizedWordPromptTag(it), style = MaterialTheme.typography.bodyMedium,
+98:                         textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+99:                 }
+100:                 Button(onClick = { vm.startQuestion(s) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.got_it_quiz_me)) }
+101:             }
+164: @Composable
+165: internal fun WordQuizPrompt(
+166:     word: WordEntity, direction: WordDirection, font: io.github.stopcran.kanji.core.srs.KanjiFont, big: Boolean,
+167:     help: WordKanjiHelp? = null, onRead: (() -> Unit)? = null,
+168: ) {
+169:     val wordFirst = direction == WordDirection.JpToEn || direction == WordDirection.Reading || direction.usesPictures
+170:     if (wordFirst || !big) {
+171:         WordQuizWord(wordKanjiText(word.word, help, onRead), font, if (big) 64.sp else 48.sp)
+172:         if (help != null && onRead != null) WordReadingHelp(help, onRead)
+173:     } else {
+174:         Text(word.title, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+175:         val hint = (listOfNotNull(word.type) + word.tags.splitSep()).filter { it !in originTags }
+176:             .distinct().map { localizedWordPromptTag(it) }.joinToString(" · ")
+177:         if (hint.isNotEmpty()) Text(hint, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+178:     }
+179: }
+180: 
+181: @Composable
+182: private fun localizedWordPromptTag(tag: String): String {
+183:     val resource = when (tag) {
+184:         "adjective" -> R.string.word_tag_adjective
+185:         "appearance" -> R.string.word_tag_appearance
+186:         "body" -> R.string.word_tag_body
+187:         "compound" -> R.string.word_tag_compound
+188:         "conversation" -> R.string.word_tag_conversation
+189:         "daily-life" -> R.string.word_tag_daily_life
+190:         "drink" -> R.string.word_tag_drink
+191:         "expression" -> R.string.word_tag_expression
+192:         "feelings" -> R.string.word_tag_feelings
+193:         "giongo" -> R.string.word_tag_giongo
+194:         "giseigo" -> R.string.word_tag_giseigo
+195:         "gitaigo" -> R.string.word_tag_gitaigo
+196:         "godan" -> R.string.word_tag_godan
+197:         "intransitive" -> R.string.word_tag_intransitive
+198:         "jukujikun" -> R.string.word_tag_jukujikun
+199:         "light" -> R.string.word_tag_light
+200:         "literary" -> R.string.word_tag_literary
+201:         "mimetic" -> R.string.word_tag_mimetic
+202:         "movement" -> R.string.word_tag_movement
+203:         "nature" -> R.string.word_tag_nature
+204:         "noun" -> R.string.word_tag_noun
+205:         "onomatopoeia" -> R.string.word_tag_onomatopoeia
+206:         "people" -> R.string.word_tag_people
+207:         "personality" -> R.string.word_tag_personality
+208:         "reduplication" -> R.string.word_tag_reduplication
+209:         "ri-ending" -> R.string.word_tag_ri_ending
+210:         "size" -> R.string.word_tag_size
+211:         "sokuon" -> R.string.word_tag_sokuon
+212:         "texture" -> R.string.word_tag_texture
+213:         "time" -> R.string.word_tag_time
+214:         "verb" -> R.string.word_tag_verb
+215:         "voiced" -> R.string.word_tag_voiced
+216:         else -> return tag
+217:     }
+218:     return stringResource(resource)
+219: }
+220: 
+FILE Words.kt
+197:     private fun score(target: WordCard, c: WordCard) =
+198:         2 * c.tags.count { it in target.tags } + (if (c.type != null && c.type == target.type) 1 else 0) +
+199:             (if (c.kanji.any { it in target.kanji }) 1 else 0)

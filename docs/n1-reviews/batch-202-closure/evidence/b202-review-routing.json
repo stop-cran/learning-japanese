@@ -1,0 +1,63 @@
+{
+  "snapshot": "92667b1f6e4b3459db0bc38f0417984b0c548886",
+  "contentVersion": "2a7f0bb8ad5cb0e3",
+  "commonPacketInventorySha256": "fc7cd87c236f5b69f7e8dbc85bb2c13f1b5c9c1aee5244b09bf0fc7bf5f41deb",
+  "mechanicalPacketInventorySha256": "da0d4021f77c58908b32b274825912c33b0f2643e5865fcc591a437bac080431",
+  "attempts": [
+    {
+      "facet": "correctness and scoped coverage",
+      "requestedModel": "claude-opus-5.5",
+      "requestedAgent": null,
+      "sessionId": "1e3e1a16-dbaf-48fc-bcc1-171e2c4f662c",
+      "result": "Created a visible coordinated read-only App chat using the default agent and bounded facet prompt.",
+      "actualModelStatus": "Verified thirty assistant responses and thirty tool-execution-start records name claude-opus-5.5; the tool surface also names claude-opus-5.5. No distinct undisclosed backend dispatch identity is inferred.",
+      "reviewStatus": "Initial report received and sealed; reviewer idle before the next facet started. Findings remain unreconciled.",
+      "receipt": "b202-review-runs/correctness-58ed2bf9d53e-receipt.json",
+      "sealedEventPrefixSha256": "58ed2bf9d53ebf6c5554cd3c247c60c97ca9d42aabd52e7530efe8262e718625",
+      "sealedEventPrefixBytes": 1080458,
+      "maxCallsPerResponse": 1,
+      "overlappingCalls": 0,
+      "sharedArticleRangesMissing": {},
+      "scopeLimit": "Full new/reused/diff delivery is verified. Supplied metadata/source-record and comparison coverage limitations in the original report remain; no visual inspection occurred."
+    },
+    {
+      "facet": "consistency and quiz safety, with scoped coverage",
+      "requestedModel": "gpt-6.2-sol",
+      "requestedAgent": null,
+      "sessionId": "6267ad83-5eaa-443c-b4a7-00b468d5e441",
+      "result": "Created a visible coordinated read-only App chat after correctness reviewer idle was confirmed.",
+      "actualModelStatus": "Verified seventy-nine assistant responses name gpt-6.2-sol. The receipt separately records tool-surface and tool-execution-start labels; no undisclosed backend dispatch identity is inferred.",
+      "reviewStatus": "Initial summary and complete completion report received and sealed; reviewer idle before the next facet started. Findings remain unreconciled.",
+      "receipt": "b202-review-runs/consistency-e2bc294b9a74-receipt.json",
+      "sealedEventPrefixSha256": "e2bc294b9a7473b3159ad72f1a76d6f19dd9153ce0200d3a69d8d39a6997a4cc",
+      "sealedEventPrefixBytes": 2586582,
+      "maxCallsPerResponse": 1,
+      "overlappingCalls": 0,
+      "sharedArticleRangesMissing": {},
+      "fullReport": "b202-review-runs/consistency-final-report.md",
+      "fullReportSha256": "0c6ab0bd11ece54f548c390f6f503c29835dc588625d458fed23832b80fec553",
+      "reportExtraction": "The cross-session message contained a summary. The full report was extracted unchanged from session.task_complete within the sealed event prefix."
+    },
+    {
+      "facet": "comprehensibility, with scoped coverage",
+      "requestedModel": "gemini-4-neon",
+      "requestedAgent": null,
+      "sessionId": "c54dfbdd-b334-4d9c-a05f-6509b52bdc6b",
+      "result": "Created a visible coordinated read-only App chat after consistency reviewer idle and its actual GPT-family provenance were confirmed.",
+      "actualModelStatus": "Verified fifty-nine assistant responses name gemini-4-neon. The receipt separately records tool-surface and tool-execution-start labels; no undisclosed backend dispatch identity is inferred.",
+      "reviewStatus": "Complete initial report received and sealed; reviewer idle. One standalone-reading clarification awaits original-reviewer confirmation.",
+      "receipt": "b202-review-runs/comprehensibility-270198220224-receipt.json",
+      "sealedEventPrefixSha256": "270198220224506c2bc3fc0b158632e8d2fc5816365f9e4c20e192f282289ebf",
+      "sealedEventPrefixBytes": 8302669,
+      "maxCallsPerResponse": 1,
+      "overlappingCalls": 0,
+      "sharedArticleRangesMissing": {},
+      "scopeLimit": "All new and retained article text read;34 rendered images inspected, including all ten new articles at both widths and all six new-article mobile table ends. Supplied source observations only; no full dictionary-family or comparison-corpus review was claimed."
+    }
+  ],
+  "limits": [
+    "This records routing, not review completion, file access or an approval dialog.",
+    "Only one reviewer runs at a time. Both earlier initial reviewers were idle before comprehensibility launched.",
+    "Normal in-place permissions remain required, with no alternate-path or tool workaround after a denial."
+  ]
+}

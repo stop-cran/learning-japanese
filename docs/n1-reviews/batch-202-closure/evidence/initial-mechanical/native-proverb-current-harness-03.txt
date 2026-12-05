@@ -1,0 +1,28 @@
+        "Curated" to listOf("亦", "赤", "交", "変").map(byId::getValue))
+    var draws = 0
+    var failures = 0
+    for ((label, pool) in pools) for (kind in ReadingKind.entries) {
+        var hits = 0
+        var witness = ""
+        repeat(64) { seed ->
+            val q = KanjiReadingQuiz.question(target, kind, pool, Random(seed))
+            val bad = when {
+                kind == ReadingKind.On -> q != null
+                q == null -> true
+                else -> q.correctKey != "また" || q.options.size != 4 ||
+                    q.options.map { it.key }.distinct().size != 4 ||
+                    q.options.any { it.key in setOf("えき", "やく") && it.key != q.correctKey }
+            }
+            if (bad) {
+                hits++
+                witness = "$seed:" + (q?.let { it.correctKey + ":" +
+                    it.options.joinToString(",") { option -> "${option.key}:${option.label}" } } ?: "null")
+            }
+            draws++
+        }
+        failures += hits
+        println(listOf("case", label, kind.name, hits, witness).joinToString("\t"))
+    }
+    println(listOf("result", all.size, starter.size, pools.size, draws, failures).joinToString("\t"))
+    check(failures == 0) { "Expected Kun/また questions and no On practice for the revised proverb support; $failures mismatches" }
+}

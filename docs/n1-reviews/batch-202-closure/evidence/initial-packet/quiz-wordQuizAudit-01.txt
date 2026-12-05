@@ -1,0 +1,71 @@
+{
+ "directExclusions": [
+  {
+   "word": "一之宮",
+   "exclude": [
+    "神社",
+    "王子",
+    "皇子",
+    "寺院"
+   ]
+  },
+  {
+   "word": "也",
+   "exclude": [
+    "ちょうど",
+    "きっかり",
+    "ぴったり",
+    "まさに",
+    "きっちり"
+   ]
+  },
+  {
+   "word": "にわたって",
+   "exclude": [
+    "ずっと",
+    "またぐ",
+    "渡る"
+   ]
+  },
+  {
+   "word": "亨通",
+   "exclude": [
+    "順調",
+    "繁栄",
+    "隆盛",
+    "栄える",
+    "盛ん",
+    "豊か",
+    "潤う",
+    "流行る",
+    "儲かる",
+    "すいすい",
+    "するする",
+    "さくさく",
+    "とんとん",
+    "すらすら",
+    "すんなり",
+    "すっと",
+    "着々"
+   ]
+  }
+ ],
+ "scope": "Context-free meaning-choice safeguards, not unrestricted syntactic substitution or frequency claims. The physical-movement labels of するする and すっと are conservatively guarded because their displayed smoothness descriptions lack a sense qualifier.",
+ "expectedCases": 29,
+ "additionalFullLabelReviewCases": [
+  {
+   "target": "一之宮",
+   "partner": "寺院",
+   "reason": "The unqualified displayed religious-building gloss is broad enough to include a chief shrine; this conservative presentation guard does not identify Shinto shrines as ordinary Buddhist temples."
+  },
+  {
+   "target": "亨通",
+   "partner": "着々",
+   "reason": "The unqualified smooth-progress gloss can describe the orderly progress taught by 着々. This guards a context-free meaning choice, not grammatical interchangeability between a noun and an adverb."
+  }
+ ],
+ "literalCaseFileSha256": "341199940e38ec42609bd17f676a67e0eb00a9d03b9754d490b054535aa7d913",
+ "nativeFullLabelRed": "b202-native-guards/full-label-red/report.json",
+ "nativeFullLabelGreen": "b202-native-guards/full-label-green/report.json",
+ "nativeFullLabelObservation": "Twenty-four failure entries:128 affected partial-pool draws summarized in eight role/direction entries, plus16 full-corpus failures. All clear after the two literal guards; this older proof retains its own pre-replacement input hashes."
+}

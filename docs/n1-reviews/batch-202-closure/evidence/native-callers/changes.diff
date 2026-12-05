@@ -1,0 +1,11 @@
+--- 3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5:app/src/main/java/io/github/stopcran/kanji/data/SrsMapping.kt
++++ c253e650ab5bdab2ceb1d20d2f5183dd7f40aa07:app/src/main/java/io/github/stopcran/kanji/data/SrsMapping.kt
+@@ -47,7 +47,7 @@
+ 
+ fun WordArticle.toEntity(sourceId: String) = WordEntity(
+     sourceId, word, reading, title, type, kanji.joinSep(), tags.joinSep(), body, jlpt,
+-    quizExclusions.joinSep(), quizDistractors.joinSep(), image, imageScene, quizImage,
++    quizExclusions.joinSep(), quizDistractors.joinSep(), image, imageScene, quizImage, typingHint,
+ )
+ 
+ fun WordEntity.toCard() = WordCard(

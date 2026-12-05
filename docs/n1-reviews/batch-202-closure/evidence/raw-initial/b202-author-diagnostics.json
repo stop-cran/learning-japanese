@@ -1,0 +1,615 @@
+{
+  "baseCommit": "8c9644c276fef74938f5bfc3c056181ee19c94db",
+  "contentVersion": "2a7f0bb8ad5cb0e3",
+  "reusedBindings": {
+    "kanji/一.md": {
+      "baseGitSha256": "3ba1bf6ba74b0cdc2da6193c164e517ba1f948d871d105e878061f09078118ed",
+      "currentNormalizedSha256": "7c83953f64ac6f7ad1be1741f9b6c5c907186f26b615c3615a48e34b51e7c1bc"
+    },
+    "kanji/却.md": {
+      "baseGitSha256": "399aac9d3bd38912cba083dce6c9e0acf6559aa437c879d2daa2bcf1a9ed052b",
+      "currentNormalizedSha256": "011dcfacdab969efb0567cd1dbe65f416a6dd53aceabe8e82c26f9bb60ce2fe6"
+    },
+    "kanji/宮.md": {
+      "baseGitSha256": "89de40ab237d21437660a7f84755069757d953c62058e5344f0e1ba7ad5ec914",
+      "currentNormalizedSha256": "cd3e5f519551214e755705a68ae81cbd591a57d4f28a3298f29c3ac2a7f86f0e"
+    },
+    "kanji/布.md": {
+      "baseGitSha256": "cbc4d25d16398047a37a5066e8e5633ee0107cc1e28e890e9ae0fbc44c1983b5",
+      "currentNormalizedSha256": "2c2210f1312e85217e8685987c086e766a09715af67a6a1fd9e449fc270a1eac"
+    },
+    "kanji/心.md": {
+      "baseGitSha256": "e047ef3a1de2c839cba950a1176a536445d7de054ddbafc70358f1fbee60ca91",
+      "currentNormalizedSha256": "053a3efeb6922390e10f39952d293a2d3d0cc5d81a0f122f901137fa675d236f"
+    },
+    "kanji/涼.md": {
+      "baseGitSha256": "d94675dd073570ed67ffc7e90554da2c6f07cc3306bc9b2962b32c7909a96827",
+      "currentNormalizedSha256": "aa79a15606ba60e1bb61a133b8f5e78a165ae7d1e3f16d3faa212eba73b5fe08"
+    },
+    "kanji/渡.md": {
+      "baseGitSha256": "7200ea5376778f11d8c346219f523551ddf23fb09fd51a8cbe95229710c5657f",
+      "currentNormalizedSha256": "566fa42bf5ef1bdb788ddeea255191f0d24f33b28678a579bb54bbfd421affe6"
+    },
+    "kanji/滅.md": {
+      "baseGitSha256": "5f812e1364c4a7fdb7625d22c8289d08fd398d88b9e3441c5b3f0e3c9440fa34",
+      "currentNormalizedSha256": "b16c954c12c1542a8bb8fc6fc01531685b13cc7f5da2ed7bbc86c7c766e4613c"
+    },
+    "kanji/火.md": {
+      "baseGitSha256": "952b66b178841c25c2e4cc4933da6458df82f7267b6cb600bab816099bc4b8da",
+      "currentNormalizedSha256": "ab0d9be5a29ae8f557a9278aacd673dadfa3cb71ae0026f864b8d55b877e0165"
+    },
+    "kanji/通.md": {
+      "baseGitSha256": "39240367e3b7cfb9e2a23401e6f29e3b0bba1dc98d59001ba3abb5a8e2070371",
+      "currentNormalizedSha256": "71f9bef4233094f210b368a91f7a899205060077d9a3211c25dcebb1b67e71fb"
+    },
+    "kanji/頭.md": {
+      "baseGitSha256": "5564f149f729ab8846c49a538af2171f717c233ed64c700e68719e9db959792d",
+      "currentNormalizedSha256": "453efb2f053571926366f3a0a66de709fb87497882fae70a93bbf0800c6f6656"
+    },
+    "words/これ.md": {
+      "baseGitSha256": "0a875583ec38f2ff9f093e627f0f0b125f1ccf094ce4e142b583676492f3c523",
+      "currentNormalizedSha256": "1b7de4bf45b29ff8cf3b3ce068e076bf32b8156d37a474b89eb79eaf54923e5d"
+    },
+    "words/また.md": {
+      "baseGitSha256": "72227c132341d69132be2ffb83e4f10d17464ec0a51321fd3a55e327230bea2a",
+      "currentNormalizedSha256": "955c60eb9cbd5a7dfecf0ccd8abb7c12e1cf3acefeb096920acf0f6a81b0d683"
+    }
+  },
+  "baselineReproduction": {
+    "current": {
+      "errors": [
+        "kanji/渡.md: metadata reading ト has no Readings row",
+        "kanji/通.md: metadata reading ツ has no Readings row",
+        "kanji/通.md: metadata reading とお.り has no Readings row",
+        "kanji/通.md: metadata reading -とお.り has no Readings row",
+        "kanji/通.md: metadata reading とお.し has no Readings row",
+        "kanji/通.md: metadata reading -どお.し has no Readings row",
+        "kanji/頭.md: metadata reading ト has no Readings row",
+        "kanji/頭.md: metadata reading かしら has no Readings row",
+        "kanji/頭.md: metadata reading -がしら has no Readings row",
+        "kanji/頭.md: metadata reading かぶり has no Readings row"
+      ],
+      "warnings": [
+        "kanji/亘.md: わた.る example にわたって does not declare 亘 in kanji:",
+        "kanji/一.md: not in the N1 source index; source comparison skipped",
+        "kanji/一.md: no quizOnyomi",
+        "kanji/一.md: no quizKunyomi",
+        "kanji/布.md: not in the N1 source index; source comparison skipped",
+        "kanji/布.md: no quizOnyomi",
+        "kanji/布.md: no quizKunyomi",
+        "kanji/心.md: not in the N1 source index; source comparison skipped",
+        "kanji/心.md: no quizOnyomi",
+        "kanji/心.md: no quizKunyomi",
+        "kanji/涼.md: not in the N1 source index; source comparison skipped",
+        "kanji/涼.md: no quizOnyomi",
+        "kanji/涼.md: no quizKunyomi",
+        "kanji/渡.md: not in the N1 source index; source comparison skipped",
+        "kanji/渡.md: no quizOnyomi",
+        "kanji/渡.md: no quizKunyomi",
+        "kanji/火.md: not in the N1 source index; source comparison skipped",
+        "kanji/火.md: no quizOnyomi",
+        "kanji/火.md: no quizKunyomi",
+        "kanji/通.md: not in the N1 source index; source comparison skipped",
+        "kanji/通.md: no quizOnyomi",
+        "kanji/通.md: no quizKunyomi",
+        "kanji/頭.md: not in the N1 source index; source comparison skipped",
+        "kanji/頭.md: no quizOnyomi",
+        "kanji/頭.md: no quizKunyomi",
+        "words/一.md: no Dictionary: line",
+        "words/一万円.md: no Dictionary: line",
+        "words/一休み.md: Dictionary: line cites no JMdict entry id",
+        "words/一定.md: Dictionary: line cites no JMdict entry id",
+        "words/一応.md: Dictionary: line cites no JMdict entry id",
+        "words/一斉.md: Dictionary: line cites no JMdict entry id",
+        "words/一旦.md: Dictionary: line cites no JMdict entry id",
+        "words/一月.md: no Dictionary: line",
+        "words/一段.md: Dictionary: line cites no JMdict entry id",
+        "words/一流.md: Dictionary: line cites no JMdict entry id",
+        "words/一緒.md: Dictionary: line cites no JMdict entry id",
+        "words/一通り.md: Dictionary: line cites no JMdict entry id",
+        "words/交通機関.md: Dictionary: line cites no JMdict entry id",
+        "words/人通り.md: Dictionary: line cites no JMdict entry id",
+        "words/先頭.md: Dictionary: line cites no JMdict entry id",
+        "words/噴火.md: Dictionary: line cites no JMdict entry id",
+        "words/安心.md: no Dictionary: line",
+        "words/火山.md: no Dictionary: line",
+        "words/直通.md: Dictionary: line cites no JMdict entry id",
+        "words/第一.md: Dictionary: line cites no JMdict entry id",
+        "words/花火.md: no Dictionary: line",
+        "words/通う.md: no Dictionary: line",
+        "words/通り掛かる.md: Dictionary: line cites no JMdict entry id",
+        "words/通勤.md: Dictionary: line cites no JMdict entry id",
+        "words/通帳.md: Dictionary: line cites no JMdict entry id",
+        "words/通用.md: Dictionary: line cites no JMdict entry id",
+        "words/通知.md: Dictionary: line cites no JMdict entry id",
+        "words/通訳.md: Dictionary: line cites no JMdict entry id",
+        "words/通貨.md: Dictionary: line cites no JMdict entry id",
+        "words/通路.md: Dictionary: line cites no JMdict entry id",
+        "words/都心.md: Dictionary: line cites no JMdict entry id"
+      ]
+    },
+    "baseline": {
+      "errors": [
+        "kanji/渡.md: metadata reading ト has no Readings row",
+        "kanji/通.md: metadata reading ツ has no Readings row",
+        "kanji/通.md: metadata reading とお.り has no Readings row",
+        "kanji/通.md: metadata reading -とお.り has no Readings row",
+        "kanji/通.md: metadata reading とお.し has no Readings row",
+        "kanji/通.md: metadata reading -どお.し has no Readings row",
+        "kanji/頭.md: metadata reading ト has no Readings row",
+        "kanji/頭.md: metadata reading かしら has no Readings row",
+        "kanji/頭.md: metadata reading -がしら has no Readings row",
+        "kanji/頭.md: metadata reading かぶり has no Readings row"
+      ],
+      "warnings": [
+        "kanji/一.md: not in the N1 source index; source comparison skipped",
+        "kanji/一.md: no quizOnyomi",
+        "kanji/一.md: no quizKunyomi",
+        "kanji/布.md: not in the N1 source index; source comparison skipped",
+        "kanji/布.md: no quizOnyomi",
+        "kanji/布.md: no quizKunyomi",
+        "kanji/心.md: not in the N1 source index; source comparison skipped",
+        "kanji/心.md: no quizOnyomi",
+        "kanji/心.md: no quizKunyomi",
+        "kanji/涼.md: not in the N1 source index; source comparison skipped",
+        "kanji/涼.md: no quizOnyomi",
+        "kanji/涼.md: no quizKunyomi",
+        "kanji/渡.md: not in the N1 source index; source comparison skipped",
+        "kanji/渡.md: no quizOnyomi",
+        "kanji/渡.md: no quizKunyomi",
+        "kanji/渡.md: no Metadata: line",
+        "kanji/火.md: not in the N1 source index; source comparison skipped",
+        "kanji/火.md: no quizOnyomi",
+        "kanji/火.md: no quizKunyomi",
+        "kanji/火.md: no Metadata: line",
+        "kanji/通.md: not in the N1 source index; source comparison skipped",
+        "kanji/通.md: no quizOnyomi",
+        "kanji/通.md: no quizKunyomi",
+        "kanji/頭.md: not in the N1 source index; source comparison skipped",
+        "kanji/頭.md: no quizOnyomi",
+        "kanji/頭.md: no quizKunyomi",
+        "kanji/頭.md: Metadata: block cites no JMdict entry ids",
+        "words/一.md: no Dictionary: line",
+        "words/一万円.md: no Dictionary: line",
+        "words/一休み.md: Dictionary: line cites no JMdict entry id",
+        "words/一定.md: Dictionary: line cites no JMdict entry id",
+        "words/一応.md: Dictionary: line cites no JMdict entry id",
+        "words/一斉.md: Dictionary: line cites no JMdict entry id",
+        "words/一旦.md: Dictionary: line cites no JMdict entry id",
+        "words/一月.md: no Dictionary: line",
+        "words/一段.md: Dictionary: line cites no JMdict entry id",
+        "words/一流.md: Dictionary: line cites no JMdict entry id",
+        "words/一緒.md: Dictionary: line cites no JMdict entry id",
+        "words/一通り.md: Dictionary: line cites no JMdict entry id",
+        "words/交通機関.md: Dictionary: line cites no JMdict entry id",
+        "words/人通り.md: Dictionary: line cites no JMdict entry id",
+        "words/先頭.md: Dictionary: line cites no JMdict entry id",
+        "words/噴火.md: Dictionary: line cites no JMdict entry id",
+        "words/安心.md: no Dictionary: line",
+        "words/火山.md: no Dictionary: line",
+        "words/直通.md: Dictionary: line cites no JMdict entry id",
+        "words/第一.md: Dictionary: line cites no JMdict entry id",
+        "words/花火.md: no Dictionary: line",
+        "words/通う.md: no Dictionary: line",
+        "words/通り掛かる.md: Dictionary: line cites no JMdict entry id",
+        "words/通勤.md: Dictionary: line cites no JMdict entry id",
+        "words/通帳.md: Dictionary: line cites no JMdict entry id",
+        "words/通用.md: Dictionary: line cites no JMdict entry id",
+        "words/通知.md: Dictionary: line cites no JMdict entry id",
+        "words/通訳.md: Dictionary: line cites no JMdict entry id",
+        "words/通貨.md: Dictionary: line cites no JMdict entry id",
+        "words/通路.md: Dictionary: line cites no JMdict entry id",
+        "words/都心.md: Dictionary: line cites no JMdict entry id"
+      ]
+    }
+  },
+  "lintReconciliation": {
+    "inheritedCurrentErrors": 10,
+    "inheritedCurrentWarnings": 55,
+    "newWarnings": [
+      "kanji/亘.md: わた.る example にわたって does not declare 亘 in kanji:"
+    ],
+    "aliasDisposition": "Canonical kana-headed article deliberately has kanji: []; its explicit に亘って alias, exact lexical family2013910, reading allocation and reciprocal map are checked by audit_n1_batch. Do not invent a kanji in the canonical spelling."
+  },
+  "metadataSignals": [
+    {
+      "raw": "也.md:67: 助動 2733030 not listed",
+      "sourceLine": "Amount formula: [Digital Daijisen, なり［助動］, copular entry and supplementary note](https://kotobank.jp/word/なり-590074).",
+      "disposition": "dictionary-entry-heading-not-a-word-example"
+    },
+    {
+      "raw": "亨.md:66: 字通 5743792 not listed",
+      "sourceLine": "Character and compound evidence: [Digital Daijisen, 亨](https://kotobank.jp/word/亨-493808); [字通, 亨通](https://kotobank.jp/word/亨通-2815828).",
+      "disposition": "dictionary-name-not-a-word-example"
+    },
+    {
+      "raw": "心.md:28: 安心 1153890/1757170 not listed",
+      "sourceLine": "| シン | on | [安心](../words/安心.md) あんしん (peace of mind), 中心 ちゅうしん (center) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "心.md:28: 中心 1424550/1695530 not listed",
+      "sourceLine": "| シン | on | [安心](../words/安心.md) あんしん (peace of mind), 中心 ちゅうしん (center) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "心.md:30: 真心 1363970 not listed",
+      "sourceLine": "| -ごころ | kun | 真心 まごころ (sincerity) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "心.md:35: 心配 1360930 not listed",
+      "sourceLine": "- 心配 しんぱい — worry, concern",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "頭.md:20: 先頭 1596210 not listed",
+      "sourceLine": "頭 names the head in [頭](../words/頭.md) あたま. A related position sense appears in 先頭 (せんとう),",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "頭.md:32: 頭痛 1450890 not listed",
+      "sourceLine": "| ズ | on | 頭痛 ずつう — headache |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "火.md:27: 火曜日 1194290 not listed",
+      "sourceLine": "| カ | on | 火曜日 かようび, [火山](../words/火山.md) かざん, 火事 かじ, 火災 かさい |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "火.md:27: 火山 1193910 not listed",
+      "sourceLine": "| カ | on | 火曜日 かようび, [火山](../words/火山.md) かざん, 火事 かじ, 火災 かさい |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "火.md:27: 火事 1193950 not listed",
+      "sourceLine": "| カ | on | 火曜日 かようび, [火山](../words/火山.md) かざん, 火事 かじ, 火災 かさい |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "火.md:27: 火災 1193880 not listed",
+      "sourceLine": "| カ | on | 火曜日 かようび, [火山](../words/火山.md) かざん, 火事 かじ, 火災 かさい |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "火.md:28: 火花 1193760 not listed",
+      "sourceLine": "| ひ | kun | 火 ひ, 火花 ひばな, 火傷 やけど (special) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "火.md:28: 火傷 1577310/2859761 not listed",
+      "sourceLine": "| ひ | kun | 火 ひ, 火花 ひばな, 火傷 やけど (special) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "火.md:29: 花火 1194580 not listed",
+      "sourceLine": "| -び | kun | 花火 はなび, たき火 たきび |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "火.md:29: たき火 1504680 not listed",
+      "sourceLine": "| -び | kun | 花火 はなび, たき火 たきび |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "火.md:30: 火照る 1194010 not listed",
+      "sourceLine": "| ほ- | kun | 火照る ほてる (be flushed) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "通.md:20: 通う 1432850 not listed",
+      "sourceLine": "通 concerns passage, connection, and traffic. [通う](../words/通う.md) かよう means making repeated trips,",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "通.md:21: 通る 1433030 not listed",
+      "sourceLine": "such as attending school; 通る とおる means passing through or along a place.",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "通.md:32: 通学 1433090 not listed",
+      "sourceLine": "| ツウ | on | 通学 つうがく — school commute; 交通 こうつう — traffic |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "通.md:32: 交通 1272280 not listed",
+      "sourceLine": "| ツウ | on | 通学 つうがく — school commute; 交通 こうつう — traffic |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "通.md:35: 通す 1432900 not listed",
+      "sourceLine": "| とお.す | kun | 通す とおす — let through |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "通.md:36: 通り 1432920/1432930 not listed",
+      "sourceLine": "| とお.り／-とお.り | kun | 通り とおり (street; way; as), 二通り ふたとおり (two ways), 思い通り おもいどおり (just as one wished) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "通.md:36: 二通り 1462720 not listed",
+      "sourceLine": "| とお.り／-とお.り | kun | 通り とおり (street; way; as), 二通り ふたとおり (two ways), 思い通り おもいどおり (just as one wished) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "通.md:36: 思い通り 1825750 not listed",
+      "sourceLine": "| とお.り／-とお.り | kun | 通り とおり (street; way; as), 二通り ふたとおり (two ways), 思い通り おもいどおり (just as one wished) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "通.md:37: 予定通り 1543290 not listed",
+      "sourceLine": "| -どお.り | kun | 予定通り よていどおり (as planned), 大通り おおどおり (main street) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "通.md:37: 大通り 1414570 not listed",
+      "sourceLine": "| -どお.り | kun | 予定通り よていどおり (as planned), 大通り おおどおり (main street) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "通.md:38: 通し 1896920/2643570 not listed",
+      "sourceLine": "| とお.し／-どお.し | kun | 通し とおし (going straight through), 通し番号 とおしばんごう (serial number), 夜通し よどおし (all night long) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "通.md:38: 通し番号 1432860 not listed",
+      "sourceLine": "| とお.し／-どお.し | kun | 通し とおし (going straight through), 通し番号 とおしばんごう (serial number), 夜通し よどおし (all night long) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "通.md:38: 夜通し 1536970 not listed",
+      "sourceLine": "| とお.し／-どお.し | kun | 通し とおし (going straight through), 通し番号 とおしばんごう (serial number), 夜通し よどおし (all night long) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "渡.md:21: 渡る 1444680 not listed",
+      "sourceLine": "[渡る](../words/渡る.md) わたる describes crossing; 渡す (わたす) can mean handing something over.",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "渡.md:21: 渡す 1444610 not listed",
+      "sourceLine": "[渡る](../words/渡る.md) わたる describes crossing; 渡す (わたす) can mean handing something over.",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   亘.md:41: 求め 1229340 not listed part of 求める",
+      "sourceLine": "| もと.める | kun, source-only | Retained character-dictionary reading without a verified word example here. Everyday \"seek; request\" is [求める](../words/求める.md) (もとめる); no alternative spelling with 亘 is being taught. |",
+      "disposition": "noun-substring-not-the-cited-verb"
+    },
+    {
+      "raw": "   亦.md:24: 心頭 1793840 not listed part of 心頭を滅却すれば火も亦涼し",
+      "sourceLine": "[心頭を滅却すれば火も亦涼し](../words/心頭を滅却すれば火も亦涼し.md)",
+      "disposition": "component-family-within-declared-whole-proverb"
+    },
+    {
+      "raw": "   亦.md:24: 滅却 1532970 not listed part of 心頭を滅却すれば火も亦涼し",
+      "sourceLine": "[心頭を滅却すれば火も亦涼し](../words/心頭を滅却すれば火も亦涼し.md)",
+      "disposition": "component-family-within-declared-whole-proverb"
+    },
+    {
+      "raw": "   亦.md:40: 如露 1650920 not listed part of 如露亦如電",
+      "sourceLine": "| ヤク | on, source-only | 如露亦如電 にょろやくにょでん — \"like dew, also like lightning,\" a Buddhist expression recorded by Nikkoku. 亦 supplies やく; not selected for practice here. |",
+      "disposition": "watering-can-headword-is-not-this-Buddhist-expression"
+    },
+    {
+      "raw": "   亦.md:63: 重ね 1335810 not listed part of 重ねる",
+      "sourceLine": "  [重](重.md) with repetition in 重ねる (かさねる).",
+      "disposition": "noun-substring-not-the-cited-verb"
+    },
+    {
+      "raw": "   一.md:23: 日中 1464250/2862668 not listed part of 一日中",
+      "sourceLine": "Besides the plain number, 一 means \"a single\", \"whole\" (一日中 いちにちじゅう, all day) and \"first\" (一番 いちばん, number one, the most).",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   一.md:29: 一万 2121800 not listed part of 一万円",
+      "sourceLine": "| イチ | on | [一月](../words/一月.md) いちがつ, 一番 いちばん, [一万円](../words/一万円.md) いちまんえん, 一回 いっかい |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   一.md:34: 一昨 1162640 not listed part of 一昨日",
+      "sourceLine": "Special readings: 一日 ついたち (the 1st of the month), 一日 いちにち (one day), 一昨日 おととい, 一人 ひとり.",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   一.md:34: 昨日 1579260 not listed part of 一昨日",
+      "sourceLine": "Special readings: 一日 ついたち (the 1st of the month), 一日 いちにち (one day), 一昨日 おととい, 一人 ひとり.",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   宮.md:33: 宮内 2835977 not listed part of 宮内庁",
+      "sourceLine": "| ク | on | 宮内庁 (くないちょう), the Imperial Household Agency; 宮 supplies く. |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   心.md:40: 心頭 1793840 not listed part of 心頭を滅却すれば火も亦涼し",
+      "sourceLine": "- [心頭を滅却すれば火も亦涼し](../words/心頭を滅却すれば火も亦涼し.md) しんとうをめっきゃくすればひもまたすずし — a detached mind can rise above hardship; a proverb, with シン for 心",
+      "disposition": "component-family-within-declared-whole-proverb"
+    },
+    {
+      "raw": "   心.md:40: 滅却 1532970 not listed part of 心頭を滅却すれば火も亦涼し",
+      "sourceLine": "- [心頭を滅却すれば火も亦涼し](../words/心頭を滅却すれば火も亦涼し.md) しんとうをめっきゃくすればひもまたすずし — a detached mind can rise above hardship; a proverb, with シン for 心",
+      "disposition": "component-family-within-declared-whole-proverb"
+    },
+    {
+      "raw": "   頭.md:22: 頭が痛い 1621770 not listed part of 頭が痛いです",
+      "sourceLine": "頭が痛いです。 (あたまがいたいです。) — My head hurts.",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   頭.md:22: 痛い 1432680 not listed part of 頭が痛いです",
+      "sourceLine": "頭が痛いです。 (あたまがいたいです。) — My head hurts.",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   頭.md:42: 心頭 1793840 not listed part of 心頭を滅却すれば火も亦涼し",
+      "sourceLine": "- [心頭を滅却すれば火も亦涼し](../words/心頭を滅却すれば火も亦涼し.md) しんとうをめっきゃくすればひもまたすずし — a detached mind can rise above hardship; a proverb, with トウ for 頭",
+      "disposition": "component-family-within-declared-whole-proverb"
+    },
+    {
+      "raw": "   頭.md:42: 滅却 1532970 not listed part of 心頭を滅却すれば火も亦涼し",
+      "sourceLine": "- [心頭を滅却すれば火も亦涼し](../words/心頭を滅却すれば火も亦涼し.md) しんとうをめっきゃくすればひもまたすずし — a detached mind can rise above hardship; a proverb, with トウ for 頭",
+      "disposition": "component-family-within-declared-whole-proverb"
+    },
+    {
+      "raw": "   滅.md:48: 入る 1465580/1465590 not listed part of 滅入る",
+      "sourceLine": "滅多に めったに, \"rarely; seldom,\" is a whole-word reading, not a use of メツ: JMdict tags its 滅多に spelling \"ateji (phonetic) reading,\" and it has the same tag on 滅多 めった, so the っ and た of めったに are not given to 滅 or 多. 滅茶 めちゃ, 滅入る めいる, \"to feel depressed,\" and 滅金 めっき, \"plating; coating; gilding,\" are also whole words in Daijisen's list of hard-to-read compounds; JMdict tags 滅茶 as ateji and 滅金 as a \"rarely used kanji form\" of めっき.",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   滅.md:56: 心頭 1793840 not listed part of 心頭を滅却すれば火も亦涼し",
+      "sourceLine": "- [心頭を滅却すれば火も亦涼し](../words/心頭を滅却すれば火も亦涼し.md) しんとうをめっきゃくすればひもまたすずし — a detached mind can rise above hardship; a proverb, with メツ + キャク becoming めっきゃく in 滅却",
+      "disposition": "component-family-within-declared-whole-proverb"
+    },
+    {
+      "raw": "   却.md:40: 心頭 1793840 not listed part of 心頭を滅却すれば火も亦涼し",
+      "sourceLine": "- [心頭を滅却すれば火も亦涼し](../words/心頭を滅却すれば火も亦涼し.md) しんとうをめっきゃくすればひもまたすずし — a detached mind can rise above hardship; a proverb, with キャク for 却",
+      "disposition": "component-family-within-declared-whole-proverb"
+    },
+    {
+      "raw": "   却.md:40: 滅却 1532970 not listed part of 心頭を滅却すれば火も亦涼し",
+      "sourceLine": "- [心頭を滅却すれば火も亦涼し](../words/心頭を滅却すれば火も亦涼し.md) しんとうをめっきゃくすればひもまたすずし — a detached mind can rise above hardship; a proverb, with キャク for 却",
+      "disposition": "component-family-within-declared-whole-proverb"
+    },
+    {
+      "raw": "   火.md:27: 火曜 1194280 not listed part of 火曜日",
+      "sourceLine": "| カ | on | 火曜日 かようび, [火山](../words/火山.md) かざん, 火事 かじ, 火災 かさい |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   火.md:27: 曜日 1545770 not listed part of 火曜日",
+      "sourceLine": "| カ | on | 火曜日 かようび, [火山](../words/火山.md) かざん, 火事 かじ, 火災 かさい |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   火.md:30: 照る 1350860 not listed part of 火照る",
+      "sourceLine": "| ほ- | kun | 火照る ほてる (be flushed) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   火.md:37: 心頭 1793840 not listed part of 心頭を滅却すれば火も亦涼し",
+      "sourceLine": "- [心頭を滅却すれば火も亦涼し](../words/心頭を滅却すれば火も亦涼し.md) しんとうをめっきゃくすればひもまたすずし — a detached mind can rise above hardship; a figurative proverb, with ひ for 火",
+      "disposition": "component-family-within-declared-whole-proverb"
+    },
+    {
+      "raw": "   火.md:37: 滅却 1532970 not listed part of 心頭を滅却すれば火も亦涼し",
+      "sourceLine": "- [心頭を滅却すれば火も亦涼し](../words/心頭を滅却すれば火も亦涼し.md) しんとうをめっきゃくすればひもまたすずし — a detached mind can rise above hardship; a figurative proverb, with ひ for 火",
+      "disposition": "component-family-within-declared-whole-proverb"
+    },
+    {
+      "raw": "   涼.md:45: 心頭 1793840 not listed part of 心頭を滅却すれば火も亦涼し",
+      "sourceLine": "- [心頭を滅却すれば火も亦涼し](../words/心頭を滅却すれば火も亦涼し.md) しんとうをめっきゃくすればひもまたすずし — a detached mind can rise above hardship; a proverb with the literary form 涼し (すずし), where 涼 writes すず",
+      "disposition": "component-family-within-declared-whole-proverb"
+    },
+    {
+      "raw": "   涼.md:45: 滅却 1532970 not listed part of 心頭を滅却すれば火も亦涼し",
+      "sourceLine": "- [心頭を滅却すれば火も亦涼し](../words/心頭を滅却すれば火も亦涼し.md) しんとうをめっきゃくすればひもまたすずし — a detached mind can rise above hardship; a proverb with the literary form 涼し (すずし), where 涼 writes すず",
+      "disposition": "component-family-within-declared-whole-proverb"
+    },
+    {
+      "raw": "   通.md:36: 二通 1462710 not listed part of 二通り",
+      "sourceLine": "| とお.り／-とお.り | kun | 通り とおり (street; way; as), 二通り ふたとおり (two ways), 思い通り おもいどおり (just as one wished) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   通.md:36: 通り 1432920/1432930 not listed part of 二通り",
+      "sourceLine": "| とお.り／-とお.り | kun | 通り とおり (street; way; as), 二通り ふたとおり (two ways), 思い通り おもいどおり (just as one wished) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   通.md:36: 思い 1589320 not listed part of 思い通り",
+      "sourceLine": "| とお.り／-とお.り | kun | 通り とおり (street; way; as), 二通り ふたとおり (two ways), 思い通り おもいどおり (just as one wished) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   通.md:36: 通り 1432920/1432930 not listed part of 思い通り",
+      "sourceLine": "| とお.り／-とお.り | kun | 通り とおり (street; way; as), 二通り ふたとおり (two ways), 思い通り おもいどおり (just as one wished) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   通.md:37: 予定 1543240 not listed part of 予定通り",
+      "sourceLine": "| -どお.り | kun | 予定通り よていどおり (as planned), 大通り おおどおり (main street) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   通.md:37: 通り 1432920/1432930 not listed part of 予定通り",
+      "sourceLine": "| -どお.り | kun | 予定通り よていどおり (as planned), 大通り おおどおり (main street) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   通.md:37: 大通 1414570 not listed part of 大通り",
+      "sourceLine": "| -どお.り | kun | 予定通り よていどおり (as planned), 大通り おおどおり (main street) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   通.md:37: 通り 1432920/1432930 not listed part of 大通り",
+      "sourceLine": "| -どお.り | kun | 予定通り よていどおり (as planned), 大通り おおどおり (main street) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   通.md:38: 通し 1896920/2643570 not listed part of 通し番号",
+      "sourceLine": "| とお.し／-どお.し | kun | 通し とおし (going straight through), 通し番号 とおしばんごう (serial number), 夜通し よどおし (all night long) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   通.md:38: 番号 1482290 not listed part of 通し番号",
+      "sourceLine": "| とお.し／-どお.し | kun | 通し とおし (going straight through), 通し番号 とおしばんごう (serial number), 夜通し よどおし (all night long) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   通.md:38: 通し 1896920/2643570 not listed part of 夜通し",
+      "sourceLine": "| とお.し／-どお.し | kun | 通し とおし (going straight through), 通し番号 とおしばんごう (serial number), 夜通し よどおし (all night long) |",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   通.md:46: 通信 1433330 not listed part of 通信網",
+      "sourceLine": "- [通信網](../words/通信網.md) つうしんもう — communications network",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   通.md:48: 通す 1432900 not listed part of 貫き通す",
+      "sourceLine": "- [貫き通す](../words/貫き通す.md) つらぬきとおす — carry through to the end; pierce through",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   渡.md:42: 渡り 1444620 not listed part of 道を渡ります",
+      "sourceLine": "道を渡ります。 (みちをわたります。) — I cross the road.",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   渡.md:44: 渡し 1855000 not listed part of 本を渡します",
+      "sourceLine": "In 本を渡します (ほんをわたします), \"I hand over a book,\" を instead marks the object handed over.",
+      "disposition": "unchanged-baseline-line"
+    },
+    {
+      "raw": "   布.md:52: 切れ 1384840/2518850 not listed part of 切れ地",
+      "sourceLine": "- The きれ row is demonstrated inside 布地 きれじ, also spelled 切れ地. 布地 also has the separate reading ぬのじ, fabric or cloth; do not assume that every 布地 is read きれじ. The linked standalone 布 article teaches ぬの.",
+      "disposition": "unchanged-baseline-line"
+    }
+  ],
+  "metadataCounts": {
+    "dictionary-entry-heading-not-a-word-example": 1,
+    "dictionary-name-not-a-word-example": 1,
+    "unchanged-baseline-line": 57,
+    "noun-substring-not-the-cited-verb": 2,
+    "component-family-within-declared-whole-proverb": 13,
+    "watering-can-headword-is-not-this-Buddhist-expression": 1
+  },
+  "readingOptionsRawHit": {
+    "raw": "HIT (can be drawn): unlisted reading の (--extra list) is offered by card(s) 之 野",
+    "disposition": "Conservative fallback-tier union in reading_options.analyse includes the tier even when all curated outcomes fill the three slots. Exact reading_exposure enumeration has no deficit and no hit; native1280-question replay confirms zero sampled hits after the47-hit red witness.",
+    "proposedPlanSha256": "64100fc6fc31d04e2e88d97a683978a19ae3445ce021e8207705eae226a5f21c",
+    "nativeGreenReportSha256": "ea8c27698bbe022c21f7389c7d840275e10e7b009cdbcd2b78d7996f4009f8b6"
+  },
+  "quizSafetyScopeError": "The first expanded author-final invocation incorrectly passed retained N2 布 to the N1-only membership checker. Preserve that diagnostic. The corrected adapter keeps the five new N1 members here; reading exposure/options and native/shape proofs still cover 布.",
+  "launcherCorrection": "The first post-integration direct invocation of the legacy reverse port lacked its n1lib module. It stopped before loading content. Subsequent legacy ports and this diagnostic run use b171_legacy_check.py, which binds the current worktree, exact gzip pin and retained cache explicitly. Native replays completed independently before that launcher failure.",
+  "adapterCorrection": "The first integrated diagnostic adapter reproduced the lint and metadata checks, then sought a nonexistent baseline native report because its comparison loop shadowed the requested run label. The failing script is preserved as b202-author-diagnostics-label-shadow.py; run_label now addresses the existing integrated native report. No content or raw diagnostic was changed.",
+  "rawHashes": {
+    "lint.txt": "37f6d6cdccb51165538a31e3ab4f9854f722903fbf03a1d7348bed173acb41b6",
+    "meta_scan.txt": "483d2555759262713a741eded864f701ede9ccb78a8f067f6bef5241df1b8d4c",
+    "reading_options.txt": "1596d6a48a3bd8f1011d73bfb8f43cc76ba88fae41145d0f255d21b0d31fb336",
+    "quiz_safety.txt": "12d7a793f19daaa62392556ebfe36b9eadda7a8ce3155e02afd13751de2446fb"
+  },
+  "limits": "Raw outputs are preserved, not reclassified as zero-error runs. Baseline reproduction uses exact affected Git blobs and the preserved unchanged corpus; neither inherited defects nor native Android/device/arbitrary-pool behavior are newly certified."
+}
