@@ -31,7 +31,7 @@ KANJI_REQUIRED = ["kanji", "title", "jlpt", "tags", "strokes", "radical", "radic
 WORD_REQUIRED = ["word", "reading", "title", "type", "kanji", "tags"]
 WORD_TYPES = {"kango", "wago", "jukujikun", "gairaigo"}
 KANJI_LISTS = ("tags", "onyomi", "kunyomi", "distractors", "quizOnyomi", "quizKunyomi", "quiz_exclusions")
-WORD_LISTS = ("kanji", "tags", "quiz_exclusions", "quiz_distractors")
+WORD_LISTS = ("kanji", "tags", "quiz_exclusions", "quiz_distractors", "typing_alternatives")
 MAX_QUIZ_DISTRACTORS = 3
 MAX_TYPING_HINT_CODE_POINTS = 32
 TYPING_HINT_FORBIDDEN = set("[]{}'\"#:&*!|>%@`\\")
@@ -100,6 +100,7 @@ def parse(path: Path):
         check_word_jlpt_declaration(path, header)
         check_word_quiz_exclusions_declaration(path, header)
         check_word_list_declaration(path, header, "quiz_distractors")
+        check_word_list_declaration(path, header, "typing_alternatives")
         typing_hint = check_word_typing_hint_declaration(path, header)
         if typing_hint is not None:
             # Android retains this field as raw text, not a YAML boolean, number or date.
@@ -248,7 +249,7 @@ def check_android_front_matter(path: Path, fields: dict | None, meta: dict) -> N
         known = KANJI_REQUIRED + ["phonetic", "distractors", "quizOnyomi", "quizKunyomi", "quiz_exclusions"]
     elif path.parent.name == "words":
         known = WORD_REQUIRED + ["jlpt", "quiz_exclusions", "quiz_distractors", "image", "image_scene",
-                                 "typing_hint"]
+                                 "typing_hint", "typing_alternatives"]
     else:
         known = ["title"]
     for key in known:
@@ -580,10 +581,18 @@ def check_word(path: Path, meta: dict, known_words: set[str] | None = None) -> N
         err(path, "'quiz_distractors' must not contain repeated entries")
     if len(distractors) > MAX_QUIZ_DISTRACTORS:
         err(path, f"'quiz_distractors' may list at most {MAX_QUIZ_DISTRACTORS} words")
-    if not exclusions and not distractors:
+    alternatives = meta.get("typing_alternatives", [])
+    if len(alternatives) != len(set(alternatives)):
+        err(path, "'typing_alternatives' must not contain repeated entries")
+    if not exclusions and not distractors and not alternatives:
         return
     if known_words is None:
         known_words = {other.stem for other in (ROOT / "words").glob("*.md")}
+    for other in alternatives:
+        if other == meta["word"]:
+            err(path, "'typing_alternatives' must not include the word itself")
+        elif other not in known_words:
+            err(path, f"typing alternative '{other}' has no word article with that exact ID")
     for other in exclusions:
         if other == meta["word"]:
             err(path, "'quiz_exclusions' must not include the word itself")

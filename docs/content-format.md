@@ -175,6 +175,7 @@ inline comments on fields. A prefix such as `---notes` is not a closing delimite
 | `kanji` | Every distinct kanji occurring in the written word, including characters whose cards have not been added. Use `[]` for a kana-only spelling. Do not omit a character merely to avoid a missing-card reference. |
 | `tags` | Free tags. |
 | `typing_hint` | Optional plain-text spelling cue shown only in Words → Type. It is not a tag, meaning label or multiple-choice hint. See [typing-only spelling hints](#typing-only-spelling-hints). |
+| `typing_alternatives` | Optional inline list of other exact `word` IDs whose spelling is also accepted for this card's Type prompt only. Explicit and one-directional: no reciprocity, transitivity or gloss/tag inference. Declare once with a top-level unquoted key; no repeated, self or missing IDs. Needs an alternatives-aware client; older apps ignore it. See [typing alternatives](#typing-alternatives). |
 | `quiz_distractors` | Optional inline list of up to 3 other exact `word` IDs that make good wrong choices for this word (plausible but clearly different, e.g. 今日 vs 今朝). Used first, before the automatic tag/kanji scoring, in both directions. Must exist, must not repeat, include the word itself, or overlap `quiz_exclusions`. Omission means automatic choices only. |
 | `quiz_exclusions` | Optional inline list of other exact `word` IDs that must not appear together as quiz choices. Omission or `[]` means no curated exclusions. Use one top-level unquoted key; reject duplicate declarations, repeated/self IDs and missing targets. |
 | `image`, `image_scene` | Optional legacy fallback, given together. `image` is a flat `images/<name>.webp` path (WebP, at most 100 KiB, owned by one word only); `image_scene` is its English description. This fallback is always quiz-eligible and must contain no answer-bearing text. With a scene catalog, it must match an eligible scene and its description exactly. Omit both fields for an article-only image; see the catalog contract below. |
@@ -223,11 +224,10 @@ Use a hint when the meaning and reading do not identify the expected spelling. F
 and 絞る uses `typing_hint: 糸`. Explain the two components in the articles too; the cue does not make the words
 interchangeable in every expression. Do not put these cues in shared `tags`, which also appear beside multiple-choice questions.
 
-A hint may also separate a confirmed near-synonym collision, where the shown `title` and tags fit both words and no honest
-distinction can be put in the title. ちょっと uses `typing_hint: ち` and 少し uses `typing_hint: 少`, with a one-sided
-`quiz_exclusions` entry for the multiple-choice quizzes. First sharpen a meaning title when a real distinction exists, and use the
-smallest script cue, such as a first kana, a first character or a component. Do not add hints in bulk: a hint neither makes either word acceptable
-for the other nor makes a pair unique against other synonyms such as 少々 and 多少.
+A near-synonym collision, where the shown `title` and tags fit two words and no honest distinction can be put in the title, is not
+a spelling problem: do not hide it behind a cue, and use [typing alternatives](#typing-alternatives) instead. First sharpen a
+meaning title when a real distinction exists, and use the smallest script cue, such as a first kana, a first character or a
+component, only when the spelling really is the distinction. Do not add hints in bulk.
 
 Declare `typing_hint` once, with a top-level unquoted key and a plain, unquoted, single-line value of 1–32 Unicode code points
 after trimming surrounding whitespace. Prefer language-neutral values such as radicals: the app displays the value verbatim
@@ -245,6 +245,41 @@ Authoring validation rejects invalid or duplicate hints. A typing-hint-aware app
 from an otherwise valid word. Block or multiline values still reject the whole file under the existing header rules.
 Older apps ignore the new field. Updated apps show it only in Type, not in English→Japanese choices or other directions;
 it changes neither answer grading nor word identity. Keep both existing word IDs and their separate review histories.
+
+### Typing alternatives
+
+`typing_alternatives` names other words whose spelling is also accepted when this card's Words → Type prompt is answered. Use it for
+a confirmed near-synonym collision: the shown English `title` and tags fit both words and no honest distinction can be put in the
+title. ちょっと declares `typing_alternatives: [少し]` and 少し declares `typing_alternatives: [ちょっと]`; each side is declared
+explicitly, not inferred from their similar titles "a little; somewhat" and "a little; a bit". ちょっと also keeps a
+`quiz_exclusions: [少し]` entry, declared on one card and applied in both directions, for the multiple-choice quizzes;
+alternatives do not replace exclusions. First sharpen a meaning title when a real distinction exists.
+
+Field semantics:
+
+- Values are exact `word` IDs (the file stem under `words/`, such as 少し), not readings, titles, variant spellings such as 一寸,
+  or kanji IDs.
+- A declaration applies only to the declaring card's Type prompt. It changes no other quiz direction, title, tag or word identity.
+- It is explicitly authored and one-directional. It is neither reciprocal nor transitive by inference: A listing B does not make
+  A acceptable for B, and A→B with B→C does not make C acceptable for A. Declare each direction you intend.
+- Nothing is inferred from glosses, tags, word type or shared kanji; an undeclared pair stays unaccepted however close the meanings.
+- The alternative is accepted by its exact written form only. Typing just its reading is still the usual partial recall, not a
+  correct answer.
+- An accepted alternative is graded as a correct answer for the asked card only; the alternative's own card is not credited.
+- Explain in both articles why the alternative is accepted, without implying the words are interchangeable in every context.
+
+Declare `typing_alternatives` once, as a top-level unquoted key with an inline list, the same form as `quiz_exclusions`. Omission or
+`[]` means none. Authoring validation rejects duplicate, quoted, indented or otherwise shadowed declarations, repeated entries, the
+word's own ID and IDs with no word article. An alternatives-aware app
+([stop-cran/kanji-cards-android#155](https://github.com/stop-cran/kanji-cards-android/issues/155)) reads it with the same
+front-matter strictness as the other word-ID lists. A malformed declaration rejects only that file. A reference to a word the
+source does not provide removes only the referring word, with a diagnostic naming its path and the missing IDs. If a removal leaves
+other references dangling, the cleanup repeats until nothing changes; the whole source is not rejected. Authoring rejects
+unknown IDs so that no removal ships. Older apps ignore the field, so there the alternative is accepted only when its title and
+type are identical to the asked card's, and the article text above should not be read as a promise for those apps.
+
+Add alternatives only after review, pair by pair, not in bulk. They do not make a pair unique against other synonyms such as 少々
+and 多少.
 
 ### Named scene catalogs
 
