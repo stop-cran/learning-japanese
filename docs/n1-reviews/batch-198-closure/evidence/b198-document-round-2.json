@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "batch": 198,
+  "round": 2,
+  "snapshot": "1130763336f5cbbfbf25dd0e549e160672cb5e23",
+  "initialSnapshot": "181eda62b441b4be3b8df5c191a7a81acfed2cc5",
+  "baseCommit": "3011533ca283f8ee0205272ed98da8b37610b61b",
+  "contentVersion": "3bcb3157f425efb6",
+  "audience": "English-speaking Japanese learners recognizing N1 characters and learning practical whole-word readings and senses.",
+  "scope": "Five revised articles within the original 23 new articles and 14 reused passages. Unchanged historical prose is not certified anew.",
+  "target": {"average": 4.5, "minimumDimension": 4},
+  "adaptation": "Learning/reference cards, not installation tutorials. First success is recognizing the character and reading a source-backed example.",
+  "priorJudgment": {
+    "artifact": "b198-document-round-1.json",
+    "originalAverage": 4.5,
+    "preservedUnchanged": true,
+    "reassessmentAfterIndependentFindings": {
+      "scores": [3, 5, 3, 4.5, 4.5, 4, 4, 4.5, 4.5, 4.5],
+      "average": 4.15,
+      "reason": "The original self-assessment missed two demonstrated ambiguous quiz labels and two standalone comprehension defects. Apply the hard-check caps to that known-defective state rather than treating the original score as proof of acceptance."
+    }
+  },
+  "dimensions": [
+    {"name": "Correctness", "score": 4.5, "evidence": "Direct guards reproduce and suppress the press/dispute/viewing label co-presences. The original correctness reviewer confirms the changed mnemonic, idiom gloss/citation and copper comparison, and supports both word-label hypotheses. Native/device and unrestricted-pool behavior remain outside the claim."},
+    {"name": "Purpose and positioning", "score": 5, "evidence": "The first screen still identifies each character or word and its practical use. Authoring history and diagnostic discussion remain outside the learner articles."},
+    {"name": "Readability", "score": 4.75, "evidence": "The 金/段 mnemonic now identifies the two components explicitly. The standalone 鎌 card supplies the idiom's English gloss. All five revised files pass fresh doc readability checks; the other 32 bodies remain unchanged from the earlier successful checks."},
+    {"name": "Structure", "score": 4.5, "evidence": "Canonical section order, reading tables and concise Notes remain unchanged. No new layout convention was introduced."},
+    {"name": "Time to first success", "score": 4.5, "evidence": "All original selected reading/word examples and translations remain available. Neither a source-only reading nor a name reading was promoted into practice."},
+    {"name": "Completeness", "score": 4.75, "evidence": "The formerly unexplained idiom is now glossed, and the fixed copper comparison is explicit. All 20 frozen reading rows, 28 reciprocal pairs and 16 support mappings retain their original dispositions."},
+    {"name": "Scannability and visuals", "score": 4.5, "evidence": "The supplemental author pass completed both widths for all 23 new articles. All six replacement full-page captures and all three replacement right-edge tables were individually inspected; the changed prose is legible and final table cells are reachable."},
+    {"name": "Economy", "score": 4.5, "evidence": "Changes add one short idiom gloss, clarify two short paragraphs and three direct guards. Optional cosmetic changes were not bundled in."},
+    {"name": "Maintainability", "score": 4.5, "evidence": "The duplicated quizAudit label now matches the header. Source membership and selected families remain fixed, the manifest is regenerated and every committed runtime hash matches. The initial failed audit and old metadata-attribution limitation remain preserved rather than rewritten."},
+    {"name": "Consistency and accessibility", "score": 4.5, "evidence": "Titles, readings, levels, IDs and curation are unchanged; exact header/body deltas are bound. New guard pairs are direct and symmetric, not transitive cliques. Both widths and actual horizontal scrolling have retained evidence."}
+  ],
+  "average": 4.6,
+  "attempt": {
+    "dimension": "Correctness and standalone comprehensibility",
+    "decision": "keep",
+    "scores": [4.5, 5, 4.75, 4.5, 4.5, 4.75, 4.5, 4.5, 4.5, 4.5],
+    "averageBeforeWithNewEvidence": 4.15,
+    "averageAfter": 4.6,
+    "noDimensionDecreased": true,
+    "changes": [
+      "Replace fixed 詰 with 銅 for 鎮 and add the direct 鎮–詰 exclusion.",
+      "Add the direct 闘争–紛糾 guard for the broad dispute label.",
+      "Add the conservative direct 閲覧–視聴 guard for the unqualified viewing label.",
+      "Identify 金 beside 段 in the 鍛 mnemonic.",
+      "Gloss かまをかける on 鎌 and cite the already retained full entry1852260.",
+      "Synchronize the source ledger and regenerated manifest."
+    ]
+  },
+  "render": {
+    "renderer": "GitHub Markdown API, mode=gfm, repository context; local responsive CSS; headless Microsoft Edge",
+    "desktop": {"viewport": [1280, 900], "newFullPageCapturesInspected": 3},
+    "mobile": {"viewport": [390, 844], "newFullPageCapturesInspected": 3, "newRightEdgeTablesInspected": 3},
+    "binding": "b198-confirm-1130763336f5/render-binding.json",
+    "inspection": "b198-review-readability-3bcb3157f425efb6.json",
+    "unresolvedObservedRenderFailures": []
+  },
+  "labelInspection": {
+    "allSharedTargetsCompared": 92,
+    "newlyReportedModeledLabels": 0,
+    "newlyReportedOutsideTierLabels": 0,
+    "actualTwoEdgeWordDeltaTargets": ["闘争", "紛糾", "閲覧", "視聴"],
+    "newModeledOrSampledLabelsInActualDelta": 0,
+    "binding": "b198-confirm-supplement-1130763336f5/label-and-input-binding.json",
+    "limit": "Comparison of modeled tiers and bounded samples, not exhaustive native reachability or a fresh semantic read of every old article."
+  },
+  "stopped": "Author rubric target met after the retained review-correction round. Required original-reviewer confirmations and publication remain separate gates.",
+  "limits": [
+    "Raw legacy lint remains42 errors/40 warnings; baseline/schema/alias reconciliation is not a raw pass.",
+    "The first corrected-tree source audit failed because the duplicated quiz label was stale. The synchronized rerun passed separately.",
+    "Original reports, their precision erratum and all bounded coverage qualifications remain authoritative evidence, not overwritten by this author score.",
+    "No native Android, phone, touch-discoverability or native-speaker certification. Finite Python models do not certify arbitrary custom or multi-holder pools."
+  ]
+}

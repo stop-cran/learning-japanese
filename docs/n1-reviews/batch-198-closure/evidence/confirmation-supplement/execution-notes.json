@@ -1,0 +1,24 @@
+{
+  "snapshot": "1130763336f5cbbfbf25dd0e549e160672cb5e23",
+  "retainedFailures": [
+    {
+      "stage": "corrected-tree source audit",
+      "failure": "Quiz labels differ: 鎮",
+      "cause": "The ledger's duplicated fixed label had not yet followed the learner metadata.",
+      "resolution": "Synchronize quizAudit and retain the separate successful official audit. The original gate results remain unchanged."
+    },
+    {
+      "stage": "first committed word-delta launch",
+      "failure": "ModuleNotFoundError: No module named 'n1lib'",
+      "cause": "Called the retained port without its existing source-context wrapper.",
+      "resolution": "Run with b171_legacy_check.py and the unchanged pinned inputs/cache; both delta and sickle checks succeeded. No package installation or learner edit."
+    },
+    {
+      "stage": "first confirmation packet assembly",
+      "failure": "Committed article/archive comparison assertion",
+      "cause": "Default Windows git archive converted LF blobs to CRLF under core.autocrlf.",
+      "resolution": "Use per-command core.autocrlf=false, as the prior confirmation builder did. Preserve the incomplete attempt in b198-confirm-aborted-crlf-1130763336f5; no Git configuration or content change."
+    }
+  ],
+  "limits": "Execution bookkeeping, not a linguistic review. The incomplete packet was never dispatched."
+}

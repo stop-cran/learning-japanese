@@ -1,0 +1,183 @@
+test_dispute (__main__.LabelPairRegression.test_dispute) ... 
+  test_dispute (__main__.LabelPairRegression.test_dispute) (case='dispute', target='闘争') ... FAIL
+  test_dispute (__main__.LabelPairRegression.test_dispute) (case='dispute', target='紛糾') ... FAIL
+  test_dispute (__main__.LabelPairRegression.test_dispute) (case='dispute', target='カメラ') ... FAIL
+  test_dispute (__main__.LabelPairRegression.test_dispute) (case='dispute', full_target='闘争') ... FAIL
+  test_dispute (__main__.LabelPairRegression.test_dispute) (case='dispute', full_target='紛糾') ... FAIL
+test_press (__main__.LabelPairRegression.test_press) ... 
+  test_press (__main__.LabelPairRegression.test_press) (case='press', target='鎮') ... FAIL
+  test_press (__main__.LabelPairRegression.test_press) (case='press', target='詰') ... FAIL
+  test_press (__main__.LabelPairRegression.test_press) (case='press', target='雨') ... FAIL
+  test_press (__main__.LabelPairRegression.test_press) (case='press', full_target='鎮') ... FAIL
+test_viewing (__main__.LabelPairRegression.test_viewing) ... 
+  test_viewing (__main__.LabelPairRegression.test_viewing) (case='viewing', target='閲覧') ... FAIL
+  test_viewing (__main__.LabelPairRegression.test_viewing) (case='viewing', target='視聴') ... FAIL
+  test_viewing (__main__.LabelPairRegression.test_viewing) (case='viewing', target='カメラ') ... FAIL
+  test_viewing (__main__.LabelPairRegression.test_viewing) (case='viewing', full_target='閲覧') ... FAIL
+  test_viewing (__main__.LabelPairRegression.test_viewing) (case='viewing', full_target='視聴') ... FAIL
+
+======================================================================
+FAIL: test_dispute (__main__.LabelPairRegression.test_dispute) (case='dispute', target='闘争')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b198_review_pair_regression.py", line 115, in assert_pair_safe
+    self.assertEqual(row["pairCoPresenceDraws"], 0, record["pair"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 32 != 0 : ['闘争', '紛糾']
+
+======================================================================
+FAIL: test_dispute (__main__.LabelPairRegression.test_dispute) (case='dispute', target='紛糾')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b198_review_pair_regression.py", line 115, in assert_pair_safe
+    self.assertEqual(row["pairCoPresenceDraws"], 0, record["pair"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 32 != 0 : ['闘争', '紛糾']
+
+======================================================================
+FAIL: test_dispute (__main__.LabelPairRegression.test_dispute) (case='dispute', target='カメラ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b198_review_pair_regression.py", line 115, in assert_pair_safe
+    self.assertEqual(row["pairCoPresenceDraws"], 0, record["pair"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 32 != 0 : ['闘争', '紛糾']
+
+======================================================================
+FAIL: test_dispute (__main__.LabelPairRegression.test_dispute) (case='dispute', full_target='闘争')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b198_review_pair_regression.py", line 120, in assert_pair_safe
+    self.assertEqual(row["pairCoPresenceSeeds"], [], record["pair"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [0, 6, 18, 32, 54, 76, 79, 81, 94] != []
+
+First list contains 9 additional elements.
+First extra element 0:
+0
+
+- [0, 6, 18, 32, 54, 76, 79, 81, 94]
++ [] : ['闘争', '紛糾']
+
+======================================================================
+FAIL: test_dispute (__main__.LabelPairRegression.test_dispute) (case='dispute', full_target='紛糾')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b198_review_pair_regression.py", line 120, in assert_pair_safe
+    self.assertEqual(row["pairCoPresenceSeeds"], [], record["pair"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [17, 20, 21, 25, 35, 41, 48, 52, 58, 63, 81, 93, 97] != []
+
+First list contains 13 additional elements.
+First extra element 0:
+17
+
+- [17, 20, 21, 25, 35, 41, 48, 52, 58, 63, 81, 93, 97]
++ [] : ['闘争', '紛糾']
+
+======================================================================
+FAIL: test_press (__main__.LabelPairRegression.test_press) (case='press', target='鎮')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b198_review_pair_regression.py", line 115, in assert_pair_safe
+    self.assertEqual(row["pairCoPresenceDraws"], 0, record["pair"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 32 != 0 : ['鎮', '詰']
+
+======================================================================
+FAIL: test_press (__main__.LabelPairRegression.test_press) (case='press', target='詰')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b198_review_pair_regression.py", line 115, in assert_pair_safe
+    self.assertEqual(row["pairCoPresenceDraws"], 0, record["pair"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 32 != 0 : ['鎮', '詰']
+
+======================================================================
+FAIL: test_press (__main__.LabelPairRegression.test_press) (case='press', target='雨')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b198_review_pair_regression.py", line 115, in assert_pair_safe
+    self.assertEqual(row["pairCoPresenceDraws"], 0, record["pair"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 32 != 0 : ['鎮', '詰']
+
+======================================================================
+FAIL: test_press (__main__.LabelPairRegression.test_press) (case='press', full_target='鎮')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b198_review_pair_regression.py", line 120, in assert_pair_safe
+    self.assertEqual(row["pairCoPresenceSeeds"], [], record["pair"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,[343 chars], 99] != []
+
+First list contains 100 additional elements.
+First extra element 0:
+0
+
+Diff is 695 characters long. Set self.maxDiff to None to see it. : ['鎮', '詰']
+
+======================================================================
+FAIL: test_viewing (__main__.LabelPairRegression.test_viewing) (case='viewing', target='閲覧')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b198_review_pair_regression.py", line 115, in assert_pair_safe
+    self.assertEqual(row["pairCoPresenceDraws"], 0, record["pair"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 32 != 0 : ['閲覧', '視聴']
+
+======================================================================
+FAIL: test_viewing (__main__.LabelPairRegression.test_viewing) (case='viewing', target='視聴')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b198_review_pair_regression.py", line 115, in assert_pair_safe
+    self.assertEqual(row["pairCoPresenceDraws"], 0, record["pair"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 32 != 0 : ['閲覧', '視聴']
+
+======================================================================
+FAIL: test_viewing (__main__.LabelPairRegression.test_viewing) (case='viewing', target='カメラ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b198_review_pair_regression.py", line 115, in assert_pair_safe
+    self.assertEqual(row["pairCoPresenceDraws"], 0, record["pair"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 32 != 0 : ['閲覧', '視聴']
+
+======================================================================
+FAIL: test_viewing (__main__.LabelPairRegression.test_viewing) (case='viewing', full_target='閲覧')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b198_review_pair_regression.py", line 120, in assert_pair_safe
+    self.assertEqual(row["pairCoPresenceSeeds"], [], record["pair"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [6, 10, 20, 26, 28, 44, 45, 48, 57, 85] != []
+
+First list contains 10 additional elements.
+First extra element 0:
+6
+
+- [6, 10, 20, 26, 28, 44, 45, 48, 57, 85]
++ [] : ['閲覧', '視聴']
+
+======================================================================
+FAIL: test_viewing (__main__.LabelPairRegression.test_viewing) (case='viewing', full_target='視聴')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b198_review_pair_regression.py", line 120, in assert_pair_safe
+    self.assertEqual(row["pairCoPresenceSeeds"], [], record["pair"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [38, 83, 97] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+38
+
+- [38, 83, 97]
++ [] : ['閲覧', '視聴']
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.008s
+
+FAILED (failures=14)
+{"phase": "before", "successful": false, "pairs": {"press": {"guarded": false, "partialPairCounts": [32, 32, 32], "fullPairCounts": [100, 0]}, "dispute": {"guarded": false, "partialPairCounts": [32, 32, 32], "fullPairCounts": [9, 13]}, "viewing": {"guarded": false, "partialPairCounts": [32, 32, 32], "fullPairCounts": [10, 3]}}}

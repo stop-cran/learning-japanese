@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "batch": 198,
+  "round": 1,
+  "snapshot": "181eda62b441b4be3b8df5c191a7a81acfed2cc5",
+  "baseCommit": "3011533ca283f8ee0205272ed98da8b37610b61b",
+  "contentVersion": "73bb8acb2faaeaa9",
+  "audience": "English-speaking Japanese learners recognizing N1 characters and learning practical whole-word readings and senses.",
+  "scope": "23 new articles and changed passages in 14 reused articles. The author read all 37 complete bodies; unchanged historical prose is not certified anew.",
+  "target": {"average": 4.5, "minimumDimension": 4},
+  "adaptation": "Reference and learning cards, not installation tutorials. First success is recognizing the character and reading a source-backed example. Reading tables and concise contrasts use the existing card format.",
+  "dimensions": [
+    {"name": "Correctness", "score": 4.5, "evidence": "Closed the observed direct quietness collision and four bounded wording/citation issues. Frozen metadata, complete applicable JMdict families, reading restrictions and source-only dispositions are retained. The final kana clarification preserves the full reading of 鎮圧. This is author verification, not independent linguistic acceptance."},
+    {"name": "Purpose and positioning", "score": 5, "evidence": "All new cards introduce the character or word, its meaning and a practical reading/example immediately; authoring history stays in source records."},
+    {"name": "Readability", "score": 4.5, "evidence": "All 37 final-version files passed the recorded ada_readability.py doc lint. Source-only is defined before affected tables, and Japanese examples include kana and English."},
+    {"name": "Structure", "score": 4.5, "evidence": "Canonical section order is preserved; explanations lead to examples, contrasts and qualified usage. No new formatting convention is introduced."},
+    {"name": "Time to first success", "score": 4.5, "evidence": "Thirteen new words have complete examples with readings and translations. Fifteen selected frozen readings have source-backed linked examples; recognition-only rows are distinguished."},
+    {"name": "Completeness", "score": 4.5, "evidence": "All 20 frozen reading rows, 28 reciprocal pairs and three reused word identities have explicit dispositions. The four planned corrections and additional kana clarification were applied without expanding the source membership."},
+    {"name": "Scannability and visuals", "score": 4, "evidence": "74 final-version browser captures and 21 actual horizontal-scroll table checks have no structural failure. Manual inspection covers all ten contact sheets, all 21 right-edge tables and six full articles at both widths. Contact sheets are overviews, not complete page reads."},
+    {"name": "Economy", "score": 4.5, "evidence": "Corrections are short qualifications or direct comparisons; no duplicate source history or proof narrative was added to learner content."},
+    {"name": "Maintainability", "score": 4.5, "evidence": "Exact source pin, full family records, source-row dispositions and preserved reuse headers remain bound to the signed candidate. Generated manifest and package records use committed blobs."},
+    {"name": "Consistency and accessibility", "score": 4.5, "evidence": "Relative links and structural render checks pass in the recorded desktop/mobile captures. Every checked table's final column is reachable by actual horizontal scrolling. Native Android, phone and touch-discoverability evidence are not claimed."}
+  ],
+  "average": 4.5,
+  "attempt": {
+    "dimension": "Correctness",
+    "decision": "keep",
+    "previousAverage": 4.05,
+    "changes": [
+      "Add the direct 鎮–閑 exclusion and short comparison; four-card witnesses change from 32/32 to 0/32 co-presences in three cases.",
+      "Qualify 内閣's prime-minister description as the Japanese case.",
+      "Remove 派閥's misleading whole-political-party tail.",
+      "Include sense 5 in 鎮める's explicit citation for the existing religious-use note.",
+      "Explain 鎮圧's full ちんあつ reading without implying that ん is omitted."
+    ],
+    "scores": [4.5, 5, 4.5, 4.5, 4.5, 4.5, 4, 4.5, 4.5, 4.5],
+    "noDimensionDecreased": true
+  },
+  "stopped": "Author rubric target met after one retained correction round. Independent three-family facet acceptance and publication are still pending.",
+  "render": {
+    "renderer": "GitHub Markdown API in GFM repository mode, local responsive CSS, headless Microsoft Edge",
+    "desktop": {"viewport": [1280, 900], "captures": 37, "structuralFailures": 0},
+    "mobile": {"viewport": [390, 844], "captures": 37, "structuralFailures": 0},
+    "manualFinalVersionContactSheets": 10,
+    "manualFinalVersionRightEdgeTables": 21,
+    "manualFinalVersionFullPageIndicesAtBothWidths": [12, 17, 21, 24, 28, 29],
+    "manualFinalVersionFullPageArticles": ["kanji/鎮.md", "kanji/闘.md", "words/内閣.md", "words/派閥.md", "words/鎮める.md", "words/鎮圧.md"],
+    "records": ["b198-render-author-round-1/results.json", "b198-scroll-author-round-1/results.json"],
+    "unresolvedObservedRenderFailures": []
+  },
+  "labelInspection": {
+    "newWordTargetLabelRows": 1097,
+    "sickleModeledLabelsRead": 729,
+    "otherTwelveNewWordTargetLabelRowsRead": 368,
+    "files": ["b198-sickle-modeled-labels.txt", "b198-new-word-modeled-labels.txt"],
+    "earlierAdditionalInspection": "All 409 newly printed 精錬 labels, its 65 newly sampled labels, and 178 distinct outside-tier labels across 反抗/拒む/王 were inspected in the preceding author phase.",
+    "limit": "Label inspection is not complete article/family inspection. The 3397 labels in the broader 93-target mechanical packet are not all claimed as semantically inspected by the author. Samples are not exhaustive execution."
+  },
+  "limits": [
+    "No independent facet verdict, native-speaker certification or publication.",
+    "Raw legacy lint remains red: 42 errors and 40 warnings. Exact baseline/schema/alias reconciliation is not a raw pass.",
+    "The 123-word-pair proof ran on dc531c24a1faebac and is carried by exact equality of all 5747 word headers, not described as rerun. 鎌 has its separate fresh committed 100-draw proof.",
+    "Author baseline inspection was 215 articles; the 248 comparison articles supplied for review are a different, broader roster.",
+    "Author inspected 161 complete dictionary families; the selected packet contains 141. Counts do not by themselves prove comprehension.",
+    "Browser capture and bounded native-order Python models do not establish native Android, phone, arbitrary/custom-pool or touch-discoverability behavior."
+  ]
+}

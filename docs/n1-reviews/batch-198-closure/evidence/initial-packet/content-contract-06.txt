@@ -1,0 +1,167 @@
+as wrong buttons. The model option's label must itself be in `acceptedAnswers`. The app shuffles option order; it does not
+automatically rotate the model label through the accepted forms. Different examples can use different representative
+forms without claiming independent discrimination between equivalents.
+The validator rejects duplicate option labels and distractors that collide with accepted answers after trim/NFKC normalization.
+
+**Optional choose-any alternatives ([Android #47](https://github.com/stop-cran/kanji-cards-android/issues/47)):**
+`additionalCorrectOptions` is an optional array of `{id, label, rationale}` objects; omission or an empty array keeps single-answer
+presentations. Each field must be a nonblank string. IDs are exercise-local lowercase slugs, distinct from all base/additional IDs;
+they name realizations, not new construction targets or schedules. Every label must be a normalized accepted typed answer, and
+all labels across both lists must be distinct after trim/NFKC normalization. Null, malformed declarations and accepted distractors
+are rejected. Keep the original base options valid: older clients ignore this field and continue safely with one correct button.
+
+Author meaningful alternatives explicitly, with their contextual/register/attachment differences; do not turn spelling variants
+into additional buttons automatically. The app independently samples 20% of eligible Grammar choice appearances, appending one
+random authored alternative to the primary and all genuine distractors. Each such question therefore shows exactly two correct
+options even when more alternatives are authored. Other appearances keep the base options; typed acceptance has no one/two-answer cap.
+The instruction is choose any one correct answer, not select all. One tap creates one answer, not a separate review per alternative.
+After a wrong choice or give-up both displayed correct options are highlighted, with the selected wrong option marked separately.
+The [three-example pilot record](grammar-multi-correct-sources.json) preserves the original のに linguistic-review provenance.
+
+**Learner feedback:** explain why the substantive alternatives work here and any relevant differences in meaning, register
+or attachment. Do not describe the model as the only valid answer when others are accepted. Group spelling variants rather
+than present them as separate grammar distinctions, and explain why the actual distractors fail in this context.
+The app does not automatically display the full `acceptedAnswers` list: put useful alternative explanations in `explanation`
+and the linked article, rather than relying on grading data alone. Aim for completeness for the stated learning goal,
+not an unbounded list of paraphrases or a claim to cover every use of a construction.
+
+A blank may ask for the diagnostic part of a construction whose stem is already printed. For example,
+`写っているわけ____` tests the ending がない against にはいかない without falsely rejecting the whole-sentence alternatives
+写っているはずがない or 写っていることはない. Option labels and accepted answers must contain only the missing span.
+Explain such alternatives in the answer feedback; do not claim that the corresponding whole sentences are invalid.
+Use a visible form restriction when it serves a clear learning goal, not merely to force one wording where several natural
+completions could be taught together. Restrictions must be available before answering in both choose and type presentations.
+
+The eight original exercises in `formal-nouns-pilot.json` retain their IDs and their construction/relationship identities.
+`formal-nouns-foundations.json` adds three examples each for six functions, including the double negative 行かないわけにはいかない.
+The [source record](grammar-foundations-sources.json) identifies the scope and inspected references. Broader article coverage is
+being added in reviewed batches, not claimed by the existence of the schema. Keep source records free of personal progress exports.
+
+`formal-nouns-actions.json` adds 12 exercises on ことができる, ことがある, ことにする and ことになる, with
+[its own source record](grammar-actions-sources.json). The occurrence unit includes both past experience and occasional behavior;
+the exercise ID and verb form distinguish the use. Decision questions explicitly request the act-of-deciding frame, rather than
+pretend that a personal decision cannot also be announced as an arrangement. The printed こと／ことに stays outside the blank.
+
+`formal-nouns-intent.json` adds nine exercises on intended meaning/representation, reasoned inference, and normative
+judgment; see the [source record](grammar-intent-sources.json). The つもり examples here use noun + のつもりで, not every
+future-plan or assumed-state construction. The inference target groups はず／よう in the selected sentences rather than claim
+to measure a distinction between those forms. Normative answers group べき with other forms, including の／ん directives or
+regret, only where the whole sentence supports that function. Accepted forms are not global substitution rules.
+
+`formal-nouns-stages.json` adds nine exercises on the three basic ところ action stages: immediately before, during, and just
+after an activity; see the [source record](grammar-stages-sources.json). Each stage uses the same three verbs in different
+contexts. The question-side English explicitly asks for the given verb's dictionary, ている or た form; ところです is
+already printed. Accept the literal missing form, including kana spellings and conversational てる／でる contractions.
+This is a controlled stage/form contrast, not an unrestricted cloze or a test that たところ must exclude たばかり.
+Do not move the form restriction into answer-only feedback or generalize these activity patterns to every use of ている.
+
+`formal-nouns-states.json` adds six exercises contrasting たまま (retaining an action's result) with ないまま (leaving the
+action undone), three per pattern; see the [source record](grammar-states-sources.json). The question-side instruction limits
+the answer to the supplied verb's た- or ない-form, with まま already printed. Each verb appears on both sides of the contrast.
+In particular, 消したまま keeps the lights off while 消さないまま leaves switching off undone; do not equate grammatical
+polarity with an on/off state or a positive/negative evaluation. Noun/adjective and conformity uses of まま are not covered by
+these exercises. Natural whole-sentence alternatives are not wrong merely because they fall outside this controlled task.
+
+`formal-nouns-before-after.json` adds six まえ／あと examples, three per target; see the
+[source record](grammar-before-after-sources.json). The paired frames include a past report, a future plan and a recurring
+noun-based event. Verb blanks contain the supplied verb's dictionary/た form plus まえ／あと; noun blanks contain only
+まえ／あと after a printed の. Every blank is followed by a printed に. The question-side instruction names the permitted
+forms; feedback does not pretend that other temporal expressions are globally invalid. Preserve the past まえ case and the
+future あと case: the subordinate verb form is not chosen merely from the main sentence's past or future time.
+
+`formal-nouns-time.json` adds 27 exercises on time windows, periods and occasions; see the
+[source record](grammar-time-sources.json). It contains six うち, six あいだ, three dedicated とき, three ころ,
+three たび and six shared occasion-reference exercises. Preserve the different task contracts:
+
+- うち blanks take only the supplied verb's ない or ている form, including kana and conversational contractions.
+  They contrast acting before a change with a change developing during activity. Other natural うち patterns are not
+  invalid merely because they are outside this visible form restriction.
+- あいだ blanks include は or に. The question explicitly requests an interval-as-topic frame or a within-interval frame;
+  it does not claim that an event's duration alone makes the other construction ungrammatical.
+- とき／ころ questions explicitly request either a neutral time reference or approximate framing. Keep the long
+  student-period とき and short arrival-window ころ cases; duration alone does not distinguish the words.
+- たび／occasion questions visibly restrict the noun list and specify whether the missing noun must explicitly quantify
+  every occurrence. All six occasion-reference items accept とき／おり／さい in kana and kanji within one answer class.
+  The correct-option models use おり three times and さい three times; those are shared practice, not six independently
+  discriminated noun targets. A habit can be described with an occasion word without that word itself meaning "every."
+
+Do not remove question-side framing instructions while retaining the narrower answer sets. These examples practice
+controlled realization and explicit meaning choices, not unrestricted discrimination of every construction in the article.
+The ごろ suffix, additional temporal uses, and the remaining non-temporal inventory still need further exercises.
+
+`formal-nouns-causes.json` adds 24 exercises on ため, おかげ, せい, かわり and ついで; see the
+[source record](grammar-causes-sources.json). Three ため purpose items contrast with three completed-cause items through
+the supplied verb's dictionary/た form. The past hotel-booking item still requires a dictionary-form future goal.
+Three further causal ため items use nonpast adjectives, including a favorable result; causal ため does not universally
+require past tense or an undesirable outcome.
+
+Three おかげ and three せい items explicitly request literal, non-sarcastic attribution. The two rain contexts deliberately
+give the same kind of cause different evaluations. Keep the irony restriction visible rather than pretending おかげ
+cannot introduce a bad result.
+
+Three replacement and three secondary-errand items request かわり／ついで; the context specifies whether the main activity
+is replaced or actually happens with an added task. ついで has event-noun, dictionary-verb and past-verb frames.
+The library example explicitly excludes the exchange meaning of かわり. Three additional かわり items compare compensating
+trade-offs with the adjective-cause items; their instructions distinguish weighing two features from asserting causation.
+Keep kana/kanji spellings and literal blank boundaries. These are controlled contrasts, not a rule that alternative cause,
+purpose, occasion or contrast constructions are globally invalid.
+
+`formal-nouns-conditions.json` adds 12 exercises: three each for evidence-scope かぎり, procedural ばあい,
+affirmative maintained conditions and negative necessary conditions; see the
+[source record](grammar-conditions-sources.json). Seven noun-choice questions visibly request かぎり or ばあい and
+the intended frame. In particular, 必要なかぎり can have a continuing-condition reading; the registration question
+explicitly requests a procedural case instead. Do not turn that task restriction into a general ungrammaticality claim.
+That item and the continuing-study item use their own reciprocal maintained-condition-versus-case relationship;
+do not label their contrast as an evidential limit.
+
+The other five blanks take only the supplied verb's dictionary or ない form, with かぎり already printed.
+Every negative-condition example includes an additional requirement: a prerequisite can be necessary without being
+sufficient. Preserve these details so that "cannot unless" is not taught as a guarantee that satisfying one prerequisite
+ensures the desired result. Knowledge, investigation and visual-inspection limits are distinct from continuing conditions.
+
+`formal-nouns-relations.json` adds 12 exercises: three とおり／どおり, three もと, three additive うえ and three
+preliminary-step うえ; see the [source record](grammar-relations-sources.json). The noun-choice items visibly request
+とおり or もと with any needed の or voicing, while に／で is already printed. Preserve both 予定どおり and 予定のとおり
+as answers for the direct-noun blank. After a supplied の or a verb clause, the answer is unvoiced とおり without another の.
+The もと unit covers guidance/supervision in two items and shared conditions in one, not three of each sub-use;
+accepted spellings are もと／下／許.
+
+The other six blanks request only に or で after printed うえ, with the intended additive or preliminary-step relationship
+specified before answering. Keep the past-verb additive item: a past form does not automatically choose で.
+Keep the future consultation/decision item: 相談した is completed relative to the decision, not necessarily already completed
+at the present time. Additive omission of に is grammatical but outside the explicit two-particle task.
+Other うえで uses and alternative formulations with よう, まま, あと or ほか are not globally rejected by these controlled questions.
+
+`formal-nouns-comparisons.json` adds 12 exercises: three ほう comparisons, three ほか additions, and three each for
+affirmative and negative advice with ほうがいい; see the [source record](grammar-comparisons-sources.json).
+The noun questions visibly request ほう or ほか. Each has noun + の and directly attached verb-clause frames.
+Keep the comparison direction consistent with the explicitly stated weights, temperatures and journey times.
+The additive ほか items do not claim coverage of its exclusion or no-other-option constructions.
+
+The advice questions request only the supplied verb's た or ない form, with ほうがいい already printed.
+The same three verbs appear in both directions; retain the future 明日行った case and the だ-ending 読んだ form.
+Dictionary-form affirmative ほうがいい and other advice expressions can be valid outside the visible form restriction.
+The negative spoiler example discourages reading the commentary, not reading the novel itself.
+
+`formal-nouns-expectations.json` adds 15 exercises; see the [source record](grammar-expectations-sources.json).
+Three わり questions request an assessment without a mocking/reproachful tone; three くせ questions request the
+construction conventionally marking reproach itself. Keep those restrictions visible. わり and のに can be critical in
+context, while くせに can occur in teasing praise; neither anger nor a favorable result alone guarantees a unique answer.
+Accept わり／割／割り and くせ／癖 in their literal noun blanks.
+
+Six eventual-outcome items group すえ／あげく in one answer class, with three model options for each noun.
+They include four past-verb and two event-noun frames, all with an unfavorable outcome after effort or difficulty.
+Do not count them as independently discriminated nouns, or infer that すえ is positive-only or あげく bad-result-only.
+The spelling list includes 末, 挙句, 挙げ句, 揚句 and 揚げ句.
+Three additive うえ items supply the other side of the relationship. All nine questions restrict the noun list and supply に;
+the past-verb office example still asks for an additive relation rather than an eventual outcome.
+
+`formal-nouns-mono.json` adds 12 exercises; see the [source record](grammar-mono-sources.json).
+Three characteristic-pattern and three recurring-past recollection questions request only the supplied verb's dictionary
+or た form before printed ものです. The same three verbs occur on both sides. Keep the question-side framing:
+not every ものだ is normative, not every たものだ is a nostalgic habit, and a recalled pattern need not be pleasant or
+have completely ceased. This is controlled practice, not exhaustive coverage of もの.
+
+Three personal-reason and three explanatory-conclusion questions explicitly restrict the endings to the written forms
+もの, もん and わけだ. Both reason endings share one answer class. Keep the personal-justification versus resulting-understanding
+instruction visible, and do not generalize it into a ban on other explanatory uses of わけ.

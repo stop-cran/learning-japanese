@@ -1,0 +1,52 @@
+"""Reconcile raw B198 diagnostics against exact base blobs and source bindings."""
+import sys
+from pathlib import Path
+
+files = Path(__file__).parent
+kind = sys.argv.pop(1)
+if kind == "local":
+    source = (files / "b192-local-effective.py").read_text("utf-8")
+    source = source.replace("b192-", "b198-").replace("batch-192", "batch-198")
+    start = source.index("expected_aliases =")
+    end = source.index("assert set(expected_components)", start)
+    source = source[:start] + '''
+expected_aliases = {
+    "鎮": ("静まる", "鎮まる", "しず.まる"),
+    "闘": ("戦う", "闘う", "たたか.う"),
+}
+expected_warnings = {
+    f"kanji/{ch}.md: {raw} example {word} does not declare {ch} in kanji:"
+    for ch, (word, spelling, raw) in expected_aliases.items()
+}
+expected_components = dict(zip("鍛鎌鎮閑閣閥閲闘阻陛",
+    ["段", "兼", None, None, "各", "伐", "兌", None, "且", "坒"], strict=True))
+''' + source[end:]
+    start = source.index("    structure = {")
+    end = source.index("    grade =", start)
+    source = source[:start] + '    structure = ["compound"] if ch == "閑" else ["phonetic-compound"]\n' + source[end:]
+    source = source.replace(
+        'entry["formation"]',
+        '"See the inspected Kanjipedia formation account in batch-198-external-evidence.json."')
+    source = source.replace("== 15", "== 17")
+    start = source.index("resolved_baseline_errors =")
+    end = source.index('assert set(baseline_reports["draft"]["warnings"])', start)
+    source = source[:start] + '''
+resolved_baseline_errors = []
+assert baseline_reports["base"]["errors"] == baseline_reports["draft"]["errors"], baseline_reports
+for reused in ledger["changedReusedPassages"]:
+    name = Path(reused["article"]).stem
+    before_cards, after_cards = (base_k, kc) if reused["article"].startswith("kanji/") else (base_w, wc)
+    assert before_cards[name][0] == after_cards[name][0], reused["article"]
+''' + source[end:]
+elif kind == "meta":
+    source = (files / "b193_meta_delta.py").read_text("utf-8")
+    source = source.replace("b193", "b198").replace("batch-193", "batch-198")
+    source = source.replace(
+        'record["snapshot"][:12]',
+        'json.loads((root / "manifest.json").read_bytes())["contentVersion"]')
+else:
+    raise ValueError(kind)
+
+effective = files / ("b198-" + kind + "-effective.py")
+effective.write_text(source, encoding="utf-8", newline="\n")
+exec(compile(source, str(effective), "exec"))

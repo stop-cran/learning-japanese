@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "batch": 198,
+  "round": 0,
+  "baseCommit": "3011533ca283f8ee0205272ed98da8b37610b61b",
+  "contentVersion": "dc531c24a1faebac",
+  "scope": "Complete ten new kanji and thirteen new word cards; the changed passages and reciprocal links in fourteen reused articles. All 37 current learner bodies were read in the six immutable author-text parts. Unchanged historical prose is not certified anew.",
+  "audience": "English-speaking Japanese learners recognizing N1 characters and learning practical whole-word readings and senses.",
+  "target": {"average": 4.5, "minimumDimension": 4},
+  "adaptation": "These are reference/learning cards, not installation tutorials. First success means recognizing the character and reading a source-backed example. Reading tables and short comparison notes retain the repository's card format; a decorative diagram or repeated software quickstart is not required.",
+  "dimensions": [
+    {"name": "Correctness", "score": 3, "evidence": "A four-card trace exposes the unguarded 鎮/閑 pair; 門/閥 is already repaired in this snapshot. 派閥:15 misleadingly implies a whole political party as the default. 内閣:15 needs a Japan-specific qualifier. 鎮める:29 mentions sense 5, but its explicit Dictionary list ends at sense 4."},
+    {"name": "Purpose and positioning", "score": 5, "evidence": "Every new card opens with its identity, reading/meaning and immediately useful word or example, rather than authoring history."},
+    {"name": "Readability", "score": 4.5, "evidence": "All 37 files passed the actual ada_readability.py doc lint. Source-only is defined before each affected new table; transitive/intransitive explanations and kana support are present."},
+    {"name": "Structure", "score": 4.5, "evidence": "Canonical character and word sections are preserved. Meanings precede component explanation, comparisons and qualifications."},
+    {"name": "Time to first success", "score": 4.5, "evidence": "All thirteen new words give a complete Japanese example, kana reading and English translation. Character tables connect selected readings to the intended whole-word spelling."},
+    {"name": "Completeness", "score": 4, "evidence": "Twenty frozen reading rows have fifteen selected and five recognition-only dispositions. Three reused word identities remain intact. The four bounded correctness/citation issues above remain to be closed."},
+    {"name": "Scannability and visuals", "score": 3, "evidence": "74 desktop/mobile captures exist and structural checks passed. Only the second contact sheets and the complete 鎌 pages have been visually inspected so far; full remaining pages and right-edge tables are pending."},
+    {"name": "Economy", "score": 4.5, "evidence": "Short examples and distinctions stay within the card's task. Source histories and author gate results stay outside the learner body."},
+    {"name": "Maintainability", "score": 4.5, "evidence": "The frozen source rows, 141 selected complete families, full reading dispositions and exact reuse hashes are retained. The renderer preserves all fourteen reused headers."},
+    {"name": "Consistency and accessibility", "score": 3, "evidence": "All relative links resolve in the preview and readings agree with metadata. Final manual desktop/mobile and horizontal-table inspections remain incomplete; no native Android claim."}
+  ],
+  "average": 4.05,
+  "nextAttempt": {
+    "dimension": "Correctness",
+    "changes": [
+      "Add only the evidenced direct 鎮/閑 quietness guard and a concise comparison; do not infer a clique from their shared neighbors.",
+      "Remove the misleading political-party tail in 派閥.",
+      "Qualify the prime-minister description in 内閣 as the Japanese case.",
+      "Include sense 5 in 鎮める's explicit source-sense list because the card already mentions its religious use."
+    ],
+    "status": "Planned; runtime draft not yet changed."
+  },
+  "limits": [
+    "Author scorecard, not independent linguistic review.",
+    "The raw legacy lint remains red: 42 errors and 40 warnings. Exact baseline and schema/alias reconciliations do not turn that result into a pass.",
+    "Legacy missing-row diagnostics include combined-reading cells and existing qualified/selective coverage; they are not all established missing explanations.",
+    "Bounded native-order Python models, not native/device execution. Full word-pair proof is still running."
+  ]
+}

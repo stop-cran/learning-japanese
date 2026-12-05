@@ -1,0 +1,37 @@
+{
+  "snapshot": "181eda62b441b4be3b8df5c191a7a81acfed2cc5",
+  "reviewerSession": "506a1baf-81a4-4e5b-9e0d-c98adb0880e6",
+  "reportSha256": "9efec6450230c24bf63aed88c7fe82ce7f93a4299440e4e4de1a7cec587d99c8",
+  "receipt": "b198-review-runs/correctness-9e15707caa19-receipt.json",
+  "execution": {
+    "selectedModel": "claude-opus-5.5",
+    "actualResponseModels": {"claude-opus-5.5": 30},
+    "maxCallsPerResponse": 1,
+    "overlappingCalls": 0,
+    "incompleteClaimedSourceFiles": [],
+    "failedCalls": 0,
+    "limits": "Matched text delivery and model records do not establish comprehension or native-speaker certification."
+  },
+  "reviewerVerdicts": {"correctness": "CLEAN", "scopedCoverage": "CLEAN"},
+  "requiredLearnerFindings": [],
+  "optional": [
+    {
+      "id": "O1",
+      "path": "words/阻む.md",
+      "status": "optional",
+      "disposition": "Retain the grammatical model example. The reviewer identifies a naturalness preference at medium-low confidence, not an error; its dictionary definition alone is not comparative corpus-frequency evidence."
+    },
+    {
+      "id": "O2",
+      "path": "words/陛下.md",
+      "status": "optional",
+      "disposition": "No required change. The reviewer accepts the English royal-title description; an additional Japanese princess distinction is outside this card's stated task."
+    }
+  ],
+  "reportClarification": {
+    "status": "pending original-reviewer erratum",
+    "claim": "The report describes 1380250's training sense as restricted to 精錬.",
+    "evidence": "families-04.txt:29-37 has stagk 精錬 and stagk 精煉. The latter is a rarely used kanji form; 製錬 is excluded from that sense.",
+    "action": "After other active reviewer work has finished, request a strictly serial, report-only clarification from the original reviewer. Preserve the initial report verbatim; this is not an established learner-content defect."
+  }
+}
