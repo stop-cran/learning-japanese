@@ -1,0 +1,48 @@
+REVIEW REPORT — five partner-note edits (read-only; one reviewer; serial reads)
+
+SNAPSHOT
+- Candidate 03538fefe270c6328936dd84bc5e7b77213a0a9f, LOCAL and unpublished. It is signed by stop-cran with the message "Reconcile five common-word partner notes". Writer checkout HEAD = candidate; its parent = base e7c9cc7f8b3d4b4bc819bec67b17c82b92bbe7d7.
+- contentVersion bfa139fe001198bc. Recomputed with build_manifest's formula: the base gives 53b2f55f4b9cc825 and the candidate gives bfa139fe001198bc; both match the stored values.
+- inventory.json SHA256 43ab35c8…c6a41 verified; all 21 listed files match their SHA and byte counts.
+
+SCOPE
+- Actual `git diff --name-status base..cand`: M kanji/価.md, 厳.md, 慮.md, 模.md, 独.md, and M manifest.json. Nothing else changed.
+- Manifest delta: contentVersion plus the five files[] kanji hashes, each equal to sha256(LF-normalized candidate blob). manifest.diff is byte-equal to `git diff base cand -- manifest.json`.
+- learner.diff is byte-equal to `git diff base cand -- kanji/`. Only the first Notes bullet changed: 価.md:55, 厳.md:53, 慮.md:49, 模.md:48, 独.md:55.
+- staged-binding.json: changedRuntime = those five files, nothing added or removed, headerByteIdentical=true for all five. So no front matter, readings, distractors, exclusions or metadata changed.
+- source-bindings.json: 43 entries (22 words + 21 cards), 0 hash mismatches against the candidate. All 15 packet docs equal their candidate blobs.
+- Facets: correctness, consistency/quiz safety, scoped coverage, comprehensibility.
+- Runtime model: App Auto mode; the concrete model is not exposed to me.
+
+VERDICTS (correctness / scoped coverage / comprehensibility)
+- 価 (55): CLEAN / CLEAN / CLEAN. Seven Common words, seven partners 値格定物高評廉; all link to the correct cards.
+- 厳 (53): CLEAN / CLEAN / CLEAN. Four words, including 厳しい (okurigana only, so no partner); three partners 重粛謹.
+- 慮 (49): CLEAN / CLEAN / CLEAN. Three words; partners 考遠憂.
+- 模 (48): CLEAN / CLEAN / CLEAN. Three words; partners 倣様擬.
+- 独 (55): CLEAN / CLEAN / CLEAN. Five words; partners 言特立身孤.
+- All 21 note labels equal the bound card titles exactly. All 22 Common-words memberships match the word articles. Every non-self kanji of every Common word is named; no extra or missing partner. This includes labels whose sentence boundaries moved.
+- Consistency/quiz safety: CLEAN for this change. The candidate touches no quiz metadata, so the quiz state is inherited from the base.
+  - Overlapping meaning pairs are 独/孤 ("alone"), 模/擬 ("imitate") and 慮/憂 ("worry/concern"). Each pair is excluded by a declaration on one card: 孤→独, 擬→模, 憂→慮.
+  - docs/content-format.md:123 says "A declaration on either card excludes that direct pair", and exclusions are symmetric. So exclusion-aware clients are safe without a mirror declaration.
+  - 謹/厳 and 廉/価 have no exclusion and no evident label overlap.
+  - Older APKs ignore kanji quiz_exclusions (content-format.md:112). That limitation is inherited, not introduced here.
+
+FINDINGS
+- None actionable.
+
+OPTIONAL
+- O1 (low, comprehensibility): 価.md:55 and 独.md:55 mix two constructions, "The common words use X in A…" and "[評] appears in 評価, and [廉] appears in 廉価". One sentence also begins with a kanji link right after "高価.". It reads fine on both viewports. A uniform pattern is optional, either the newer one or the "The other kanji in the common words are…" form used by 厳/慮/模.
+- O2 (low, consistency, inherited): The unchanged third Notes bullets of 模/独/慮 (the "do not treat 'imitate'/'alone'/'concern' as exclusive" bullets) don't name 擬/孤/憂. The partner cards' exclusions already cover quiz safety, so naming them would be for learner clarity only.
+- Inherited and out of scope: the Readings sections of the five cards don't cite 廉価/謹厳/憂慮/模擬/孤独. No reading changes were intended.
+
+RENDER EVIDENCE
+- All 10 images hash-verified against image-bindings.json and inspected: {4fa1,53b3,616e,6a21,72ec}-{desktop,mobile}.png.
+- Wrappers are at maintenance\preview\*.html and match wrapperSha256. Each wrapper's first Notes <li> text equals the candidate first bullet with links stripped, and its hrefs point to the correct partner cards.
+- articleRawSha256 differs from the blob hash for 価/慮/独. These working-tree files are CRLF under core.autocrlf: the CRLF form hashes to articleRawSha256, and the normalized content equals the LF blob. 厳/模 are LF.
+- The first bullets are fully visible and legible at 1280 and 390, with no wrapping or link defects. On 慮 mobile, later bullets are cut off by the viewport (out of scope). Some links show only visited-colour styling.
+
+LIMITS
+- No dictionary fetch; labels were checked as navigation labels only.
+- Screenshots are GitHub Markdown API GFM plus local CSS in Playwright Edge. They are not native Android or physical-phone evidence and not whole-page acceptance.
+- I did not run validate.py, the tests or the app. I relied on recomputed hashes, git and the docs.
+- CLEAN means no actionable defect within this bounded scope, not exhaustive linguistic certification.

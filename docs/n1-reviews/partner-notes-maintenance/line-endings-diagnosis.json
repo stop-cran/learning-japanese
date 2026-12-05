@@ -1,0 +1,46 @@
+{
+  "observations": [
+    {
+      "path": "kanji/価.md",
+      "headCRLF": 0,
+      "headLF": 61,
+      "workingCRLF": 61,
+      "workingLF": 61,
+      "normalizedWorkingMatchesExpected": true
+    },
+    {
+      "path": "kanji/厳.md",
+      "headCRLF": 0,
+      "headLF": 59,
+      "workingCRLF": 0,
+      "workingLF": 59,
+      "normalizedWorkingMatchesExpected": true
+    },
+    {
+      "path": "kanji/慮.md",
+      "headCRLF": 0,
+      "headLF": 58,
+      "workingCRLF": 58,
+      "workingLF": 58,
+      "normalizedWorkingMatchesExpected": true
+    },
+    {
+      "path": "kanji/模.md",
+      "headCRLF": 0,
+      "headLF": 54,
+      "workingCRLF": 0,
+      "workingLF": 54,
+      "normalizedWorkingMatchesExpected": true
+    },
+    {
+      "path": "kanji/独.md",
+      "headCRLF": 0,
+      "headLF": 61,
+      "workingCRLF": 61,
+      "workingLF": 61,
+      "normalizedWorkingMatchesExpected": true
+    }
+  ],
+  "cause": "Checkout has CRLF in three older cards but committed and prepared candidate blobs are LF. Overriding core.autocrlf=false makes Git compare those newline bytes rather than the intended single-line edits. No commit was created.",
+  "remedy": "Use the checkout normal clean filter for these six runtime paths, then compare every staged blob to the exact prepared LF candidate before signing. Preserve contributor evidence separately with autocrlf=false."
+}

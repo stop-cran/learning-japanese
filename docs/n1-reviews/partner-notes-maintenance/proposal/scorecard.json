@@ -1,0 +1,83 @@
+{
+  "status": "Unpublished candidate; rendering and proportional review remain incomplete",
+  "scope": "Only the five changed first Notes bullets, not a new whole-article semantic review",
+  "audience": "English-speaking kanji learners following a card's common-word constituent links",
+  "target": {"average": 4.5, "minimumDimension": 4},
+  "scoringTiming": "Retrospective scoring of the preserved baseline, rejected V1 and retained V2. No scorecard existed when those candidates were written; this does not represent contemporaneous scoring.",
+  "patchSha256": "167ba0e733bfae4d9e4111b798e8e66198df987e48bd2d91f2161f494f324272",
+  "dimensions": [
+    {
+      "name": "Correctness",
+      "scores": [3, 5, 5],
+      "evidence": "Baseline's exhaustive first bullets omit five published common-word partners. V2 covers all 21 required partners, whose linked title labels match exact target Git blobs. No pronunciation or quiz claim changes."
+    },
+    {
+      "name": "Purpose and positioning",
+      "scores": [5, 5, 5],
+      "evidence": "The existing first Notes bullet explicitly identifies other characters in the immediately preceding Common words section."
+    },
+    {
+      "name": "Readability",
+      "scores": [3, 2, 5],
+      "evidence": "Fresh scoped lint: baseline 22.3 words/sentence, V1 26.5, V2 18.0. Baseline/V1 fail; V2 passes both sentence and filler checks. V1 made the measured failure worse."
+    },
+    {
+      "name": "Structure",
+      "scores": [5, 5, 5],
+      "evidence": "All edits stay in the existing first Notes bullet. Header, facts, reading sections, common-word list and remaining notes are unchanged."
+    },
+    {
+      "name": "Time to first success",
+      "scores": [4, 5, 5],
+      "evidence": "All five formerly omitted constituents now have direct relative links. Existing validator link checks pass. This is a reference note, not a command tutorial."
+    },
+    {
+      "name": "Completeness",
+      "scores": [3, 5, 5],
+      "evidence": "Constituent sets are independently derived from every linked Common words article's metadata. Missing sets are one per baseline card and empty for each candidate card."
+    },
+    {
+      "name": "Scannability and visuals",
+      "scores": [4, 4, 4],
+      "evidence": "Existing linked bullet format retained; no diagram needed for literal partner references. Full rendered layout remains unverified and is separately capped below."
+    },
+    {
+      "name": "Economy",
+      "scores": [5, 5, 5],
+      "evidence": "Exactly five existing bullets change. The larger two lists are split into shorter sentences; no new section or repeated explanation."
+    },
+    {
+      "name": "Maintainability",
+      "scores": [4, 4, 4],
+      "evidence": "Title labels follow the repository's existing copied-label convention. All 21 are bound to target blob hashes, but future title changes still need reconciliation."
+    },
+    {
+      "name": "Consistency and accessibility",
+      "scores": [3, 3, 3],
+      "evidence": "Raw link/quote conventions are consistent. GitHub GFM responses for all five complete candidate bodies are captured, but desktop/mobile browser inspection is incomplete after an output-path permission denial."
+    }
+  ],
+  "rounds": [
+    {"round": 0, "candidate": "baseline", "scores": [3, 5, 3, 5, 4, 3, 4, 5, 4, 3], "average": 3.9, "decision": "Baseline retained as evidence; five omissions and readability failure reproduced"},
+    {"round": 1, "candidate": "V1", "scores": [5, 5, 2, 5, 5, 5, 4, 5, 4, 3], "average": 4.3, "decision": "Rejected; appended facts corrected coverage but worsened readability"},
+    {"round": 2, "candidate": "V2", "scores": [5, 5, 5, 5, 5, 5, 4, 5, 4, 3], "average": 4.6, "decision": "Retained only as a working candidate; lower-bound accessibility/render gate not met"}
+  ],
+  "stoppingReason": "Incomplete evidence, not a passing skill stop: browser output-path permission denial prevented completion of desktop/mobile inspection",
+  "render": {
+    "renderer": "GitHub Markdown API GFM, with local responsive CSS and a Notes scroll anchor",
+    "desktop": "1280x900 preview opened; DOM-result save denied before any retained screenshot or completed visual inspection",
+    "mobile": "Not attempted after denial",
+    "limits": "No GitHub-site chrome, Android rendering or physical-device acceptance is claimed"
+  },
+  "unresolved": [
+    "Consistency/accessibility remains capped at 3 until actual desktop and mobile inspection",
+    "No independent proportional article review has occurred",
+    "Writer must reconcile against its integration revision and run normal manifest/publication gates"
+  ],
+  "unverifiedClaims": [],
+  "outOfScope": [
+    "Pre-existing filler 'simply' in another part of the full 価 article was not changed",
+    "Whole inherited article semantics and quiz behavior were not freshly re-reviewed"
+  ],
+  "evidence": ["candidate.json", "verification.json", "label-and-readability-checks.json", "render-blocker.json"]
+}

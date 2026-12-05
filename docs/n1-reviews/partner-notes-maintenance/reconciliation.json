@@ -1,0 +1,74 @@
+{
+  "snapshot": "03538fefe270c6328936dd84bc5e7b77213a0a9f",
+  "base": "e7c9cc7f8b3d4b4bc819bec67b17c82b92bbe7d7",
+  "contentVersion": "bfa139fe001198bc",
+  "status": "accepted for bounded publication; verification recorded separately",
+  "scope": "Five first Notes bullets on existing cards; no new learner files or changed quiz metadata.",
+  "sourceIssueComment": "https://github.com/stop-cran/learning-japanese/issues/60#issuecomment-7418255248",
+  "corrections": [
+    {"article": "kanji/価.md", "line": 55, "partner": "廉", "word": "廉価", "status": "resolved"},
+    {"article": "kanji/厳.md", "line": 53, "partner": "謹", "word": "謹厳", "status": "resolved"},
+    {"article": "kanji/慮.md", "line": 49, "partner": "憂", "word": "憂慮", "status": "resolved"},
+    {"article": "kanji/模.md", "line": 48, "partner": "擬", "word": "模擬", "status": "resolved"},
+    {"article": "kanji/独.md", "line": 55, "partner": "孤", "word": "孤独", "status": "resolved"}
+  ],
+  "severity": "Minor coverage/navigation omissions in lists worded as complete; not incorrect Japanese examples.",
+  "preservation": {
+    "newCards": 0,
+    "runtimePaths": 11243,
+    "changedRuntimeHashes": 5,
+    "headers": "All five front-matter blocks byte-identical to base.",
+    "outsideNotes": "Only the first Notes bullet changes in each article.",
+    "unchanged": ["readings", "Common words", "word articles", "titles", "quiz_exclusions", "distractors", "source membership", "batch ownership", "stroke data"]
+  },
+  "review": {
+    "report": "review-report.txt",
+    "reportSha256": "abe13dd61d4ac1a29688e91afb9045dcb51c2caa63df640df13d3cb5d75fd022",
+    "executionReceipt": "review-execution.json",
+    "reviewerSession": "0e774da8-81b8-4e63-917f-ef38689c81f8",
+    "launch": "Inherited App Auto",
+    "actualResponseModel": "claude-opus-5.5",
+    "responseEvents": 46,
+    "usageEvents": 46,
+    "maximumConcurrentToolCalls": 1,
+    "overlaps": 0,
+    "facets": ["correctness", "consistency and quiz safety", "scoped coverage", "comprehensibility"],
+    "verdict": "CLEAN for all assigned facets and all five scoped changes",
+    "scopeEvidence": "Fifteen full Markdown files and ten exact PNGs delivered; 43 source header projections and complete Git hashes checked.",
+    "modelQualification": "The original report could identify only Auto. The model and serial-call counts were established separately from its execution records.",
+    "proportionality": "One independent reviewer for a bounded edit to existing articles; this is not a new-card three-family review."
+  },
+  "optional": [
+    {
+      "id": "O1",
+      "status": "optional",
+      "decision": "No further wording change.",
+      "reason": "The two sentence patterns are clear in both viewports. Uniform phrasing is editorial preference and does not justify another snapshot."
+    },
+    {
+      "id": "O2",
+      "status": "optional",
+      "decision": "No expansion of unchanged overlap notes.",
+      "reason": "The existing direct exclusions on 孤, 擬 and 憂 already cover their respective pairs with 独, 模 and 慮 under the symmetric contract. The repair does not alter those metadata fields."
+    }
+  ],
+  "inheritedOutOfScope": [
+    "The reviewer observed that unchanged Readings sections do not cite the five named words; no reading edit is part of this bounded repair.",
+    "Older clients ignoring kanji exclusions and existing font/device limitations are inherited, not fixed or newly introduced here."
+  ],
+  "diagnostics": [
+    "The earlier coordinator DOM output-save failure is retained unchanged. Fresh writer captures used permitted default output and returned DOM text; the rejected path was not retried.",
+    "Three working-tree articles had CRLF. Normal Git cleaning produced the exact reviewed LF blobs; all five staged hashes were checked before the candidate commit.",
+    "The staged-binding caption was corrected from 10175 files-section entries to 11243 total runtime entries before review.",
+    "One reviewer Python command failed on cp1252 stdout. The explicit-UTF-8 recovery completed its checks; the failed attempt remains in review-command-results.json."
+  ],
+  "unresolvedFindings": [],
+  "limits": [
+    "No new dictionary verification: these are existing canonical labels used for literal navigation.",
+    "No fresh whole-article linguistic certification or corpus-wide quiz audit.",
+    "Rendered evidence is Notes-scoped GitHub Markdown API HTML with local CSS at 1280x900 and 390x900 in Edge, not native Android or physical-phone evidence.",
+    "The inherited 492-test and JVM results are not claimed as new maintenance executions.",
+    "Publication, all outgoing GitHub signatures, exact-commit CI, immutable ZIP and indexed-package delivery are separate receipts.",
+    "The overall N1 mission remains open: 195 frozen name-use additions and final reconciliation are not completed by this repair."
+  ]
+}
