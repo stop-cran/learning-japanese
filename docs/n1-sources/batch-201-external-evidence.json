@@ -201,6 +201,14 @@
         "completeRawPageRead": false
       },
       "observation": "Boiling, heated public activity and soaring share prices are distinct attested senses. Only the headed first two dictionary blocks and the initial encyclopedia portion were read.",
+      "exactExampleEvidence": {
+        "dictionary": "Digital Daijisen",
+        "heading": "ふっ‐とう【沸騰】",
+        "sense": 3,
+        "shortQuote": "株価が沸騰する",
+        "preparedTextLine": 7,
+        "qualification": "The exact predicate collocation occurs within the already inspected lines 1-38. This is attestation, not a frequency ranking or a claim that the full multi-dictionary page was read."
+      },
       "rawPagePublished": false
     },
     {
@@ -687,6 +695,212 @@
         "b201-native-source-binding.json": "9eacb133dd60dad976a8058f84ccdbb80d174fa5c00f00d33caaebaca13928fb"
       },
       "redScope": "Preserved actual uncommitted curation input checked against all forty final native cases. Fifty-two partial summary rows account for 832 unsafe draws; four full-pool hits give 56 summarized failures. The separate earlier 306-failure unguarded fixture is preserved, not reclassified."
+    }
+  },
+  "reviewCorrections": {
+    "rulings": {
+      "initialReviewSnapshot": "39c357fdff8467546d66eb18c2460b8c25e2408a",
+      "baseCommit": "20a0dc460f0ec0c8fcc42fc3c99fa2508023edc3",
+      "status": "Writer adjudication and corrections; final input validation and independent confirmations remain required.",
+      "wordPairs": [
+        {
+          "pair": [
+            "霊魂",
+            "悪霊"
+          ],
+          "finding": "consistency F1",
+          "sources": [
+            "JMdict 1557790 complete family",
+            "JMdict 1575820 complete family",
+            "complete words/悪霊.md at the base"
+          ],
+          "reason": "The unqualified soul; spiritual entity answer can describe the evil spirit. Evil versus unspecified remains a useful distinction in prose but does not make the broader answer false when 悪霊 is the prompt.",
+          "priorRuling": "Withdraw the earlier labelFollowup non-pair decision for this exact pair. It considered only whether evil spirit described every 霊魂, not the reverse answer role."
+        },
+        {
+          "pair": [
+            "魂",
+            "悪霊"
+          ],
+          "finding": "Writer follow-through on consistency F1, not a separately reported reviewer finding",
+          "sources": [
+            "JMdict 1579170 complete family, sense 1",
+            "JMdict 1575820 complete family",
+            "actual soul; spirit and evil spirit labels"
+          ],
+          "reason": "The other new soul; spirit answer has the same reverse-role breadth. Add its own direct edge rather than treating 魂/霊魂 and 霊魂/悪霊 as transitive protection."
+        },
+        {
+          "pair": [
+            "沸騰",
+            "発酵"
+          ],
+          "finding": "consistency F4, resolved by bounded source inspection as an English-label ambiguity",
+          "sources": [
+            "JMdict 1501720 complete family, sense 2",
+            "JMdict 1477450 complete family",
+            "Kenkyusha fermentation entry, noun sense 2",
+            "Kanjipedia 発酵 entry"
+          ],
+          "reason": "Fermentation has an English agitation/excitement sense as well as a biological sense. JMdict places that gloss among 沸騰's heated/excitement senses; 発酵 and its retained article concern biological fermentation. The bare displayed fermentation label can therefore fit the former English sense, despite the different Japanese uses.",
+          "limits": "This guard does not teach that boiling is biological fermentation, does not make 沸騰 and 発酵 unrestricted Japanese synonyms, and makes no frequency claim for figurative English fermentation."
+        }
+      ],
+      "kanjiPairs": [
+        {
+          "pair": [
+            "魂",
+            "鬼"
+          ],
+          "finding": "consistency F2",
+          "sources": [
+            "Kanjipedia 鬼, meaning 2",
+            "JMdict 1224190 complete family, sense 2",
+            "complete kanji/鬼.md at the base"
+          ],
+          "reason": "The retained character has an ordinary dead-person soul sense; soul; spirit is a defensible answer. Remove 鬼 from 魂's curated wrong choices and add the direct guard."
+        },
+        {
+          "pair": [
+            "魂",
+            "魅"
+          ],
+          "finding": "Writer follow-through on consistency F2, not a separately reported reviewer finding",
+          "sources": [
+            "Digital Daijisen み【魅】, sense 1",
+            "complete kanji/魅.md at the base"
+          ],
+          "reason": "The other curated ghost-shaped candidate explicitly has a supernatural spirit sense. Its charm; bewitch main title does not erase that sense. Keep the useful shape comparison, remove it from curated wrong choices and add a direct guard."
+        },
+        {
+          "pair": [
+            "麗",
+            "佳"
+          ],
+          "finding": "consistency F3",
+          "sources": [
+            "Digital Daijisen か【佳】 character entry, sense 1",
+            "complete kanji/佳.md at the base",
+            "actual beautiful; lovely and beautiful; excellent labels"
+          ],
+          "reason": "Both characters have an expressly taught beauty sense. Different complete titles and separate guards against 美 or 華 do not protect this direct pair."
+        }
+      ],
+      "curation": {
+        "kanji": "魂",
+        "before": [
+          "鬼",
+          "塊",
+          "魅"
+        ],
+        "after": [
+          "塊",
+          "醜",
+          "雲"
+        ],
+        "reason": "All three retained choices have distinct inspected meanings. 醜 has an 酉 shape beside 鬼; 雲 has 雨 above 云. The full 醜 and 雲 cards and applicable complete families were inspected, with Kanjipedia's full 醜 meaning list checked separately. No new card, source reading or selected reading was added."
+      },
+      "freshHeadedEvidence": [
+        {
+          "url": "https://www.kanjipedia.jp/kanji/0001229700",
+          "heading": "鬼",
+          "sense": 2,
+          "shortClause": "死者のたましい",
+          "inspection": "2026-12-05, functions.web_fetch; the complete returned character entry was inspected."
+        },
+        {
+          "url": "https://www.weblio.jp/content/%E9%AD%85",
+          "heading": "Digital Daijisen, み【魅】",
+          "sense": 1,
+          "shortClause": "もののけ",
+          "inspection": "2026-12-05, functions.web_fetch max_length 9000; the complete headed Daijisen entry was returned and inspected. The aggregate page was truncated later; other dictionaries on it are not substituted for this source."
+        },
+        {
+          "url": "https://www.weblio.jp/content/%E4%BD%B3",
+          "heading": "Digital Daijisen, か【佳】, character entry",
+          "sense": 1,
+          "paraphrase": "Well-formed, beautiful appearance; the following senses concern excellence and auspicious timing.",
+          "inspection": "2026-12-05, functions.web_fetch max_length 5000; both headed Daijisen entries were returned in full. Only the character entry's first sense grounds the beauty guard; the aggregate page was truncated later."
+        },
+        {
+          "url": "https://ejje.weblio.jp/content/fermentation.",
+          "heading": "Kenkyusha New English-Japanese Dictionary, fermentation",
+          "sense": 2,
+          "shortClause": "人心の動揺",
+          "paraphrase": "The noun has an agitation/excitement sense distinct from its first, biological sense.",
+          "inspection": "2026-12-05, functions.web_fetch max_length 14000; the complete headed Kenkyusha entry and its two numbered senses were inspected. The aggregate page was truncated later; no full-page read is claimed."
+        },
+        {
+          "url": "https://www.kanjipedia.jp/kotoba/0005688200",
+          "heading": "発酵",
+          "paraphrase": "Biological decomposition by yeast or bacteria, used in producing foods and alcoholic drinks.",
+          "inspection": "2026-12-05, functions.web_fetch; complete returned entry inspected."
+        },
+        {
+          "url": "https://www.kanjipedia.jp/kanji/0003151200",
+          "heading": "醜",
+          "paraphrase": "The complete meaning list concerns ugliness, dislike, likeness/kind and derogatory しこ, not a soul or spirit.",
+          "inspection": "2026-12-05, functions.web_fetch; complete returned character entry inspected. Its component 鬼 alone is not treated as a meaning claim."
+        },
+        {
+          "url": "https://www.kanjipedia.jp/kanji/0006521800",
+          "heading": "麻",
+          "sense": 2,
+          "paraphrase": "The additional reading しびれる and the numbness sense support the short recognition gloss.",
+          "inspection": "2026-12-05, functions.web_fetch; complete returned character entry inspected. The rare graphical formation component is not added to learner text."
+        }
+      ],
+      "comprehensibilityCorrections": [
+        {
+          "finding": "comprehensibility F1",
+          "article": "kanji/麗.md",
+          "change": "Remove unflagged, priority-tag, pinned and frozen-list explanations from the learner passage. Preserve both recognition words, the usually-kana qualification, and the explicit distinction between not quizzed and rare. Keep the detailed spelling-priority decisions in the source ledger."
+        },
+        {
+          "finding": "comprehensibility F2",
+          "article": "kanji/麻.md",
+          "change": "Replace the spec2/batch/frozen-source discussion with the visible マア versus long マー explanation. Describe the extra readings as recognition rather than practice; gloss しびれる as become numb without inventing a kanji spelling boundary."
+        },
+        {
+          "finding": "comprehensibility F3 and correctness F1",
+          "article": "kanji/騰.md",
+          "change": "Keep the already corrected two あがる spellings and their sound allocations. Explain 騰げる as a JMdict spelling retained only for dictionary searches, preserving its price-raising restriction.",
+          "rejectedSubrecommendation": "Do not adopt the comprehension report's suggested write 騰がる, not 騰る rule. Complete JMdict 1352290 sense 6 explicitly attests occasional financial 騰る read あがる; the separate のぼる use also remains."
+        },
+        {
+          "finding": "comprehensibility F4",
+          "article": "kanji/髄.md",
+          "change": "Replace frozen reading list with the practical selection ズイ; gloss archaic なずき as brain, skull or head using complete JMdict 2665990. Preserve its spelling and rarity boundaries and the ordinary 脳 (のう) contrast."
+        }
+      ],
+      "notAdoptedOptionalExpansion": [
+        "No new 魂消る example without its own source investigation.",
+        "No additional debate or marrow example is required to close the stated scoped findings.",
+        "No inherited 酔 prose rewrite or unrelated retained-card cleanup is included.",
+        "The optional 騰 historical-sound-element rephrasing is not necessary; the existing source/image qualification remains."
+      ],
+      "limits": [
+        "Writer adjudication, not a replacement for the three independent reports or their bounded confirmations.",
+        "Collins fermentation returned HTTP 403. Its search preview was not treated as verification; the separate successfully inspected Kenkyusha entry supplies the English-sense evidence.",
+        "No proprietary full dictionary entry, fetched aggregate page, or rare formation image is copied into this record.",
+        "The initial correctness review's four overlapping tool calls remain a disclosed process deviation; later serial review receipts do not erase it.",
+        "Native and Python regression scope, old versus controlled RED inputs, device limits and source inspection are reported separately."
+      ]
+    },
+    "sourceRulingsSha256": "dbe4a8319d6c7543d79aa5cc41dfbdea6c9a75af90904e6f4209e4c2f901b86a",
+    "groundingInventorySha256": "fa50d9c21aae558654192867912639b0108bf023dda7b9c1fbe6e48c334945ab",
+    "regressionScriptSha256": "cb22420b2fbd0da2608e83d3a2e922ad176bbcb29a67532796ba569f3ef2c084",
+    "preFixRegressionSha256": "91be7d96053af700cb41461ef9f11d48b9869ba46a11b5653e1a07363d6e4a0a",
+    "preFixFailingSubtests": 26,
+    "nativeRedReportSha256": "c553acf71cc4df4bac8923cd34c2317a709f326d44a6bc69f7b42508ead49f43",
+    "nativeRedSummarizedFailures": 44,
+    "nativeRedUnsafePartialDraws": 192,
+    "nativeRedFullPoolFailures": 32,
+    "limits": "Original review packets/reports and native RED/GREEN records are preserved. The initial raw meaning proof was overwritten by a nested helper and recovered byte-for-byte; see the bound author record. Corrected author checks are complete; independent confirmations remain pending.",
+    "authorFinalChecks": {
+      "recordSha256": "e1087351ed07f4cead1193dc0bade84c7fb2c51dba4748d75baff0cc363b5547",
+      "contentVersion": "53b2f55f4b9cc825",
+      "status": "Corrected author checks complete; independent corrected-snapshot confirmations and publication pending."
     }
   }
 }
