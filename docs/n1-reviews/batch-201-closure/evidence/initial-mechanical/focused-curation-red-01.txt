@@ -1,0 +1,25 @@
+FF
+======================================================================
+FAIL: test_curated_meaning_options_can_coexist (__main__.CurationRegression.test_curated_meaning_options_can_coexist)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b201_curation_regression.py", line 24, in test_curated_meaning_options_can_coexist
+    self.assertFalse(conflict, f"{a}/{b} cannot coexist as curated meaning options")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : 磨/摩 cannot coexist as curated meaning options
+
+======================================================================
+FAIL: test_starter_plus_one_holder_cannot_offer_attested_o (__main__.CurationRegression.test_starter_plus_one_holder_cannot_offer_attested_o)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b201_curation_regression.py", line 31, in test_starter_plus_one_holder_cannot_offer_attested_o
+    self.assertNotIn("お", result["reachable"],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "The old 麻 reading お must not be a wrong answer in this supported padded pool")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'お' unexpectedly found in {'か', 'ご', 'ぶん', 'こう', 'とう', 'いち', 'がく', 'た', 'きん', 'じょ', 'かん', 'お', 'げつ', 'じ', 'ばい', 'わ', 'はく', 'しょ', 'かい', 'ど', 'せい', 'せん', 'ぼく', 'そく', 'ない', 'しゅ', 'じん', 'ぜん', 'えん', 'てん', 'ぼ', 'ほく', 'はち', 'けん', 'けい', 'し', 'ろく', 'に', 'しん', 'こ', 'しゃ', 'ぎん', 'じき', 'えき', 'どう', 'しち', 'せき', 'ゆう', 'めい', 'ねん', 'もく', 'たん', 'さん', 'う', 'はん', 'あん', 'さ', 'りょ', 'すい', 'まい', 'ぶつ', 'き', 'がい', 'にち', 'りき', 'ぎょ', 'じっ', 'じゅ', 'ふ', 'だい', 'く', 'いん', 'なん', 'まん', 'でん', 'だん', 'ほん', 'らい', 'こん', 'こく', 'たつ', 'どく'} : The old 麻 reading お must not be a wrong answer in this supported padded pool
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.022s
+
+FAILED (failures=2)

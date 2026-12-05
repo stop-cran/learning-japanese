@@ -1,0 +1,305 @@
+-    "method": "All 135 initial candidate families and all 39 additional baseline families read completely. Both pending families in final/families-01.txt read completely; the eight selected new-word families were additionally inspected as full XML. Final packet families are a subset of these complete reads. Sense restrictions, flags and lexical identity remain distinct from priority status; hashes do not establish comprehension. All 22 complete followup families were read in label-followup/families-01.txt; six were already inspected and sixteen are additional. All fourteen complete counterpart articles were read in both label-followup/articles parts."
++    "limits": "Author source inspection; initial independent findings received, final corrected-snapshot confirmations pending.",
++    "completeFamiliesRead": 76,
++    "completeAuthorFamiliesInspectedAcrossPackets": 197,
++    "method": "All 135 initial candidate families and all 39 additional baseline families read completely. Both pending families in final/families-01.txt read completely; the eight selected new-word families were additionally inspected as full XML. Final packet families are a subset of these complete reads. Sense restrictions, flags and lexical identity remain distinct from priority status; hashes do not establish comprehension. All 22 complete followup families were read in label-followup/families-01.txt; six were already inspected and sixteen are additional. All fourteen complete counterpart articles were read in both label-followup/articles parts. Review-delta grounding adds ten fully inspected families in one complete part, five new to the recorded author set, and seven complete exact-base counterpart articles. Fresh headed dictionary checks distinguish the English fermentation sense from biological 発酵."
+   },
+-  "limits": "Source-backed draft; independent review and rendered-tree verification pending.",
++  "limits": "Source-backed corrected candidate; current author model/vector/render checks are complete and separately bound. Independent confirmations and publication remain pending.",
+   "captureLabelClarification": {
+     "originalCapture": "candidate-selection.json",
+     "originalSha256": "9077308eafa5bccdbe29b4ecc8633c32d9c559cd8e0342794731dfbbf8b1d725",
+@@ -502,5 +526,56 @@
+       "2007940"
+     ],
+     "originalRecordsPreserved": true
++  },
++  "reviewFollowup": {
++    "initialReviewSnapshot": "39c357fdff8467546d66eb18c2460b8c25e2408a",
++    "groundingInventorySha256": "fa50d9c21aae558654192867912639b0108bf023dda7b9c1fbe6e48c334945ab",
++    "completeSupplementFamilies": 10,
++    "additionalCanonicalEntryIds": [
++      "1173100",
++      "1224190",
++      "1477450",
++      "2588860",
++      "2843271"
++    ],
++    "initialCanonicalFamilies": 71,
++    "currentCanonicalFamilies": 76,
++    "completeCounterpartArticles": [
++      {
++        "path": "words/悪霊.md",
++        "gitBytesSha256": "d6ace43a1d202df8d1c8ddc14d781d4484e46b13478d0761c3d7d6f0a8ce97da",
++        "lines": 31
++      },
++      {
++        "path": "words/発酵.md",
++        "gitBytesSha256": "7589d36963bb51bb86a90a2b0f7b6cf1f0e4e6c2b4daae67e40659e042bfab5a",
++        "lines": 32
++      },
++      {
++        "path": "kanji/鬼.md",
++        "gitBytesSha256": "a326b87f8faf64c8407b3079f835b4904e06bc9cdcffe672f0eac9de22a6169f",
++        "lines": 55
++      },
++      {
++        "path": "kanji/魅.md",
++        "gitBytesSha256": "a32da4ca09d9156821cef3754b2c24656b542876a3377125a58b17a30b486935",
++        "lines": 74
++      },
++      {
++        "path": "kanji/佳.md",
++        "gitBytesSha256": "a4718a1be48794544d79d6b22a18778c7d2c72946f13d630afbd98568942bd22",
++        "lines": 43
++      },
++      {
++        "path": "kanji/醜.md",
++        "gitBytesSha256": "2bb86e83898ceda60df8f3fc21aa470b88b6bf8e0da11d3c8056d7895c10f893",
++        "lines": 59
++      },
++      {
++        "path": "kanji/雲.md",
++        "gitBytesSha256": "a445ae99918494fec02798e67a8a8efed9c14509dab629e495fa35ac48095d56",
++        "lines": 45
++      }
++    ]
+   }
+ }
+diff --git a/docs/n1-sources/batch-201-progress.json b/docs/n1-sources/batch-201-progress.json
+index 2d603f4f7..2a23f9a5d 100644
+--- a/docs/n1-sources/batch-201-progress.json
++++ b/docs/n1-sources/batch-201-progress.json
+@@ -653,7 +653,8 @@
+           "激増",
+           "熱する",
+           "上がる",
+-          "増加"
++          "増加",
++          "発酵"
+         ]
+       },
+       {
+@@ -687,7 +688,8 @@
+           "活気",
+           "力",
+           "意志",
+-          "心理"
++          "心理",
++          "悪霊"
+         ]
+       },
+       {
+@@ -697,7 +699,8 @@
+           "幽霊",
+           "精神",
+           "心",
+-          "気"
++          "気",
++          "悪霊"
+         ]
+       },
+       {
+@@ -712,16 +715,18 @@
+         "exclude": []
+       }
+     ],
+-    "evidence": "Actual complete counterpart articles and applicable complete dictionary families inspected. These are direct pairs, not transitive cliques. Exact rendered-tree label, option and partial-pool proofs remain pending.",
++    "evidence": "Complete applicable families, counterparts and actual labels support the direct guards. Fresh corrected-input native and Python records, label deltas and exact-base comparisons are bound in sources.reviewAuthorChecks. Independent confirmations remain pending.",
+     "scopeNotes": [
+-      "Forty direct guards use displayed titles and applicable senses, not transitive closure. Exact-tree label, Python partial-pool and extracted-JVM checks are complete in their recorded bounded scopes; independent linguistic adjudication is still pending.",
++      "Forty-three direct guards use displayed titles and applicable senses, not transitive closure. The initial forty-case record remains historical evidence; current all-target checks are separately bound to 53b2f55f4b9cc825 and do not replace independent confirmations.",
+       "高騰/沸騰 has a verified ordinary soaring-price overlap, despite different primary labels. Upward-price change also overlaps the applicable 上がる and 増加 uses.",
+       "沸騰's boiling meaning overlaps the short boiling labels on 沸く/沸かす/煮る/煮える. The articles still distinguish transitivity, food cooking and merely warming water.",
+       "骨髄's separate heart-depth sense remains unflagged. Do not treat its obsolete main-point sense as proof of unrestricted modern synonymy with every core word.",
+       "真髄/魂/精神/心 and related spirit labels need sense-local comparisons; a spiritual entity and someone's mental state are not universally interchangeable.",
+       "魂/たま concerns a visible kana answer that can represent the soul reading, not equivalence with the stored occasional-word identity.",
+       "麻 has broad fibre/textile meanings but is not every kind of plant or cloth. Its obsolete お reading does not merge it with the respectful-prefix article.",
+-      "麻酔 is a medical noun; ordinary sleep is not offered as an equivalent. Local anesthesia does not require loss of consciousness."
++      "麻酔 is a medical noun; ordinary sleep is not offered as an equivalent. Local anesthesia does not require loss of consciousness.",
++      "The earlier 霊魂/悪霊 non-pair ruling is withdrawn: the broader soul/spiritual-entity label fits the evil-spirit prompt. 魂/悪霊 requires its own direct guard for the same reverse-role reason.",
++      "沸騰/発酵 guards ambiguous English fermentation: figurative agitation versus biological fermentation. It does not equate the Japanese processes or teach boiling as fermentation."
+     ]
+   },
+   "kanjiQuizAudit": {
+@@ -751,7 +756,9 @@
+           "心",
+           "精",
+           "神",
+-          "気"
++          "気",
++          "鬼",
++          "魅"
+         ]
+       },
+       {
+@@ -760,7 +767,8 @@
+           "美",
+           "艶",
+           "雅",
+-          "華"
++          "華",
++          "佳"
+         ]
+       },
+       {
+@@ -796,7 +804,7 @@
+       "entryIds": [
+         "1352290"
+       ],
+-      "reason": "騰がる (あがる), rise in price: a rare spelling in the &上がる family. The linked article retains ordinary 上がる; this spelling is for recognition, not practice here.",
++      "reason": "1352290: 騰がる is a rare kanji spelling; sense 6 separately notes occasional 騰る (あがる) for money. The two spellings allocate あ and あが to 騰 respectively. Both remain recognition-only; ordinary 上がる is retained. The separate のぼる reading has its own Kanjipedia evidence.",
+       "sourceOnly": true
+     },
+     {
+@@ -1020,14 +1028,14 @@
+     "魂": {
+       "title": "soul; spirit",
+       "distractors": [
+-        "鬼",
+         "塊",
+-        "魅"
++        "醜",
++        "雲"
+       ],
+       "labels": [
+-        "demon; ogre",
+         "lump; clod; mass",
+-        "charm; bewitch"
++        "ugly; unsightly",
++        "cloud"
+       ]
+     },
+     "麗": {
+@@ -1066,6 +1074,7 @@
+         "1149860",
+         "1156560",
+         "1156640",
++        "1173100",
+         "1177720",
+         "1190470",
+         "1195640",
+@@ -1074,6 +1083,7 @@
+         "1208480",
+         "1221520",
+         "1222590",
++        "1224190",
+         "1228920",
+         "1237820",
+         "1240530",
+@@ -1126,6 +1136,7 @@
+         "1459400",
+         "1467730",
+         "1470380",
++        "1477450",
+         "1480790",
+         "1485770",
+         "1486360",
+@@ -1212,6 +1223,7 @@
+         "2531610",
+         "2531620",
+         "2578150",
++        "2588860",
+         "2596320",
+         "2603520",
+         "2627230",
+@@ -1234,6 +1246,7 @@
+         "2843246",
+         "2843247",
+         "2843265",
++        "2843271",
+         "2844111",
+         "2848938",
+         "2848970",
+@@ -1256,13 +1269,14 @@
+       ],
+       "pendingEntryIds": [],
+       "pendingFamilyParts": 0,
+-      "limits": "Author source inspection only; independent linguistic and integration review pending.",
+-      "completeFamiliesRead": 71,
+-      "completeAuthorFamiliesInspectedAcrossPackets": 192,
+-      "method": "All 135 initial candidate families and all 39 additional baseline families read completely. Both pending families in final/families-01.txt read completely; the eight selected new-word families were additionally inspected as full XML. Final packet families are a subset of these complete reads. Sense restrictions, flags and lexical identity remain distinct from priority status; hashes do not establish comprehension. All 22 complete followup families were read in label-followup/families-01.txt; six were already inspected and sixteen are additional. All fourteen complete counterpart articles were read in both label-followup/articles parts."
++      "limits": "Author source inspection; initial independent findings received, final corrected-snapshot confirmations pending.",
++      "completeFamiliesRead": 76,
++      "completeAuthorFamiliesInspectedAcrossPackets": 197,
++      "method": "All 135 initial candidate families and all 39 additional baseline families read completely. Both pending families in final/families-01.txt read completely; the eight selected new-word families were additionally inspected as full XML. Final packet families are a subset of these complete reads. Sense restrictions, flags and lexical identity remain distinct from priority status; hashes do not establish comprehension. All 22 complete followup families were read in label-followup/families-01.txt; six were already inspected and sixteen are additional. All fourteen complete counterpart articles were read in both label-followup/articles parts. Review-delta grounding adds ten fully inspected families in one complete part, five new to the recorded author set, and seven complete exact-base counterpart articles. Fresh headed dictionary checks distinguish the English fermentation sense from biological 発酵."
+     },
+     "baselineKanjiInspected": [
+       "上",
++      "佳",
+       "優",
+       "勝",
+       "塊",
+@@ -1309,6 +1323,7 @@
+       "躍",
+       "遺",
+       "酔",
++      "醜",
+       "随",
+       "雅",
+       "雲",
+@@ -1367,6 +1382,7 @@
+       "熱する",
+       "生命",
+       "痛み",
++      "発酵",
+       "登る",
+       "眠る",
+       "睡眠",
+@@ -1389,6 +1405,7 @@
+     ],
+     "baselineCurrentlyRequired": [
+       "kanji/上.md",
++      "kanji/佳.md",
+       "kanji/勝.md",
+       "kanji/塊.md",
+       "kanji/床.md",
+@@ -1417,8 +1434,10 @@
+       "kanji/謄.md",
+       "kanji/遺.md",
+       "kanji/酔.md",
++      "kanji/醜.md",
+       "kanji/随.md",
+       "kanji/雅.md",
++      "kanji/雲.md",
+       "kanji/霊.md",
+       "kanji/馬.md",
+       "kanji/骨.md",
+@@ -1440,6 +1459,7 @@
+       "words/御霊.md",
+       "words/心.md",
+       "words/心理.md",
++      "words/悪霊.md",
+       "words/意志.md",
+       "words/気.md",
+       "words/沸かす.md",
+@@ -1451,6 +1471,7 @@
+       "words/煮る.md",
+       "words/熱する.md",
+       "words/生命.md",
++      "words/発酵.md",
+       "words/眠る.md",
+       "words/精神.md",
+       "words/繊維.md",
+@@ -1581,9 +1602,12 @@
+       "words/見事.md": "4adf6b3c1d9644273e2ca6cf2771facde4005f7a4e70170e04341a1d89777023",
+       "words/酔う.md": "0bd49d85c328a28a81a561c2230376bb371dc43859d8e22a219c392163e962b3",
+       "words/頭.md": "925c354f1cde4ec6e746bab6f0158a6189017a25ba11d333bf2a6cab5adabaab",
+-      "words/骨.md": "74cdd51c566df2b5afbc1291142e856ee4dc224c0878c9c22bc515202eb64a9a"
++      "words/骨.md": "74cdd51c566df2b5afbc1291142e856ee4dc224c0878c9c22bc515202eb64a9a",
++      "words/発酵.md": "7589d36963bb51bb86a90a2b0f7b6cf1f0e4e6c2b4daae67e40659e042bfab5a",
++      "kanji/佳.md": "a4718a1be48794544d79d6b22a18778c7d2c72946f13d630afbd98568942bd22",
++      "kanji/醜.md": "2bb86e83898ceda60df8f3fc21aa470b88b6bf8e0da11d3c8056d7895c10f893"
+     },
+-    "baselineInspectionMethod": "Complete reads: 100 baseline articles in all 16 preserved parts; six additional articles in both final/articles parts; the complete exact-base 藤 card through the file-view tool. Absent 膝/芯 are not endpoints: 藤 replaces the former visual distractor, and the latter is removed from the proposed exclusions. No new constituent is introduced. Hashes bind exact source bytes, not linguistic acceptance. Additional complete 木 card inspected for the curation correction, then fourteen complete label-followup counterparts read in two parts; exact base bytes bound here. The original 107-article inspection record is unchanged.",
++    "baselineInspectionMethod": "Complete reads: 100 baseline articles in all 16 preserved parts; six additional articles in both final/articles parts; the complete exact-base 藤 card through the file-view tool. Absent 膝/芯 are not endpoints: 藤 replaces the former visual distractor, and the latter is removed from the proposed exclusions. No new constituent is introduced. Hashes bind exact source bytes, not linguistic acceptance. Additional complete 木 card inspected for the curation correction, then fourteen complete label-followup counterparts read in two parts; exact base bytes bound here. The original 107-article inspection record is unchanged. Seven review-delta counterpart cards were read completely. Newly added hashes bind exact Git bytes at the unchanged base; previous hash representations are preserved and identified in reviewFollowup.",
+     "externalEvidence": "batch-201-external-evidence.json",
+     "strokeEvidence": "batch-201-stroke-evidence.json",
+     "characterEntries": {
+@@ -1796,8 +1820,119 @@
+       "麗しい and 麗らか are verified recognition words without qualifying spelling tags; lack of tags is not a rarity judgment.",
+       "麻婆/spec2 is eligible evidence, not a missing candidate. The long loanword-related マア reading is recognition-only by this bounded teaching selection.",
+       "Raw proprietary captures and historical glyph images stay private. Public records use paraphrases, short citations and hashes.",
+-      "The original source capture's inherited batch label is preserved and clarified; a successful capture is distinct from a completed read."
+-    ]
++      "The original source capture's inherited batch label is preserved and clarified; a successful capture is distinct from a completed read.",

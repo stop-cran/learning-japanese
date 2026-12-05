@@ -1,0 +1,26 @@
+    self.assertFalse({a, b} <= options, (seed, sorted(options)))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : (0, ['カメラ', 'ホテル', '心理', '魂'])
+
+======================================================================
+FAIL: test_defensible_pair_cannot_cooccur (__main__.LabelGuardRegression.test_defensible_pair_cannot_cooccur) (pair=('魂', '心理'), target='心理')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b201_label_guard_regression.py", line 33, in test_defensible_pair_cannot_cooccur
+    self.assertFalse({a, b} <= options, (seed, sorted(options)))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : (0, ['カメラ', 'ホテル', '心理', '魂'])
+
+======================================================================
+FAIL: test_defensible_pair_cannot_cooccur (__main__.LabelGuardRegression.test_defensible_pair_cannot_cooccur) (pair=('魂', '心理'), target='カメラ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b201_label_guard_regression.py", line 33, in test_defensible_pair_cannot_cooccur
+    self.assertFalse({a, b} <= options, (seed, sorted(options)))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : (0, ['カメラ', 'ホテル', '心理', '魂'])
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.015s
+
+FAILED (failures=39)

@@ -1,0 +1,27 @@
+{
+  "snapshot": "39c357fdff8467546d66eb18c2460b8c25e2408a",
+  "attempts": [
+    {
+      "facet": "correctness",
+      "requestedModel": "claude-opus-5.5",
+      "requestedAgent": "kanji-accuracy-reviewer",
+      "result": "Failed to create child chat: RPC error -32603: Request session.create failed with message: session construction failed: Custom agent 'kanji-accuracy-reviewer' not found",
+      "reviewEvidence": false,
+      "disposition": "The custom agent listed for task delegation was unavailable in the App chat registry. No review was obtained; no access denial or sandbox cause was reported."
+    },
+    {
+      "facet": "correctness",
+      "requestedModel": "claude-opus-5.5",
+      "requestedAgent": null,
+      "sessionId": "d5fa67af-2b10-4936-9807-9b05bfc0c2cb",
+      "result": "Created a visible coordinated App chat using the default agent and the same bounded read-only prompt.",
+      "startupObservation": "busy; busy_for_seconds 10; awaiting_user_input false",
+      "actualModelStatus": "Pending execution-record audit; the launch label is not model-family evidence."
+    }
+  ],
+  "limits": [
+    "This records routing, not review completion, file access or an approval dialog.",
+    "The first failed invocation is retained; the second changes only the unavailable optional custom-agent selection.",
+    "Normal in-place permissions remain required, with no alternate-path or tool workaround after a denial."
+  ]
+}

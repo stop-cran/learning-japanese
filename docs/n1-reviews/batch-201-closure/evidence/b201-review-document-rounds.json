@@ -1,0 +1,66 @@
+{
+  "scope": ["kanji/騰.md"],
+  "audience": "English-speaking learners using a standalone kanji card to recognize readings and choose ordinary spellings.",
+  "job": "Learn 騰 and its useful compounds while distinguishing the occasional financial あがる spelling from the separate のぼる reading.",
+  "targetAverage": 4.5,
+  "minimumDimension": 4,
+  "baselineSnapshot": "39c357fdff8467546d66eb18c2460b8c25e2408a",
+  "baselineRecordedBeforeEdits": true,
+  "dimensions": [
+    {"name": "Correctness", "score": 3, "evidence": "The あ allocation in 騰がる is correct, but the contrast in Notes omits JMdict1352290 sense6's occasional 騰る/あがる spelling and may imply that the frozen あが.る boundary has no attested spelling."},
+    {"name": "Purpose and positioning", "score": 5, "evidence": "The title, facts and opening paragraph identify the character, level, rise/soar meaning and two useful linked compounds."},
+    {"name": "Readability", "score": 4, "evidence": "The prior exact-candidate readability check passed. The source-only label is defined, though the metadata-dot note exposes unnecessary authoring terminology."},
+    {"name": "Structure", "score": 5, "evidence": "The standard facts/origin/readings/common-words/notes order separates recognition guidance from practice."},
+    {"name": "Time to first success", "score": 4, "evidence": "Learners can follow 高騰 and 沸騰 immediately; kana and translations are provided. This is a reference card, not a command tutorial."},
+    {"name": "Completeness", "score": 3, "evidence": "All three frozen readings are represented, but 騰る is presented only as のぼる despite the applicable あがる sense note."},
+    {"name": "Scannability and visuals", "score": 4, "evidence": "The original desktop/mobile pair and reading-table right edge were inspected. The rare 騰がる entry is qualified but sits under Common words."},
+    {"name": "Economy", "score": 4, "evidence": "Rare-spelling guidance occurs in the reading table, Common words and Notes; the Common words repetition can be removed without losing the source-only link."},
+    {"name": "Maintainability", "score": 5, "evidence": "Stable IDs, pinned complete dictionary families, source URLs and generated manifest bind the facts; no inferred level or header change is needed."},
+    {"name": "Consistency and accessibility", "score": 5, "evidence": "Existing format, kana, descriptive links and tested horizontal table access agree; this is browser evidence only, not Android or accessibility certification."}
+  ],
+  "baselineAverage": 4.2,
+  "plannedSmallEdit": "Explicitly distinguish both attested あがる spellings, keep the separate のぼる reading, replace the metadata-dot warning with exact sound allocation, and remove the redundant rare spelling from Common words.",
+  "rounds": [
+    {
+      "round": 1,
+      "dimension": "Correctness",
+      "edit": "Added the occasional financial 騰る/あがる spelling, explicitly contrasted its sound allocation with 騰がる, retained のぼる as another reading, and removed the redundant rare spelling from Common words.",
+      "scoresInDimensionOrder": [5, 5, 4, 5, 4, 4, 4, 4, 5, 5],
+      "average": 4.5,
+      "decision": "keep",
+      "evidence": "JMdict1352290 sense6 explicitly supports the added spelling. The row stays recognition-only and the header is untouched. Ordinary 上がる guidance and its table link remain. All other dimension judgments carry forward; readability passes at11.7 words/sentence with no filler.",
+      "contentVersion": "be0fd66628d1ec5f",
+      "validation": "Validator0 errors; manifest regenerated; exact-base batch audit passed with20 required pairs and13 reading dispositions."
+    }
+  ],
+  "finalScoresInDimensionOrder": [5, 5, 4, 5, 4, 4, 4, 4, 5, 5],
+  "finalAverage": 4.5,
+  "stoppingReason": "Author rubric target met after one bounded edit; independent confirmation is still required.",
+  "render": {
+    "renderer": "GitHub Markdown API, mode=gfm; local responsive CSS; headless Microsoft Edge",
+    "desktop": {
+      "width": 1280,
+      "artifact": "b201-render-review-fix/desktop-00.png",
+      "actuallyViewed": true,
+      "result": "Complete card viewed; both spellings and their kana allocations are legible, with aligned reading rows and two ordinary common-word links."
+    },
+    "mobile": {
+      "width": 390,
+      "artifact": "b201-render-review-fix/mobile-00.png",
+      "actuallyViewed": true,
+      "result": "Complete card viewed; no page-level horizontal overflow. Notes wrap legibly; the right part of the reading table intentionally scrolls."
+    },
+    "tableRightEdge": {
+      "artifact": "b201-scroll-review-fix/mobile-00-right.png",
+      "actuallyViewed": true,
+      "result": "The full Typical words column is reachable by the recorded synthetic horizontal wheel operation. Every last-column cell fits; the table returns to its start."
+    },
+    "unresolvedRenderFailures": []
+  },
+  "status": "Bounded author edit verified and retained; not independent acceptance or publication.",
+  "limits": [
+    "This bounded new scorecard does not rewrite the preserved retrospective all-article author rounds.",
+    "The separate 沸騰 collocation hypothesis has an exact Digital Daijisen example; no learner wording change is needed for it.",
+    "Both widths and the changed table edge were freshly viewed. Independent confirmation, native/device acceptance and publication are not supplied by this scorecard."
+  ]
+}

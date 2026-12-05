@@ -1,0 +1,196 @@
+{
+  "snapshot": null,
+  "nativeRevision": "3944f78a8a812e8e1c3ec5c3825eaf05dcbacab5",
+  "nativeFile": "core/src/main/kotlin/io/github/stopcran/kanji/core/words/Words.kt",
+  "nativeFileSha256": "bc809b348125c56d88ee454965ac316c76d2091e35cd25631d082569fb36c311",
+  "algorithm": "Enumerate all initial generated pairs. For each, remove used strings before counting distinct corpus strings; a duplicated reading is ranked by its highest-scoring provider. Include every tie at the actual last needed score. Assert sufficient corpus. Crosscheck with 100 native-order Python-port samples per new target.",
+  "supplementalAnswerInventory": {},
+  "runtimeCacheUnmodified": true,
+  "newTargets": [
+    {
+      "word": "沸騰",
+      "attestedReadings": [
+        "ふっとう"
+      ],
+      "reachableWrongKeys": [
+        "こうとう",
+        "ふっと",
+        "ふっどう",
+        "ふとう",
+        "ぶっとう",
+        "ぷっとう"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 10
+    },
+    {
+      "word": "真髄",
+      "attestedReadings": [
+        "しんずい"
+      ],
+      "reachableWrongKeys": [
+        "こつずい",
+        "しゃしん",
+        "しんくう",
+        "しんけん",
+        "しんじゅ",
+        "しんすい",
+        "じんずい"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 1
+    },
+    {
+      "word": "霊魂",
+      "attestedReadings": [
+        "れいこん"
+      ],
+      "reachableWrongKeys": [
+        "あくりょう",
+        "たましい",
+        "みたま",
+        "ゆうれい",
+        "れいこうん",
+        "れいごん",
+        "れいっこん"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 3
+    },
+    {
+      "word": "骨髄",
+      "attestedReadings": [
+        "こつずい"
+      ],
+      "reachableWrongKeys": [
+        "こうつずい",
+        "こずずい",
+        "こっせつ",
+        "こっつずい",
+        "こつすい",
+        "ごつずい",
+        "しんずい"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 10
+    },
+    {
+      "word": "高騰",
+      "attestedReadings": [
+        "こうとう"
+      ],
+      "reachableWrongKeys": [
+        "こうきゅう",
+        "こうこう",
+        "こうそう",
+        "こうっとう",
+        "こうと",
+        "こうどう",
+        "ことう",
+        "ごうとう"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 10
+    },
+    {
+      "word": "魂",
+      "attestedReadings": [
+        "こん",
+        "たま",
+        "たましい"
+      ],
+      "reachableWrongKeys": [
+        "たまじい",
+        "たまっしい",
+        "だましい",
+        "れいこん"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 3,
+      "exactOutcomes": [
+        {
+          "initialGenerated": [
+            "だましい",
+            "たまじい"
+          ],
+          "corpusNeeded": 1,
+          "lastScore": 5,
+          "corpusKeys": [
+            "れいこん"
+          ]
+        },
+        {
+          "initialGenerated": [
+            "だましい",
+            "たまっしい"
+          ],
+          "corpusNeeded": 1,
+          "lastScore": 5,
+          "corpusKeys": [
+            "れいこん"
+          ]
+        },
+        {
+          "initialGenerated": [
+            "たまじい",
+            "たまっしい"
+          ],
+          "corpusNeeded": 1,
+          "lastScore": 5,
+          "corpusKeys": [
+            "れいこん"
+          ]
+        }
+      ]
+    },
+    {
+      "word": "麻",
+      "attestedReadings": [
+        "あさ",
+        "お"
+      ],
+      "reachableWrongKeys": [
+        "あざ",
+        "あずさ",
+        "ますい"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 1,
+      "exactOutcomes": [
+        {
+          "initialGenerated": [
+            "あざ"
+          ],
+          "corpusNeeded": 2,
+          "lastScore": 4,
+          "corpusKeys": [
+            "あずさ",
+            "ますい"
+          ]
+        }
+      ]
+    },
+    {
+      "word": "麻酔",
+      "attestedReadings": [
+        "ますい"
+      ],
+      "reachableWrongKeys": [
+        "あさ",
+        "まずい",
+        "まっすい",
+        "よう"
+      ],
+      "attestedWrongKeys": [],
+      "generatedOutcomes": 1
+    }
+  ],
+  "reverseAttestedChecks": [],
+  "problems": [],
+  "limits": "Bounded Python model, not native execution. Reuses retained mutation, closeness and pool-predicate functions. The independent accepted-answer inventory combines the pinned JMdict family with recorded external alternatives; the native-model cache and selection algorithm are not modified. Exact-string handling corrects the retained printed cutoff; does not certify every future stack, arbitrary pool or word-meaning pair.",
+  "baseCommit": "20a0dc460f0ec0c8fcc42fc3c99fa2508023edc3",
+  "uncommittedChangesIncluded": true,
+  "manifestSha256": "dbfc65a37154fd264e08c1f16fe22f9c4030d0ac775e7f028b219c3045c63e47",
+  "contentVersion": "53b2f55f4b9cc825",
+  "wordCorpusDigest": "87f49dc1c29209d4c321e8274a023ce7031e05ce2891977afcb5b357d5172d1b"
+}
