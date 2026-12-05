@@ -1,0 +1,26 @@
+{
+  "scope": "Private review-evidence helper failures, not learner-content or native-selector failures. No failed output is credited as B200 verification.",
+  "attempts": [
+    {
+      "shellId": "3498",
+      "helper": "b200_review_delta.py",
+      "result": "Assertion failed before any selector draw or output record.",
+      "cause": "The immutable packet article has the documented FILE words/駆使.md prefix; it is not byte-identical to the raw Git blob.",
+      "diagnosis": "Shell3503 verifies exact prefix-plus-blob equality: 1780 packet bytes = 21 prefix bytes + 1759 Git bytes. The raw content occurs exactly once.",
+      "correction": "Retain the exact framing assertion and feed the verified raw Git blob through the existing front parser's read_text interface. No packet or source bytes changed."
+    },
+    {
+      "shellId": "3501",
+      "helper": "b200_review_preview.py",
+      "result": "Rendered 45 B191 articles, then the expected-path assertion failed. Capture did not run.",
+      "cause": "Replacing b191/B191 left the separate batch-191-progress.json token unchanged.",
+      "retainedRejectedOutput": "b200-preview-review-final",
+      "correction": "Replace the explicit batch token and assert batch identity plus the exact 38-article membership before authentication/render requests. Corrected output uses b200-preview-review-final-r2; the rejected output is not overwritten or used."
+    },
+    {
+      "shellId": "3502",
+      "result": "A diagnostic preview split UTF-8 bytes before decoding; it failed without changing files.",
+      "correction": "Shell3503 used complete UTF-8 inputs and exact equality checks. No replacement-character decoding or weaker comparison was used."
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+                    WordDirection.EnToJp -> R.string.word_quiz_nothing_due_en_to_jp
+                    WordDirection.Reading -> R.string.word_quiz_nothing_due_reading
+                    WordDirection.JpToEn -> R.string.word_quiz_nothing_due_jp_to_en
+                    WordDirection.Type -> R.string.word_quiz_nothing_due_type
+                    WordDirection.Picture, WordDirection.WordToPicture -> R.string.word_quiz_nothing_due_picture
+                },
+            )
+        } else WordQuizUi.Done(session.answered, session.correct)
+        if (ui is WordQuizUi.Done) suggest()
+    }
+
+    private suspend fun showPicture(first: String) {
+        var word: String? = first
+        while (word != null) {
+            val entity = words.getValue(word)
+            val picture = if (word == lastPictureWord) {
+                if (session.pending > 0) session.defer(word, session.pending)
+                null
+            } else preparePicture(entity)
+            if (picture != null) {
+                selectedScenes[word] = picture.question.target.scene.id
+                lastPictureWord = word
+                ui = WordQuizUi.Question(entity, direction, picture.question.options, session.pending + 1, nextFont(word), picture,
+                    questionHelp(word, picture.question.options))
+                return
+            }
+            if (word != lastPictureWord) replaceSkippedPicture(word)
+            if (pictureNoticeId == null) pictureNoticeId = R.string.picture_questions_skipped
+            word = session.take()
+        }
+        finish()
+    }
+
+    private suspend fun preparePicture(word: WordEntity): WordPictureUi? {
+        while (true) {
+            val available = scenes.filter { it.scene.image !in unavailableImages }
+            val question = PictureQuestions.build(word.toCard(), cards, available, random, selectedScenes[word.word]) ?: return null
+            val decoded = loadPictures(question)
+            if (decoded != null) return WordPictureUi(question, decoded)
+        }
+    }
+
+    private suspend fun loadPictures(question: PictureQuestion): Map<String, ImageBitmap>? {
+        val decoded = mutableMapOf<String, android.graphics.Bitmap>()
+        var delivered = false
+        try {
+            for (scene in question.requiredScenes(direction)) {
+                when (val result = loadPicture(sourceId, scene)) {
+                    is SceneImageResult.Ready -> decoded[scene.scene.image] = result.bitmap
+                    is SceneImageResult.Unavailable -> {
+                        unavailableImages += scene.scene.image
+                        pictureNoticeId = R.string.picture_unavailable
+                        return null
+                    }
+                }
+            }
+            val bitmaps = decoded.mapValues { it.value.asImageBitmap() }
+            delivered = true
+            return bitmaps
+        } finally {
+            if (!delivered) decoded.values.forEach { it.recycle() }
+        }
+    }
+
+    /** The typed text of the current question; cleared whenever a new question (including a re-ask) is shown. */
+    var draft: String by mutableStateOf("")
+        private set
+
+    fun onDraft(text: String) {
+        if (ui is WordQuizUi.TypeQuestion) draft = text
+    }
+
+    /** Checks the typed text, or marks the question as not known when [giveUp]. */
+    fun submit(giveUp: Boolean = false) {
+        val q = ui as? WordQuizUi.TypeQuestion ?: return
+        val typed = if (giveUp) "" else draft
+        if (!giveUp && typed.isBlank()) return
+        ui = WordQuizUi.TypeAnswer(q.word, typed, TypedAnswer.grade(typed, q.word.toCard(), cards), q.remaining, q.font, giveUp)
+    }
+
+    private fun nextTyped(a: WordQuizUi.TypeAnswer) {
+        val verdict = a.result.verdict
+        val result = session.answer(a.word.word, a.result.ok, weak = verdict == TypedVerdict.KanaOnly, countsAsCorrect = verdict == TypedVerdict.Exact)
+        if (result.record) record(a.word.word, result.grade, null)
+        showNext()
+    }
+
+    private fun record(word: String, grade: Grade, firstSuccessCapDays: Double?) {
+        val stack = owners[word] ?: stackId
+        val record = recording.confirm(
+            ReviewIdentity(sourceId, stack, word, direction.mode, reviewSessionId), states, grade, firstSuccessCapDays,
+        )
+        val token = selectedWordTokens[word].takeIf { stack == stackId }
+        budgetedNewWords.remove(word)
+        if (token != null) recordedSelections += word
+        recordSession {
+            app.db.withTransaction {
+                reviews.record(record)
+                if (token != null) app.db.reading().consumeWordIntent(sourceId, word, token)
+            }
+        }
+    }
+
+    fun openReadingTip(origin: WordQuizUi.Question) {
+        if (ui !== origin || origin.direction !in setOf(WordDirection.JpToEn, WordDirection.WordToPicture)) return
+        val help = origin.kanjiHelp[origin.word.word] ?: return
+        voiceGeneration++
+        readingTip = WordReadingTip(origin, help)
+    }
+
+    fun openReadingTip(origin: WordQuizUi.Study) {
+        if (ui !== origin) return
+        val help = origin.help ?: return
+        voiceGeneration++
+        readingTip = WordReadingTip(origin, help)
+    }
+
+    fun closeReadingTip(origin: WordReadingTip) {
+        if (readingTip === origin) readingTip = null
+    }
+
+    fun pick(
+        word: String, heard: String? = null, origin: WordQuizUi.Question? = ui as? WordQuizUi.Question,
+        generation: Int = voiceGeneration,
+    ) {
+        val q = origin ?: return
+        if (ui !== q || readingTip != null) return
+        if (heard != null && generation != voiceGeneration) return
+        ui = WordQuizUi.Answer(q.word, q.direction, q.options, word, q.remaining, q.font, heard, words[word], q.picture, q.kanjiHelp)
+    }
+
+    /** Takes back a voice pick that was misheard; nothing has been recorded before [next]. */
+    fun retry(origin: WordQuizUi.Answer? = ui as? WordQuizUi.Answer) {
+        val a = origin ?: return
+        if (ui !== a) return
+        if (a.heard != null) ui = WordQuizUi.Question(a.word, a.direction, a.options, a.remaining, a.font, a.picture, a.kanjiHelp)
+    }
+
+    /** At the end of a session, offers "Practice more" in a better-stocked direction when this one would give only a few cards. */
+    private fun suggest() {
+        val done = ui as? WordQuizUi.Done ?: return
+        viewModelScope.launch {
+            val minimum = app.settings.practiceMinimum()
+            val now = Instant.now()
+            val stored = WordDirection.entries.associateWith { d ->
+                app.db.reviews().states(sourceId, stackId, d.mode.name).associate { it.kanji to it.toSrs() }
+            }
+            val sizes = WordDirection.entries.associateWith { d ->
+                val ids = wordList.forDirection(d).map { it.word }
+                val own = stored.getValue(d)
+                val n = WordQueues.build(d, ids, own, stored.getValue(d.gate), now, 0, extra = true, limit = minimum).size
+                if (n >= minimum) n else n + app.db.padWordCandidates(sourceId, stackId, d.mode, ids.toSet(), own.keys).size.coerceAtMost(minimum - n)
+            }
+            val alternative = PracticeSuggestion.alternative(direction, sizes)
+            if (alternative != null && ui === done) ui = done.copy(suggestion = alternative)
+        }
+    }
+
+    /** Wrong answers (and "don't know") are graded Again and relearned in-session; right ones Good, or Hard when guessed. */
+    fun next(guessed: Boolean = false, origin: WordQuizUi = ui) {
+        if (ui !== origin) return
+        (ui as? WordQuizUi.TypeAnswer)?.let { return nextTyped(it) }
+        val a = ui as? WordQuizUi.Answer ?: return
+        val result = session.answer(a.word.word, a.correct, guessed)
+        if (result.record) record(a.word.word, result.grade, Fsrs.GUESSABLE_FIRST_SUCCESS_DAYS)
+        if (!a.correct && !extra) a.pickedWord?.let { nudge(it.word) }
+        showNext()
+    }
+
+    /** The mis-picked word is brought forward without touching its score; see [Confusion]. */
+    private fun nudge(word: String) {
+        val updated = Confusion.nudged(states[word], Instant.now()) ?: return
+        states[word] = updated
+        val mode = direction.mode
+        val stack = owners[word] ?: stackId
+        viewModelScope.launch(kotlinx.coroutines.NonCancellable) { app.db.reviews().putState(updated.toEntity(sourceId, stack, word, mode)) }
+    }
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "A failed first run of the new session-only b200_finish_author.py binding helper; no teaching, manifest or captured evidence changed.",
+  "failure": "AssertionError: kanji/手.md",
+  "cause": "The helper incorrectly normalized CRLF before comparing against an explicitly raw-byte author-capture hash. The existing renderer's refresh guard compares read_bytes() directly.",
+  "source": "b199-render-effective.py:46-49, adapted by b200_render.py",
+  "observed": {
+    "path": "kanji/手.md",
+    "captureSha256": "814e35c3121b15ad679887c4efb87092fe4553d3639ae0873c42828799bfd253",
+    "currentRawSha256": "814e35c3121b15ad679887c4efb87092fe4553d3639ae0873c42828799bfd253",
+    "canonicalLfSha256": "8042c7fa6c79e40a1bbc18e612f624088def3b964e089161e5f404f18ab5d345",
+    "crlfCount": 54,
+    "totalLfCount": 54,
+    "other54Paths": "Raw and LF hashes agree with the captured hash."
+  },
+  "correction": "Compare raw bytes for capture integrity. Continue using LF-normalized hashes for the separately verified manifest contract.",
+  "secondFailure": {
+    "failure": "AssertionError at len(manifest['files']) == 11225",
+    "cause": "The helper confused the primary files collection with all runtime hash collections.",
+    "observedPrimaryFiles": 10157,
+    "observedOtherRuntimeFiles": 1068,
+    "observedTotalRuntimeFiles": 11225,
+    "correction": "Count all dictionary-valued manifest collections and reject duplicate runtime paths, following the retained committed-archive verifier."
+  },
+  "limits": "These were verification-helper failures, not content validation failures or changes to inherited bytes. Both failed before creating output records. The corrected helper's subsequent output is separate evidence."
+}

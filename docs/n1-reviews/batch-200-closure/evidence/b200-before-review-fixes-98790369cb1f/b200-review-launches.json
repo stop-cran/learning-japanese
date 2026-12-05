@@ -1,0 +1,44 @@
+{
+  "snapshot": "98790369cb1f6a32d6b6d3f6b303dcd237744721",
+  "contentVersion": "0b9ae15a0c09faaf",
+  "serialReviews": true,
+  "attempts": [
+    {
+      "facet": "correctness",
+      "requestedAgent": "kanji-accuracy-reviewer",
+      "requestedModel": "claude-opus-5.5",
+      "result": "Session construction failed: custom agent not found in the standalone App chat context.",
+      "sessionId": null,
+      "reviewOrFileReadOccurred": false,
+      "authorizationFailure": false
+    },
+    {
+      "facet": "correctness",
+      "requestedAgent": null,
+      "requestedModel": "claude-opus-5.5",
+      "result": "Visible read-only App child created using the default agent with the same bounded facet assignment.",
+      "sessionId": "a6ce5b58-d7fc-4aa6-b180-63ceda0e6351",
+      "actualModelVerified": true,
+      "observedResponseModels": {"claude-opus-5.5": 29},
+      "observedUsageModels": {"claude-opus-5.5": 29},
+      "maxCallsPerResponse": 1,
+      "overlappingCalls": [],
+      "status": "idle; initial report and exact delivery receipts retained",
+      "receipt": "b200-review-runs/correctness-1075122ca03b-receipt.json",
+      "supplement": "b200-review-runs/correctness-supplement-1075122ca03b.json"
+    },
+    {
+      "facet": "consistency",
+      "requestedAgent": null,
+      "requestedModel": "gpt-6.2-sol",
+      "result": "Visible read-only App child created only after the correctness reviewer finished.",
+      "sessionId": "f0be65c3-b1d0-448c-a28d-cdd271c81b50",
+      "actualModelVerified": false,
+      "status": "initial review running"
+    }
+  ],
+  "limits": [
+    "Launch labels do not establish actual model families; response and dispatch evidence will be inspected.",
+    "The failed custom-agent construction was not a file-access denial. No alternate file reader, path or permission bypass was used."
+  ]
+}

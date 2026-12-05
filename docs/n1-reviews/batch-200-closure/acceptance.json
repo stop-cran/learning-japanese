@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "batch": 200,
+  "baseCommit": "07b940e6fa74080a213b242ed3933f0698a1aae4",
+  "initialSnapshot": "98790369cb1f6a32d6b6d3f6b303dcd237744721",
+  "snapshot": "d303aac85af3c4d2481f60c7b2f8ac346e4b14e9",
+  "contentVersion": "a3286ca81ba7537f",
+  "reviewsAccepted": [
+    "correctness",
+    "consistency",
+    "comprehensibility"
+  ],
+  "receipts": {
+    "correctness": {
+      "initial": {
+        "path": "b200-review-runs/correctness-1075122ca03b-receipt.json",
+        "sha256": "2df55c623c48a54e6a447618df77fc7041c68132bd9ecd6efcf03704f22edd42",
+        "supplement": "b200-review-runs/correctness-supplement-1075122ca03b.json",
+        "supplementSha256": "72af60dc80fcf87e0097120b176dc25d7ebf5539776d6a94d54c586b5970335f"
+      },
+      "confirmation": {
+        "path": "b200-confirmation-runs/correctness-cc1bb874f7d7-receipt.json",
+        "sha256": "acc325720bbf9dc60855e1c9f5dcfc1daa465434b888e59f3d2a098a6f663f8c",
+        "supplement": "b200-confirmation-runs/correctness-supplement-cc1bb874f7d7-cbd1520c7fee.json",
+        "supplementSha256": "cbd1520c7fee3366a4f0252caad174d87a324d13bf0cc41945affd88c33fb1e5"
+      }
+    },
+    "consistency": {
+      "initial": {
+        "path": "b200-review-runs/consistency-9ffaae873060-receipt.json",
+        "sha256": "64f6bbdf1117b0d7169f1d8042bd1ce774b3fc8796791c72a6306cf46106e0ec",
+        "supplement": "b200-review-runs/consistency-supplement-9ffaae873060-5bdf76713edf.json",
+        "supplementSha256": "5bdf76713edfdde99d37afc159597cf1638204e875104e3ab282016bd42bc10d"
+      },
+      "confirmation": {
+        "path": "b200-confirmation-runs/consistency-f980b8d26bcb-receipt.json",
+        "sha256": "e11ab6325a98ad8fb6955d52c6bed7c95e7d8a1fa858d55ed018e5fd18687b35",
+        "supplement": "b200-confirmation-runs/consistency-supplement-f980b8d26bcb-24fec224fd2c.json",
+        "supplementSha256": "24fec224fd2c83ee0aaf8624165a3f35d9eb1154c09d1edbbf4bedb46cfad2fa"
+      }
+    },
+    "comprehensibility": {
+      "initial": {
+        "path": "b200-review-runs/comprehensibility-4d9d715bcdc2-receipt.json",
+        "sha256": "7b92f0bbeed1635d31cba22aa788c263a15214b939de00d6c1ef91dfa2fb045f",
+        "supplement": "b200-review-runs/comprehensibility-supplement-4d9d715bcdc2-679de288fe48.json",
+        "supplementSha256": "679de288fe48cee7a7f48eba33cc2ca321c795d579fd2771527fa4d30d8a1331"
+      },
+      "confirmation": {
+        "path": "b200-confirmation-runs/comprehensibility-2ff5700e8d5e-receipt.json",
+        "sha256": "db62e6e345d54dd1ddf8cdeac1069b3b29b774971f94278367a24b8746ab86e7",
+        "supplement": "b200-confirmation-runs/comprehensibility-supplement-2ff5700e8d5e-6305a07cc4ea.json",
+        "supplementSha256": "6305a07cc4ea08945f1829d50b031f7ab20df1a1615398ca255845b13e09f884"
+      }
+    }
+  },
+  "responseCounts": {
+    "correctness": {
+      "initial": 29,
+      "confirmation": 14
+    },
+    "consistency": {
+      "initial": 50,
+      "confirmation": 23
+    },
+    "comprehensibility": {
+      "initial": 66,
+      "confirmation": 16
+    }
+  },
+  "actionableOpenFindings": [],
+  "pendingReportClarifications": [],
+  "verdicts": {
+    "correctness": {
+      "assignedFacet": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "Initial 26 new and 12 retained article sample plus all four corrected articles and their supplied complete relevant families. Original comparison/source-read limitations remain."
+    },
+    "consistency": {
+      "assignedFacet": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "Original bounded mapping/reading/quiz sample, all 16 new-word modeled English-label tiers (the 419/173 tiers completed in confirmation), actual 33-case JVM and focused one-edge delta, and the narrow withdrawn supply hypothesis. Not exhaustive old-corpus or arbitrary-pool semantics."
+    },
+    "comprehensibility": {
+      "assignedFacet": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "Original complete 38 articles, all 38 paired desktop/mobile images and five table-edge sheets; four corrected articles and all eight fresh images."
+    }
+  },
+  "findings": [
+    {
+      "id": "kushi-spurring-label",
+      "report": "consistency initial F1",
+      "severity": "moderate",
+      "disposition": "resolved",
+      "evidence": "Direct 駆使/激励 edge, complete entries1244850/1253760 and exact English label. Actual33-case RED has64 partial co-presences plus2 full-pool hits, represented as6 failure records; final GREEN0. Focused Python delta adds no new modeled or sampled labels."
+    },
+    {
+      "id": "kiga-famine-overlap",
+      "report": "consistency initial F2",
+      "severity": "minor",
+      "disposition": "resolved",
+      "evidence": "Explicit contextual famine translation while distinguishing hunger/starvation from shortage, supported by complete1224090/1591080 and the actual 飢饉 card. Title and direct guard preserved."
+    },
+    {
+      "id": "ga-table-caveat",
+      "report": "comprehensibility initial F1",
+      "severity": "minor",
+      "disposition": "resolved",
+      "evidence": "The caveat explicitly names う.える in 餓える, matching the supplied Kanjipedia outside-table record without implying invalidity or rarity."
+    },
+    {
+      "id": "hinpan-sense-wording",
+      "report": "comprehensibility initial F2",
+      "severity": "minor",
+      "disposition": "resolved",
+      "evidence": "Sense replaces semantic reading; complete1491050 and both fresh viewport captures support the narrow clarification."
+    },
+    {
+      "id": "hanpu-supply-hypothesis",
+      "report": "consistency confirmation reports1/2",
+      "disposition": "withdrawn",
+      "evidence": "Complete exact-base 供給 card and pinned1233630 distinguish making a resource available from the dissemination 頒布 names. Providing the same booklets is a broader scene paraphrase, not an established interchangeable quiz label. No exclusion or prose edit; no prohibition on printed-material objects inferred."
+    },
+    {
+      "id": "koma-component-wording",
+      "report": "correctness initial F1 and confirmation",
+      "disposition": "optional",
+      "originalSeverity": "low",
+      "evidence": "拘 shares exact句, while釣 has勺. The unchanged statement that only駒 combines馬 and句 is true. More precise comparison wording remains optional rather than an unresolved defect."
+    },
+    {
+      "id": "remaining-polish",
+      "disposition": "optional",
+      "reports": [
+        "correctness optional notes",
+        "comprehensibility optional notes"
+      ],
+      "evidence": "Old-form區 phonetic already explained; no requirement to add須's extra Kanjipedia reading. Pipeline terminology and inherited hard wrapping remain nonblocking within the assigned learner scope."
+    }
+  ],
+  "execution": {
+    "allInitialAndConfirmationMaxCallsPerResponse": 1,
+    "crossReviewerToolOverlap": false,
+    "crossReviewerActiveTurnOverlap": false,
+    "responseAndUsageModelsAgree": true,
+    "separateDispatchModelExposed": false,
+    "sourceDelivery": "View-only receipts remain intact. Exact shell/spooled-output supplements close their reported delivery gaps; the consistency shell preview alone is never credited.",
+    "limits": "Model fields and delivered source extents are not proof of comprehension or linguistic correctness. Initial reviewers were blind; same-reviewer follow-ups retained their own reports and source context."
+  },
+  "coverageClarifications": [
+    "The initial correctness reviewer read only the first15 lines of its own report during confirmation because the full report remained in its context; no full reread is claimed.",
+    "Original101-pair Python proof, final33-case JVM matrix and17-target actual one-header delta are distinct. No current102-pair Python rerun is claimed.",
+    "The initial two large English-label tiers were UNVERIFIED, not retroactively called complete. Their confirmation reads and the withdrawn supply hypothesis are retained.",
+    "Initial author counts of272 distinct families and228 baseline articles are historical author inspections, not reviewer coverage or the size of the supplied comparison corpus."
+  ],
+  "limits": [
+    "CLEAN means no actionable defect established within the inspected scope, not exhaustive correctness.",
+    "Raw legacy lint remains22 errors/30 warnings. No raw pass is inferred from baseline/schema reconciliation.",
+    "Five latent reading-exposure cases and the extra顧/み name-only one-holder case remain; supported production/Starter-padded/non-name one-holder counts are zero in the bounded models.",
+    "No native-speaker, Android handset/native-font, touch, accessibility, Room/Compose or production-import certification.",
+    "Old APKs ignore guards/curation; source ports, finite JVM draws and exact hashes do not certify arbitrary custom pools or every secondary sense.",
+    "Original failed helper attempts, initial/intermediate proofs and limited source observations are preserved. Public signatures, CI, ZIP and indexed-package verification remain separate pending publication gates."
+  ],
+  "runtimePublished": false
+}

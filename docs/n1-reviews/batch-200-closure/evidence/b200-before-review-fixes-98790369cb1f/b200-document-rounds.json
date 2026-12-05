@@ -1,0 +1,73 @@
+{
+  "baseCommit": "07b940e6fa74080a213b242ed3933f0698a1aae4",
+  "snapshot": null,
+  "uncommittedChangesIncluded": true,
+  "contentVersion": "0b9ae15a0c09faaf",
+  "audience": "English-speaking Japanese learners using standalone kanji cards, word articles and spelling-specific quiz prompts.",
+  "scope": "Ten new kanji and sixteen new word articles, plus the recorded changed passages in twelve retained articles. No whole-corpus linguistic certification.",
+  "baseline": "b200-document-round-0.json",
+  "dimensionOrder": ["Correctness", "Purpose and positioning", "Readability", "Structure", "Time to first success", "Completeness", "Scannability and visuals", "Economy", "Maintainability", "Consistency and accessibility"],
+  "targetAverage": 4.5,
+  "targetMinimum": 4,
+  "rounds": [
+    {
+      "round": 0,
+      "scores": [3, 4.5, 3, 4.5, 4.5, 4.5, 3, 4.5, 4.5, 3],
+      "average": 3.9,
+      "decision": "Retain the original baseline and its explicit missing evidence."
+    },
+    {
+      "round": 1,
+      "dimension": "Correctness",
+      "edit": "Thirty-two bounded direct quiz guards, and the missing per-card source references for the actual 駒 homophone note and 騎 counter example.",
+      "scores": [4.5, 4.5, 3, 4.5, 4.5, 4.5, 3, 4.5, 4.5, 3],
+      "average": 4.05,
+      "decision": "Keep; source-backed correction with two observed native RED-to-GREEN rounds. No inherited metadata was changed.",
+      "evidence": ["b200-followup-decisions.json", "b200-additional-label-decisions.json", "b200-native-guards/red-corrected-runner/report.json", "b200-native-guards/green-followup/report.json", "b200-native-guards/red-two-additional/report.json", "b200-native-guards/green-all-32/report.json", "b200-meta-author-checked.log"]
+    },
+    {
+      "round": 2,
+      "dimension": "Readability, scannability and consistency",
+      "edit": "Verification only; no further teaching edit or fabricated render repair.",
+      "scores": [4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5],
+      "average": 4.5,
+      "decision": "Retain; all 38 raw readability checks pass. Desktop/mobile article layouts and all twenty table right edges were inspected.",
+      "evidence": ["b200-readability-0b9ae15a0c09faaf.json", "b200-render-author-checked/results.json", "b200-scroll-author-checked/results.json", "b200-render-dossier/inventory.json"]
+    }
+  ],
+  "retainedEvidence": {
+    "Correctness": "Pinned metadata, full source families and qualified reading dispositions; strict metadata delta has no new whole-word omission. Thirty-two guards passed the extracted native parser/entity/selector witness. Independent adjudication remains required.",
+    "Purpose and positioning": "Each title and initial paragraph identify the useful sense; source-only readings are labeled rather than promoted into ordinary writing models.",
+    "Readability": "All 38 whole-article checks pass; examples include English translations and kana. 頑な shows the extra connector, and 駆ける/駆る give contrasting conjugated forms.",
+    "Structure": "Canonical section order, reading tables before usage notes, and no unrelated process tutorial.",
+    "Time to first success": "Each new word provides a usable sentence and translation rather than only a gloss list.",
+    "Completeness": "All 26 frozen reading strings retained; fifteen selected rows have linked examples. Scope and source-only alternatives remain explicit.",
+    "Scannability and visuals": "Actual GitHub GFM bodies at 1280 and 390 CSS pixels; headings, paragraphs, links and reading rows remain readable. Narrow tables require horizontal scrolling; all twenty rightmost columns fit and were inspected.",
+    "Economy": "No unnecessary new constituents, historical process narrative or duplicate word identity for the two reuses.",
+    "Maintainability": "Pinned sources, stable identities, generated strokes and manifest, and source references distinguish original captures from derived corrections.",
+    "Consistency and accessibility": "All runtime links pass validation; source-only notes and kana splits remain attached to their own rows. Browser captures do not establish native accessibility."
+  },
+  "render": {
+    "renderer": "GitHub Markdown API, mode=gfm; local responsive CSS; headless Microsoft Edge",
+    "desktop": [1280, 900],
+    "mobile": [390, 844],
+    "articles": 38,
+    "originalCaptures": 76,
+    "tableRightEdges": 20,
+    "authorVisualObservations": [
+      "The 26 new articles were inspected at both widths using original screenshots and the exact unscaled paired dossier. The twelve retained articles were inspected in the paired dossier, focusing on changed passages in their surrounding layout.",
+      "All five table-edge sheets were inspected. 須's eight reading rows, the two distinct 駆 conjugation rows and the source-only 駒/餓 notes remain in separate cells; no final-column text is lost.",
+      "Long titles and source citations wrap; body text does not create document-level horizontal overflow. Only the intended table containers scroll.",
+      "The paired dossier adds labels and padding only. It is not a new browser run, nor a substitute for checking the original capture hashes."
+    ],
+    "unresolvedRenderFailures": []
+  },
+  "stopped": "Author rubric target met after one retained correction round and one verification-only round.",
+  "remainingGates": ["Complete the current full word-meaning projection", "Verify packages at the signed candidate rather than the previous HEAD", "Three blind serial independent facet reviews and reconciliation", "Exact public delivery and receipt verification"],
+  "limits": [
+    "Author scorecard only, not independent review or publication approval.",
+    "No native-speaker, handset, font-scale, keyboard, touch-discoverability or TalkBack acceptance.",
+    "No exhaustive corpus-frequency or arbitrary future-pool/seed guarantee.",
+    "The earlier plain content_packages.py check used HEAD 07b940e6 and therefore checked the accepted baseline, not this uncommitted content. Its original log is preserved and is not used as a B200 package gate."
+  ]
+}
