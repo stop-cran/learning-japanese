@@ -1,0 +1,125 @@
+"""Reproduce B199's label collisions using real headers and the retained selector port."""
+import copy
+import hashlib
+import itertools
+import json
+import random
+import sys
+from pathlib import Path
+
+root, files = Path.cwd(), Path(__file__).parent
+phase = sys.argv[1]
+assert phase in ("before", "after")
+output = files / f"b199-overlap-regression-{phase}.json"
+assert not output.exists()
+pairs = [
+    ("悪霊", "悪魔"), ("陶器", "瀬戸物"), ("雌", "女性"), ("雌雄", "優劣"),
+    ("優雅", "きれい"), ("丘陵", "坂"), ("雌雄", "性"),
+    ("陳列", "披露"), ("陳列", "飾る"), ("陳列", "見せる"),
+]
+source = root / "docs/n1-reviews/batch-156-closure/packet/evidence/audits/word_quiz_audit.py"
+code = source.read_text("utf-8").split('print("# Word-quiz option audit")')[0]
+namespace = {"__name__": "bounded_word_port", "__file__": str(source)}
+sys.argv = [str(source), str(root), *sorted({word for pair in pairs for word in pair})]
+exec(compile(code, str(source), "exec"), namespace)
+current = namespace["W"]
+before = copy.deepcopy(current)
+capture = json.loads((files / "b199-author-draft-author-final.json").read_bytes())
+old_folder = files / "b199-author-draft-author-final"
+for name, digest in capture["files"].items():
+    if not name.startswith("words/"):
+        continue
+    payload = (old_folder / name).read_bytes()
+    assert hashlib.sha256(payload).hexdigest() == digest
+    meta = namespace["front"](old_folder / name)
+    word = meta["word"]
+    for key in ("reading", "title", "type", "kanji", "tags"):
+        assert meta[key] == current[word][key], (word, key)
+    assert meta.get("quiz_distractors", []) == current[word]["cur"]
+    before[word]["excl"] = meta.get("quiz_exclusions", [])
+
+reference = (files / "b173_meaning_regressions.py").read_text("utf-8")
+functions = reference[reference.index("def summary("):reference.index("\n\nrows = []")]
+assert functions.count("assert len(chosen) == 3") == 1
+functions = functions.replace("assert len(chosen) == 3", "assert len(chosen) <= 3")
+exec(compile(functions, "retained summary and native-order sampling", "exec"))
+
+targets = sorted({word for pair in pairs for word in pair})
+modeled, draws = {}, {}
+for label, pool in (("original", before), ("current", current)):
+    for target in targets:
+        modeled[label, target] = summary(pool, target)
+        draws[label, target] = [sampled(pool, target, seed) for seed in range(100)]
+
+partial, full, failures = [], [], []
+for a, b in pairs:
+    for target in (a, b, "カメラ"):
+        names = {a, b, "カメラ", "ホテル"}
+        old_pool = {word: before[word] for word in names}
+        new_pool = {word: current[word] for word in names}
+        old_draws = [sampled(old_pool, target, seed) for seed in range(32)]
+        new_draws = [sampled(new_pool, target, seed) for seed in range(32)]
+        old_hits = sum({a, b} <= ({target} | draw) for draw in old_draws)
+        new_hits = sum({a, b} <= ({target} | draw) for draw in new_draws)
+        assert old_hits == 32 and {len(draw) for draw in old_draws} == {3}
+        row = {
+            "pair": [a, b], "target": target, "pool": sorted(names),
+            "seeds": 32, "originalCoPresence": old_hits, "currentCoPresence": new_hits,
+            "currentWrongChoiceCounts": sorted({len(draw) for draw in new_draws}),
+        }
+        partial.append(row)
+        if new_hits or row["currentWrongChoiceCounts"] != [2]:
+            failures.append(row)
+    for target, forbidden in ((a, b), (b, a)):
+        full.append({
+            "target": target, "forbidden": forbidden, "seeds": 100,
+            "originalModeled": forbidden in modeled["original", target],
+            "currentModeled": forbidden in modeled["current", target],
+            "originalSampledCoPresence": sum(forbidden in draw for draw in draws["original", target]),
+            "currentSampledCoPresence": sum(forbidden in draw for draw in draws["current", target]),
+        })
+        if full[-1]["currentModeled"] or full[-1]["currentSampledCoPresence"]:
+            failures.append(full[-1])
+
+label = lambda word: {"word": word, "title": current[word]["title"]}
+delta = []
+for target in targets:
+    old_sample = set().union(*draws["original", target])
+    new_sample = set().union(*draws["current", target])
+    delta.append({
+        "target": target,
+        "originalModeledCount": len(modeled["original", target]),
+        "currentModeledCount": len(modeled["current", target]),
+        "newAtPrintedCutoff": [label(word) for word in sorted(
+            modeled["current", target] - modeled["original", target])],
+        "newSampledLabels": [label(word) for word in sorted(new_sample - old_sample)],
+        "sampledOutsidePrintedTier": [label(word) for word in sorted(
+            new_sample - modeled["current", target])],
+    })
+record = {
+    "phase": phase, "baseCommit": capture["baseCommit"],
+    "originalContentVersion": capture["contentVersion"],
+    "currentContentVersion": json.loads((root / "manifest.json").read_bytes())["contentVersion"],
+    "originalCaptureSha256": hashlib.sha256(
+        (files / "b199-author-draft-author-final.json").read_bytes()).hexdigest(),
+    "currentModelInputsSha256": hashlib.sha256(
+        json.dumps(current, ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
+    "portSha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+    "samplingSourceSha256": hashlib.sha256(reference.encode()).hexdigest(),
+    "pairs": pairs, "partialChecks": partial, "fullPoolChecks": full,
+    "actualDeltaTargets": delta, "failures": len(failures),
+    "expected": "Zero guarded pair co-presence, including reversed and third-target partial fixtures.",
+    "limits": [
+        "Real article headers consumed by a retained Python selector port, not Android execution.",
+        "Original means the immutable d8e321350e32b0bd draft, not an all-guards-removed counterfactual.",
+        "Full-pool modeled tiers are approximate; 100 native-order Python draws are not exhaustive.",
+        "Four-card fixtures test symmetric and choice-to-choice filtering, not SRS queues.",
+        "Language evidence, not this mechanical test, establishes which pairs deserve guards.",
+    ],
+}
+output.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", "utf-8", newline="\n")
+print(json.dumps({"phase": phase, "pairs": len(pairs), "partialChecks": len(partial),
+                  "partialCoPresence": sum(row["currentCoPresence"] for row in partial),
+                  "fullPool": full, "failedChecks": len(failures),
+                  "output": str(output)}, ensure_ascii=False))
+assert not failures, f"{len(failures)} checks allow the source-backed ambiguous pairs"

@@ -1,0 +1,55 @@
+{
+  "contentVersion": "d8e321350e32b0bd",
+  "snapshot": null,
+  "rawExitCodes": {
+    "reading_options": 1,
+    "reading_exposure": 0
+  },
+  "rawCandidateSupersetHits": [
+    "       HIT (can be drawn): unlisted reading ちん (--extra list) is offered by card(s) 朕 沈 珍 賃 鎮 陳",
+    "       HIT (can be drawn): unlisted reading よう (--extra list) is offered by card(s) 妖 容 幼 庸 揚 擁 曜 栄 様 洋 溶 用 窯 羊 腰 葉 要 謡 踊 陽 養",
+    "       HIT (can be drawn): unlisted reading ろう (--extra list) is offered by card(s) 労 廊 楼 浪 漏 老 郎 露"
+  ],
+  "cause": "reading_options.analyse always retains three top-tier fallback keys (need = 3) and its report unions them with curated keys. It does not first subtract filled curated slots. reading_exposure.reach enumerates curated outcomes and consults fallback only for m = slots - len(chosen).",
+  "source": [
+    {
+      "path": "docs/n1-handoffs/2026-11-25/code/lean/reading_options.py",
+      "lines": [
+        153,
+        175
+      ],
+      "sha256": "e9418f0f91f1741ad3368452f4adaafeadea8ac7c6ce2adcd70e1379b77c6f15"
+    },
+    {
+      "path": "docs/n1-handoffs/2026-11-25/code/lean/reading_exposure.py",
+      "lines": [
+        114,
+        160
+      ],
+      "sha256": "d075ed09c034e8a148778e0b346a16a55375ca9297e4970dfccea1d31fb415a8"
+    }
+  ],
+  "focusedPools": 44,
+  "focusedAlternateHits": [],
+  "allFocusedCuratedDeficits": [
+    0
+  ],
+  "supportedFullExposure": {
+    "productionHits": 0,
+    "bareStarterHits": 0,
+    "oneHolderNonNameHits": 0,
+    "oneHolderNameOnlyHits": 0,
+    "latentInventories": 15
+  },
+  "evidenceSha256": {
+    "b199-gates-author-final/reading_options.txt": "e769d2c06d19264a1da8b67359623cc933dca35db4b8fe66df606c6d15e65dcd",
+    "b199-gates-author-final/reading_exposure.txt": "d2342727fb92a8355b018bd7ba6d6ec7915834cb12d0886f5c22bc55e1656631",
+    "b199-reading-regression-author-final.json": "46eef90d194ce3b4611e64b3d84ea49ea5c0b59b4d4ecfacd7a6cd6e8f6d096f"
+  },
+  "limits": [
+    "The raw three-problem report is preserved, not reclassified as a passing command.",
+    "The initial 34 one-holder witnesses were real under the earlier curation and remain retained in the initial proof.",
+    "The final claim is bounded to the modeled shipped N1/All, Starter and individually borrowed-holder pools, not arbitrary/custom/multi-holder subsets.",
+    "Retained Python selector ports are not native execution or proof of linguistic adequacy."
+  ]
+}

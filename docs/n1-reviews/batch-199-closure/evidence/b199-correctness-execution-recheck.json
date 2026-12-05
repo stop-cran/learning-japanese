@@ -1,0 +1,37 @@
+{
+  "snapshot": "a889f372d60b56792c7d8e768c6448e7d799aaf5",
+  "sessionId": "e9954b63-eb29-4428-b3e5-24f04aebd7b7",
+  "initialReceipt": "correctness-ba6deb3ee31a-receipt.json",
+  "initialReceiptSha256": "917e901d522ce66c1e37e2aa514eefaf35f88bf93f6b8e5c2ffd5add4e253c68",
+  "initialEventPrefixBytes": 1128229,
+  "initialEventPrefixSha256": "ba6deb3ee31a102567a24186f5f13b3b950b12664351cadafebabb1ff3b56429",
+  "eventEndBytes": 1303353,
+  "eventEndSha256": "3277d8bebb692d92feddf6ecda0c69f4b3a5ee286daf9981e92bdabdf5ae7bfa",
+  "recheckSuffixSha256": "ba438983c452c500fc419a87fb5e5cf21d536d177e03e9b8047b040b8f47a9ea",
+  "responseModels": [
+    "claude-opus-5.5"
+  ],
+  "recheckResponses": 4,
+  "maxCallsPerRecheckResponse": 1,
+  "recheckOverlappingCalls": [],
+  "serialRecheckedFiles": [
+    {
+      "file": "quiz-readingDispositions-01.txt",
+      "toolCallId": "toolu_01L4cGscoiXWxbBBZWXhhfPp",
+      "sha256": "8f2ba8b36a2889285a538b115918b3bba0dd8c3155af54fd32c04fd9cc23b325",
+      "deliveredLines": 235
+    },
+    {
+      "file": "common-04.txt",
+      "toolCallId": "toolu_0159H1pmrffy8soazWGaqSQ2",
+      "sha256": "b19a4285c60dd1073ff09a71155db57d388fea45b7862968b9d9d3b31b965e71",
+      "deliveredLines": 98
+    }
+  ],
+  "originalOverlapCallIds": [
+    "toolu_015YhN8RQS3ZXYkmsVaP38a5",
+    "toolu_0193jE6cU7xEfpNHkXT54FR1"
+  ],
+  "sharedSampleMissingAfterExcludingOverlappedCalls": {},
+  "limits": "The original one-response/two-view overlap remains a protocol deviation. The overlapping common-04 view was a repeat; all shared article/diff reads were also delivered serially. This bounded same-reviewer recheck is not a fresh blind review and does not erase the original deviation or prove comprehension."
+}

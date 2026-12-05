@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "batch": 199,
+  "round": 0,
+  "baseCommit": "8be6fc0e22dc1a0eea45ad2467f9b73316adb79b",
+  "contentVersion": "d06edc83c7a1a3a0",
+  "scope": "All ten new kanji and fifteen new word bodies read completely. All thirteen retained-card diffs read against their previously inspected complete exact-base bodies. Historical unchanged explanations are not certified anew.",
+  "audience": "English-speaking Japanese learners recognizing N1 characters and learning practical whole-word readings and senses.",
+  "target": {"average": 4.5, "minimumDimension": 4},
+  "adaptation": "Reference and learning cards, not installation tutorials. First success means recognizing a character and reading a source-backed example. Reading tables and focused comparison notes serve the existing card format.",
+  "dimensions": [
+    {"name": "Correctness", "score": 3, "evidence": "The exact retained reading port reproduces non-name alternate readings as wrong answers for 陣/チン, 陶/ヨウ and 霊/ロウ in Starter plus target plus an alternate holder. The three cases hit 34 of 44 tested pools. Primary source metadata and lexical restrictions are preserved; the current draft must not be published unchanged."},
+    {"name": "Purpose and positioning", "score": 5, "evidence": "All 25 new articles open with the identity and a practical sense or example. Authoring history is kept in source records."},
+    {"name": "Readability", "score": 3, "evidence": "Per-article ada_readability lint reports 34/38 passes. Three new passages contain flagged 'simply'; one unchanged 審 passage contains 'in order to'. All sentence-length checks pass. The inherited diagnostic must be distinguished from the changed backlink."},
+    {"name": "Structure", "score": 4.5, "evidence": "Canonical section order is preserved. Meaning precedes character combination, comparison and usage qualifications."},
+    {"name": "Time to first success", "score": 4.5, "evidence": "Each of the fifteen new word articles has a complete Japanese example, kana reading and English translation. Character tables connect selected readings to exact word identities."},
+    {"name": "Completeness", "score": 4.5, "evidence": "Twenty-one frozen rows have fifteen selected and six recognition-only dispositions. Twenty-eight mapped reciprocal pairs and all thirteen retained headers pass the mechanical audit. This does not certify naturalness."},
+    {"name": "Scannability and visuals", "score": 3, "evidence": "76 desktop/mobile captures and 23 right-edge traces exist without structural overflow failures. Only contact sheets 2 and 4 at each width have been inspected so far; full-page and table-edge visual checks remain pending."},
+    {"name": "Economy", "score": 4.5, "evidence": "Short examples and distinctions stay within the learner task. The source-only qualifications avoid inventing words or treating absence from practice as invalidity."},
+    {"name": "Maintainability", "score": 4.5, "evidence": "Frozen source identities, a selected 115-family packet, reading dispositions and exact base hashes are retained. The complete author inspection includes 219 families and 179 original baseline bodies."},
+    {"name": "Consistency and accessibility", "score": 3, "evidence": "Relative links and table structure pass the actual GFM preview checks. Manual inspection of the full final desktop/mobile pages and table edges is still required; no native Android claim."}
+  ],
+  "average": 3.95,
+  "nextAttempt": {
+    "dimension": "Correctness",
+    "changes": [
+      "Replace three new cards' curated options with distinct Starter-present comparison cards, leaving frozen readings and practice selections intact.",
+      "Explain the changed shape comparisons in the three cards without weakening their historical-source qualifications."
+    ],
+    "evidence": "b199-reading-regression-initial.json fails; the proposed in-memory metadata in b199-reading-regression-proposal.json has zero hits in the same 44 pools. The nine proposed counterpart bodies were read in full, adding six distinct exact-base bodies (185 total).",
+    "status": "Proposed; no teaching files changed by the probe."
+  },
+  "limits": [
+    "Author scorecard, not independent review.",
+    "Raw reading_options remains red with three over-approximated full-pool hits; actual full and N1 pools have no hit, but the separate one-holder witnesses are real in the retained model.",
+    "Raw legacy lint remains red with 28 errors and 29 warnings, pending exact baseline/schema reconciliation.",
+    "Retained selector ports and browser captures are not Android execution, phone acceptance or native-speaker certification.",
+    "The complete word-reading proof reports no attested wrong key for 15 new targets; the exact-base kanji reverse proof reports no new collision in 36 checks. Broader meaning-label review remains pending."
+  ]
+}

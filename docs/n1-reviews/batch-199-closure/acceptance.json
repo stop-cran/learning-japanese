@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "batch": 199,
+  "initialSnapshot": "a889f372d60b56792c7d8e768c6448e7d799aaf5",
+  "snapshot": "f5fc27a3df6fbe6d2e01dc3f61560ee24e47c8b7",
+  "baseCommit": "8be6fc0e22dc1a0eea45ad2467f9b73316adb79b",
+  "contentVersion": "863bba5d5ea68add",
+  "reviewsAccepted": [
+    "correctness",
+    "consistency",
+    "comprehensibility"
+  ],
+  "receipts": {
+    "correctness": {
+      "initial": {
+        "path": "b199-review-runs/correctness-3277d8bebb69-receipt.json",
+        "sha256": "d528cc4115dec21cf202fab96334080b51348a3bb268cfda458feb824809ea41"
+      },
+      "confirmation": {
+        "path": "b199-confirmation-runs/correctness-2d29cb1f0f18-receipt.json",
+        "sha256": "439e2d1fbc73cfa11fec4d652e98e19d42d6ba081549c4d108e8ad5a92d92f87"
+      }
+    },
+    "consistency": {
+      "initial": {
+        "path": "b199-review-runs/consistency-2b56939ee49a-receipt.json",
+        "sha256": "d3b07b00d6f4692470735ea84400e877bb7d575327940dc13d602a1952645ed9"
+      },
+      "confirmation": {
+        "path": "b199-confirmation-runs/consistency-745c3dfd670c-receipt.json",
+        "sha256": "8713a9ba727bb69fe549db1e5cb289e7155622b9c5b7bc0fbe95fb52353c6e8a"
+      }
+    },
+    "comprehensibility": {
+      "initial": {
+        "path": "b199-review-runs/comprehensibility-0faef71555d6-receipt.json",
+        "sha256": "54979c1de1edac006cdc4fd96f33ae6fdbc461c05ccabbe91d86aa64535fc514"
+      },
+      "confirmation": {
+        "path": "b199-confirmation-runs/comprehensibility-bf06147a3e46-receipt.json",
+        "sha256": "75d770b9e6171ab052a308539023a284469a29def2b1392264d8fa1a2a24ae14"
+      }
+    }
+  },
+  "responseCounts": {
+    "correctness": {
+      "initial": 29,
+      "confirmation": 39
+    },
+    "consistency": {
+      "initial": 80,
+      "confirmation": 62
+    },
+    "comprehensibility": {
+      "initial": 89,
+      "confirmation": 32
+    }
+  },
+  "actionableOpenFindings": [],
+  "pendingReportClarifications": [],
+  "verdicts": {
+    "correctness": {
+      "assignedFacet": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "Original complete 25 new and 13 retained sample plus all seven corrected bodies, actual source confirmation of the original consequential external claims, and original source/whole-body limits."
+    },
+    "consistency": {
+      "assignedFacet": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "Assigned B199 sample and bounded selector/source/accounting evidence, including all fifteen new-target modeled label sets and all ten new kanji choice sets; not every old-corpus sense or arbitrary pool."
+    },
+    "comprehensibility": {
+      "assignedFacet": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "Original article sample, seven corrected bodies and all nineteen fresh images; unchanged bodies retain their original visual coverage limits."
+    }
+  },
+  "findings": [
+    {
+      "id": "exhibition-label",
+      "reports": [
+        "consistency F1"
+      ],
+      "severity": "moderate",
+      "disposition": "resolved",
+      "evidence": "Direct 陳列–展覧会 guard; full families1432210/1440660; three four-card before/after witnesses; no new modeled or sampled labels in the actual one-edge delta."
+    },
+    {
+      "id": "shin-companion-note",
+      "reports": [
+        "correctness F2",
+        "consistency F2",
+        "comprehensibility F2"
+      ],
+      "severity": "minor",
+      "disposition": "resolved",
+      "evidence": "審 names and links both 判 in 審判 and 陪 in 陪審."
+    },
+    {
+      "id": "ki-companion-note",
+      "reports": [
+        "correctness F3",
+        "comprehensibility F3"
+      ],
+      "severity": "minor",
+      "disposition": "resolved",
+      "evidence": "器 includes 陶 from 陶器 in its companion-kanji inventory."
+    },
+    {
+      "id": "mi-prefix-allocation",
+      "reports": [
+        "correctness F4",
+        "comprehensibility F1",
+        "consistency optional"
+      ],
+      "severity": "minor",
+      "disposition": "resolved",
+      "evidence": "御's reading row allocates 御=み and 霊=たま in 御霊; legacy curation is unchanged."
+    },
+    {
+      "id": "miyabi-grammar",
+      "reports": [
+        "consistency F3"
+      ],
+      "severity": "minor",
+      "disposition": "resolved",
+      "evidence": "雅 explicitly allows independent noun/な-adjective uses from full family2056470 while preserving recognition-only selection."
+    },
+    {
+      "id": "sueki-spelling-order",
+      "reports": [
+        "correctness F1"
+      ],
+      "disposition": "withdrawn",
+      "evidence": "Actual Seisenban/Heibonsha evidence and the absence of a frequency claim refute the defect classification. JMdict order is not frequency evidence. The neutral rewrite is optional, not proof of an original error."
+    },
+    {
+      "id": "rei-recognition-clarity",
+      "reports": [
+        "correctness O1"
+      ],
+      "disposition": "resolved",
+      "originalClassification": "optional",
+      "evidence": "Add the source-backed mountain-demon/archaic qualifications and distinguish standalone readings from current compound リョウ."
+    },
+    {
+      "id": "remaining-polish",
+      "disposition": "optional",
+      "reports": [
+        "correctness O2-O4",
+        "comprehensibility optional 1-4"
+      ],
+      "evidence": "Unchanged suggestions concern reading-row links, a 花 rendaku note, 陳 terminology/header signposting, 陶's component gloss and inherited 審 filler; none is a remaining actionable defect."
+    }
+  ],
+  "executionDeviation": {
+    "status": "original deviation preserved; affected reads serially rechecked",
+    "source": "b199-correctness-execution-recheck.json",
+    "sourceSha256": "345c4e269f899298ec19fb244e53d976e99eabcb4bb03f05fa2ab14977b138f8",
+    "originalFirstReportResponses": 25,
+    "serialRecheckResponses": 4,
+    "limits": "The original two-view overlap is not erased, called compliant or treated as a fresh blind review. The other initial reviews and all confirmations are serial; closure separately checks cross-reviewer tool intervals."
+  },
+  "coverageClarifications": [
+    "The comprehension confirmation's shorthand 'ten retained kanji without desktop/mobile captures' means not visually inspected by that reviewer. Those images exist in the original 76-image set; its original report explicitly lists them as uninspected. No additional image-read coverage is inferred.",
+    "Correctness source confirmation used six complete headed dictionary inspections, one whole character page and targeted excerpts for nine others, not nineteen whole pages or fresh retrieval. Three images were viewed; two other variants were checked by accompanying text only.",
+    "The corrected source ledger's draft pending-proof sentence is replaced at closure by links to the completed bounded evidence; the signed draft and packet retain the original wording."
+  ],
+  "limits": [
+    "CLEAN means no actionable defect established in the inspected scope, not exhaustive correctness.",
+    "Raw reading_options, legacy lint, strict metadata assertion and whole-file 審 readability remain red with specific preserved reconciliations; they are not reported as passing commands.",
+    "No arbitrary-pool/full-corpus, native Android/phone/native-font/touch, native-speaker or future publication certification.",
+    "Source and receipt hashes establish byte consistency and delivered extents, not comprehension. Full proprietary source entries are not archived."
+  ],
+  "runtimePublished": false
+}

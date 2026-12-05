@@ -1,0 +1,31 @@
+test_exhibition (__main__.LabelPairRegression.test_exhibition) ... 
+  test_exhibition (__main__.LabelPairRegression.test_exhibition) (case='exhibition', target='陳列') ... FAIL
+  test_exhibition (__main__.LabelPairRegression.test_exhibition) (case='exhibition', target='展覧会') ... FAIL
+  test_exhibition (__main__.LabelPairRegression.test_exhibition) (case='exhibition', target='カメラ') ... FAIL
+
+======================================================================
+FAIL: test_exhibition (__main__.LabelPairRegression.test_exhibition) (case='exhibition', target='陳列')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b199-review-pair-regression-effective.py", line 111, in assert_pair_safe
+AssertionError: 32 != 0 : ['陳列', '展覧会']
+
+======================================================================
+FAIL: test_exhibition (__main__.LabelPairRegression.test_exhibition) (case='exhibition', target='展覧会')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b199-review-pair-regression-effective.py", line 111, in assert_pair_safe
+AssertionError: 32 != 0 : ['陳列', '展覧会']
+
+======================================================================
+FAIL: test_exhibition (__main__.LabelPairRegression.test_exhibition) (case='exhibition', target='カメラ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b199-review-pair-regression-effective.py", line 111, in assert_pair_safe
+AssertionError: 32 != 0 : ['陳列', '展覧会']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=3)
+{"phase": "before", "successful": false, "pairs": {"exhibition": {"guarded": false, "partialPairCounts": [32, 32, 32], "fullPairCounts": [0, 0]}}}

@@ -1,0 +1,180 @@
+# Word-quiz option audit
+command: python word_quiz_audit.py <repo at the candidate> 陣地 陪審 陳列 丘陵 陵 陶器 隆盛 奴隷 優雅 雌雄 雌花 雌 幽霊 悪霊 御霊
+pool: 5762 word articles (the app's All word stack); reading-quiz pool: 4674 words with a reading to learn
+JMdict: pinned JMdict_e.gz (lean cache)
+Python port of WordQuizBuilder.select (meaning quizzes) and ReadingOptions.build (reading quiz) in evidence\app-code\Words.kt.
+A word in a tier that ties at the last needed slot is drawn at random; every listed tier member can appear.
+
+## 陣地 (じんち) "military position; encampment"
+type=kango tags=[kango, noun, military, sports] kanji=[陣, 地]
+quiz_exclusions (3): 位置 "position; location"; 場所 "place, location"; 基地 "operating base; military base"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 7; 0 candidates above it, 6 tie at it
+  7  俊足 (しゅんそく) "fast runner; swift on foot"  shared tags=[kango, noun, sports]
+  7  兵隊 (へいたい) "soldier; troops"  shared tags=[kango, noun, military]
+  7  競技 (きょうぎ) "sporting event; competition"  shared tags=[kango, noun, sports]
+  7  艦艇 (かんてい) "naval vessels; warships"  shared tags=[kango, noun, military]
+  7  艦隊 (かんたい) "naval fleet; armada"  shared tags=[kango, noun, military]
+  7  軍曹 (ぐんそう) "sergeant"  shared tags=[kango, noun, military]
+### reading quiz
+JMdict readings of the written form 陣地: じんち
+generated look-alikes (2 of these 2 are drawn at random; any left over fill a short corpus tier): しんち, じんじ
+corpus slots: 1; reachable closeness tier >= 6 (14 words): 各地 かくち, 団地 だんち, 土地 とち, 地味 じみ, 地獄 じごく, 地盤 じばん, 地震 じしん, 基地 きち, 敷地 しきち, 産地 さんち, 番地 ばんち, 盆地 ぼんち, 窮地 きゅうち, 耕地 こうち
+
+## 陪審 (ばいしん) "jury"
+type=kango tags=[kango, noun, law] kanji=[陪, 審]
+quiz_exclusions (0): none
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 7; 0 candidates above it, 12 tie at it
+  7  刑事 (けいじ) "police detective; criminal matters"  shared tags=[kango, noun, law]
+  7  判事 (はんじ) "judicial judge"  shared tags=[kango, noun, law]
+  7  収賄 (しゅうわい) "accepting a bribe"  shared tags=[kango, noun, law]
+  7  弾劾 (だんがい) "impeachment; denunciation"  shared tags=[kango, noun, law]
+  7  恩赦 (おんしゃ) "official pardon; amnesty"  shared tags=[kango, noun, law]
+  7  改正 (かいせい) "revision; amendment"  shared tags=[kango, noun, law]
+  7  法 (ほう) "law; method"  shared tags=[kango, noun, law]
+  7  法廷 (ほうてい) "court of law; courtroom"  shared tags=[kango, noun, law]
+  7  犯罪 (はんざい) "crime; offense"  shared tags=[kango, noun, law]
+  7  裁判 (さいばん) "trial; judicial judgment"  shared tags=[kango, noun, law]
+  7  訴訟 (そしょう) "lawsuit; litigation"  shared tags=[kango, noun, law]
+  7  賠償 (ばいしょう) "compensation for damage; reparations"  shared tags=[kango, noun, law]
+### reading quiz
+JMdict readings of the written form 陪審: ばいしん
+generated look-alikes (2 of these 3 are drawn at random; any left over fill a short corpus tier): はいしん, ばいじん, ばいっしん
+corpus slots: 1; reachable closeness tier >= 6 (1 words): 審判 しんぱん
+
+## 陳列 (ちんれつ) "display; putting on show"
+type=kango tags=[kango, noun, suru-verb, transitive] kanji=[陳, 列]
+quiz_exclusions (6): 並べる "arrange in a line"; 並ぶ "line up; stand in a row"; 表す "express; represent"; 披露 "presenting; showing; announcement"; 飾る "decorate; display"; 見せる "to show"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 9; 0 candidates above it, 47 tie at it
+  9  享受 (きょうじゅ) "enjoyment of benefits or rights"  shared tags=[kango, noun, suru-verb, transitive]
+  9  偽造 (ぎぞう) "forgery; counterfeiting"  shared tags=[kango, noun, suru-verb, transitive]
+  9  傍観 (ぼうかん) "looking on; standing by and watching"  shared tags=[kango, noun, suru-verb, transitive]
+  9  冷凍 (れいとう) "freezing; frozen storage"  shared tags=[kango, noun, suru-verb, transitive]
+  9  凌駕 (りょうが) "surpass; outdo"  shared tags=[kango, noun, suru-verb, transitive]
+  9  勧告 (かんこく) "recommendation; advice"  shared tags=[kango, noun, suru-verb, transitive]
+  9  包帯 (ほうたい) "bandage; dressing"  shared tags=[kango, noun, suru-verb, transitive]
+  9  包装 (ほうそう) "wrapping; packaging"  shared tags=[kango, noun, suru-verb, transitive]
+  9  吟味 (ぎんみ) "close examination; careful selection"  shared tags=[kango, noun, suru-verb, transitive]
+  9  対照 (たいしょう) "contrast; comparison against"  shared tags=[kango, noun, suru-verb, transitive]
+  9  左遷 (させん) "demotion"  shared tags=[kango, noun, suru-verb, transitive]
+  9  弾劾 (だんがい) "impeachment; denunciation"  shared tags=[kango, noun, suru-verb, transitive]
+  9  忍耐 (にんたい) "endurance; patience"  shared tags=[kango, noun, suru-verb, transitive]
+  9  折衷 (せっちゅう) "compromise; blending"  shared tags=[kango, noun, suru-verb, transitive]
+  9  持参 (じさん) "bring or take along"  shared tags=[kango, noun, suru-verb, transitive]
+  9  推定 (すいてい) "estimation; inference"  shared tags=[kango, noun, suru-verb, transitive]
+  9  模倣 (もほう) "imitation; copying"  shared tags=[kango, noun, suru-verb, transitive]
+  9  測定 (そくてい) "measurement; measuring"  shared tags=[kango, noun, suru-verb, transitive]
+  9  測量 (そくりょう) "surveying; measurement"  shared tags=[kango, noun, suru-verb, transitive]
+  9  激励 (げきれい) "encouragement; spurring on"  shared tags=[kango, noun, suru-verb, transitive]
+  9  発売 (はつばい) "release for sale"  shared tags=[kango, noun, suru-verb, transitive]
+  9  発射 (はっしゃ) "firing or launching a projectile"  shared tags=[kango, noun, suru-verb, transitive]
+  9  発揮 (はっき) "exercise or display an ability"  shared tags=[kango, noun, suru-verb, transitive]
+  9  空想 (くうそう) "daydream; fantasy; imagined vision"  shared tags=[kango, noun, suru-verb, transitive]
+  9  等分 (とうぶん) "division into equal parts"  shared tags=[kango, noun, suru-verb, transitive]
+  9  糾弾 (きゅうだん) "censure; denunciation"  shared tags=[kango, noun, suru-verb, transitive]
+  9  累計 (るいけい) "cumulative total; totaling successively"  shared tags=[kango, noun, suru-verb, transitive]
+  9  統一 (とういつ) "unification; uniformity"  shared tags=[kango, noun, suru-verb, transitive]
+  9  統計 (とうけい) "statistics"  shared tags=[kango, noun, suru-verb, transitive]
+  9  網羅 (もうら) "comprehensive coverage"  shared tags=[kango, noun, suru-verb, transitive]
+  9  編集 (へんしゅう) "editing; compilation"  shared tags=[kango, noun, suru-verb, transitive]
+  9  罷免 (ひめん) "dismissal from office"  shared tags=[kango, noun, suru-verb, transitive]
+  9  舗装 (ほそう) "paving; road surfacing"  shared tags=[kango, noun, suru-verb, transitive]
+  9  虐待 (ぎゃくたい) "abuse; ill-treatment"  shared tags=[kango, noun, suru-verb, transitive]
+  9  視聴 (しちょう) "viewing; watching and listening"  shared tags=[kango, noun, suru-verb, transitive]
+  9  許諾 (きょだく) "permission; consent"  shared tags=[kango, noun, suru-verb, transitive]
+  9  諮問 (しもん) "formal consultation; inquiry"  shared tags=[kango, noun, suru-verb, transitive]
+  9  贈呈 (ぞうてい) "presentation of a gift or prize"  shared tags=[kango, noun, suru-verb, transitive]
+  9  返却 (へんきゃく) "return (of something borrowed)"  shared tags=[kango, noun, suru-verb, transitive]
+  9  追加 (ついか) "addition; supplement"  shared tags=[kango, noun, suru-verb, transitive]
+  9  遮断 (しゃだん) "cutting off; blocking"  shared tags=[kango, noun, suru-verb, transitive]
+  9  録音 (ろくおん) "audio recording"  shared tags=[kango, noun, suru-verb, transitive]
+  9  鍛錬 (たんれん) "training; forging"  shared tags=[kango, noun, suru-verb, transitive]
+  9  鎮圧 (ちんあつ) "suppression; quelling"  shared tags=[kango, noun, suru-verb, transitive]
+  9  閲覧 (えつらん) "reading; browsing"  shared tags=[kango, noun, suru-verb, transitive]
+  9  防止 (ぼうし) "prevention"  shared tags=[kango, noun, suru-verb, transitive]
+  9  阻止 (そし) "prevention; blocking"  shared tags=[kango, noun, suru-verb, transitive]
+### reading quiz
+JMdict readings of the written form 陳列: ちんれつ
+generated look-alikes (2 of these 2 are drawn at random; any left over fill a short corpus tier): じんれつ, ちんれず
+corpus slots: 1; reachable closeness tier >= 6 (2 words): 羅列 られつ, 行列 ぎょうれつ
+
+## 丘陵 (きゅうりょう) "rolling hills; hilly ground"
+type=kango tags=[kango, noun, geography] kanji=[丘, 陵]
+quiz_exclusions (3): 丘 "hill; rising ground"; 山 "mountain"; 坂 "slope; hill"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 7; 1 candidates above it, 44 tie at it
+  8  砂丘 (さきゅう) "sand dune"  shared tags=[kango, noun, geography]
+  7  亜熱帯 (あねったい) "subtropics"  shared tags=[kango, noun, geography]
+  7  分布 (ぶんぷ) "distribution across an area"  shared tags=[kango, noun, geography]
+  7  列島 (れっとう) "archipelago; chain of islands"  shared tags=[kango, noun, geography]
+  7  北極 (ほっきょく) "North Pole; Arctic"  shared tags=[kango, noun, geography]
+  7  半島 (はんとう) "peninsula"  shared tags=[kango, noun, geography]
+  7  南北 (なんぼく) "north and south; north-south"  shared tags=[kango, noun, geography]
+  7  南極 (なんきょく) "South Pole; Antarctic"  shared tags=[kango, noun, geography]
+  7  南米 (なんべい) "South America"  shared tags=[kango, noun, geography]
+  7  国境 (こっきょう) "national border"  shared tags=[kango, noun, geography]
+  7  地名 (ちめい) "place name"  shared tags=[kango, noun, geography]
+  7  地域 (ちいき) "area; region"  shared tags=[kango, noun, geography]
+  7  地帯 (ちたい) "area; zone; belt"  shared tags=[kango, noun, geography]
+  7  地平線 (ちへいせん) "land horizon"  shared tags=[kango, noun, geography]
+  7  地方 (ちほう) "region; provincial areas"  shared tags=[kango, noun, geography]
+  7  地点 (ちてん) "geographical point; spot"  shared tags=[kango, noun, geography]
+  7  地理 (ちり) "geography"  shared tags=[kango, noun, geography]
+  7  寒帯 (かんたい) "frigid climatic zone"  shared tags=[kango, noun, geography]
+  7  山岳 (さんがく) "mountains; mountain range"  shared tags=[kango, noun, geography]
+  7  平野 (へいや) "geographic plain"  shared tags=[kango, noun, geography]
+  7  東洋 (とうよう) "the Asian East"  shared tags=[kango, noun, geography]
+  7  欧州 (おうしゅう) "Europe"  shared tags=[kango, noun, geography]
+  7  欧米 (おうべい) "Europe and America; the West"  shared tags=[kango, noun, geography]
+  7  流域 (りゅういき) "river basin; drainage area"  shared tags=[kango, noun, geography]
+  7  海岸 (かいがん) "seashore; coast"  shared tags=[kango, noun, geography]
+  7  海峡 (かいきょう) "strait; sea channel"  shared tags=[kango, noun, geography]
+  7  海洋 (かいよう) "ocean; sea"  shared tags=[kango, noun, geography]
+  7  海溝 (かいこう) "oceanic trench"  shared tags=[kango, noun, geography]
+  7  渓谷 (けいこく) "river valley; gorge"  shared tags=[kango, noun, geography]
+  7  温帯 (おんたい) "temperate zone"  shared tags=[kango, noun, geography]
+  7  湖畔 (こはん) "lakeside; lakefront"  shared tags=[kango, noun, geography]
+  7  熱帯 (ねったい) "the tropics"  shared tags=[kango, noun, geography]
+  7  産地 (さんち) "producing area; place of origin"  shared tags=[kango, noun, geography]
+  7  県 (けん) "prefecture"  shared tags=[kango, noun, geography]
+  7  砂漠 (さばく) "desert"  shared tags=[kango, noun, geography]
+  7  経度 (けいど) "longitude"  shared tags=[kango, noun, geography]
+  7  緯度 (いど) "latitude"  shared tags=[kango, noun, geography]
+  7  西洋 (せいよう) "the Western world"  shared tags=[noun, geography, kango]
+  7  諸島 (しょとう) "archipelago; group of islands"  shared tags=[kango, noun, geography]
+  7  赤道 (せきどう) "equator"  shared tags=[kango, noun, geography]
+  7  運河 (うんが) "canal"  shared tags=[kango, noun, geography]
+  7  郡 (ぐん) "county; district"  shared tags=[kango, noun, geography]
+  7  関東 (かんとう) "Kanto region"  shared tags=[kango, noun, geography]
+  7  関西 (かんさい) "Kansai region"  shared tags=[kango, noun, geography]
+  7  首都 (しゅと) "national capital"  shared tags=[kango, noun, geography]
+### reading quiz
+JMdict readings of the written form 丘陵: きゅうりょう
+generated look-alikes (2 of these 3 are drawn at random; any left over fill a short corpus tier): ぎゅうりょう, きゅりょう, きゅうりょ
+corpus slots: 1; reachable closeness tier >= 4 (16 words): 休業 きゅうぎょう, 休講 きゅうこう, 休養 きゅうよう, 供給 きょうきゅう, 共同 きょうどう, 共通 きょうつう, 吸収 きゅうしゅう, 境遇 きょうぐう, 強調 きょうちょう, 急行 きゅうこう, 恐竜 きょうりゅう, 教養 きょうよう, 砂丘 さきゅう, 競争 きょうそう, 緊張 きんちょう, 郷愁 きょうしゅう
+
+## 陵 (みささぎ) "imperial tomb"
+type=wago tags=[wago, noun, history] kanji=[陵]
+quiz_exclusions (1): 墓 "grave; tomb"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 7; 0 candidates above it, 5 tie at it
+  7  侍 (さむらい) "samurai"  shared tags=[wago, noun, history]
+  7  剣 (つるぎ) "sword; double-edged blade"  shared tags=[wago, noun, history]
+  7  城 (しろ) "castle"  shared tags=[wago, noun, history]
+  7  江戸 (えど) "Edo; historical Tokyo"  shared tags=[wago, noun, history]
+  7  詔 (みことのり) "imperial pronouncement; edict"  shared tags=[wago, noun, history]
+### reading quiz
+JMdict readings of the written form 陵: みささぎ, みはか, りょう
+generated look-alikes (2 of these 5 are drawn at random; any left over fill a short corpus tier): みざさぎ, みっささぎ, みさざぎ, みさっさぎ, みささき

@@ -1,0 +1,54 @@
+"""Reconcile diagnostics without turning the retained lint into a pass."""
+import sys
+from pathlib import Path
+
+files = Path(__file__).parent
+kind = sys.argv.pop(1)
+if kind == "local":
+    source = (files / "b192-local-effective.py").read_text("utf-8")
+    source = source.replace("b192-", "b199-").replace("batch-192", "batch-199")
+    start = source.index("expected_aliases =")
+    end = source.index("assert set(expected_components)", start)
+    source = source[:start] + '''
+expected_aliases = {}
+expected_warnings = set()
+expected_components = dict(zip("陣陪陳陵陶隆隷雅雌霊",
+    [None, "咅", "申", "夌", "匋", None, "柰", "牙", "此", None], strict=True))
+''' + source[end:]
+    start = source.index("    structure = {")
+    end = source.index("    grade =", start)
+    source = source[:start] + '    structure = ["phonetic-compound"]\n' + source[end:]
+    source = source.replace('entry["formation"]',
+                            '"See the inspected Kanjipedia account in batch-199-external-evidence.json."')
+    source = source.replace("== 15", "== 17")
+    start = source.index("resolved_baseline_errors =")
+    end = source.index('assert set(baseline_reports["draft"]["warnings"])', start)
+    source = source[:start] + '''
+resolved_baseline_errors = []
+assert baseline_reports["base"]["errors"] == baseline_reports["draft"]["errors"], baseline_reports
+for reused in ledger["changedReusedPassages"]:
+    name = Path(reused["article"]).stem
+    before_cards, after_cards = (base_k, kc) if reused["article"].startswith("kanji/") else (base_w, wc)
+    assert before_cards[name][0] == after_cards[name][0], reused["article"]
+''' + source[end:]
+elif kind == "meta":
+    source = (files / "b193_meta_delta.py").read_text("utf-8")
+    source = source.replace("b193", "b199").replace("batch-193", "batch-199")
+    source = source.replace(
+        'record["snapshot"][:12]',
+        'json.loads((root / "manifest.json").read_bytes())["contentVersion"]')
+    source = source.replace(
+        'print(json.dumps(record,ensure_ascii=False))',
+        '''record.update(
+    snapshot=None,
+    observedHead=subprocess.check_output(["git","rev-parse","HEAD"]).decode().strip(),
+    uncommittedChangesIncluded=True,
+    contentVersion=json.loads((root/"manifest.json").read_bytes())["contentVersion"],
+    currentScanHashes={name:__import__("hashlib").sha256((root/name).read_bytes()).hexdigest()
+                      for name in sorted(set(cards)|{f"kanji/{c}.md" for c in l["membership"]})})
+print(json.dumps(record,ensure_ascii=False))''')
+else:
+    raise ValueError(kind)
+effective = files / ("b199-" + kind + "-effective.py")
+effective.write_text(source, encoding="utf-8", newline="\n")
+exec(compile(source, str(effective), "exec"))
