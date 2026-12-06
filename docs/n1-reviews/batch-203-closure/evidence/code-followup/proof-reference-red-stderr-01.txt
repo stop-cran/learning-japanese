@@ -1,0 +1,122 @@
+SOURCE: reference-red-stderr.txt; lines 1-120
+
+......FFF...FFFFFF..FF...........................
+======================================================================
+FAIL: test_accepts_exact_recorded_word_typing_hint (test_audit_n1_batch.N1BatchReusedChangesTest.test_accepts_exact_recorded_word_typing_hint) (hint='Use X---Y.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b203-audit-edge-final-checks\reference\test_audit_n1_batch.py", line 124, in test_accepts_exact_recorded_word_typing_hint
+    reused_changes(self.old, new, [row])
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b203-audit-edge-final-checks\reference\audit_n1_batch.py", line 122, in reused_changes
+    require(isinstance(before.get("word"), str)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            and word_declarations(old_header, "typing_hint") == previous
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+            and isinstance(change["reason"], str) and change["reason"].strip(),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "Invalid reused typing hint change")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\freeze_n1_sources.py", line 65, in require
+    raise ValueError(message)
+ValueError: Invalid reused typing hint change
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b203-audit-edge-final-checks\reference\test_audit_n1_batch.py", line 126, in test_accepts_exact_recorded_word_typing_hint
+    self.fail(f"A recorded word-only spelling cue must be accepted: {error}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: A recorded word-only spelling cue must be accepted: Invalid reused typing hint change
+
+======================================================================
+FAIL: test_accepts_exact_recorded_word_typing_hint (test_audit_n1_batch.N1BatchReusedChangesTest.test_accepts_exact_recorded_word_typing_hint) (hint='-')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b203-audit-edge-final-checks\reference\test_audit_n1_batch.py", line 124, in test_accepts_exact_recorded_word_typing_hint
+    reused_changes(self.old, new, [row])
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b203-audit-edge-final-checks\reference\audit_n1_batch.py", line 95, in reused_changes
+    after = yaml.safe_load(new_header)
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\__init__.py", line 125, in safe_load
+    return load(stream, SafeLoader)
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\__init__.py", line 81, in load
+    return loader.get_single_data()
+           ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\constructor.py", line 49, in get_single_data
+    node = self.get_single_node()
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\composer.py", line 36, in get_single_node
+    document = self.compose_document()
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\composer.py", line 55, in compose_document
+    node = self.compose_node(None, None)
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\composer.py", line 133, in compose_mapping_node
+    item_value = self.compose_node(node, item_key)
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\composer.py", line 64, in compose_node
+    if self.check_event(AliasEvent):
+       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\parser.py", line 98, in check_event
+    self.current_event = self.state()
+                         ~~~~~~~~~~^^
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\parser.py", line 449, in parse_block_mapping_value
+    if not self.check_token(KeyToken, ValueToken, BlockEndToken):
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\scanner.py", line 116, in check_token
+    self.fetch_more_tokens()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\scanner.py", line 215, in fetch_more_tokens
+    return self.fetch_block_entry()
+           ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\scanner.py", line 491, in fetch_block_entry
+    raise ScannerError(None, None,
+            "sequence entries are not allowed here",
+            self.get_mark())
+yaml.scanner.ScannerError: sequence entries are not allowed here
+  in "<unicode string>", line 4, column 14:
+    typing_hint: -
+                 ^
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b203-audit-edge-final-checks\reference\test_audit_n1_batch.py", line 126, in test_accepts_exact_recorded_word_typing_hint
+    self.fail(f"A recorded word-only spelling cue must be accepted: {error}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: A recorded word-only spelling cue must be accepted: sequence entries are not allowed here
+  in "<unicode string>", line 4, column 14:
+    typing_hint: -
+                 ^
+
+======================================================================
+FAIL: test_accepts_exact_recorded_word_typing_hint (test_audit_n1_batch.N1BatchReusedChangesTest.test_accepts_exact_recorded_word_typing_hint) (hint='?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b203-audit-edge-final-checks\reference\test_audit_n1_batch.py", line 124, in test_accepts_exact_recorded_word_typing_hint
+    reused_changes(self.old, new, [row])
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b203-audit-edge-final-checks\reference\audit_n1_batch.py", line 95, in reused_changes
+    after = yaml.safe_load(new_header)
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\__init__.py", line 125, in safe_load
+    return load(stream, SafeLoader)
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\__init__.py", line 81, in load
+    return loader.get_single_data()
+           ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\constructor.py", line 49, in get_single_data
+    node = self.get_single_node()
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\composer.py", line 36, in get_single_node
+    document = self.compose_document()
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\composer.py", line 55, in compose_document
+    node = self.compose_node(None, None)
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\composer.py", line 133, in compose_mapping_node
+    item_value = self.compose_node(node, item_key)
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\composer.py", line 64, in compose_node
+    if self.check_event(AliasEvent):
+       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\parser.py", line 98, in check_event
+    self.current_event = self.state()
+                         ~~~~~~~~~~^^
+  File "C:\Users\romanko\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\yaml\parser.py", line 449, in parse_block_mapping_value

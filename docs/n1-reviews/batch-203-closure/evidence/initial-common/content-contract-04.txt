@@ -1,0 +1,143 @@
+- At most 128 spans; nonblank text/reading/headword and word IDs are limited to 80 code points, glosses to 240.
+  Integers must be JSON numbers, not strings/booleans/fractions. Unknown fields are errors.
+- Annotate lexical vocabulary, not particles, grammatical auxiliaries, the blank, or the construction being tested. Never supply the
+  missing answer or its explanation as a hint. A visible inflected lexical verb may be annotated unless that form is protected by the task.
+  In the [dog-at-the-doorway pair](https://github.com/stop-cran/learning-japanese/blob/6af98cb717755690a9ca793e5454a96ebd7a8f9f/grammar/motion-stages.json#L1022-L1095),
+  `玄関にいる` tells us where the observer is, not which way the dog moved. Leave the particle `に` untappable; `いる` (“be there”)
+  is a word in its own right. In the [boat example](https://github.com/stop-cran/learning-japanese/blob/6af98cb717755690a9ca793e5454a96ebd7a8f9f/grammar/motion-stages.json#L1153-L1164),
+  `みている` (“am watching”) is one verb phrase: its `いる` does not mean “be there.”
+  In an interpretation task, check what the hint tells the learner about **each choice**. In the [photo-permission task](https://github.com/stop-cran/learning-japanese/blob/6af98cb717755690a9ca793e5454a96ebd7a8f9f/grammar/causative-perspective.json#L2827-L2852),
+  glossing `いい` as “you're allowed to” gives the permission answer; glossing `撮りたい` as “want to take a photo” rules out the
+  stated alternative of acting against the employee's wish. Leave those occurrences untappable and explain them after the answer.
+  By contrast, “doesn't want to run” for `走りたくない` does not identify **who ran** in the [runner task](https://github.com/stop-cran/learning-japanese/blob/6af98cb717755690a9ca793e5454a96ebd7a8f9f/grammar/causative-perspective.json#L2665-L2691).
+  Check both items in a shared passage. The [meeting tasks](https://github.com/stop-cran/learning-japanese/blob/6af98cb717755690a9ca793e5454a96ebd7a8f9f/grammar/transitivity-results.json#L1488-L1499)
+  ask about the chairs in one question and the [spare handouts](https://github.com/stop-cran/learning-japanese/blob/6af98cb717755690a9ca793e5454a96ebd7a8f9f/grammar/transitivity-results.json#L1617-L1628) in the other.
+  A hint for `もう` (“already”) or `まだ` (“not yet”) gives the stage of one item and helps infer the other, even with choices hidden.
+  Keep both stage words untappable in these two questions; hints identifying the chairs or handouts can stay.
+  Check the hints together with the choices hidden **and** shown. In the [nonmetal-part task](https://github.com/stop-cran/learning-japanese/blob/6af98cb717755690a9ca793e5454a96ebd7a8f9f/grammar/descriptive-contexts.json#L1656-L1665),
+  the learner must select the part from the materials note. Together, hints for `本体` (body), `ふた` (lid) and `木` (wood)
+  give away which part to name. [Both choices](https://github.com/stop-cran/learning-japanese/blob/6af98cb717755690a9ca793e5454a96ebd7a8f9f/grammar/descriptive-contexts.json#L1700-L1708) already supply `ふたは`;
+  checking only that view misses the selection required in a typed answer. `金属` (metal) can stay tappable: the cue supplies it in both modes.
+  Protect the part of a predicate that distinguishes the choices, not necessarily the whole phrase. In the
+  [train pair](https://github.com/stop-cran/learning-japanese/blob/6af98cb717755690a9ca793e5454a96ebd7a8f9f/grammar/judgment-expectation.json#L1168-L1226),
+  `出た` means “departed” in both sentences; leave `と思っている` / `と思っていた` for the learner to interpret.
+  In the [visit task](https://github.com/stop-cran/learning-japanese/blob/6af98cb717755690a9ca793e5454a96ebd7a8f9f/grammar/judgment-expectation.json#L1397-L1415),
+  the question *is* about polarity, so glossing `来なかった` as “didn't come” would answer it.
+- Check the hint's **reading** as well as its gloss against accepted answers. In the [recording-device task](https://github.com/stop-cran/learning-japanese/blob/6af98cb717755690a9ca793e5454a96ebd7a8f9f/grammar/ability-perception.json#L1437-L1475),
+  `機械` means “machine”, but its tap would single out `きかい`, the accepted kana answer for `機会` (“opportunity”).
+  Both label readings are intentionally supplied in the instructions. Withhold this tap, not the valid kana answer;
+  the two words being homophones is not by itself a reason to hide either word in other exercises.
+- When a task asks **who did what**, a translated hint can give away a role through its grammar. In the
+  [grandmother's wish](https://github.com/stop-cran/learning-japanese/blob/6af98cb717755690a9ca793e5454a96ebd7a8f9f/grammar/hopes-wishes.json#L1336-L1357),
+  `祈りました` marks past tense, not gender. Russian `молилась` (“prayed”, feminine) points toward the grandmother
+  before the learner has distinguished the person praying from the person returning. A hint can keep the tense without
+  assigning the role: `молиться (здесь — прошедшее время)`. This does not require neutralizing every verb hint;
+  in the [event-success task](https://github.com/stop-cran/learning-japanese/blob/6af98cb717755690a9ca793e5454a96ebd7a8f9f/grammar/hopes-wishes.json#L648-L670), the learner supplies the wish, not the person praying.
+
+The [vocabulary review inventory](grammar-vocabulary-review.json) freezes 401 prompts in 32 files at
+`4b53b854aa9138772f9f6d43c2f58c8474d0f5a3`. The initial pilot covers **four** state-change prompts, not the whole corpus.
+Its original glosses have author self-review, with per-exercise limitations; this is not independent review, owner approval or
+native-speaker certification. Non-BMP and conflicting-reading cases are synthetic parser fixtures, not invented published exercises.
+Remaining prompts are explicitly `pending`, never silently counted as covered.
+
+The inventory's context fingerprint excludes `jlpt` metadata as well as the separately checked `vocabulary` payload.
+Changing a study level alone does not invalidate lexical review; changing the prompt, translation, answers or other
+reviewed context still does. The grammar-level pass normalized only the 19 pre-existing labelled exercises' context
+fingerprints (all pending), preserving every annotation, review status and provenance field.
+
+The two conditionals additions extended this inventory without reinitializing it to 461 exercises in 34 files and
+**64/461** vocabulary coverage. The のに follow-up added 26 author-reviewed prompts, reaching 487 exercises in
+35 files and **90/487** coverage. The listing follow-up added another 36, reaching
+523 exercises in 36 files and vocabulary coverage of **126/523**. The topic-particle follow-up adds 36,
+bringing that snapshot to 559 exercises in 37 files and vocabulary coverage to 162/559.
+The basic-noun/particle set adds 64, bringing that snapshot to 623 exercises in 38 files
+and vocabulary coverage to 226/623. The restriction/inclusion follow-up initially added 48, reaching 671 exercises
+and vocabulary coverage of 274/671. Two review-driven transfer questions bring that snapshot
+to 673 exercises in 39 files and vocabulary coverage to 276/673.
+The compound-relation follow-up adds 48, bringing that snapshot to **721 exercises in 40 files**
+and vocabulary coverage to **324/721**.
+The N5 foundations installment adds 125 annotated prompts, reaching **846 exercises in 46 files** and
+vocabulary coverage of **449/846**. Its local glosses deliberately omit unverified canonical word-card identities.
+Six existing advice tasks retain their objects and owning file; a local introduction group makes them available
+as a recommendation from requests/rules, without copying tasks into another set.
+The pointing/questions installment adds 54 annotated prompts, reaching **900 exercises in 47 files** and
+vocabulary coverage of **503/900**. Its ten groups distinguish stated pointing scenes, phrase formation, polite endings,
+person/reason/method questions and whole indefinite/negative constructions. All ten groups have two distinct contexts
+per facet and no hard prerequisites; four edges are soft recommendations. The 30 context, 20 formation and four
+interpretation tasks remain scaffolded, not a claim of conversational mastery. Local vocabulary tips do not assert
+unverified canonical identities; negative endings and tested expressions are protected.
+The noun-description installment adds 32 annotated prompts, reaching **932 exercises in 48 files** and
+vocabulary coverage of **535/932**. Six groups contain 14 facets, five soft recommendations and no hard prerequisites:
+24 formation, four interpretation and four bounded subject-marker recognition tasks. Existing noun-link, な-link
+and nonpast verb-modifier drills are recommended in their original `compound-attachment` group, not duplicated.
+The article separates stated heads, understood items, nominalized activities and inner/outer roles; its broader
+negative, past-preference and omission qualifications are support, not separate assessed facets.
+The 24 example-key strings include paired scope/role contexts, not 32 independent scenarios or a mastery measure.
+The wants/plans installment adds 38 annotated prompts, reaching **970 exercises in 49 files** and
+vocabulary coverage of **573/970**. Eight new groups contain 19 facets, six soft recommendations and no
+hard prerequisites: 26 formation, eight contextual-selection and four scaffolded interpretation tasks.
+Six unchanged intention exercises gain a local two-facet group in their original file; their older pending
+vocabulary records remain pending. Ten additional correct options preserve fitting object/destination markers
+and shared invitation formulations. The 16 new context-key strings explicitly account for repeated and paired
+scenarios; choosing versus requesting an item is a named assembly task, not a false exclusive cafe-context contrast.
+The reasons/contrasts installment adds 34 annotated prompts, reaching **1004 exercises in 50 files** and
+vocabulary coverage of **607/1004**. Six groups contain 17 facets, five soft recommendations and no hard
+prerequisites: 22 whole-predicate formation, four contextual-selection and eight bounded interpretation tasks.
+Six additional correct options retain overlapping reason and contrast connectors. The 24 example-key strings
+account for paired connector and first/second-が tasks. Sentence-level conjunctions, left-open replies and
+the explanatory んですが bridge are supporting reading, not new independently assessed facets.
+The comparisons/change installment adds 42 annotated prompts, reaching **1046 exercises in 51 files** and
+vocabulary coverage of **649/1046**. Eight groups have 16 facets, six soft recommendations and no hard prerequisites:
+26 formation, eight direction/scope interpretation and eight contextual-selection tasks. Two additional correct
+options preserve fitting shared degree wording. The 26 key strings account for paired word orders and predicate
+scenarios, not 42 independent contexts. Five already-N5 estimate/limit objects gain one local two-facet group in
+their original file; their complete objects, levels and pending vocabulary records stay unchanged.
+The giving/receiving installment adds 36 annotated prompts, reaching **1082 exercises in 52 files** and
+vocabulary coverage of **685/1082**. Four groups have 11 facets, three soft recommendations and no hard prerequisites:
+20 formation, eight role-interpretation and eight contextual-selection tasks. Two additional correct options retain
+both fitting human-source に／から markers. The 11 key strings account for deliberately shared events across forms,
+roles and viewpoints, not 36 independent conversations. No older exercise or group is modified.
+The explanations/endings installment adds 52 annotated prompts, reaching **1134 exercises in 53 files** and
+vocabulary coverage of **737/1134**. Eight groups have 20 facets, seven soft recommendations and no hard prerequisites:
+38 formation and 14 bounded interpretation tasks. Twelve additional correct options preserve contracted/uncontracted
+explanatory forms. The 36 context-key strings account for paired styles, case frames and conversational purposes,
+not 52 independent conversations. なあ and お／ご remain recognition notes, not new scored targets.
+The desire follow-up adds 34 annotated prompts, reaching **1168 exercises in 54 files** and
+vocabulary coverage of **771/1168**. Six groups have 17 facets, five soft recommendations and no hard prerequisites:
+16 formation, 12 interpretation and six contextual-selection tasks. Thirty tasks require N4 grammar;
+four interpret only N5 たい inside supplied quotations/questions. Sixteen context-key strings include paired roles/forms,
+not 34 independent conversations. Observation and てもらいたい remain recognition bridges.
+At the end of that expansion, all 397 original pending records were still pending.
+The [N4 consolidation ledger](grammar-n4-consolidation-sources.json) now records lexical completion of 88 of those
+existing prompts, reaching **859/1168** reviewed and **309 pending**, still at `stage: "pilot"` with the original
+baseline revision. It adds 13 local groups, 27 facets and eight soft recommendations for 73 existing N4 tasks;
+the six before/after and nine stage tasks retain their existing groups. All 240 N4 tasks in that snapshot are grouped
+and lexically reviewed. The 59 new context-key strings include paired situations, not 73 independent conversations.
+No exercise wording, answers, level, identity, existing group or unrelated vocabulary record changes.
+The [ability/perception installment](grammar-ability-perception-sources.json) adds 34 annotated N4 prompts,
+reaching **1202 exercises in 55 files** and **893/1202** reviewed, with the same 309 records pending.
+Five groups have 11 facets, seven soft recommendations and no prerequisites: 22 formation and 12 bounded
+interpretation tasks. The 24 context-key strings include paired forms, not 34 independent conversations.
+Three existing ability/experience, change and goal groups remain in their original owning files.
+The [transitivity/results installment](grammar-transitivity-results-sources.json) adds 28 annotated N4 prompts,
+reaching **1230 exercises in 56 files** and **921/1230** reviewed, with 309 still pending.
+Four groups contain nine facets, six soft recommendations and no prerequisites: 18 formation tasks and
+10 contextual-selection tasks. Two additional correct options retain fitting が／を てある frames in both modes.
+The ten context-key strings include paired roles, results and stages, not 28 independent conversations.
+The [trying/preparing/finishing installment](grammar-try-prepare-complete-sources.json) adds 24 annotated N4 prompts,
+reaching **1254 exercises in 57 files** and **945/1254** reviewed, with 309 still pending.
+Four groups cover trial, preparation/retention, completion/outcome and common contractions, with ten facets,
+five soft recommendations and no prerequisites. Six formation, ten interpretation and eight expansion tasks
+share 12 context-key strings, not 24 independent conversations.
+The [benefactive/request installment](grammar-benefactive-requests-sources.json) adds 36 annotated N4 prompts,
+reaching **1290 exercises in 58 files** and **981/1290** reviewed, with 309 still pending.
+Four groups contain 14 facets, five soft recommendations and no prerequisites: 20 formation/connection tasks,
+eight role interpretations and eight request interpretations. Repeated lending/reading forms share two
+context-key strings throughout; this deliberately does not claim 36 independently varied conversations.
+The [direction/development installment](grammar-motion-stages-sources.json) adds 34 annotated N4 prompts,
+reaching **1324 exercises in 59 files** and **1015/1324** reviewed, with 309 still pending.
+Four groups contain 16 facets, five soft recommendations and no prerequisites: 12 formation and
+22 interpretation tasks. The 13 context-key strings include paired forms and stages, not 34 independent
+conversations. The nine original temporal-stage tasks keep their identities and owning group.
+Existing N5 state/aspect and なる groups retain their exact members and exercise objects.
+The [passive/participants installment](grammar-passive-participants-sources.json) adds 30 annotated N4 prompts,

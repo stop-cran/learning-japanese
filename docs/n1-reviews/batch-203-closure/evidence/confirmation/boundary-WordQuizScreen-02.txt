@@ -1,0 +1,103 @@
+        modifier = Modifier.fillMaxWidth(),
+        textAlign = TextAlign.Center,
+    )
+    if (verdict == TypedVerdict.KanaOnly) {
+        Text(stringResource(R.string.word_review_spelling), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+    }
+    if (!s.gaveUp) {
+        val matched = s.result.matched?.takeIf { verdict == TypedVerdict.Wrong }
+        val text = if (matched != null) stringResource(R.string.word_you_typed_match, s.typed, matched.reading, matched.title)
+            else stringResource(R.string.word_you_typed, s.typed)
+        Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+    }
+    val ok = verdict != TypedVerdict.Wrong
+    Button(onClick = { vm.next(origin = s) }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) { Text(stringResource(R.string.next)) }
+    ArticleSection(ok, "t:${s.word.word}:${s.typed}:${s.remaining}", s.word.body, "words/${s.word.word}.md", onOpenDoc)
+}
+
+@Composable
+private fun Answer(s: WordQuizUi.Answer, vm: WordQuizViewModel, onOpenDoc: (String) -> Unit) {
+    if (s.direction == WordDirection.Picture) {
+        val picture = requireNotNull(s.picture)
+        val target = picture.question.target.scene
+        SceneBitmap(picture.images.getValue(target.image), target.description)
+    }
+    WordQuizWord(AnnotatedString(s.word.word), s.font, 56.sp)
+    Text(stringResource(R.string.value_dash_detail, s.word.reading, s.word.title), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+    s.picture?.question?.target?.scene?.let {
+        Text("${it.sense}: ${it.description}", style = MaterialTheme.typography.bodyMedium)
+    }
+    Text(
+        when {
+            s.correct -> stringResource(R.string.answer_correct)
+            s.picked == NO_ANSWER -> stringResource(R.string.answer_no_problem)
+            else -> stringResource(R.string.answer_not_quite)
+        },
+        color = if (s.correct) correctTextColor() else wrongTextColor(),
+        style = MaterialTheme.typography.titleMedium,
+        modifier = Modifier.fillMaxWidth(),
+        textAlign = TextAlign.Center,
+    )
+    s.pickedWord?.takeIf { !s.correct && s.direction != WordDirection.Reading }?.let {
+        Text(stringResource(R.string.you_chose, it.word, it.reading, it.title), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+    }
+    if (s.direction == WordDirection.WordToPicture) {
+        PictureChoices(requireNotNull(s.picture), picked = s.picked)
+    } else s.options.forEach { o ->
+        AnswerOption(o.label, when {
+            o.word == s.key -> Verdict.Correct
+            o.word == s.picked -> Verdict.Wrong
+            else -> Verdict.Neutral
+        })
+    }
+    s.heard?.let { VoiceHeard(it) { vm.retry(s) } }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+        Button(onClick = { vm.next(origin = s) }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.next)) }
+        if (s.correct) OutlinedButton(onClick = { vm.next(guessed = true, origin = s) }) { Text(stringResource(R.string.i_guessed)) }
+    }
+    ArticleSection(s.correct, "w:${s.word.word}:${s.picked}:${s.remaining}", s.word.body, "words/${s.word.word}.md", onOpenDoc)
+}
+
+@Composable
+internal fun PictureChoices(picture: WordPictureUi, picked: String? = null, onPick: ((String) -> Unit)? = null) {
+    val target = picture.question.target.word
+    picture.question.options.chunked(2).forEachIndexed { row, options ->
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            options.forEachIndexed { column, option ->
+                val scene = picture.question.scenes.getValue(option.word).scene
+                val verdict = when {
+                    picked == null -> Verdict.Neutral
+                    option.word == target -> Verdict.Correct
+                    option.word == picked -> Verdict.Wrong
+                    else -> Verdict.Neutral
+                }
+                val color = when (verdict) {
+                    Verdict.Correct -> correctTextColor()
+                    Verdict.Wrong -> wrongTextColor()
+                    Verdict.Neutral -> MaterialTheme.colorScheme.outline
+                }
+                Surface(
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(2.dp, color),
+                ) {
+                    Column(
+                        Modifier.clickable(enabled = onPick != null, role = Role.Button) { onPick?.invoke(option.word) }.padding(8.dp),
+                    ) {
+                        SceneBitmap(picture.images.getValue(scene.image), scene.description)
+                        Text(
+                            when {
+                                picked == null -> stringResource(R.string.picture_option_number, row * 2 + column + 1)
+                                verdict == Verdict.Correct -> stringResource(R.string.picture_option_correct, option.label)
+                                verdict == Verdict.Wrong -> stringResource(R.string.picture_option_your_choice, option.label)
+                                else -> option.label
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                }
+            }
+            if (options.size == 1) Spacer(Modifier.weight(1f))
+        }
+    }
+}

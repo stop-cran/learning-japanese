@@ -1,0 +1,86 @@
+    /** Available levels, All (even without cards), then thematic stacks. */
+    fun available(cardTags: List<List<String>>): List<Stack> =
+        known.filter { s -> s.tag == null || cardTags.any { s.contains(it) } }
+
+    fun find(id: String, stacks: List<Stack>): Stack = stacks.firstOrNull { it.id == id } ?: everything
+}
+
+
+fun main(args: Array<String>) {
+    val tagged = java.io.DataInputStream(java.io.File(args[0]).inputStream().buffered()).use { stream ->
+        val result = mutableListOf<Pair<ReadingCard, List<String>>>()
+        repeat(stream.readInt()) {
+            fun field(): String = ByteArray(stream.readInt()).also(stream::readFully).toString(Charsets.UTF_8)
+            val id = field()
+            val m = checkNotNull(FrontMatter.parse(field())).fields
+            fun list(name: String, fallback: List<String> = emptyList()): List<String> {
+                val value = m[name] ?: return fallback
+                check(value is List<*>)
+                return value.map { check(it is String); it }
+            }
+            check(m["kanji"] == id)
+            val on = list("onyomi")
+            val kun = list("kunyomi")
+            result.add(ReadingCard(id, on, kun, list("quizOnyomi", on),
+                list("quizKunyomi", kun), list("distractors")) to list("tags"))
+        }
+        check(result.distinctBy { it.first.kanji }.size == result.size && stream.read() == -1)
+        result
+    }
+    val all = tagged.map { it.first }
+    val byId = all.associateBy { it.kanji }
+    val target = byId.getValue("伍")
+    val kind = ReadingKind.entries.single { it.name.equals("on", ignoreCase = true) }
+    val stacks = Stacks.available(tagged.map { it.second })
+    val providers = listOf("休", "何", "供")
+    val safeKeys = setOf("きゅう", "か", "きょう", "く", "くう", "ぐ")
+    check(target.distractors == providers)
+    check(providers.map { byId.getValue(it).ask(kind).size } == listOf(1, 1, 4))
+    val pools = mutableListOf<Pair<String, List<ReadingCard>>>()
+    for (stack in stacks) {
+        val base = tagged.filter { Stacks.includes(stack, it.second) }.map { it.first }
+        val own = base.any { it.kanji == target.kanji }
+        // This is the inspected Padding.kt early-return boundary, not a database replay.
+        val borrowingAllowed = stack.id != Stacks.ALL && Stacks.jlptLevel(stack.id) == null
+        println(listOf("route", stack.id, base.size, own, borrowingAllowed).joinToString("\t"))
+        if (own) pools.add(stack.id to base)
+        else if (borrowingAllowed) pools.add((stack.id + "+borrowed伍") to (base + target))
+    }
+    check(Stacks.find("absent-stack", stacks) == Stacks.everything)
+    val starter = tagged.filter { Stacks.includes(Stacks.find("starter", stacks), it.second) }.map { it.first }
+    pools.add("starter+borrowed伍+伊" to (starter + target + byId.getValue("伊")).distinctBy { it.kanji })
+    var draws = 0
+    val providerOutcomes = mutableSetOf<String>()
+    for ((label, pool) in pools) {
+        check(providers.all { id -> pool.any { it.kanji == id } })
+        for (choice in 0..3) {
+            val prefixBounds = mutableListOf<Int>()
+            val random = object : Random() {
+                val tail = Random(23)
+                override fun nextBits(bitCount: Int): Int = tail.nextBits(bitCount)
+                override fun nextInt(until: Int): Int {
+                    if (prefixBounds.size < 3) {
+                        prefixBounds.add(until)
+                        return if (prefixBounds.size == 3) choice else 0
+                    }
+                    return tail.nextInt(until)
+                }
+            }
+            val q = checkNotNull(KanjiReadingQuiz.question(target, kind, pool, random, reading = "ご"))
+            check(prefixBounds == listOf(1, 1, 4))
+            val wrong = q.options.filter { it.key != q.correctKey }.map { it.key }.toSet()
+            check(q.correctKey == "ご" && q.options.size == 4 && wrong.size == 3)
+            check(wrong.all { it in safeKeys } && wrong.none { it in setOf("い", "いつ") })
+            check("きゅう" in wrong && "か" in wrong)
+            providerOutcomes.add(wrong.single { it !in setOf("きゅう", "か") })
+            println(listOf("safe", label, choice, wrong.sorted().joinToString(",")).joinToString("\t"))
+            draws++
+        }
+    }
+    check(providerOutcomes == setOf("きょう", "く", "くう", "ぐ"))
+    val counterexample = checkNotNull(KanjiReadingQuiz.question(
+        target, kind, listOf(target, byId.getValue("伊")), Random(0), reading = "ご"))
+    check(counterexample.options.map { it.key }.toSet() == setOf("ご", "い"))
+    println(listOf("unsupported-reduced-pool", "伍+伊", counterexample.options.joinToString(",") { it.key }).joinToString("\t"))
+    println(listOf("result", all.size, stacks.size, pools.size, draws, providerOutcomes.size, 0).joinToString("\t"))
+}

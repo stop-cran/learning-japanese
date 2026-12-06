@@ -1,0 +1,19 @@
+{
+  "label": "metadata-corpus",
+  "command": [
+    "C:\\Users\\romanko\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "\nfrom pathlib import Path\nimport hashlib, importlib.util, json, sys\nroot=Path.cwd()\nsys.path.insert(0,str(root/\"tools\"))\nfrom audit_n1_pilot import metadata\nspec=importlib.util.spec_from_file_location(\"reference_pilot\",sys.argv[1])\nprevious=importlib.util.module_from_spec(spec)\nspec.loader.exec_module(previous)\npaths=sorted(p for folder in (\"kanji\",\"words\") for p in (root/folder).glob(\"*.md\"))\nchanged=[]\nfor path in paths:\n    name=path.relative_to(root)\n    before=previous.metadata(root,name)\n    after=metadata(root,name)\n    if before!=after:\n        changed.append({\"path\":name.as_posix(),\"changedFields\":sorted(k for k in before.keys()|after.keys() if before.get(k)!=after.get(k))})\nprint(json.dumps({\"checkedCards\":len(paths),\"metadataDifferences\":changed,\"manifestSha256\":hashlib.sha256((root/\"manifest.json\").read_bytes()).hexdigest()}))\nassert len(paths)==7828 and not changed\n",
+    "C:\\Users\\romanko\\.copilot\\session-state\\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\\files\\b203-audit-edge-final-checks\\reference\\audit_n1_pilot.py"
+  ],
+  "environmentOverrides": {},
+  "started": "2026-12-06T02:12:15.883497+00:00",
+  "completed": "2026-12-06T02:12:37.125000+00:00",
+  "exitCode": 0,
+  "expectedExitCode": 0,
+  "stdoutSha256": "cedf4cc97cdec1b3fe2886dd7a8f4f175cf542915e0f42932d7c362c5d889f26",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

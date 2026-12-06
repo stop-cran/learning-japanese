@@ -1,0 +1,45 @@
+{
+  "snapshot": "d4454ffa0fe3c8132d6715cc60cba7795e955569",
+  "sessionId": "094c176a-b8a5-4f0e-b6d4-975fad117e06",
+  "receiptSha256": "a00ff40ff1d32f49c8e40d08ff50ef25ecb1136f8c528763f802604ccf681614",
+  "supplementSha256": "5a57ff07601e0adb7d6db82468b19b6a9b4b69e2ad8a9c80058c57bc87993e00",
+  "eventSegmentSha256": "2b5e2303d55793ca57f18b527a2d21eebc16b3da95488fced14396834bc5cd2c",
+  "deliveries": [
+    {
+      "source": "delimiter-tests-01.txt",
+      "sourceSha256": "4da3447ed7e016d82442308255731fe5fae32a7a149887d81651a34e38ce2d45",
+      "toolCallId": "call_uYMxwfDVeCiWoVxNU22HPuz6",
+      "outputSha256": "5ec072118cbe401301c546ae621557b641950d7a1e78622c849051ad244702ee",
+      "outputFirstLine": 297,
+      "matchedSourceFirstLine": 1,
+      "matchedSourceLastLine": 30,
+      "unobservableTerminalBlankLines": 1,
+      "fullSourceLineCoverage": false
+    },
+    {
+      "source": "original-findings-01.txt",
+      "sourceSha256": "9b27a6c606456d7360d7f1cfc29384aa2e4f345b280b12d9dc9ae9846bdf1b1e",
+      "toolCallId": "call_1vdlvTmZC5P7PmuW7Lzlf9Os",
+      "outputSha256": "32c46b8b60421e4bfabc7af3d19bb667c013f4fa3d8de1caf9c7513e9d9eef48",
+      "outputFirstLine": 335,
+      "matchedSourceFirstLine": 1,
+      "matchedSourceLastLine": 6,
+      "unobservableTerminalBlankLines": 1,
+      "fullSourceLineCoverage": false
+    },
+    {
+      "source": "checks/results.json",
+      "sourceSha256": "d04f454359d307b1aa67dab4131841533976fbbc27b11cee7d7d562cd535c0ee",
+      "toolCallId": "call_OysOmklvpx7vKdduZmEbxSxD",
+      "outputSha256": "bb568340ebece083dc68d307b053550fb1e81009919c291a1c391cc66e3e62a2",
+      "outputFirstLine": 1,
+      "matchedSourceFirstLine": 1,
+      "matchedSourceLastLine": 159,
+      "unobservableTerminalBlankLines": 0,
+      "fullSourceLineCoverage": true
+    }
+  ],
+  "remainingSubstantiveDeliveryGaps": {},
+  "method": "Each literal returned sequence matches once in an explicitly named successful shell read. Windows separators identify checks/results.json. The two other files have all substantive lines returned, but their final blank line is trimmed before the shell footer; it is not claimed delivered.",
+  "limits": "Additive receipt only. Original view and whole-file receipts retain their reported gaps. No fresh reads, comprehension, test execution or backend dispatch identity is inferred."
+}

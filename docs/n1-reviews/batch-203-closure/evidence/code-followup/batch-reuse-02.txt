@@ -1,0 +1,24 @@
+SOURCE: tools/audit_n1_batch.py; lines 121-142
+
+                and valid_word_typing_hint(change["after"])
+                and new_hints == [("typing_hint", change["after"], False)]
+                and change["after"] != change["before"]
+                and isinstance(change["reason"], str) and change["reason"].strip(),
+                "Invalid reused typing hint change")
+    else:
+        require(old_hints == new_hints, "Reused metadata changed outside recorded safeguards")
+    require(before == after, "Reused metadata changed outside recorded safeguards")
+
+
+def required_fields(value, fields, label):
+    require(isinstance(value, dict), f"{label} must be an object")
+    missing = sorted(set(fields) - value.keys())
+    require(not missing, f"{label} missing required fields: {', '.join(missing)}")
+
+
+def recorded_pairs(value, label):
+    require(isinstance(value, list), f"{label} must be a list")
+    require(all(isinstance(row, list) and len(row) == 2
+                and all(isinstance(item, str) and item for item in row)
+                for row in value), f"Invalid {label}")
+    pairs = [tuple(row) for row in value]

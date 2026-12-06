@@ -1,0 +1,73 @@
+### N1 kanji batches
+
+
+These apply to the JLPT N1 kanji expansion (issue 60). The current state and next steps are in the
+[notes](../docs/n1-authoring-notes.md#continuation-state-after-b170-2026-11-25) and the
+[2026-11-25 hand-off](../docs/n1-handoffs/2026-11-25/README.md); each rule below comes from a batch that hit it.
+
+- **Evidence of delivery.** Fetch `origin/main` and re-derive the counts from `docs/n1-sources/source-index.json` and the
+  publication receipts before planning, because other sessions merge to `main` meanwhile. A `batch-N-progress.json`
+  ledger is not proof of publication: B106 and B107 keep `published: []`, yet 勅 and 勘 are cards on `main`. Use the
+  receipt, the CI run of that exact commit and the ZIP comparison.
+- **One writer, drafts off shipped paths.** One session at a time authors and publishes N1 batches. Keep an unreviewed
+  membership file and its `strokes/*.json` out of `main`: `strokes/` is listed in `manifest.json` and ships in the
+  archive, so a draft stays in the batch worktree or the hand-off folder until its reviews are closed.
+- **Desktop App review routing.** When coordinating in the GitHub Copilot Desktop App, prefer a visible, read-only
+  App child for packet review over a separately spawned CLI reviewer. The [B190 routing checkpoint](../docs/n1-authoring-notes.md#desktop-app-review-routing-2026-12-03)
+  records successful in-place reads after standalone launches failed. Use the child's normal permission flow;
+  stop on denial rather than copying, moving or inlining files to evade it. Read success does not establish that an
+  approval dialog was exercised. A fresh child is a disclosed replacement, not the original reviewer's resumed
+  session; the existing facet, actual-model, serial-review and reconciliation requirements still apply.
+- **Re-root after an integration merge.** When `main` moved after the draft was rooted, set `baseCommit` in both the
+  membership file and the ledger inside the merge commit, as B167 to B169 did, and leave `selectionBase` at the old base
+  (nothing in `tools/` reads it). `tools/audit_n1_batch.py` requires the two `baseCommit` values to match and requires
+  `source-index.json` and `baseline-word-candidates.json` to equal their versions at that commit. `b170_publish.py` asserts
+  `origin/main == baseCommit` (and `HEAD^2 == baseCommit` for a merge), so redo the merge if `main` moves again. The
+  writer's `b170_close.py` (in the hand-off) cannot close a re-rooted merge unchanged: the merge commit has already moved
+  `baseCommit` to `origin/main`, so it takes its no-merge branch and fails its `HEAD` assertion. For a merge close,
+  replace its lines 14 to 22 with `b169_close.py` lines 14 and 15 and keep the hand-written `integration` record, adding
+  `merged: true` and `upstream`, which `b170_publish.py` reads (hand-off README, "Integration rule"; that change has not
+  been run). Keep reviewed blobs byte for byte, combine an upstream edit to the same card by hand (B168 問), rebuild
+  `manifest.json` and rerun the gates.
+- **Metadata ids on one line.** `meta_scan.py` (under `docs/n1-reviews/batch-137-closure/confirm-packet/gpt/evidence/`)
+  counts JMdict ids only on the first `Metadata:` line, so ids on a wrapped continuation or a `Dictionary:` line read as
+  missing. B167 閉 and 凡 and B168 縫 collapsed theirs into one line.
+- **Scripts and inputs live on the writer PC.** The batch scripts hard-code the worktree name and base commit, and
+  `n1lib.py` defaults `N1_REPO` to a stale clone: adapt a copy and set `N1_REPO`. The pinned `JMdict_e.gz` (sha256 in
+  `docs/n1-sources/continuation-inputs.json`) is known to exist only on that PC: on 2026-11-25 EDRDG's current file
+  differed from the pin and EDRDG offers no dated copies, so never substitute one silently; add a new pin record as B135
+  did and disclose it. The Joyo table PDF and the KanjiVG stroke inputs can be fetched again.
+- **Quoting and rare glyphs.** Quote dictionary text only as short cited clauses, never a full Digital Daijisen entry
+  or a scraped page. Avoid glyphs in U+2E80 to U+2FDF and U+3400 to U+4DBF, and check any other code point in Android's
+  `RareHan.isRare` ranges (U+F900 to U+FAFF, U+20000 to U+2FFFF) first: `RareHanTest` fails on a rare code point that is
+  missing from its `covered` set, and 13 already used are missing from the fonts
+  ([Android #147](https://github.com/stop-cran/kanji-cards-android/issues/147), open).
+- **Android CI follows content `main`.** Android's CI clones this repository's `main` at run time and runs on Android
+  pushes to `main` and pull requests, so a content change reaches it at the next Android run and nothing here triggers
+  one. On 2026-11-25 `RareHanTest` had failed in all nine observed Android `main` runs (2026-11-15 to 2026-11-21). The log
+  does not name the cloned content commit, so the content behind each run is a candidate inferred from the checkout's file
+  count and the content push times; the first red run's candidate held two uncovered code points (U+2EA4 in 援, U+2ECF in
+  廊). Content CI does not run Android tests and no JDK or Android SDK was found on the writer PC, so a batch whose cards
+  use any code point in the ranges above lists them in the checkpoint's limits. Whether to extend Android's font subset
+  or revise the 22 cards is an open owner decision recorded in #147 (linked above); until it is made, do not rewrite
+  published cards only to avoid those code points.
+- **Direct signed pushes.** N1 batches and hand-off docs go to `main` as signed fast-forward pushes by `stop-cran`:
+  `b170_publish.py` pushes `HEAD:main`, then requires GitHub's `verified: true` and a successful CI run on that exact SHA.
+  On 2026-11-25 `main` had no branch protection or rulesets (`gh api repos/stop-cran/learning-japanese/rules/branches/main`
+  returned `[]`). The owner had asked in earlier sessions for pushes to the default branch as `stop-cran`, and the
+  writers' brief added signing and never rewriting pushed history; none of that is a repository rule. This differs from
+  the feature-branch advice in "Local working trees and publishing", which was added after a Russian-edition publication
+  (its 2026-11-25 entry below). Fetch first, push fast-forward only, and never rewrite pushed history.
+- **Word tags and levels.** JMdict `news2` and `spec2` count as qualifying tags (owner decision, issue 60 comment
+  7112026459, applied since B160); name them in the ledger note, as B170 did for 慶弔. New words carry no JLPT level.
+- **Budget.** Indexed content packages (`docs/content-packages.md`, Android `7b547e9` and later) are the supported delivery
+  path; their limits (40 MiB per package, 512 MiB per set) are hard gates in `content_packages.py check`. The legacy
+  single-archive guards in `check_content_budget.py` (62 MiB retained, 80 MiB inflated, 42 MiB compressed, 18,000 entries)
+  now only warn (`::warning::` in CI, `legacyZipWarnings` in its output and in the legacy ZIP receipt): past them, APKs
+  older than `7b547e9` and the commit-ZIP fallback keep their last accepted content instead of syncing. Owner decision
+  (2026-12-01): only the owner's devices run the app, so old APKs need not be supported. Per-file limits, the 20 MiB
+  task-media budget and export-ignore safety remain hard errors; `--strict-legacy` restores the old failing behaviour.
+  At B170 CI printed 57,070,495 retained bytes; B161 to B170 added 71,971 per batch on average and 130,105 at most
+  (B169), an observation rather than a bound. Read the figures from CI's `check_content_budget.py` output or the batch's
+  `zip-receipt.json`: a Windows checkout with `core.autocrlf=true` counts CRLF, so a local run over-read by 616,084 bytes
+  at B170.

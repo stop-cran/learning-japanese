@@ -1,0 +1,49 @@
+FILE tools/validate.py; lines 178-226
+def word_declarations(header: str, name: str) -> list[tuple[str, str, bool]]:
+    declarations = []
+    for line in header.split("\n"):
+        if not line.strip(KOTLIN_WHITESPACE) or line.lstrip(KOTLIN_WHITESPACE).startswith("#"):
+            continue
+        key, colon, raw = line.partition(":")
+        key = key.strip(KOTLIN_WHITESPACE)
+        if colon and key.strip("'\"") == name:
+            declarations.append((key, raw.strip(KOTLIN_WHITESPACE), line[0] in KOTLIN_WHITESPACE))
+    return declarations
+
+
+def check_word_jlpt_declaration(path: Path, header: str) -> None:
+    # Last-value-wins parsing can hide duplicate or indented declarations.
+    declarations = word_declarations(header, "jlpt")
+    if declarations and (len(declarations) != 1 or declarations[0][0] != "jlpt"
+                         or declarations[0][2] or not re.fullmatch("[1-5]", declarations[0][1])):
+        err(path, "'jlpt' must be a single top-level unquoted integer from 1 to 5")
+
+
+def valid_word_typing_hint(hint: object) -> bool:
+    return (isinstance(hint, str) and 1 <= len(hint) <= MAX_TYPING_HINT_CODE_POINTS
+            and not any(unicodedata.category(char) == "Cc" or char in TYPING_HINT_FORBIDDEN
+                        for char in hint)
+            and hint not in {"~", "null", "Null", "NULL"} and not hint.startswith(("- ", "? ")))
+
+
+def check_word_typing_hint_declaration(path: Path, header: str) -> str | None:
+    declarations = word_declarations(header, "typing_hint")
+    if not declarations:
+        return None
+    if len(declarations) != 1 or declarations[0][0] != "typing_hint" or declarations[0][2]:
+        err(path, "'typing_hint' must be a single top-level unquoted key")
+        return None
+    hint = declarations[0][1]
+    if not valid_word_typing_hint(hint):
+        err(path, "'typing_hint' must be 1-32 code points of plain, unquoted single-line text "
+            "without YAML syntax, null literals or control characters")
+        return None
+    return hint
+
+
+def check_word_list_declaration(path: Path, header: str, name: str) -> None:
+    declarations = word_declarations(header, name)
+    if declarations and (len(declarations) != 1 or declarations[0][0] != name
+                         or declarations[0][2] or not declarations[0][1].startswith("[")
+                         or not declarations[0][1].endswith("]")):
+        err(path, f"'{name}' must be a single top-level unquoted key with an inline list")
