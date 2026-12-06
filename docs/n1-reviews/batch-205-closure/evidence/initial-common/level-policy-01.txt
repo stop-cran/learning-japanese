@@ -1,0 +1,231 @@
+# JLPT study levels and sources
+
+The `jlpt` field is a community study label, not an official assignment of an individual kanji, word or grammar item to an examination.
+The [official JLPT FAQ](https://www.jlpt.jp/e/faq/index.html#anchor28) explains why vocabulary, kanji, and grammar lists
+have not been published for the test revised in 2010. Official competence descriptions and sample questions are not exhaustive lists.
+
+## Baseline
+
+For **kanji**, use the community sets exposed by [kanjiapi.dev](https://kanjiapi.dev/):
+
+- [N5](https://kanjiapi.dev/v1/kanji/jlpt-5): 79 characters in the snapshot inspected on 2026-10-08.
+- [N4](https://kanjiapi.dev/v1/kanji/jlpt-4): 166 characters in that snapshot, excluding the N5 set.
+- [N3](https://kanjiapi.dev/v1/kanji/jlpt-3): 367 characters in the snapshot inspected on 2026-10-09.
+- [N2](https://kanjiapi.dev/v1/kanji/jlpt-2): 367 characters in the
+  [snapshot retrieved on 2026-10-21](n2-source-snapshot.json). All are present after
+  [25 independently reviewed batches](n2-review.md#final-project-verification-and-completion):
+  365 additions and the preserved existing 珍 and 短 cards.
+- [N1](https://kanjiapi.dev/v1/kanji/jlpt-1): 1,232 distinct characters in the
+  [2026-11-02 implementation freeze](n1-source-snapshot.json). Existing members
+  士・奇・怪・訳 are preserved; **1,228 additions remain pending** at that freeze.
+  The [N1 kanji notes](n1-authoring-notes.md) distinguish source preparation from
+  authored, independently reviewed and published coverage. The separate 妖
+  exception below remains unchanged. This is not yet a delivered N1 study set.
+  The twelve-card pilot adds 幹・氏・扱・乃・凹・凸・矛・鷹・彗・漱・栞・莉;
+  its [acceptance record](n1-reviews/pilot-native-single-import-acceptance.md)
+  distinguishes local bounded owner-testing acceptance from publication.
+  The published pilot and four-card [batch 002](n1-sources/batch-002-publication.json)
+  delivered sixteen additions at that checkpoint, not complete N1 coverage.
+  Three-card [batch 003](n1-sources/batch-003-progress.json), 苗・畔・畝,
+  is now [published and verified](n1-sources/batch-003-publication.json) after
+  independent two-family review, original-session confirmations and fresh
+  Android/integration/publication checks. At that checkpoint they delivered
+  **19 additions**: 23 source members plus 妖, with **1,209 still to deliver**.
+  Three-card [batch 004](n1-sources/batch-004-progress.json), 杉・桐・柳,
+  is [published and verified](n1-sources/batch-004-publication.json) after
+  independent two-family review on the same signed snapshot, fresh non-skipped
+  Android checks and combined-main/CI/exact immutable ZIP acceptance.
+  At that checkpoint the published count was **22 additions**: 26 source
+  members plus 妖, with **1,206 additions still to deliver**.
+  Three-card [batch 005](n1-sources/batch-005-progress.json), 松・桃・梅,
+  is now [published and verified](n1-sources/batch-005-publication.json).
+  The [reconciliation](n1-reviews/batch-005-reconciliation.json) retains both
+  blind model-family reports, original-session supplement, optional dispositions
+  and the disclosed initial internal read overlap. Teaching is unchanged.
+  The historical Android permission denial is preserved; exact-command
+  parent recovery passed all four named cases without skips, then current-main,
+  CI and every immutable public ZIP runtime hash were verified.
+  The combined published count is **25 additions**: 29 source members plus 妖,
+  with **1,203 additions still to deliver**. Compatible Android `f9b59a2` or
+  later is required; physical-phone/general-release acceptance remains
+  explicitly outstanding, not inferred from bounded owner-testing delivery.
+  Its supporting words have no level inferred from these N1 kanji; reused
+  松・梅・梅雨 retain their independently sourced N3 vocabulary levels.
+  Two-card [batch 006](n1-sources/batch-006-publication.json), 栗・梨,
+  subsequently passed its exact parent Android recovery and signed
+  combined-main/CI/immutable-ZIP publication gates, reaching **27 published
+  additions; 1,201 still to deliver** at `7b9f503`.
+  [Batch 007](n1-sources/batch-007-progress.json), 柚・椿, is now
+  **published and verified for bounded owner testing** after two blind
+  model-family reviews and both original-session correction confirmations.
+  Its [reconciliation](n1-reviews/batch-007-reconciliation.json) preserves
+  the qualified garden-tree quiz finding, two conservative direct guards,
+  optional dispositions and actual read/process limits.
+  Its [publication record](n1-sources/batch-007-publication.json) preserves
+  exact parent Android recovery, current-main/CI and every immutable public
+  ZIP runtime hash, including the historical execution denial.
+  Terminal `ef4b03b` delivered **29 additions; 1,199 still to deliver**.
+  Its supporting words likewise have no vocabulary level inferred from
+  their kanji. The compatible-client and outstanding physical-phone/
+  general-release qualifications above remain unchanged.
+  [Batch 008](n1-sources/batch-008-progress.json), 楓・楠, has
+  **published and verified for bounded owner testing** after two blind model-family
+  initial reviews and both original-session clarity confirmations. Its
+  [reconciliation](n1-reviews/batch-008-reconciliation.json) preserves the
+  localized maple cross-reference fix, original reports and actual limits.
+  Its two necessary supporting words have no vocabulary level inferred
+  from their kanji. Its [publication record](n1-sources/batch-008-publication.json)
+  preserves fresh Android and combined-main/CI/immutable-ZIP acceptance at
+  terminal `7d0fd6f`: **31 additions; 1,197 still to deliver**.
+  [Batch 009](n1-sources/batch-009-progress.json), 杏・李, contains
+  **published and verified bounded owner-testing cards** and two necessary plant-noun support articles.
+  All six metadata readings are preserved; only あんず・すもも are offered.
+  Its [reconciliation](n1-reviews/batch-009-reconciliation.json) preserves both
+  blind model-family initials, the source-backed 杏 lexical-origin correction,
+  both original-session confirmations and the disclosed confirmation-tool overlap.
+  Its [publication record](n1-sources/batch-009-publication.json) preserves
+  fresh non-skipped Android, combined-main checks, green CI and every immutable
+  public ZIP runtime hash at accepted `add0c53`: **33 additions; 1,195 still to deliver**.
+  Supporting-word levels are not inferred from their kanji; compatible-client
+  and outstanding physical-phone/general-release qualifications remain unchanged.
+  [Batch 011](n1-sources/batch-011-publication.json), 梓・橘, is
+  **published and verified for bounded owner testing**, following
+  [batch 010](n1-sources/batch-010-publication.json).
+  Both blind model-family initials reviewed the same unchanged teaching;
+  their [reconciliation](n1-reviews/batch-011-reconciliation.json) retains
+  all original findings, optional dispositions and actual read/process limits.
+  Fresh non-skipped Android, combined-main, green CI and all immutable public
+  ZIP runtime hashes passed at accepted `84bdf2a`.
+  Published coverage is **37 additions; 1,191 still to deliver**:
+  41 named source members plus the separate 妖 exception.
+  Supporting words have no vocabulary level inferred from their kanji.
+  Compatible-client and outstanding physical-phone/general-release
+  qualifications remain unchanged; this is not complete N1 coverage.
+
+  [Batch 017](n1-sources/batch-017-publication.json), 蛍, is
+  **published and verified for bounded owner testing** after the intervening
+  batches. Both sourced readings are preserved and selected; one necessary
+  support article and the existing N2 蛍光灯 component link were reviewed.
+  Two-family textual reconciliation and bounded native inspection of the older
+  螢 form retain their original process and failed-attempt limits.
+  Fresh non-skipped Android, combined-main checks, green CI and every immutable
+  public ZIP runtime hash passed at accepted `becadff`.
+  Published coverage is **44 additions; 1,184 still to deliver**:
+  48 named source members plus the separate 妖 exception.
+  Supporting-word levels are not inferred from kanji; compatible Android
+  `f9b59a2` or later and the outstanding physical-phone/general-release
+  qualifications remain explicit. This is not complete N1 coverage.
+
+  [Batch 019](n1-sources/batch-019-publication.json), 蚊, is
+  **published and verified for bounded owner testing**, following
+  [batch 018](n1-sources/batch-018-publication.json).
+  Both full readings are preserved; only か is offered. The existing N2
+  mosquito word retains its identity, level, reading and exclusion; only
+  its component link changes. Two-family review, recovered fresh non-skipped
+  Android, combined-main checks, green CI and every immutable public ZIP
+  runtime hash passed at accepted `78ef50d`.
+  Published coverage is **46 additions; 1,182 still to deliver**:
+  50 named source members plus the separate 妖 exception.
+  The compatible-client and outstanding physical-phone/general-release
+  qualifications remain unchanged; whole-set reconciliation is pending.
+
+  [Batch 020](n1-sources/batch-020-publication.json), 蝶, is
+  **published and verified for bounded owner testing** with one necessary
+  butterfly word article; its vocabulary level is not inferred from the
+  kanji. The full sole on-reading is preserved and selected with linked
+  support. Two-family review, recovered fresh non-skipped Android,
+  combined-main checks, green CI and every immutable public ZIP runtime
+  hash passed at accepted `e3eeeb3`.
+  Published coverage is **47 additions; 1,181 still to deliver**:
+  51 named source members plus the separate 妖 exception.
+  The compatible-client and outstanding physical-phone/general-release
+  qualifications remain unchanged; this is not complete N1 coverage.
+
+  [Batch 021](n1-sources/batch-021-publication.json), 蚕, is
+  **published and verified for bounded owner testing** with one necessary
+  silkworm word article, not an inferred N1 vocabulary assignment.
+  All four full source readings and their order are preserved; only かいこ
+  is offered with its own linked support. Recognition and source-only
+  dispositions remain distinct. Two-family review, recovered fresh
+  non-skipped Android, combined-main checks, green CI and all 8,189 immutable
+  public ZIP runtime hashes passed at accepted `f479944`.
+  Published coverage is **48 additions; 1,180 still to deliver**:
+  52 named source members plus the separate 妖 exception.
+  Compatible-client and outstanding physical-phone/general-release
+  qualifications remain unchanged; whole-set reconciliation is pending.
+
+  [Batch 023](n1-sources/batch-023-publication.json), 鮎, is
+  **published and verified for bounded owner testing**, following batch 022.
+  All four full readings remain in source order; only あゆ is offered.
+  Its necessary support article has no vocabulary level inferred from kanji.
+  Two-family textual review, bounded native 广/鯰 fallback inspection,
+  fresh non-skipped Android and combined-main checks passed. Green CI
+  and all 8,195 immutable public ZIP runtime hashes were verified at
+  signed acceptance `5fa725f`. Published coverage is **50 additions;
+  1,178 still to deliver**: 54 named source members plus separate 妖.
+  The compatible-client and outstanding physical-phone/general-release
+  qualifications remain unchanged; whole-set reconciliation is pending.
+
+Record the retrieved set and date when expanding coverage. Compare characters, not just counts. Existing cards for a level count
+toward its coverage; do not create duplicate cards. Complete coverage of a level means all characters in its named source set, not an official guarantee
+about every character that could appear in the exam. Earlier-level knowledge is still needed for higher-level study.
+
+An API `null`, a missing entry, or a network failure does not authorize an inferred level. Check another identified learning source
+and document any exception below. If evidence still conflicts, leave the decision unresolved rather than silently choosing a number.
+Historical KANJIDIC levels are not modern N-numbers: [old Level 4 corresponds to N5, and old Level 3 to N4](https://www.jlpt.jp/e/faq/index.html#anchor13).
+
+  [Batch 037](n1-sources/batch-037-publication.json), 蛇, is
+  **published and verified for bounded owner testing**, after the intervening
+  batches. All four on-readings and へび remain in source order; practice
+  selects ジャ・ダ・へび, with recognition-only イ and qualified source-only ヤ.
+  Two necessary support words have no vocabulary level inferred from the
+  kanji; reused N2 蛇口 retains its identity and level.
+  Original two-family review, confirmations, bounded native fallback/visual
+  evidence and fresh non-skipped Android checks are retained with their limits.
+  Combined-main checks, green CI and all **8,238 immutable-public-ZIP runtime
+  hashes** passed at accepted `a1871eac`. Published coverage is **64 additions;
+  1,164 still to deliver**: 68 named source members plus the separate 妖
+  exception. Compatible Android `f9b59a2` or later and outstanding
+  physical-phone/general-release qualifications remain explicit.
+  This is not complete N1 coverage.
+
+  [Batch 063](n1-sources/batch-063-publication.json), 倣, is
+  **published and verified for bounded owner testing**, after the intervening
+  batches. Full ホウ・なら.う and both practice selections are preserved.
+  Necessary support 模倣 has no vocabulary level inferred from kanji; reused
+  倣う retains its identity and metadata. Two-family review and bounded native
+  acceptance retain their historical process and evidence limits. Fresh
+  combined-main checks, green CI and all **8,317 immutable public ZIP runtime
+  hashes** passed at signed acceptance `d656fe9d`. Published coverage is
+  **90 additions; 1,138 still to deliver**: 94 named source members plus
+  separate 妖. Compatible Android `f9b59a2` or later is required;
+  physical-phone/general-release and whole-set acceptance remain outstanding.
+
+## Documented exceptions
+
+| Kanji | Repository label | Evidence and reason |
+| --- | --- | --- |
+| 分 | N5 | kanjiapi.dev returned `jlpt: null` on 2026-10-08. [Kanshudo](https://www.kanshudo.com/kanji/%E5%88%86) explicitly labels 分 N5; [JLPT Sensei's N5 list](https://jlptsensei.com/jlpt-n5-kanji-list/) includes it. These are community sources, not an official ruling. |
+| 妖 | N1 | kanjiapi.dev returned `jlpt: null` on 2026-10-10. [Kanshudo's 妖 details](https://www.kanshudo.com/kanji/%E5%A6%96) explicitly display **JLPT: N1**. This is the kanji's level label, not an inference from its usefulness rating or school grade. |
+
+With the 分 exception, the repository's N5 study set has 80 characters. Keep the card's `jlpt`, its `jlpt-nX` tag, and its facts line
+in agreement. Reassess an exception if its cited evidence changes; do not overwrite it merely because the baseline still has no value.
+
+### N3/N2 supplementary study placements
+
+The [2026-11-06 supplementary source record](n3-n2-supplement-sources.json)
+compares all four pages of each JLPT Sensei list with published EN
+`1f317f0762513720709ab0ca215f19ff021ca596`. Both 367-character primary
+sets were complete; the additions below cover the secondary source as well.
+They are explicit **earlier-study placements**, not official omissions or a
+claim that the source disagreement has been resolved.
+
+| Kanji | Repository label | Evidence and disposition |
+| --- | --- | --- |
+| 的・誰・身・阪 | N3 | [JLPT Sensei N3](https://jlptsensei.com/jlpt-n3-kanji-list/) includes all four; the individual kanjiapi entries returned no JLPT level. |
+| 坊 | N2 | [JLPT Sensei N2](https://jlptsensei.com/jlpt-n2-kanji-list/) includes it; kanjiapi returned no JLPT level. |
+| 保・案・派・第・策・結 | N2 | JLPT Sensei includes them at N2; kanjiapi classifies them as N1. They are deliberately introduced earlier to cover the supplementary N2 set, without relabelling an existing card or erasing the contrary source evidence. |
+
+This gives **371 N3** and **374 N2** kanji: the original sets remain intact.
+N3 retains **念**, which belongs to the primary set but not Sensei's 370-entry
+N3 list. Higher-level study includes earlier knowledge; the six N1-source

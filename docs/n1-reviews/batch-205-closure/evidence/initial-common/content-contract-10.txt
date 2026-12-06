@@ -1,0 +1,37 @@
+The comparison label 相違（そうい） means different stated outcomes, not every contrastive use of は.
+Three open-framing questions accept both は and が, with one substantive additional correct option each.
+Their visible pool permits those two framings without an added inclusion claim; it does not assert unrestricted
+interchangeability in every discourse. Case-combination drills explicitly retain a supplied に, で or と.
+Wrong-option feedback distinguishes violating that task from being ungrammatical in every possible context.
+
+Coverage includes a 好き frame without imposing one universal subject/object analysis, identifying a familiar
+person as the answer to a who-question, negative も without reversing polarity, unstated alternatives after は,
+and omission whose understood traveller is not the speaker. Relative clauses, が/の alternation, scalar も,
+question-word compounds and a complete formal-noun comparison remain outside this set.
+
+All 36 prompts have author-reviewed vocabulary: 110 lexical spans, all linked to 48 inspected canonical identities.
+All 523 previous exercises and complete vocabulary inventory records are preserved. The inventory remains `pilot`,
+with 162/559 reviewed prompts and the same 397 pending. No JLPT labels, app behavior or schema are changed.
+The initial article and all 36 exercises received blinded independent reviews by `gpt-6-astra` and `claude-opus-5.5`.
+Both original reviewers reconciled the full revised article and 11 changed exercises against the actual diff,
+with no remaining actionable findings; unchanged exercise/vocabulary coverage carries forward on matching content.
+The corrections clarify negation, predicate-specific が roles and identifying contexts, and replace the narrow
+対比 response label with 相違 without changing particle answers. See [review lessons](../REVIEW.md#reusable-grammar-review-lessons).
+
+## Links and safety
+
+- Links between imported pages are relative `.md` paths (`../words/大小.md`) so they also work on GitHub. The app turns them into in-app navigation with a back button.
+  Relative links in imported content must target `kanji/`, `words/`, or `articles/`: `docs/` is not included in the content manifest.
+- Other links must be `https://`. Raw HTML is not allowed. Text that names a kanji or word without a card is left as plain text.
+- A word article must link (e.g. `[冗](../kanji/冗.md)`) every kanji listed in its `kanji:` field that has a card in `kanji/`; kanji without a card are exempt. `tools/validate.py` enforces this.
+- Review state in the app is keyed by the kanji character, so don't rename cards; change `title` and body freely.
+
+## Tools
+
+```
+pip install pyyaml svgpathtools==1.8.0
+python tools/generate_strokes.py     # creates missing strokes/*.json
+python -m unittest discover -s tools -p "test_*.py"  # validator regression tests
+python tools/validate.py             # checks front matter, links, stroke counts
+python tools/build_manifest.py       # refreshes manifest.json
+```

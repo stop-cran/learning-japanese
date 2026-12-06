@@ -1,0 +1,74 @@
+{
+  "qualifies": "n1-native-upstream-rebind-fb79ecd8.json",
+  "qualifiedSha256": "1be4ec03542b0010cca3ce803641658fc5af2e4d5d1197349b7de4e48a4a4b8a",
+  "correction": {
+    "field": "inspectedOtherChanges[3]",
+    "previousFileCount": 29,
+    "actualFileCount": 28,
+    "scope": "Corrects only an unmeasured file-count numeral; the complete changed-path set has no KanjiReadings.kt entry."
+  },
+  "comparison": {
+    "url": "https://github.com/stop-cran/kanji-cards-android/compare/a0e338c31369d797c63383471c7d201be88c403a...fb79ecd86659cbb8f6e458aee1acbe6e85cc4f20",
+    "commits": [
+      "35449f7a1556c6e4a78987d15fcb1f334b44bde3",
+      "618bfaeb59fbe09143169cd1cc27034e501b2de6",
+      "fb79ecd86659cbb8f6e458aee1acbe6e85cc4f20"
+    ],
+    "changedPaths": [
+      ".github/copilot-instructions.md",
+      "app/schemas/io.github.stopcran.kanji.data.AppDatabase/28.json",
+      "app/src/main/java/io/github/stopcran/kanji/KanjiApp.kt",
+      "app/src/main/java/io/github/stopcran/kanji/data/Database.kt",
+      "app/src/main/java/io/github/stopcran/kanji/data/SrsMapping.kt",
+      "app/src/main/java/io/github/stopcran/kanji/ui/WordQuizScreen.kt",
+      "app/src/main/java/io/github/stopcran/kanji/ui/WordQuizViewModel.kt",
+      "app/src/main/res/values-ru/strings.xml",
+      "app/src/main/res/values/strings.xml",
+      "app/src/test/java/io/github/stopcran/kanji/data/ContentSyncTest.kt",
+      "app/src/test/java/io/github/stopcran/kanji/data/CumulativeJlptMigrationTest.kt",
+      "app/src/test/java/io/github/stopcran/kanji/data/DatabaseMigrationTest.kt",
+      "app/src/test/java/io/github/stopcran/kanji/data/GrammarCurriculumMigrationTest.kt",
+      "app/src/test/java/io/github/stopcran/kanji/data/ListeningStudyTest.kt",
+      "app/src/test/java/io/github/stopcran/kanji/data/ReadingSchemaMigrationTest.kt",
+      "app/src/test/java/io/github/stopcran/kanji/data/TextReadingImportTest.kt",
+      "app/src/test/java/io/github/stopcran/kanji/data/TypingHintMigrationTest.kt",
+      "app/src/test/java/io/github/stopcran/kanji/ui/WordKanjiHelpViewModelTest.kt",
+      "app/src/test/java/io/github/stopcran/kanji/ui/WordTypingHintUiTest.kt",
+      "core/src/main/kotlin/io/github/stopcran/kanji/core/content/ContentParser.kt",
+      "core/src/main/kotlin/io/github/stopcran/kanji/core/content/Models.kt",
+      "core/src/main/kotlin/io/github/stopcran/kanji/core/words/TypedAnswer.kt",
+      "core/src/main/kotlin/io/github/stopcran/kanji/core/words/Words.kt",
+      "core/src/test/kotlin/io/github/stopcran/kanji/core/TypedAnswerTest.kt",
+      "core/src/test/kotlin/io/github/stopcran/kanji/core/WordTypingAlternativesParserTest.kt",
+      "docs/CONTENT-SCHEMA.md",
+      "docs/DB-VERSIONS.md",
+      "docs/DESIGN.md"
+    ]
+  },
+  "contentRevision": "03ab49d3433cd84540495b3de317877f33a68f0f",
+  "existingTypingAlternativeBindings": {
+    "ちょっと": {
+      "path": "words/ちょっと.md",
+      "sha256": "74243808de283971ae2646724902d0ac4b970f82724bc9c668bff0b203036106",
+      "word": "ちょっと",
+      "reading": "ちょっと",
+      "typing_alternatives": [
+        "少し"
+      ]
+    },
+    "少し": {
+      "path": "words/少し.md",
+      "sha256": "8a1c2a9d1727e22854324ba9db48fe463a7b84b62038eeca8f8a55998bd32a83",
+      "word": "少し",
+      "reading": "すこし",
+      "typing_alternatives": [
+        "ちょっと"
+      ]
+    }
+  },
+  "limits": [
+    "Both declared target IDs resolve to the exact existing primary word identity; this is metadata binding, not a new parser/import/native/device execution.",
+    "Historical source/runtime evidence remains labeled with its actual old revision.",
+    "No content or app change and no B205 acceptance."
+  ]
+}

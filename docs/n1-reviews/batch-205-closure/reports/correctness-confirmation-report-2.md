@@ -1,0 +1,3 @@
+**B205 confirmation: CLEAN for correctness and scoped coverage across all seven revised articles.** C1–C3 are resolved. For C4, the governing issue already permits qualified source-only explanations, and the revised 啄 and 嘉 rows meet that requirement without inventing spellings or adding quiz readings.
+
+The 啄木鳥 reading distinction, figurative 角 citation, dictionary and biwa glosses, and 喬木–杏 exclusion introduce no correctness regression. I verified the packet against commit `87919d6d0870` and sent the full report to **N1 kanji completion**. No files changed. This confirmation does not certify the quiz engine, Type grading, rendering, or publication.

@@ -1,0 +1,110 @@
+{
+ "initialException": {
+  "status": "Preserved and disclosed; bounded serial confirmation and correction of the claim pending.",
+  "overlappingReads": [
+   {
+    "at": "2026-12-06T13:54:46Z",
+    "files": [
+     "support-policy-01.txt",
+     "rubric-01.txt"
+    ]
+   },
+   {
+    "at": "2026-12-06T14:00:35Z",
+    "file": "reviewer temporary b205reach.txt",
+    "ranges": [
+     [
+      1278,
+      1300
+     ],
+     [
+      1715,
+      1750
+     ]
+    ]
+   },
+   {
+    "at": "2026-12-06T14:04:29Z",
+    "files": [
+     "comparison-19.txt",
+     "comparison-17.txt"
+    ],
+    "requestedRanges": [
+     [
+      45,
+      120
+     ],
+     [
+      162,
+      270
+     ]
+    ],
+    "firstReturnedLines": 75
+   }
+  ],
+  "boundary": "Do not erase the original report, pretend the initial run was serial, or treat a later serial confirmation as retroactive compliance."
+ },
+ "boundedReinspection": [
+  {
+   "packetFile": "serial-support-policy.txt",
+   "original": "b205-packet-1319c8e35ea3/support-policy-01.txt",
+   "originalSha256": "e99fab173ef111db5f9ff044190c51e34c3196beb008f87afb3574a9656ba652",
+   "requestedOriginalRange": null,
+   "actualLines": 6,
+   "kind": "Immutable original packet text."
+  },
+  {
+   "packetFile": "serial-rubric.txt",
+   "original": "b205-packet-1319c8e35ea3/rubric-01.txt",
+   "originalSha256": "4313fc38f694b3fc621ab4716bb6373bc20a975d18257d84f4ae93e03e835822",
+   "requestedOriginalRange": null,
+   "actualLines": 69,
+   "kind": "Immutable original packet text."
+  },
+  {
+   "packetFile": "serial-comparison-19.txt",
+   "original": "b205-packet-1319c8e35ea3/comparison-19.txt",
+   "originalSha256": "8cd837de89258eee76c943cd39cad0e2da49964adaad73f8fc6e45ab608c0a10",
+   "requestedOriginalRange": [
+    45,
+    120
+   ],
+   "actualLines": 76,
+   "kind": "Immutable original packet text."
+  },
+  {
+   "packetFile": "serial-comparison-17.txt",
+   "original": "b205-packet-1319c8e35ea3/comparison-17.txt",
+   "originalSha256": "46bf4d5b6a90f8d890b9262825f919f70278561e1b36b88dfea494688185e52a",
+   "requestedOriginalRange": [
+    162,
+    270
+   ],
+   "actualLines": 109,
+   "kind": "Immutable original packet text."
+  },
+  {
+   "packetFile": "serial-projection-01.txt",
+   "toolCallId": "toolu_013Gh7gdE7wecXWLcsqbxV4c",
+   "originalRange": [
+    1278,
+    1300
+   ],
+   "deliveredResultSha256": "ae2499f2a72201670dd7874f4376cc40e92f988e6df2cb171494a159da3905b8",
+   "kind": "Exact historical delivered tool text. Original temporary file is gone.",
+   "limits": "Reinspection of retained output, not a fresh read of the deleted file or a rerun of the Python projection."
+  },
+  {
+   "packetFile": "serial-projection-02.txt",
+   "toolCallId": "toolu_0145gTabFAAn74mV2a1NxVJt",
+   "originalRange": [
+    1715,
+    1750
+   ],
+   "deliveredResultSha256": "8fae07101d9c61bfabb69984f7f645cb327fc120e891de6d41ab8d7e60eca1ea",
+   "kind": "Exact historical delivered tool text. Original temporary file is gone.",
+   "limits": "Reinspection of retained output, not a fresh read of the deleted file or a rerun of the Python projection."
+  }
+ ],
+ "limits": "A serial follow-up cannot make the original overlapping calls compliant. Preserve the original report and explicitly correct its strict-serial claim."
+}

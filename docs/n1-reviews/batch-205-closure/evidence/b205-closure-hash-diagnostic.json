@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "snapshot": "87919d6d087083f727bf01fd30513ef7aa9c5110",
+  "failedDryRun": {
+    "shell": "4423",
+    "exitCode": 1,
+    "assertion": "sha(raw Git article bytes) == runtimeSha256",
+    "writesPerformed": false
+  },
+  "diagnostic": {
+    "shell": "4424",
+    "article": "kanji/木.md",
+    "rawGitSha256": "7703c4aafd86b06ac99d435905792e966ff7f8a9e99c24514f088377f9a2d445",
+    "workingFileSha256": "7703c4aafd86b06ac99d435905792e966ff7f8a9e99c24514f088377f9a2d445",
+    "crlfNormalizedSha256": "8555da6e3704a8722b6b7db2f7119eda4ef276e52f424b0df633709e7867cecc",
+    "manifestSha256ForArticle": "8555da6e3704a8722b6b7db2f7119eda4ef276e52f424b0df633709e7867cecc",
+    "rawBytes": 2037,
+    "crlfPairs": 48
+  },
+  "cause": "The closure's new assertion incorrectly equated raw Git hashes with normalized runtime text hashes. tools/build_manifest.py:18-19 normalizes CRLF to LF for text. The existing exact-commit archive proof already used that contract.",
+  "correction": "Use the generator's CRLF-only normalization when comparing to a runtime hash, while preserving raw Git hashes and separate exact raw-byte identity checks. Do not edit the reviewed 木 blob or rewrite any reviewed artifact.",
+  "scope": "A closure-helper assertion defect, not a learner-content, manifest, archive or importer defect. The corrected dry-run and canonical audit are separate subsequent evidence."
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "Author evidence-aggregation script, not a failing repository test.",
+  "failedCommandShell": "4393",
+  "diagnosticCommandShell": "4394",
+  "artifact": "b205-review-correction-unittest-v1.txt",
+  "failure": "The original aggregation assertion used a multiline ^OK$ regex on a decoded CRLF log and failed before writing either output record.",
+  "observedStatusBytes": "b'OK\\r'",
+  "splitLinesContainsExactOK": true,
+  "correction": "Normalize CRLF to LF only in the parsed string. Preserve and hash the original log bytes. Do not rerun or relabel the already successful 510-test command."
+}

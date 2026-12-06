@@ -1,0 +1,184 @@
+The owner-requested removal of the ambiguous ぶらぶら idling picture leaves 396 active illustrations; its generation and review
+history remain under `retired_scenes` in the provenance record, not in the runtime catalog or authoring plan.
+These later changes do not change the original #45 snapshot or imply owner approval of other images.
+
+## Strokes file
+
+```json
+{ "schemaVersion": 1, "kanji": "休", "source": "KanjiVG ...", "sourceRevision": "<commit>",
+  "viewBox": [0, 0, 109, 109], "strokeCount": 6,
+  "strokes": [ { "id": 1, "type": "㇒", "points": [[x, y], ...] } ] }
+```
+
+Optional `orderVariants` lists extra stroke orders the app accepts as clean. Each entry must be a different permutation of the
+integers `1..strokeCount`, not the default order (e.g. `[[1, 3, 2]]` for three strokes). Edit `tools/order_variants.json`
+(`{ "<char>": [[...]] }`) and run `generate_strokes.py`; only add orders backed by a source (MEXT 筆順指導の手びき, KanjiVG variants).
+
+Strokes are listed in stroke order; each stroke is 16 points sampled by arc length from the KanjiVG path.
+Validation also checks file/kanji identity, schema, numeric fields and point structure. Sixteen points is the generator's convention;
+the importer requires at least two finite two-coordinate points per stroke.
+
+## Grammar exercises
+
+For research starting points, consult the [grammar authoring source guide](grammar-authoring-sources.md).
+It links inspected examples and existing batch records, with source-specific retrieval caveats; it does not replace
+per-batch provenance or editorial review.
+
+`grammar/<set-id>.json` files use `schemaVersion: 1` and contain stable construction, relationship and exercise IDs. Each exercise
+has a Japanese prompt with exactly one `____` blank, an English translation or task instruction, evidence from the context, an explanation,
+the correct construction ID, accepted typed forms, and answer options with a rationale for every alternative. Every relationship
+must have examples targeting each of its constructions. Its linked `article` must be an existing `articles/<slug>.md` file.
+
+For interpretation or composition tasks, a complete pre-answer translation can reveal the answer.
+Use answer-independent English instructions in `translation` and put the full translation in
+the post-answer `explanation`. The one response slot may contain a label, fragment or whole sentence;
+state the required operation and spelling/spacing constraints without printing its answer.
+Preserve existing exercises' translation placement rather than silently rewriting their task.
+
+For a formation task, check what the learner can **assemble** from the instruction, not just whether it contains
+a whole accepted string. In the [book-purchase question](https://github.com/stop-cran/learning-japanese/blob/6af98cb717755690a9ca793e5454a96ebd7a8f9f/grammar/reports-questions.json#L142-L164),
+the cue gives `買います`, glosses it with `買う`, then asks the learner to convert it and append `か`.
+The learner can produce `買うか` without doing the conversion. Give the reading of the **supplied** form
+(`買います（かいます）`, “buy”); keep the plain-form model in the explanation. The required `か` can stay in the instruction.
+
+In a fixed-order reader, check the order of the **claims**, not just the answer buttons. For example, each
+[pair about kinds of things](https://github.com/stop-cran/learning-japanese/blob/6af98cb717755690a9ca793e5454a96ebd7a8f9f/grammar/descriptive-contexts.json#L146-L190)
+shares a passage. If the supported claim (`言える`) always comes first, its position gives away the answer even with
+the buttons hidden. Vary which claim comes first across passages in both the lesson and its index. Keep each claim
+linked to its own feedback and retain the shared example key: reversing two claims does not create another context.
+
+For readers with exercise links, try the index link before opening the answer. In the
+[key-holder pair](../grammar/formal-nouns-hoka-exclusion.json), the IDs start with `hoka` and `naka`:
+using them as URL fragments shows which word fills the blank, even when the link text just says “Exercise 1.”
+Use an answer-neutral destination for learner links (including links between paired questions). Keep the exercise
+ID for progress and group membership, and keep old bookmarks working. This is a reader check, not a JSON schema change.
+
+**Optional JLPT level:** an exercise may declare one `jlpt` integer from 1 to 5. Omit it when classification is uncertain;
+explicit `null`, quoted numbers, booleans, fractions and out-of-range values are invalid. Do not add redundant level tags or
+cumulative memberships. The app's new-material scope is cumulative (N3 includes N3/N4/N5), while browsing is exact; All and
+Unclassified remain explicit choices. Neither filtering nor adding/changing this field resets an exercise's existing progress.
+
+Classify the grammar required by the complete visible task, including its contrast, not merely the easier target, hardest word/kanji
+or most advanced optionally accepted formulation. An N5 grammar exercise need not contain only N5 words. Preserve accepted answers,
+comprehensible wording and existing translation/reading support; optional vocabulary help below is independent of grammar difficulty.
+JLPT labels are sourced editorial estimates, not an official syllabus or mastery claims. Record the evidence and qualifications
+in contributor source records, and leave unestablished cases unclassified. Follow the
+[grammar baseline](jlpt-levels.md#grammar-baseline): Bunpro primary, JLPT Sensei secondary, with documented scope differences
+and disagreements rather than vocabulary-derived or guessed levels.
+
+The [original corpus classification record](grammar-jlpt-sources.json) covers its 721-exercise baseline in 40 sets:
+170 N5, 210 N4, 235 N3, 102 N2 and four N1, with none unclassified in that snapshot.
+The [N5 foundations ledger](grammar-n5-foundations-sources.json) adds 125 N5 tasks in six sets;
+the [pointing/questions ledger](grammar-n5-pointing-sources.json) adds another 54 in one set;
+the [noun-description ledger](grammar-n5-descriptions-sources.json) adds 32 in one set;
+the [wants/plans ledger](grammar-n5-wants-sources.json) adds 38 in one set;
+the [reasons/contrasts ledger](grammar-n5-reasons-sources.json) adds 34 in one set;
+the [comparisons/change ledger](grammar-n5-comparisons-sources.json) adds 42 in one set;
+the [giving/receiving ledger](grammar-n5-giving-sources.json) adds 36 in one set;
+the [explanations/endings ledger](grammar-n5-endings-sources.json) adds 52 in one set;
+the [desire-comparison ledger](grammar-desire-sources.json) adds 34 in one set.
+The [ability/perception ledger](grammar-ability-perception-sources.json) adds 34 N4 tasks in one set.
+The [transitivity/results ledger](grammar-transitivity-results-sources.json) adds 28 N4 tasks in one set.
+The [trying/preparing/finishing ledger](grammar-try-prepare-complete-sources.json) adds 24 N4 tasks in one set.
+The [benefactive/request ledger](grammar-benefactive-requests-sources.json) adds 36 N4 tasks in one set.
+The [direction/development ledger](grammar-motion-stages-sources.json) adds 34 N4 tasks in one set.
+The [passive/participants ledger](grammar-passive-participants-sources.json) adds 30 N4 tasks in one set.
+The [causative/perspective ledger](grammar-causative-perspective-sources.json) adds 40 N4 tasks in one set.
+The [appearance/impressions ledger](grammar-appearance-impressions-sources.json) adds 38 N4 tasks in one set.
+The [judgment/expectation ledger](grammar-judgment-expectation-sources.json) adds 36 N4 tasks in one set.
+The [reports/questions ledger](grammar-reports-questions-sources.json) adds 40 N4 tasks in one set.
+The [volition/plans ledger](grammar-plans-goals-sources.json) adds 25 N4 tasks in one set.
+The [necessity/instructions ledger](grammar-necessity-instructions-sources.json) adds 41 N4 tasks and three N5 controls in one set.
+The [time/linking ledger](grammar-time-linking-sources.json) adds 38 N4 tasks in one set.
+The [respectful/humble ledger](grammar-honorific-humble-sources.json) adds 37 N4 tasks in one set.
+The [productive-descriptions ledger](grammar-productive-descriptions-sources.json) adds 30 N4 tasks in one set.
+The [quantity/scope ledger](grammar-quantity-scope-sources.json) adds 26 N4 tasks and two N5 controls in one set.
+The [conversation/discourse ledger](grammar-conversation-connectors-sources.json) adds 24 N4 tasks and four N5 controls in one set.
+The [ずつ bridge](grammar-quantity-zutsu-sources.json) adds 16 N3 interpretations without duplicating existing quantity owners.
+The [hopes/wishes follow-up](grammar-hopes-wishes-sources.json) adds 20 N4 tasks in one set.
+The [descriptive-context follow-up](grammar-descriptive-contexts-sources.json) adds 30 N4 tasks in one set.
+The [means/scope follow-up](grammar-means-and-scope-sources.json) adds 24 N4 interpretations in one set.
+The [degree/polarity follow-up](grammar-degree-and-polarity-sources.json) adds 24 N4 tasks in one set.
+The [mixed-context follow-up](grammar-contextual-transfer-sources.json) appends 32 N4 tasks to nine existing sets:
+eight domains and 24 shared scene keys, with no new group or gate. It repairs the thin critical-concession facet
+without claiming equivalent depth everywhere. One question-visible group label becomes neutral; old IDs, facets,
+exercise objects, vocabulary records, memberships and chapter mappings are retained.
+The [composition/text follow-up](grammar-composition-text-sources.json) adds 16 whole-sentence ordering tasks and
+12 text-grammar questions across six shared passages, in two sets and six groups. Complete responses use the
+existing v1 slot; there is no drag/drop or exam-simulation mode.
+Current practice is 2819 levelled exercises: 599 N5, 973 N4, 1139 N3, 104 N2 and 4 N1. Mixed-level articles derive their browsing levels from
+their matching exercises rather than a single article label. The [reviewed introduction pilot](grammar-introductions-pilot.json)
+supplied the initial 19 labels, all preserved: six before/after and nine action-stage exercises at N4, and four
+expectation/obligation exercises at N3. Its three optional `introductionGroups`, recommendation from temporal sequence to
+action stages, and absence of genuine prerequisites are unchanged by classification.
+
+**Optional introduction groups:** each group requires `id`, `label`, `facets` (`id`, `label`) and `members`
+(`exerciseId`, `facetId`, `exampleKey`). IDs use `[a-z0-9-]+`; labels/reasons are nonblank. Group IDs are source-global,
+but members must belong to the declaring file and have only one authored owner. Each facet targets one local construction/answer
+class and has at least two distinct context keys. Near-duplicate examples share a key; a paired context may share a key across facets.
+Do not merge unrelated same-spelled local constructions or change tested meaning while retaining an identity.
+
+Optional `next` contains `{groupId, importance, reason}` recommendations (integer importance 1-3).
+Legacy nested `requires` contains group-ID strings, not objects, but **publish new hard gates only through the set-level
+`foundationRequirements` envelope below**. Omitted arrays default empty; explicit null, duplicate/self links, unknown nested fields
+and malformed references are errors. Duplicate source-global groups and missing/cyclic prerequisites reject files and their dependents.
+Recommendation cycles are valid; missing optional targets warn and drop only that link. See the app's
+[complete group contract](https://github.com/stop-cran/kanji-cards-android/blob/main/docs/GRAMMAR-INTRODUCTIONS.md#additive-metadata).
+
+The app's opt-in focused-introduction pilot uses these groups without changing exercises, answers or SRS. Valid unowned exercises remain
+available through labeled compatibility contrasts. Invalid annotations never silently become compatibility groups. Phase D uses the
+maximum incoming importance from supported familiar groups, not summed links or exercise counts; exploration prefers score-zero
+choices within its unfamiliar-first eligible pool. Recommendations cannot bypass scope/prerequisites or interrupt an active focus.
+The app explains the strongest links and their source evidence locally. Group coverage/familiarity are conservative pilot
+heuristics, not mastery or an official curriculum. Regenerate the manifest after adding/changing runtime metadata.
+
+### Prerequisites and roadmap chapters
+
+The optional set-level envelope has exactly `schemaVersion` (the integer literal `1`) and `requires`. Its keys name authored groups
+in that file; values contain distinct, non-self, source-global foundation IDs:
+
+```json
+"foundationRequirements": {
+  "schemaVersion": 1,
+  "requires": {
+    "causative-perspective-cp-formation": [
+      "causative-perspective-causative-formation",
+      "passive-participants-formation"
+    ]
+  }
+}
+```
+
+Do not combine a declaration here with nonempty legacy `requires` on the same group. Compatible app parser epoch **6** applies these
+gates using earned readiness; older readers ignore the additive envelope instead of acquiring rolling-window locks. Never move new
+gates into legacy fields to make an old client enforce them. Omission retains existing group metadata; no declaration means no new gate.
+
+Hard prerequisites apply to guided new introductions, not to started exercise reviews. Readiness is earned per authored facet from
+two distinct example keys, at least one typed Good/Easy answer, and at least 24 elapsed hours within a 21-day qualifying window after
+the latest reset. Every current facet must qualify. Earned readiness does not expire with that window or an ordinary later lapse;
+recent familiarity, exercise FSRS and recommendations remain separate. Source-wide earned foundations may lie outside the selected
+new-item scope. A chapter is never a collective completion prerequisite.
+
+Use a hard edge only for an operation the dependent group actually needs. Inspect every facet and both typed and choice tasks:
+producing an unsupplied compound form differs from interpreting a supplied one. A form in the prompt, glossed vocabulary, shared
+spelling, a JLPT label, or an existing recommendation is not by itself a gate. Prefer immediate foundations, leaving comparisons and
+helpful background as recommendations. Record the exact operations, supporting sources, editorial sequencing judgment and limitations
+in the [curriculum ledger](grammar-curriculum-sources.json). Do not rewrite or regroup exercises merely to create a pleasing diagram.
+For mixed production/interpretation groups, identify the actual production facets that motivate a gate and explain why the existing
+group remains a coherent introduction unit. Do not claim that every member or answer mode needs that operation. A root group means
+no authored hard gate, not that its language needs no background.
+
+The optional `curriculum/grammar.json` catalog contains exactly `schemaVersion: 1` and `chapters`. Each chapter contains exactly
+`id`, `label`, and a nonempty `groups` array of authored group IDs. Chapter IDs use the group-ID slug syntax; labels are nonblank.
+Every mapped group has exactly one primary chapter. Chapters may span files and levels; their JSON ordering is not a prerequisite.
+The catalog is LF-hashed in the separate **`manifest.curriculum`** namespace, never `manifest.files`; changing it changes `contentVersion`.
+Only the exact, case-sensitive path `curriculum/grammar.json` is currently supported, including on Windows.
+Omission means no authored chapter catalog, not an empty or completed course.
+
+Partial mapping is valid. A present-but-unmapped authored foundation retains its identity, real prerequisites, readiness and group/list
+access; it is not a missing reference or a virtual compatibility group. Unowned exercises remain labeled compatibility practice, never
+invented readiness credentials. Record both dispositions explicitly. Adding a chapter or moving a group must not change its members,
+answers, lexical records, IDs or earned progress.
+
+Arrows point from foundation to dependent. Derive a chapter arrow only from a **direct** leaf edge whose endpoints map to different
+chapters, retaining every supporting leaf pair. Do not invent transitive arrows across unmapped nodes or a blocking "Ungrouped" chapter.
