@@ -241,6 +241,36 @@ def preview_binding(root: Path, plan: dict, engine) -> list[dict]:
             for selector, (entry, refs) in zip(plan["previewTurns"], preview_entries(plan))]
 
 
+def reuse_audio(root: Path, previous: Path, engine) -> int:
+    """Copy every preview/stage recording of a new plan from an earlier run; never synthesizes."""
+    if previous.resolve() == root.resolve():
+        raise ValueError("Choose the earlier run, not the new run")
+    with budget.run_lock(root):
+        plan = load_plan(root, engine)
+        requests = [clip_request(entry, refs, engine) for entry, refs in preview_entries(plan)]
+        requests += [clip_request(entry, stage["turns"], engine)
+                     for entry in plan["tasks"] for stage in entry["document"]["stages"]]
+        pending = {}
+        for request in requests:
+            if clip_receipt(root, request) in pending or clip_receipt(root, request).exists():
+                continue
+            if not clip_receipt(previous, request).exists():
+                raise ValueError("The earlier run has no exact recording for this renderer and these turns; "
+                                 "nothing was copied")
+            pending[clip_receipt(root, request)] = (request, verified_clip(previous, request, engine))
+        for receipt, (request, clip) in pending.items():
+            audio = root / clip["path"]
+            if audio.exists():
+                if file_hash(audio) != clip["sha256"]:
+                    raise ValueError("Existing content-addressed audio has different bytes")
+            else:
+                audio.parent.mkdir(exist_ok=True)
+                shutil.copyfile(previous / clip["path"], audio)
+            budget.write_json(receipt, {"request": request, "audio": clip})
+            verified_clip(root, request, engine)
+        return len(pending)
+
+
 def require_preview_approval(root: Path, plan: dict, engine) -> None:
     record = budget.read_json(root / "preview-approval.json")
     if (record["planSha256"] != tasks.canonical_hash(plan)
@@ -471,6 +501,8 @@ def main() -> None:
     rendering = commands.add_parser("render")
     rendering.add_argument("--allow-paid", action="store_true", required=True)
     rendering.add_argument("--phase", choices=("preview", "complete"), required=True)
+    reuse = commands.add_parser("reuse-audio", help="Copy verified recordings from an earlier run of the same renderer")
+    reuse.add_argument("--from", dest="previous", type=Path, required=True)
     for command in (plan, rendering):
         command.add_argument("--resource", required=True)
         command.add_argument("--subscription", required=True)
@@ -506,6 +538,9 @@ def main() -> None:
         import requests
         with requests.Session() as session:
             render(root, engine, args.resource, args.subscription, args.phase, session)
+    elif args.command == "reuse-audio":
+        count = reuse_audio(root, args.previous.resolve(), engine)
+        print(f"Copied {count} verified recordings; no speech was synthesized and no approval was copied.")
     elif args.command == "approve-preview":
         approve_preview(root, engine, args.note, args.reviewed_on)
     elif args.command == "approve-task":
