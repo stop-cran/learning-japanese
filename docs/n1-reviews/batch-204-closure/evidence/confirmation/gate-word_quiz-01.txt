@@ -1,0 +1,197 @@
+# Word-quiz option audit
+command: python word_quiz_audit.py <repo at the candidate> 天佑 射倖心 倭人 偲ぶ 匡正 叡知
+pool: 5801 word articles (the app's All word stack); reading-quiz pool: 4712 words with a reading to learn
+JMdict: pinned JMdict_e.gz (lean cache)
+Python port of WordQuizBuilder.select (meaning quizzes) and ReadingOptions.build (reading quiz) in evidence\app-code\Words.kt.
+A word in a tier that ties at the last needed slot is drawn at random; every listed tier member can appear.
+
+## 天佑 (てんゆう) "divine aid"
+type=kango tags=[kango, noun, belief] kanji=[天, 佑]
+quiz_exclusions (3): 恩恵 "benefit; blessing"; 援助 "aid; assistance; support"; おかげ "help; thanks to"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 6; 1 candidates above it, 5 tie at it
+  7  崇拝 (すうはい) "worship; deep adoration"  shared tags=[kango, noun, belief]
+  6  天気 (てんき) "weather"  shared tags=[kango, noun]
+  6  天気予報 (てんきよほう) "weather forecast"  shared tags=[kango, noun]
+  6  天然 (てんねん) "natural origin; nature"  shared tags=[kango, noun]
+  6  天然痘 (てんねんとう) "smallpox"  shared tags=[kango, noun]
+  6  天皇 (てんのう) "Emperor of Japan"  shared tags=[kango, noun]
+### reading quiz
+JMdict readings of the written form 天佑: てんゆう
+generated look-alikes (2 of these 2 are drawn at random; any left over fill a short corpus tier): でんゆう, てんゆ
+corpus slots: 1; reachable closeness tier >= 7 (2 words): 天候 てんこう, 天皇 てんのう
+
+## 射倖心 (しゃこうしん) "desire for a lucky win"
+type=kango tags=[kango, noun, gambling] kanji=[射, 倖, 心]
+quiz_exclusions (0): none
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 6; 0 candidates above it, 11 tie at it
+  6  中心 (ちゅうしん) "center; core; focus"  shared tags=[kango, noun]
+  6  心理 (しんり) "state of mind; psychology"  shared tags=[kango, noun]
+  6  心臓 (しんぞう) "heart organ"  shared tags=[kango, noun]
+  6  心身 (しんしん) "mind and body"  shared tags=[kango, noun]
+  6  決心 (けっしん) "resolve; determination"  shared tags=[kango, noun]
+  6  注射 (ちゅうしゃ) "injection"  shared tags=[kango, noun]
+  6  発射 (はっしゃ) "firing or launching a projectile"  shared tags=[kango, noun]
+  6  肝心 (かんじん) "crucial; essential"  shared tags=[kango, noun]
+  6  苦心 (くしん) "painstaking effort; taking pains"  shared tags=[kango, noun]
+  6  衷心 (ちゅうしん) "innermost feelings; sincerity"  shared tags=[kango, noun]
+  6  都心 (としん) "city center; downtown"  shared tags=[kango, noun]
+### reading quiz
+JMdict readings of the written form 射倖心: しゃこうしん
+generated look-alikes (2 of these 6 are drawn at random; any left over fill a short corpus tier): じゃこうしん, しゃごうしん, しゃっこうしん, しゃこしん, しゃこうじん, しゃこうっしん
+corpus slots: 1; reachable closeness tier >= 6 (2 words): 中心 ちゅうしん, 衷心 ちゅうしん
+
+## 倭人 (わじん) "Japanese people in historical accounts"
+type=kango tags=[kango, noun, history, people] kanji=[倭, 人]
+quiz_exclusions (1): 邦人 "Japanese national; fellow countryman"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 9; 0 candidates above it, 3 tie at it
+  9  捕虜 (ほりょ) "prisoner of war; captive"  shared tags=[kango, noun, people, history]
+  9  藩主 (はんしゅ) "domain lord; daimyo"  shared tags=[kango, noun, history, people]
+  9  騎士 (きし) "knight; mounted warrior"  shared tags=[kango, noun, people, history]
+### reading quiz
+JMdict readings of the written form 倭人: わじん
+generated look-alikes (1 of these 1 are drawn at random; any left over fill a short corpus tier): わしん
+corpus slots: 2; reachable closeness tier >= 6 (20 words): 主人 しゅじん, 人間 にんげん, 他人 たにん, 仙人 せんにん, 伶人 れいじん, 何人 なんにん, 個人 こじん, 友人 ゆうじん, 名人 めいじん, 夫人 ふじん, 婦人 ふじん, 役人 やくにん, 成人 せいじん, 本人 ほんにん, 犯人 はんにん, 知人 ちじん, 美人 びじん, 老人 ろうじん, 詩人 しじん, 邦人 ほうじん
+
+## 偲ぶ (しのぶ) "remember fondly"
+type=wago tags=[wago, verb, transitive, memory] kanji=[偲]
+quiz_exclusions (4): 思い出す "recall"; 思い付く "hit upon an idea; recall"; 覚える "memorize; remember"; 慕う "long for; adore; look up to"
+excluded from the other side: none
+### meaning quizzes (JpToEn and EnToJp share one option set)
+curated options: none
+scored slots needed: 3; last-slot score 7; 0 candidates above it, 161 tie at it
+  7  あてはめる (あてはめる) "apply a rule; fit into"  shared tags=[wago, verb, transitive]
+  7  あぶる (あぶる) "toast; warm over a fire"  shared tags=[wago, verb, transitive]
+  7  おどかす (おどかす) "threaten; startle"  shared tags=[wago, verb, transitive]
+  7  こぼす (こぼす) "spill; grumble"  shared tags=[wago, verb, transitive]
+  7  しゃぶる (しゃぶる) "suck; lick in the mouth"  shared tags=[wago, verb, transitive]
+  7  ずらす (ずらす) "shift; reschedule"  shared tags=[wago, verb, transitive]
+  7  なぐる (なぐる) "hit; punch"  shared tags=[wago, verb, transitive]
+  7  なさる (なさる) "do (honorific)"  shared tags=[wago, verb, transitive]
+  7  はがす (はがす) "peel off; strip off"  shared tags=[wago, verb, transitive]
+  7  ひっくり返す (ひっくりかえす) "turn upside down; overturn"  shared tags=[wago, verb, transitive]
+  7  ぶつける (ぶつける) "hit against; throw at; vent on"  shared tags=[wago, verb, transitive]
+  7  ほどく (ほどく) "untie; unfasten; unravel"  shared tags=[wago, verb, transitive]
+  7  ほめる (ほめる) "praise; compliment"  shared tags=[wago, verb, transitive]
+  7  またぐ (またぐ) "step over; span; straddle"  shared tags=[wago, verb, transitive]
+  7  まとめる (まとめる) "put together; summarize; finalize"  shared tags=[wago, verb, transitive]
+  7  よこす (よこす) "send or hand over toward me"  shared tags=[wago, verb, transitive]
+  7  上げる (あげる) "to raise; to give"  shared tags=[wago, verb, transitive]
+  7  乾かす (かわかす) "dry something"  shared tags=[wago, verb, transitive]
+  7  亡くす (なくす) "lose someone through death"  shared tags=[wago, verb, transitive]
+  7  企てる (くわだてる) "plan; attempt"  shared tags=[wago, verb, transitive]
+  7  保つ (たもつ) "maintain; preserve"  shared tags=[wago, verb, transitive]
+  7  儲ける (もうける) "earn; gain a profit; have a child"  shared tags=[wago, verb, transitive]
+  7  冒す (おかす) "brave danger; take a risk"  shared tags=[wago, verb, transitive]
+  7  冷やす (ひやす) "cool; chill something"  shared tags=[wago, verb, transitive]
+  7  凌ぐ (しのぐ) "endure; surpass"  shared tags=[wago, verb, transitive]
+  7  凝らす (こらす) "concentrate; apply effort"  shared tags=[wago, verb, transitive]
+  7  出す (だす) "take out; put out"  shared tags=[wago, verb, transitive]
+  7  切る (きる) "cut"  shared tags=[wago, verb, transitive]
+  7  刷る (する) "print"  shared tags=[wago, verb, transitive]
+  7  励ます (はげます) "encourage; cheer someone on"  shared tags=[wago, verb, transitive]
+  7  務める (つとめる) "serve as; play a role"  shared tags=[wago, verb, transitive]
+  7  占める (しめる) "account for; occupy"  shared tags=[wago, verb, transitive]
+  7  卸す (おろす) "sell wholesale; grate; cut up fish"  shared tags=[wago, verb, transitive]
+  7  収める (おさめる) "put away; achieve"  shared tags=[wago, verb, transitive]
+  7  取り上げる (とりあげる) "take up; confiscate; cover a topic"  shared tags=[wago, verb, transitive]
+  7  取り入れる (とりいれる) "take in; adopt; harvest"  shared tags=[wago, verb, transitive]
+  7  取り出す (とりだす) "take out; pick out; retrieve"  shared tags=[wago, verb, transitive]
+  7  取り消す (とりけす) "cancel; retract; revoke"  shared tags=[wago, verb, transitive]
+  7  受け持つ (うけもつ) "take charge of; be responsible for"  shared tags=[wago, verb, transitive]
+  7  味わう (あじわう) "savor; experience"  shared tags=[wago, verb, transitive]
+  7  呼び出す (よびだす) "summon; call up; invoke"  shared tags=[wago, verb, transitive]
+  7  呼び掛ける (よびかける) "call out to; appeal; urge"  shared tags=[wago, verb, transitive]
+  7  噛む (かむ) "bite; chew"  shared tags=[verb, wago, transitive]
+  7  塞ぐ (ふさぐ) "block; plug; feel down"  shared tags=[wago, verb, transitive]
+  7  壊す (こわす) "break; damage"  shared tags=[wago, verb, transitive]
+  7  売る (うる) "sell"  shared tags=[wago, verb, transitive]
+  7  外す (はずす) "remove; unfasten"  shared tags=[wago, verb, transitive]
+  7  好む (このむ) "like; prefer"  shared tags=[wago, verb, transitive]
+  7  始める (はじめる) "start something"  shared tags=[wago, verb, transitive]
+  7  守る (まもる) "protect; keep a promise"  shared tags=[wago, verb, transitive]
+  7  巻く (まく) "wind; coil; roll up"  shared tags=[wago, verb, transitive]
+  7  干す (ほす) "hang out to dry; air out"  shared tags=[wago, verb, transitive]
+  7  広げる (ひろげる) "spread out; widen; unfold"  shared tags=[wago, verb, transitive]
+  7  広める (ひろめる) "disseminate; broaden"  shared tags=[wago, verb, transitive]
+  7  建てる (たてる) "build; construct"  shared tags=[wago, verb, transitive]
+  7  引き出す (ひきだす) "withdraw money; pull out"  shared tags=[verb, wago, transitive]
+  7  彫る (ほる) "carve; engrave; sculpt"  shared tags=[wago, verb, transitive]
+  7  得る (える) "obtain; gain"  shared tags=[wago, verb, transitive]
+  7  忘れる (わすれる) "forget"  shared tags=[wago, memory, verb]
+  7  慰める (なぐさめる) "comfort; console"  shared tags=[wago, verb, transitive]
+  7  扇ぐ (あおぐ) "to fan"  shared tags=[wago, verb, transitive]
+  7  手伝う (てつだう) "to help with a task"  shared tags=[wago, verb, transitive]
+  7  打ち消す (うちけす) "deny; negate; drown out"  shared tags=[wago, verb, transitive]
+  7  扱う (あつかう) "handle; deal with; treat"  shared tags=[wago, verb, transitive]
+  7  承る (うけたまわる) "hear; accept (humble)"  shared tags=[wago, verb, transitive]
+  7  持ち上げる (もちあげる) "lift up; flatter"  shared tags=[wago, verb, transitive]
+  7  挙げる (あげる) "raise; cite an example"  shared tags=[wago, verb, transitive]
+  7  挟む (はさむ) "hold between; pinch"  shared tags=[wago, verb, transitive]
+  7  捕える (とらえる) "catch; grasp; captivate"  shared tags=[wago, verb, transitive]
+  7  捕る (とる) "catch; capture"  shared tags=[wago, verb, transitive]
+  7  捜す (さがす) "search for; look for"  shared tags=[wago, verb, transitive]
+  7  捻る (ひねる) "twist; sprain; devise"  shared tags=[wago, verb, transitive]
+  7  掃く (はく) "sweep; brush clean"  shared tags=[wago, verb, transitive]
+  7  掘る (ほる) "dig; excavate"  shared tags=[wago, verb, transitive]
+  7  採る (とる) "adopt; pick; collect"  shared tags=[wago, verb, transitive]
+  7  揃える (そろえる) "assemble a full set; arrange uniformly"  shared tags=[wago, verb, transitive]
+  7  揚げる (あげる) "deep-fry; hoist"  shared tags=[wago, verb, transitive]
+  7  換える (かえる) "exchange; interchange"  shared tags=[wago, verb, transitive]
+  7  握る (にぎる) "grasp; grip"  shared tags=[wago, verb, transitive]
+  7  撫でる (なでる) "stroke; caress"  shared tags=[wago, verb, transitive]
+  7  改める (あらためる) "revise; reform; inspect"  shared tags=[wago, verb, transitive]
+  7  放す (はなす) "release; let go"  shared tags=[wago, verb, transitive]
+  7  放る (ほうる) "throw; neglect; abandon"  shared tags=[wago, verb, transitive]
+  7  教える (おしえる) "teach; tell"  shared tags=[wago, verb, transitive]
+  7  教わる (おそわる) "be taught; learn from someone"  shared tags=[wago, verb, transitive]
+  7  敬う (うやまう) "respect; revere"  shared tags=[wago, verb, transitive]
+  7  映す (うつす) "project; reflect"  shared tags=[wago, verb, transitive]
+  7  暖める (あたためる) "warm; heat up"  shared tags=[wago, verb, transitive]
+  7  極める (きわめる) "reach an extreme; take to the limit"  shared tags=[wago, verb, transitive]
+  7  欺く (あざむく) "deceive; delude"  shared tags=[wago, verb, transitive]
+  7  止す (よす) "stop doing; give up"  shared tags=[wago, verb, transitive]
+  7  止める (とめる) "stop something; discontinue"  shared tags=[wago, verb, transitive]
+  7  汚す (よごす) "soil; stain"  shared tags=[wago, verb, transitive]
+  7  沈める (しずめる) "sink; submerge something"  shared tags=[wago, verb, transitive]
+  7  治す (なおす) "cure; heal"  shared tags=[wago, verb, transitive]
+  7  治める (おさめる) "govern; settle a dispute"  shared tags=[wago, verb, transitive]
+  7  泊める (とめる) "lodge someone; put someone up overnight"  shared tags=[wago, verb, transitive]
+  7  浮かべる (うかべる) "set afloat; bring to mind"  shared tags=[wago, verb, transitive]
+  7  浸す (ひたす) "soak; immerse; moisten"  shared tags=[wago, verb, transitive]
+  7  済ませる (すませる) "finish; get something done"  shared tags=[wago, verb, transitive]
+  7  溶かす (とかす) "melt or dissolve something"  shared tags=[wago, verb, transitive]
+  7  溶く (とく) "mix into liquid; beat eggs"  shared tags=[wago, verb, transitive]
+  7  潰す (つぶす) "crush; wreck; waste"  shared tags=[wago, verb, transitive]
+  7  為す (なす) "do; carry out"  shared tags=[wago, verb, transitive]
+  7  照らす (てらす) "illuminate; shine on"  shared tags=[wago, verb, transitive]
+  7  甘やかす (あまやかす) "pamper; spoil someone"  shared tags=[wago, verb, transitive]
+  7  真似る (まねる) "imitate; mimic"  shared tags=[wago, verb, transitive]
+  7  磨く (みがく) "polish; brush teeth"  shared tags=[wago, verb, transitive]
+  7  示す (しめす) "show; indicate"  shared tags=[wago, verb, transitive]
+  7  祭る (まつる) "enshrine; worship"  shared tags=[wago, verb, transitive]
+  7  積む (つむ) "stack; load"  shared tags=[wago, verb, transitive]
+  7  納める (おさめる) "pay taxes; deliver goods"  shared tags=[wago, verb, transitive]
+  7  紛らす (まぎらす) "distract; relieve boredom or sorrow"  shared tags=[wago, verb, transitive]
+  7  紡ぐ (つむぐ) "spin yarn; weave a tale"  shared tags=[wago, verb, transitive]
+  7  結う (ゆう) "do up hair; bind"  shared tags=[wago, verb, transitive]
+  7  結わえる (ゆわえる) "tie up; fasten"  shared tags=[wago, verb, transitive]
+  7  絞る (しぼる) "wring; squeeze; narrow down"  shared tags=[wago, verb, transitive]
+  7  締める (しめる) "fasten; tighten"  shared tags=[verb, wago, transitive]
+  7  締め切る (しめきる) "close up; close applications"  shared tags=[wago, verb, transitive]
+  7  縛る (しばる) "tie up; restrict freedom"  shared tags=[wago, verb, transitive]
+  7  縮める (ちぢめる) "shorten; reduce; shrink"  shared tags=[wago, verb, transitive]
+  7  繋げる (つなげる) "connect; link together"  shared tags=[wago, verb, transitive]
+  7  肥やす (こやす) "fertilize; enrich"  shared tags=[wago, verb, transitive]
+  7  脅かす (おびやかす) "intimidate; endanger"  shared tags=[wago, verb, transitive]
+  7  脅す (おどす) "threaten; intimidate"  shared tags=[wago, verb, transitive]
+  7  著す (あらわす) "author; publish a work"  shared tags=[wago, verb, transitive]
+  7  薄める (うすめる) "dilute; tone down"  shared tags=[wago, verb, transitive]

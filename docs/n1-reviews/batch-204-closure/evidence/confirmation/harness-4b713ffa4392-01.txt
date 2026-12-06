@@ -1,0 +1,339 @@
+import kotlin.random.Random
+import java.text.Normalizer
+
+class ContentException(message: String): Exception(message)
+annotation class ColumnInfo(val defaultValue: String)
+
+enum class StudyMode { WordJpEn, WordEnJp, WordReading, WordType, WordPicture, WordToPicture }
+enum class ReadingKind { On, Kun }
+
+object FrontMatter {
+    data class Entry(val key: String, val rawValue: String, val indented: Boolean, val rawLine: String = "")
+    data class Parsed(val fields: Map<String, Any>, val body: String, val entries: List<Entry>)
+    private val plainKey = Regex("[A-Za-z_][A-Za-z0-9_-]*")
+
+    fun parse(text: String, requirePlainKeys: Boolean = false): Parsed? {
+        val normalized = text.removePrefix("\uFEFF").replace("\r\n", "\n")
+        if (!normalized.startsWith("---\n")) return null
+        // Search from the newline that ends the opening delimiter so an empty header (`---\n---`) is recognised.
+        var end = normalized.indexOf("\n---", 3)
+        if (!requirePlainKeys) {
+            while (end >= 0) {
+                val lineEnd = normalized.indexOf('\n', end + 1).let { if (it < 0) normalized.length else it }
+                if (normalized.substring(end + 4, lineEnd).isBlank()) break
+                end = normalized.indexOf("\n---", end + 1)
+            }
+        }
+        if (end < 0) return null
+        val header = if (end <= 4) "" else normalized.substring(4, end)
+        val markerEnd = normalized.indexOf('\n', end + 1).let { if (it < 0) normalized.length else it }
+        if (requirePlainKeys) {
+            // A delimiter prefix must not conceal unsupported keys from word-header validation.
+            val suffix = normalized.substring(end + 4, markerEnd)
+            if (suffix.isNotBlank() && (!suffix.first().isWhitespace() || !suffix.trimStart().startsWith("#"))) {
+                throw ContentException("word front matter must end with a standalone '---' delimiter")
+            }
+        }
+        val afterMarker = if (markerEnd < normalized.length) markerEnd + 1 else markerEnd
+        val body = normalized.substring(afterMarker).trimStart('\n')
+        val entries = mutableListOf<Entry>()
+        for (line in header.split('\n')) {
+            if (line.isBlank() || line.trimStart().startsWith("#")) continue
+            val colon = line.indexOf(':')
+            if (requirePlainKeys && (colon <= 0 || !plainKey.matches(line.substring(0, colon).trimEnd()))) {
+                throw ContentException("word header keys must be unquoted, unindented ASCII identifiers matching [A-Za-z_][A-Za-z0-9_-]*")
+            }
+            if (colon <= 0) return null
+            val key = line.substring(0, colon).trim()
+            val raw = line.substring(colon + 1).trim()
+            entries += Entry(key, raw, line.first().isWhitespace(), line)
+        }
+        val fields = LinkedHashMap<String, Any>()
+        for (entry in entries) fields[entry.key] = parseValue(entry.rawValue)
+        return Parsed(fields, body, entries)
+    }
+
+    private fun parseValue(raw: String): Any {
+        if (raw.startsWith("[") && raw.endsWith("]")) {
+            return listItems(raw)?.map(::unquote) ?: raw
+        }
+        return unquote(raw)
+    }
+
+    /** Strict string lists do not coerce YAML scalars or accept syntax this flat reader cannot interpret. */
+    fun parseStringList(raw: String): List<String>? {
+        if (!raw.startsWith("[") || !raw.endsWith("]")) return null
+        return (listItems(raw) ?: return null).map { item ->
+            val quoted = item.length >= 2 && (item.first() == '\'' && item.last() == '\'' || item.first() == '"' && item.last() == '"')
+            if (quoted) {
+                val value = unquote(item)
+                if (item.first() in value || '\\' in value) return null
+                value
+            } else {
+                if (item.isEmpty() || item.any { it in "[]{}'\",:&*!#?|>@`\\" } || nonStringScalar.matches(item)) return null
+                item
+            }
+        }
+    }
+
+    /** Splits on commas outside quotes; null when a quote is unterminated or text follows a closing quote. */
+    private fun listItems(raw: String): List<String>? {
+        val inner = raw.substring(1, raw.length - 1)
+        if (inner.isBlank()) return emptyList()
+        val items = mutableListOf<String>()
+        val cur = StringBuilder()
+        var quote: Char? = null
+        var closed = false
+        for (c in inner) {
+            when {
+                quote != null -> {
+                    cur.append(c)
+                    if (c == quote) { quote = null; closed = true }
+                }
+                c == ',' -> { items += cur.toString().trim(); cur.clear(); closed = false }
+                (c == '"' || c == '\'') && cur.isBlank() && !closed -> { quote = c; cur.append(c) }
+                closed && !c.isWhitespace() -> return null
+                else -> cur.append(c)
+            }
+        }
+        if (quote != null) return null
+        items += cur.toString().trim()
+        return items
+    }
+
+    private val nonStringScalar = Regex(
+        "(?i:~|null|true|false|yes|no|on|off|[-+]?(?:[0-9][0-9_]*(?:\\.[0-9_]*)?|\\.[0-9_]+)(?:e[-+]?[0-9]+)?|" +
+            "[-+]?0(?:x[0-9a-f_]+|o[0-7_]+|b[01_]+)|[-+]?\\.(?:inf|nan)|[0-9]{4}-[0-9]{1,2}-[0-9]{1,2}(?:[Tt ].*)?)",
+    )
+
+    private fun unquote(s: String): String =
+        if (s.length >= 2 && (s.first() == '"' && s.last() == '"' || s.first() == '\'' && s.last() == '\'')) s.substring(1, s.length - 1) else s
+}
+
+data class WordArticle(
+    val word: String,
+    val reading: String,
+    val title: String,
+    val type: String?,
+    val kanji: List<String>,
+    val tags: List<String>,
+    val body: String,
+    val jlpt: Int? = null,
+    val quizExclusions: List<String> = emptyList(),
+    val quizDistractors: List<String> = emptyList(),
+    /** images/<name>.webp path of the scene picture, null when the word has none (or it failed verification). */
+    val image: String? = null,
+    val imageScene: String? = null,
+    val scenes: List<WordScene> = emptyList(),
+    /** Short spelling hint shown only when the learner types the word; never in choice or reverse prompts. */
+    val typingHint: String? = null,
+) {
+    val quizImage: String? get() = scenes.firstOrNull { it.quizEligible }?.image
+}
+
+data class WordScene(
+    val id: String,
+    val sense: String,
+    val image: String,
+    val description: String,
+    val quizEligible: Boolean,
+)
+
+object Parser {
+    const val MAX_QUIZ_DISTRACTORS = 3
+    const val MAX_TYPING_HINT_CODE_POINTS = 32
+    const val TYPING_HINT_FORBIDDEN = "[]{}'\"#:&*!|>%@`\\"
+    private val TYPING_HINT_YAML_NULLS = setOf("~", "null", "Null", "NULL")
+    private fun FrontMatter.Parsed.wordTypingHint(): String? {
+        val field = entries.filter { it.key == "typing_hint" }.singleOrNull()?.takeIf { !it.indented } ?: return null
+        val hint = field.rawValue
+        val codePoints = hint.codePointCount(0, hint.length)
+        val valid = hint.isNotBlank() && codePoints <= MAX_TYPING_HINT_CODE_POINTS &&
+            hint.none { it.isISOControl() || it in TYPING_HINT_FORBIDDEN } &&
+            hint !in TYPING_HINT_YAML_NULLS && !hint.startsWith("- ") && !hint.startsWith("? ")
+        return hint.takeIf { valid }
+    }
+    val IMAGE_PATH = Regex("images/[^/\\\\\\s]+\\.webp")
+    fun parseWord(path: String, text: String): WordArticle {
+        val fm = FrontMatter.parse(text, requirePlainKeys = true) ?: throw ContentException("missing front matter")
+        val f = fm.fields
+        val word = f.str("word") ?: throw ContentException("missing 'word'")
+        if (word != path.substringAfterLast('/').removeSuffix(".md")) throw ContentException("'word' must match the file name")
+        // A malformed picture reference costs the word its picture only; the validator reports it to the author.
+        val image = f.str("image")?.takeIf { IMAGE_PATH.matches(it) && f.str("image_scene") != null }
+        val scene = f.str("image_scene")
+        return WordArticle(
+            word = word,
+            reading = f.str("reading") ?: throw ContentException("missing 'reading'"),
+            title = f.str("title") ?: throw ContentException("missing 'title'"),
+            type = f.str("type"),
+            kanji = f.list("kanji"),
+            tags = f.list("tags"),
+            body = fm.body,
+            jlpt = fm.wordJlpt(),
+            quizExclusions = fm.wordIdList("quiz_exclusions", word),
+            quizDistractors = fm.wordIdList("quiz_distractors", word).also {
+                if (it.size > MAX_QUIZ_DISTRACTORS) throw ContentException("'quiz_distractors' may list at most $MAX_QUIZ_DISTRACTORS words")
+            },
+            image = image,
+            imageScene = if (image != null) scene else null,
+            typingHint = fm.wordTypingHint(),
+        )
+    }
+    private fun Map<String, Any>.str(key: String): String? = (this[key] as? String)?.takeIf { it.isNotEmpty() }
+    private fun FrontMatter.Parsed.wordJlpt(): Int? {
+        val expected = "a single top-level unquoted integer from 1 to 5"
+        val field = wordDeclaration("jlpt", expected) ?: return null
+        if (!field.rawValue.matches(Regex("[1-5]"))) {
+            throw ContentException("'jlpt' must be $expected")
+        }
+        return field.rawValue.toInt()
+    }
+    private fun FrontMatter.Parsed.wordIdList(key: String, word: String): List<String> {
+        val field = wordDeclaration(key, "a single top-level unquoted-key inline list") ?: return emptyList()
+        val ids = FrontMatter.parseStringList(field.rawValue) ?: throw ContentException("'$key' must be an inline list of strings")
+        val problem = when {
+            ids.any { it.isBlank() || it.any { c -> c.isISOControl() || c == '/' || c == '\\' } } -> "contains an empty or invalid word ID"
+            ids.size != ids.toSet().size -> "contains duplicate IDs"
+            word in ids -> "must not contain the word itself"
+            else -> null
+        }
+        if (problem != null) throw ContentException("'$key' $problem")
+        return ids
+    }
+    private fun FrontMatter.Parsed.wordDeclaration(key: String, expected: String): FrontMatter.Entry? {
+        // Word-header syntax is already validated; retain every entry so duplicate canonical keys cannot be hidden.
+        val declarations = entries.filter { it.key == key }
+        if (declarations.isEmpty()) return null
+        return declarations.singleOrNull() ?: throw ContentException("'$key' must be $expected")
+    }
+    @Suppress("UNCHECKED_CAST")
+    private fun Map<String, Any>.list(key: String): List<String> = when (val v = this[key]) {
+        null -> emptyList()
+        is List<*> -> v as List<String>
+        is String -> if (v.isEmpty()) emptyList() else throw ContentException("'$key' must be an inline list like [a, b]")
+        else -> emptyList()
+    }
+}
+
+const val SEP = "\u001F"
+
+fun List<String>.joinSep(): String = joinToString(SEP)
+
+fun String.splitSep(): List<String> = if (isEmpty()) emptyList() else split(SEP)
+
+data class WordEntity(
+    val sourceId: String,
+    val word: String,
+    val reading: String,
+    val title: String,
+    val type: String?,
+    val kanji: String,
+    val tags: String,
+    val body: String,
+    val jlpt: Int? = null,
+    @ColumnInfo(defaultValue = "''") val quizExclusions: String = "",
+    @ColumnInfo(defaultValue = "''") val quizDistractors: String = "",
+    val image: String? = null,
+    val imageScene: String? = null,
+    val quizImage: String? = image,
+    /** Typed-answer-only spelling hint; null when the content supplies none. */
+    val typingHint: String? = null,
+)
+
+fun WordArticle.toEntity(sourceId: String) = WordEntity(
+    sourceId, word, reading, title, type, kanji.joinSep(), tags.joinSep(), body, jlpt,
+    quizExclusions.joinSep(), quizDistractors.joinSep(), image, imageScene, quizImage, typingHint,
+)
+
+fun WordEntity.toCard() = WordCard(
+    word, reading, title, type, kanji.splitSep(), tags.splitSep(), jlpt,
+    quizExclusions.splitSep(), quizDistractors.splitSep(), quizImage,
+)
+
+enum class WordDirection(val mode: StudyMode) {
+    JpToEn(StudyMode.WordJpEn),
+    EnToJp(StudyMode.WordEnJp),
+    Reading(StudyMode.WordReading),
+
+    /** English prompt, free-text Japanese answer (no options). */
+    Type(StudyMode.WordType),
+
+    /** A scene picture as the prompt; choose the Japanese word. Only words with eligible scenes take part. */
+    Picture(StudyMode.WordPicture),
+    WordToPicture(StudyMode.WordToPicture),
+    ;
+
+    val other: WordDirection get() = if (this == JpToEn) EnToJp else JpToEn
+
+    /** The direction whose memory opens this one: typing is offered once the word is known as a choice from English. */
+    val gate: WordDirection get() = if (this == Type) EnToJp else other
+
+    /** Directions other than the forward one require established review memory in their [gate] direction; see [WordGate]. */
+    val gated: Boolean get() = this != JpToEn
+    val usesPictures: Boolean get() = this == Picture || this == WordToPicture
+
+    /** Route and display identity of the direction. */
+    val code: String get() = when (this) { JpToEn -> "jp"; EnToJp -> "en"; Reading -> "rd"; Type -> "ty"; Picture -> "pc"; WordToPicture -> "wp" }
+
+    val label: String get() = when (this) {
+        JpToEn -> "Japanese → English"
+        EnToJp -> "English → Japanese"
+        Reading -> "reading"
+        Type -> "type it"
+        Picture -> "picture → word"
+        WordToPicture -> "word → picture"
+    }
+
+    companion object {
+        fun fromCode(code: String?): WordDirection = entries.firstOrNull { it.code == code } ?: JpToEn
+    }
+}
+
+object ReadingKey {
+    private fun foldChar(c: Char) = if (c in '\u30A1'..'\u30F6') (c.code - 0x60).toChar() else c
+    private fun unfoldChar(c: Char) = if (c in '\u3041'..'\u3096') (c.code + 0x60).toChar() else c
+
+    fun fold(s: String) = String(CharArray(s.length) { foldChar(s[it]) })
+
+    /** Kana-folded, with the okurigana dot and attachment dashes removed: used only to compare and de-duplicate. */
+    fun key(raw: String) = fold(raw).filter { it != '.' && it != '-' && it != '・' && !it.isWhitespace() }
+
+    /** The kana stem before the okurigana dot (`い.きる` and `い.かす` share `い`): variants of one stem are one reading to learn. */
+    fun stem(raw: String) = key(raw.substringBefore('.'))
+
+    /** On'yomi in katakana, kun'yomi in hiragana; the dot goes away and a dash (prefix or suffix form) stays. */
+    fun display(raw: String, kind: ReadingKind): String {
+        val plain = raw.replace(".", "").trim()
+        return if (kind == ReadingKind.On) String(CharArray(plain.length) { unfoldChar(plain[it]) }) else fold(plain)
+    }
+}
+
+data class WordCard(
+    val word: String,
+    val reading: String,
+    val title: String,
+    val type: String?,
+    val kanji: List<String>,
+    val tags: List<String> = emptyList(),
+    val jlpt: Int? = null,
+    val quizExclusions: List<String> = emptyList(),
+    /** Curated wrong options (word IDs), used before the scored candidates. */
+    val quizDistractors: List<String> = emptyList(),
+    /** images/<name>.webp of the scene picture, or null. */
+    val image: String? = null,
+)
+
+fun hasReadingToLearn(word: String, reading: String) =
+    word != reading && word.codePoints().anyMatch(Character::isIdeographic)
+
+data class WordOption(val word: String, val label: String)
+
+object ReadingOptions {
+    private val voicing = mapOf(
+        'か' to "が", 'き' to "ぎ", 'く' to "ぐ", 'け' to "げ", 'こ' to "ご", 'さ' to "ざ", 'し' to "じ", 'す' to "ず", 'せ' to "ぜ", 'そ' to "ぞ",
+        'た' to "だ", 'ち' to "じ", 'つ' to "ず", 'て' to "で", 'と' to "ど", 'は' to "ばぱ", 'ひ' to "びぴ", 'ふ' to "ぶぷ", 'へ' to "べぺ", 'ほ' to "ぼぽ",
+        'が' to "か", 'ぎ' to "き", 'ぐ' to "く", 'げ' to "け", 'ご' to "こ", 'ざ' to "さ", 'じ' to "し", 'ず' to "す", 'ぜ' to "せ", 'ぞ' to "そ",
+        'だ' to "た", 'で' to "て", 'ど' to "と", 'ば' to "は", 'び' to "ひ", 'ぶ' to "ふ", 'べ' to "へ", 'ぼ' to "ほ",
+        'ぱ' to "は", 'ぴ' to "ひ", 'ぷ' to "ふ", 'ぺ' to "へ", 'ぽ' to "ほ",
+    )

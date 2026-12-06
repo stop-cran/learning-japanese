@@ -1,0 +1,77 @@
+{
+  "snapshot": "0633ae36089d0a86b6a6ca195966d195c9daff58",
+  "sessionId": "62146b9c-e79a-475a-bca6-fd5721cdbcd8",
+  "receipt": "b204-confirmation-runs/correctness-012d2520dee6-receipt.json",
+  "receiptSha256": "10b2e2d3364d4eb77559128f7e3b0f0a902d1b5468a728b77f369f16794612cf",
+  "supplement": "b204-confirmation-runs/correctness-supplement-012d2520dee6-e6fc259ef9b3.json",
+  "supplementSha256": "e6fc259ef9b3fa2078299c7a6c43dbdf7981562c82e242342a09c499ba9094f0",
+  "observedResponseModels": {
+    "claude-opus-5.5": 26
+  },
+  "observedUsageModels": {
+    "claude-opus-5.5": 26
+  },
+  "maxCallsPerResponse": 4,
+  "overlappingCallCount": 3,
+  "overlappingPairs": [
+    {
+      "first": "toolu_018zuXbwiwZazk3JcGtPhFCX",
+      "second": "toolu_011njKuddaTCpAz1Fva4RQvm",
+      "firstSource": "sources/source-record-02.txt",
+      "secondSource": "sources/external-01.txt",
+      "overlapStart": "2026-12-06T09:16:38.607000+00:00",
+      "overlapEnd": "2026-12-06T09:16:39.428000+00:00"
+    },
+    {
+      "first": "toolu_018zuXbwiwZazk3JcGtPhFCX",
+      "second": "toolu_01R5z5REnPtrdRx4Pc9tGNvH",
+      "firstSource": "sources/source-record-02.txt",
+      "secondSource": "sources/pin-01.txt",
+      "overlapStart": "2026-12-06T09:16:38.607000+00:00",
+      "overlapEnd": "2026-12-06T09:16:39.792000+00:00"
+    },
+    {
+      "first": "toolu_018zuXbwiwZazk3JcGtPhFCX",
+      "second": "toolu_016S6tsGhs9MzUXYygTGDnsQ",
+      "firstSource": "sources/source-record-02.txt",
+      "secondSource": "sources/stroke-evidence-01.txt",
+      "overlapStart": "2026-12-06T09:16:38.607000+00:00",
+      "overlapEnd": "2026-12-06T09:16:39.792000+00:00"
+    },
+    {
+      "first": "toolu_011njKuddaTCpAz1Fva4RQvm",
+      "second": "toolu_01R5z5REnPtrdRx4Pc9tGNvH",
+      "firstSource": "sources/external-01.txt",
+      "secondSource": "sources/pin-01.txt",
+      "overlapStart": "2026-12-06T09:16:38.607000+00:00",
+      "overlapEnd": "2026-12-06T09:16:39.428000+00:00"
+    },
+    {
+      "first": "toolu_011njKuddaTCpAz1Fva4RQvm",
+      "second": "toolu_016S6tsGhs9MzUXYygTGDnsQ",
+      "firstSource": "sources/external-01.txt",
+      "secondSource": "sources/stroke-evidence-01.txt",
+      "overlapStart": "2026-12-06T09:16:38.607000+00:00",
+      "overlapEnd": "2026-12-06T09:16:39.428000+00:00"
+    },
+    {
+      "first": "toolu_01R5z5REnPtrdRx4Pc9tGNvH",
+      "second": "toolu_016S6tsGhs9MzUXYygTGDnsQ",
+      "firstSource": "sources/pin-01.txt",
+      "secondSource": "sources/stroke-evidence-01.txt",
+      "overlapStart": "2026-12-06T09:16:38.607000+00:00",
+      "overlapEnd": "2026-12-06T09:16:40.171000+00:00"
+    }
+  ],
+  "claim": "The confirmation report says every call in that round was serial.",
+  "disposition": "Contradicted by recorded starts/completions. This is a second, separately retained exception; neither original report is overwritten. A bounded correction and completion is pending.",
+  "requiredCommonGaps": {
+    "common-01.txt": 289,
+    "reused-01.txt": 332
+  },
+  "confirmationViewGaps": {
+    "snapshot.txt": 14
+  },
+  "coverageNote": "The report explicitly carried the old kanji and retained sample. Its blanket assertion about previously checked comparison claims must be reconciled with the initial UNVERIFIED comparison scope.",
+  "limits": "Process and observable-delivery evidence only. No linguistic verdict or cross-reviewer overlap is inferred."
+}
