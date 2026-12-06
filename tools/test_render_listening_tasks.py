@@ -361,6 +361,17 @@ class RendererTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "nothing was copied"):
             renderer.reuse_audio(self.run, self.base / "empty-run", self.engine)
         self.assertFalse((self.run / "records").exists())
+        entry = old_plan["tasks"][-1]
+        stage = entry["document"]["stages"][-1]
+        receipt = renderer.clip_receipt(earlier, renderer.clip_request(entry, stage["turns"], self.engine))
+        saved_receipt = receipt.read_bytes()
+        receipt.unlink()
+        self.assertTrue(any((earlier / "records").glob("stage-*.json")))
+        with self.assertRaisesRegex(ValueError, "nothing was copied"):
+            renderer.reuse_audio(self.run, earlier, self.engine)
+        self.assertFalse((self.run / "records").exists())
+        self.assertFalse((self.run / "task-audio").exists())
+        receipt.write_bytes(saved_receipt)
         self.assertGreater(renderer.reuse_audio(self.run, earlier, self.engine), 0)
         self.assertEqual(0, renderer.reuse_audio(self.run, earlier, self.engine))
         before = self.raw.post.call_count
