@@ -313,9 +313,25 @@ Like ～込む, this belongs among patterns whose **whole compounds must be lear
 > かばんから本を取り出した。  
 > I took a book out of my bag.
 
-Here, **取り出す（とりだす）** concerns taking something out, not "starting to take." Contrast **雨が降り出した**, where 出す marks onset.
+Here, **[取り出す](../words/取り出す.md)（とりだす）** concerns taking something out, not "starting to take." Contrast **雨が降り出した**, where 出す marks onset.
 
 Some compounds are more lexicalized still: **思い出す（おもいだす）** ordinarily means "remember/recall," not "start thinking." A spelling shared with a productive pattern does not guarantee the same interpretation.
+
+### 取り～ and ～取る: learn the whole compound
+
+取る appears at the start of some compounds and at the end of others. Both are **ます-stem + verb** compounds, and each has to be learned as a word:
+
+| Compound | Example | Selected meaning |
+| --- | --- | --- |
+| [取り消す](../words/取り消す.md)（とりけす） | 予約（よやく）を取り消す | Cancel a reservation |
+| 取り組む（とりくむ） | 環境問題（かんきょうもんだい）に取り組む | Work on environmental problems |
+| [受け取る](../words/受け取る.md)（うけとる） | 荷物（にもつ）を受け取る | Receive a parcel; the verb can also mean "interpret" |
+| 読み取る（よみとる） | 指紋（しもん）を読み取る | Read or scan a fingerprint |
+| 聞き取る（ききとる） | 早口（はやくち）なので、聞き取れませんでした。 | Catch what is said: "It was fast speech, so I couldn't catch it." |
+
+[取り出す](../words/取り出す.md), [取り替える](../words/取り替える.md), [取り上げる](../words/取り上げる.md) and [取り入れる](../words/取り入れる.md) have their own cards.
+
+In 受け取る, 読み取る and 聞き取る, "take in" is a useful memory hook: you take in a thing, a meaning or a sound. 取り消す and 取り組む are further from "take," so treat them as vocabulary. This is a learning aid, not a rule: do not form new compounds on the pattern, and keep the plain verb [取る](../words/取る.md) for 連絡を取る, 休みを取る and the other combinations on its card.
 
 ### A few neighboring patterns
 
@@ -427,6 +443,7 @@ not required choices in this N4 set. A vocabulary or kanji level does not determ
 - Jisho's JMdict entries for [終わる](https://jisho.org/word/終わる), [切る](https://jisho.org/word/切る), and [しまう](https://jisho.org/word/仕舞う) - completion and related suffix/auxiliary senses.
 - Jisho's JMdict entries for [降り続く](https://jisho.org/word/降り続く), [読み込む](https://jisho.org/word/読み込む), and [読みかけ](https://jisho.org/word/読みかけ) - specific compounds and senses illustrated here.
 - Jisho's JMdict entries for [追いつく](https://jisho.org/word/追いつく) and [思い付く](https://jisho.org/word/思い付く) - catch-up, idea, and recall senses, with recorded spellings.
+- Jisho's JMdict entries for [取り消す](https://jisho.org/word/取り消す), [取り組む](https://jisho.org/word/取り組む), [受け取る](https://jisho.org/word/受け取る), [読み取る](https://jisho.org/word/読み取る) and [聞き取る](https://jisho.org/word/聞き取る) - the selected senses of the 取り～ and ～取る compounds named here.
 - [Japan Foundation: ～てある, ～ている, and ～ておく (PDF)](https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/pdf/NK51_16-17.pdf) - preparation and state comparisons.
 - [Tofugu: ～ておく](https://www.tofugu.com/japanese-grammar/teoku/) - preparation, leaving a state, and casual contractions.
 - [Bunpro: ～始める](https://bunpro.jp/grammar_points/はじめる), [～出す](https://bunpro.jp/grammar_points/だす),
