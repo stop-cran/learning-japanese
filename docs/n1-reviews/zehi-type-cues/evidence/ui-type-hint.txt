@@ -1,0 +1,90 @@
+Android snapshot: fb79ecd86659cbb8f6e458aee1acbe6e85cc4f20
+Path: app/src/main/java/io/github/stopcran/kanji/ui/WordQuizScreen.kt
+Whole-file SHA256: 10c848991c18e257b286574a63468528ec41b9372f58e88cfb264c1a3b9695c7
+Static source observation only; not a UI, importer, Room or device run.
+
+L249:/**
+L250: * Content-supplied spelling hint for typed answers only. It must never join [WordQuizPrompt], which English-to-Japanese
+L251: * choices share: there it would point at the correct option among same-reading spellings.
+L252: */
+L253:@Composable
+L254:internal fun WordTypingHint(word: WordEntity) {
+L255:    val hint = word.typingHint ?: return
+L256:    Text(
+L257:        stringResource(R.string.word_type_spelling_hint, hint),
+L258:        style = MaterialTheme.typography.bodyMedium,
+L259:        textAlign = TextAlign.Center,
+L260:        modifier = Modifier.fillMaxWidth(),
+L261:    )
+L262:}
+L263:
+L264:@Composable
+L265:internal fun WordReadingLabel(word: WordEntity) {
+L266:    if (word.reading != word.word) {
+L267:        Text(word.reading, style = MaterialTheme.typography.titleMedium,
+L268:            textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+L269:    }
+L270:}
+L271:
+L272:@Composable
+L273:internal fun WordFeedbackTitle(word: WordEntity) {
+L274:    val detail = if (word.reading == word.word) word.title
+L275:    else stringResource(R.string.value_dash_detail, word.reading, word.title)
+L276:    Text(detail, style = MaterialTheme.typography.titleMedium,
+L277:        textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+L278:}
+L279:
+L280:@Composable
+L281:internal fun WordChosenDetail(word: String, reading: String, title: String) {
+L282:    val detail = if (reading == word) {
+L283:        stringResource(R.string.you_chose_that_is, word, title)
+L284:    } else {
+L285:        stringResource(R.string.you_chose, word, reading, title)
+L286:    }
+L287:    Text(detail, style = MaterialTheme.typography.bodyMedium,
+L288:        modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+L289:}
+L290:
+L291:@Composable
+L292:internal fun WordTypedMatchDetail(typed: String, reading: String, title: String) {
+L293:    val detail = if (typed == reading) {
+L294:        stringResource(R.string.word_you_typed_match_no_duplicate_reading, typed, title)
+L295:    } else {
+L296:        stringResource(R.string.word_you_typed_match, typed, reading, title)
+L297:    }
+L298:    Text(detail, style = MaterialTheme.typography.bodyMedium,
+L299:        modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+L300:}
+L301:
+L302:@Composable
+L303:private fun TypeQuestion(s: WordQuizUi.TypeQuestion, vm: WordQuizViewModel) {
+L304:    val focus = androidx.compose.runtime.remember { androidx.compose.ui.focus.FocusRequester() }
+L305:    LaunchedEffect(s) { runCatching { focus.requestFocus() } }
+L306:    SessionRemaining(s.remaining)
+L307:    WordQuizPrompt(s.word, WordDirection.Type, s.font, big = true)
+L308:    WordTypingHint(s.word)
+L309:    Text(stringResource(R.string.word_type_spelling_prompt), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+L310:    if (s.word.word != s.word.reading) {
+L311:        Text(stringResource(R.string.word_type_reading_partial), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+L312:    }
+L313:    androidx.compose.material3.OutlinedTextField(
+L314:        value = vm.draft,
+L315:        onValueChange = vm::onDraft,
+L316:        singleLine = true,
+L317:        textStyle = MaterialTheme.typography.headlineSmall,
+L318:        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+L319:            autoCorrectEnabled = false, imeAction = androidx.compose.ui.text.input.ImeAction.Done,
+L320:        ),
+L321:        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { vm.submit() }),
+L322:        modifier = Modifier.fillMaxWidth().focusRequester(focus),
+L323:    )
+L324:    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+L325:        Button(onClick = { vm.submit() }, enabled = vm.draft.isNotBlank(), modifier = Modifier.weight(1f)) {
+L326:            Text(stringResource(R.string.check))
+L327:        }
+L328:        DontKnowButton(Modifier.weight(1f)) { vm.submit(giveUp = true) }
+L329:    }
+L330:}
+L331:
+L332:@Composable
+L333:private fun TypeAnswer(s: WordQuizUi.TypeAnswer, vm: WordQuizViewModel, onOpenDoc: (String) -> Unit) {
