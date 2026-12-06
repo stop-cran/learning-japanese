@@ -1,0 +1,88 @@
+{
+  "audience": "English-speaking Japanese learners using five standalone word cards to understand each word, its examples and the contribution of its written parts.",
+  "target": {"average": 4.5, "minimumDimension": 4},
+  "kind": "Author's documentation rubric, not independent linguistic review",
+  "dimensions": [
+    "Correctness",
+    "Purpose and positioning",
+    "Readability",
+    "Structure",
+    "Time to first success",
+    "Completeness",
+    "Scannability and visuals",
+    "Economy",
+    "Maintainability",
+    "Consistency and accessibility"
+  ],
+  "explanationSpecificAdaptation": "These are explanations, not installation tutorials. First success means understanding and reading a worked word/example; there is no command to copy or public software capability to enumerate. Short parallel paragraphs and example lists serve the reader without a gratuitous diagram.",
+  "baselineEvidence": {
+    "Correctness": "Complete pinned JMdict families and applicable live Daijisen entries were read. The exception is 喚起: line 32 denies literal waking, contradicted by the headed Seisenban Nihon Kokugo Daijiten entry and its historical attestation.",
+    "Purpose and positioning": "Each H1 and opening Meaning paragraph names and defines the word; no reader must infer the central question.",
+    "Readability": "Grounding/readability.json preserves all five runs. Four pass both checks. 啓発 fails the filler check on 'simply' in line 32; a rewrite must preserve its qualification rather than turn the sentence into an absolute prohibition.",
+    "Structure": "All five retain the canonical Meaning, How the kanji combine, Synonyms and antonyms, and Distinctive meaning sequence.",
+    "Time to first success": "Two translated kana-supported examples are available, but a reader cannot learn the constituent relationship from the readings-only composition paragraph.",
+    "Completeness": "Line 24 in every card supplies only readings. It omits the required constituent meanings and their relation in the taught compound.",
+    "Scannability and visuals": "Short sections and paired example bullets are easy to locate in raw text; rendered acceptance is separately pending, not inferred.",
+    "Economy": "The reading allocations are useful, but the composition section spends its space restating the full reading instead of completing the promised explanation.",
+    "Maintainability": "Stable IDs and pinned full families are bound. Four cards still lack the required named Daijisen word citation; no source URL is being invented.",
+    "Consistency and accessibility": "Front matter and internal link identities are stable, and examples have English translations and kana. The missing composition meanings remain a scoped learning gap."
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "snapshot": "6586265e3d0193a3f214f953492b3aa72555e182",
+      "articles": {
+        "words/合唱.md": {"scores": [5,5,4,5,4,3,5,4,4,4], "average": 4.3, "weakest": "Completeness"},
+        "words/啓発.md": {"scores": [5,5,3,5,4,3,5,4,4,4], "average": 4.2, "weakest": "Readability (earliest tied minimum)"},
+        "words/喚起.md": {"scores": [3,5,4,5,4,3,5,4,4,4], "average": 4.1, "weakest": "Correctness (earliest tied minimum)"},
+        "words/喪失.md": {"scores": [5,5,4,5,4,3,5,4,4,4], "average": 4.3, "weakest": "Completeness"},
+        "words/嗣子.md": {"scores": [5,5,4,5,4,3,5,4,4,4], "average": 4.3, "weakest": "Completeness"}
+      },
+      "decision": "Baseline retained before editing; render and independent review remain pending."
+    },
+    {
+      "round": 1,
+      "snapshot": "6586265e with the five uncommitted article changes captured in round-1/articles",
+      "checks": "round-1/checks.json",
+      "articles": {
+        "words/合唱.md": {"scores": [5,5,4,5,5,5,5,4,5,4], "average": 4.7, "edit": "Explain together + sing and the joining-voices relation; cite the headed word and character entries.", "decision": "keep"},
+        "words/啓発.md": {"scores": [5,5,4,5,4,3,5,4,4,4], "average": 4.3, "edit": "Replace the filler-flagged sentence without making its qualified contrast an absolute denial.", "decision": "keep; composition remains incomplete"},
+        "words/喚起.md": {"scores": [5,5,4,5,4,3,5,4,5,4], "average": 4.4, "edit": "Remove the universal denial of literal waking; attribute the separate Nikkoku evidence without asserting modern frequency. Add the named Daijisen citation.", "decision": "keep; composition remains incomplete"},
+        "words/喪失.md": {"scores": [5,5,4,5,5,5,5,4,5,4], "average": 4.7, "edit": "Explain the shared loss meanings, distinguish 喪's contextual sense, and cite the headed sources.", "decision": "keep"},
+        "words/嗣子.md": {"scores": [5,5,4,5,5,5,5,4,5,4], "average": 4.7, "edit": "Explain succeeding + child and the first part's specification of the child's family-heir role; cite the character sources.", "decision": "keep"}
+      },
+      "allDimensionReassessment": "Only the dimensions shown as increased changed: semantic completeness and first-use understanding for three cards; readability for 啓発; correctness for 喚起; source traceability where citations were added. Opening meanings, both examples, front matter and comparison paragraphs are unchanged. The other dimensions retain their baseline evidence. All five readability commands pass; actual render remains pending.",
+      "executionNote": "The first patch applied four files, then stopped at a mistyped BF/FF byte in the expected 嗣子 footer URL. The unchanged 嗣子 file was inspected and only its remaining hunks were applied. No rollback or unrelated-file edit occurred.",
+      "newSourceNavigationObservation": "The old EDRDG index.php link now serves the retired-wiki landing page. That page links a local JMdict-EDICT_Dictionary_Project.html copy; its actual project heading was fetched. Update the five touched source footers to that observed destination while retaining the exact pinned families. The landing page is not evidence for the lexical entries."
+    },
+    {
+      "round": 2,
+      "snapshot": "6586265e with the five uncommitted article changes captured in round-2/articles; contentVersion e07236a3d68896a4",
+      "checks": "round-2/checks.json",
+      "articles": {
+        "words/合唱.md": {"scores": [5,5,4,5,5,5,5,4,5,5], "average": 4.8, "edit": "Point the existing JMdict project citation at the inspected surviving project page; visually inspect both widths.", "decision": "keep"},
+        "words/啓発.md": {"scores": [5,5,4,5,5,5,5,4,5,5], "average": 4.8, "edit": "Explain guidance plus bringing to light and their relationship; add the word and character citations; update the project link; inspect both widths.", "decision": "keep"},
+        "words/喚起.md": {"scores": [5,5,4,5,5,5,5,4,5,5], "average": 4.8, "edit": "Explain calling forth plus bringing into activity and the combined idea; add character citations; update the project link; inspect both widths.", "decision": "keep"},
+        "words/喪失.md": {"scores": [5,5,4,5,5,5,5,4,5,5], "average": 4.8, "edit": "Point the existing JMdict project citation at the inspected surviving project page; visually inspect both widths.", "decision": "keep"},
+        "words/嗣子.md": {"scores": [5,5,4,5,5,5,5,4,5,5], "average": 4.8, "edit": "Point the existing JMdict project citation at the inspected surviving project page; visually inspect both widths.", "decision": "keep"}
+      },
+      "allDimensionReassessment": "Correctness retains the scoped dictionary evidence; purpose and structure remain intact. All five readability runs pass, while readability and economy remain conservatively at 4 because necessary reading/source details repeat some opening information. Composition now covers the intended learning operation in every card. Source labels and explicit sense distinctions remain traceable. All ten actual full-page images were viewed, supporting the accessibility increase; no geometry-only substitute was used. No dimension decreased.",
+      "executionNote": "A first round-2 patch updated the scorecard and 合唱, then stopped because its expected 啓発 reading sentence omitted 'here' and 'the established word'. Both 啓発 and 喚起 were read in full, and only the four remaining article patches were applied against their exact text. The check now also asserts retention of every original reading-guidance paragraph.",
+      "decision": "Target met for the five retained drafts after two author rounds; independent review and delivery remain separate gates."
+    }
+  ],
+  "stoppingReason": "Author rubric target met: all five average 4.8, no dimension below 4. No rejected prose alternative or additional cosmetic round.",
+  "render": {
+    "inventory": "preview/inventory.json",
+    "desktop": "All five full captures desktop-00.png through desktop-04.png actually viewed at 1280px.",
+    "mobile": "All five full captures mobile-00.png through mobile-04.png actually viewed at 390px.",
+    "observations": "Both examples, semantic and reading paragraphs, all four section headings, the qualified Nikkoku note and source footers are visible and legible. Mobile headings and long kana examples wrap normally; no clipped text, horizontal overflow, broken link label, missing glyph box or front-matter leak observed.",
+    "unresolvedRenderFailures": [],
+    "limits": "GitHub Markdown API with local responsive CSS in headless Edge, not native Android or physical-phone certification."
+  },
+  "limits": [
+    "Scores are self-attended, scoped judgments rather than calibrated measurements.",
+    "Existing authored examples are not dictionary quotations or evidence of native-speaker certification.",
+    "A clean validator or hash comparison does not establish linguistic correctness or pixel exposure."
+  ]
+}

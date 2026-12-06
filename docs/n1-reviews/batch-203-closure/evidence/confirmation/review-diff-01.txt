@@ -1,0 +1,220 @@
+diff --git a/docs/n1-authoring-notes.md b/docs/n1-authoring-notes.md
+index 6777e3e97..79c402871 100644
+--- a/docs/n1-authoring-notes.md
++++ b/docs/n1-authoring-notes.md
+@@ -413,10 +413,22 @@ and unchanged remaining metadata apart from separately recorded additive
+ meaning exclusions. An unrecorded distractor edit still fails. This is a
+ bounded mechanical safeguard, not evidence that the new choices are
+ linguistically correct; source review and actual-pool before/after checks
+ remain in the [batch record](n1-sources/batch-175-progress.json).
+ 
++B203's native Type check rejects the taught formal spelling 伍 for the existing
++五 word. Its correction requests the ordinary numeral in a Type-only cue, rather
++than changing the grader or the word's identity. A reused word's exact
++`changedReusedPassages` row can record one `typingHintChange` object with
++`before` (`null` when absent), `after` and an evidence-grounded `reason`.
++The auditor binds the old and new plain field declarations, applies the same
++1–32-code-point value check as the content validator, and rejects duplicate
++decisions, non-word cues and unrelated metadata edits. This is not a generic
++metadata exemption or proof that a cue is pedagogically sufficient; the
++[B203 record](n1-sources/batch-203-progress.json) retains the native
++before/after evidence and review disposition.
++
+ ## Batch 159: published
+ 
+ Batch 159 adds the cards 厘 又 叔 叙 吉 后 吏 吟 呈 呉 (source rows 135, 137, 139,
+ 140, 146, 147, 148, 150, 152 and 153, the first ten remaining Joyo rows after
+ B158). Nine of them get a new support article: 厘, 叔母, 叙情, 不吉, 太后, 官吏,
+diff --git a/docs/n1-sources/batch-203-external-evidence.json b/docs/n1-sources/batch-203-external-evidence.json
+index 6974e63c7..b21ee4af3 100644
+--- a/docs/n1-sources/batch-203-external-evidence.json
++++ b/docs/n1-sources/batch-203-external-evidence.json
+@@ -1,10 +1,10 @@
+ {
+   "schemaVersion": 1,
+   "batch": "203",
+   "baseCommit": "32498175e80dfa17a5c3846d5a3c058bcd053bcd",
+-  "status": "author-inspected-sources; independent review pending",
++  "status": "author-inspected-sources; first blind panel complete; revisions awaiting confirmation",
+   "custody": "Paraphrased observations from actual headed entries inspected during B203 authoring, not search summaries. The five primary Kanjipedia response hashes are in the progress ledger. No raw-response custody is claimed for the additional comparison entries or the publisher pages below.",
+   "lexicalSources": [
+     {
+       "url": "https://www.weblio.jp/content/了察",
+       "publisher": "Digital Daijisen",
+@@ -17,11 +17,11 @@
+       "url": "https://kotobank.jp/word/諒察-2092821",
+       "publisher": "Seisenban Nihon Kokugo Daijiten",
+       "heading": "諒察・了察・亮察",
+       "article": "words/亮察.md",
+       "scope": "Sense1 recognizes the 亮 spelling in the same consideration-related lexical family. This spelling evidence remains distinct from the Daijisen heading and from a frequency claim.",
+-      "limits": "The two learner examples discuss recognition of the written word. They are original sentences, not quotations or productive-use attestations."
++      "limits": "The two original spelling-recognition examples discuss the written word. They are original sentences, not quotations or productive-use attestations."
+     },
+     {
+       "url": "https://www.weblio.jp/content/伊",
+       "publisher": "Digital Daijisen",
+       "heading": "伊",
+@@ -82,10 +82,31 @@
+       "article": "words/伽藍.md",
+       "scope": "Additional architectural context; the separately cited Daijisen and pinned JMdict entries remain the identified sources for the selected lexical uses.",
+       "limits": "The practical examples do not assert one architectural plan for every temple."
+     }
+   ],
++  "reviewFollowupSources": [
++    {
++      "rechecked": "2026-12-06",
++      "url": "https://www.weblio.jp/content/了察",
++      "publisher": "Digital Daijisen",
++      "heading": "りょう‐さつ〔レウ‐｜リヤウ‐〕【了察／×諒察】",
++      "article": "words/亮察.md",
++      "shortConstructionQuote": "苦衷を―する",
++      "scope": "The actual headed entry classifies the consideration-related word as a noun taking する and supplies the object-with-を example. The revision expands the dictionary dash with its first headword spelling 了察, supplies kana and an English translation, and explicitly does not present this as an attested 亮 spelling.",
++      "limits": "No claim of variant frequency, modern register equivalence or contemporary productive 亮察 usage. The × marker is publisher spelling typography, not a JMdict ateji or frequency flag."
++    },
++    {
++      "rechecked": "2026-12-06",
++      "url": "https://www.weblio.jp/content/苦衷",
++      "publisher": "Digital Daijisen",
++      "heading": "く‐ちゅう【苦衷】",
++      "article": "words/亮察.md",
++      "scope": "The complete headed Daijisen entry identifies inward distress and gives the reading くちゅう. This supports the inserted construction's distress translation; it is not inferred solely from the separate characters.",
++      "limits": "The following difficult-readings and machine-generated example sections are not used as the evidence for the learner construction."
++    }
++  ],
+   "additionalMeaningSources": [
+     {
+       "kanji": "晶",
+       "url": "https://www.kanjipedia.jp/kanji/0003409600",
+       "scope": "The brightness/shining branch is distinct from the crystal branch."
+diff --git a/docs/n1-sources/batch-203-progress.json b/docs/n1-sources/batch-203-progress.json
+index 65a1f867d..7607cc41a 100644
+--- a/docs/n1-sources/batch-203-progress.json
++++ b/docs/n1-sources/batch-203-progress.json
+@@ -25,11 +25,11 @@
+     "伍",
+     "伶",
+     "伽"
+   ],
+   "runtimePublished": false,
+-  "status": "local-draft-awaiting-independent-review",
++  "status": "local-review-revisions-awaiting-confirmation",
+   "selectionReason": "Next five still-absent frozen name-use rows after accepted B202; four new support articles and one verified same-family numeral reuse. No name-reading or constituent scope expansion.",
+   "acceptedBaselineAccounting": {
+     "sourceRows": 1232,
+     "frozenAdditions": 1228,
+     "preexistingSourceMembers": 4,
+@@ -42,11 +42,16 @@
+   },
+   "draftOnlyAccounting": {
+     "newKanji": 5,
+     "newWords": 4,
+     "newStrokeFiles": 5,
+-    "runtimeFiles": 10204,
++    "runtimeFiles": 11272,
++    "runtimeFilesScope": "All manifest payload mappings; excludes manifest.json itself.",
++    "manifestFilesSection": 10204,
++    "packageFilesIncludingManifest": 11273,
++    "exportedRegularFiles": 11280,
++    "exportedRegularFilesScope": "Manifest payloads plus manifest.json and seven exported repository metadata, license and documentation files.",
+     "notYetDelivered": [
+       "亮",
+       "伊",
+       "伍",
+       "伶",
+@@ -118,12 +123,12 @@
+         "nf01"
+       ],
+       "spellingFlags": [],
+       "readingFlags": [],
+       "senseFlags": [],
+-      "reason": "The existing 五 article teaches the same numeral/read/sense. Add a bounded, explicitly sourced formal-spelling paragraph and a translated recognition example, then link it rather than creating a duplicate 伍 word identity. 五 and 伍 share this exact unflagged reading/sense in the full primary family. Preserve the N5 level, header and primary explanation.",
+-      "untaggedJustification": "The existing 五 article teaches the same numeral/read/sense. Add a bounded, explicitly sourced formal-spelling paragraph and a translated recognition example, then link it rather than creating a duplicate 伍 word identity. 五 and 伍 share this exact unflagged reading/sense in the full primary family. Preserve the N5 level, header and primary explanation.",
++      "reason": "The existing 五 article teaches the same numeral/read/sense. Add a bounded, explicitly sourced formal-spelling paragraph and a translated recognition example, then link it rather than creating a duplicate 伍 word identity. 五 and 伍 share this exact unflagged reading/sense in the full primary family. Preserve the N5 level, word identity, primary reading and original numeral explanation; the added exclusion and typing-only cue are quiz-safety fields.",
++      "untaggedJustification": "The existing 五 article teaches the same numeral/read/sense. Add a bounded, explicitly sourced formal-spelling paragraph and a translated recognition example, then link it rather than creating a duplicate 伍 word identity. 五 and 伍 share this exact unflagged reading/sense in the full primary family. Preserve the N5 level, word identity, primary reading and original numeral explanation; the added exclusion and typing-only cue are quiz-safety fields.",
+       "spelling": "伍"
+     },
+     {
+       "kanji": "伶",
+       "article": "words/伶人.md",
+@@ -343,11 +348,24 @@
+       "article": "words/五.md",
+       "before": "tags: [kango, number]\n---\n\n# 五 (ご) — five\n\n## Meaning\n\n五 is the number five, read ご in ordinary number recitation and many number-plus-counter combinations. It can also be written 5.\n\n一から五まで数えます。 (いちからごまでかぞえます。) — I count from one to five.\n\n## How the kanji combine\n\n[五](../kanji/五.md) uses the on reading ゴ here. It combines with other number characters: 十五 (じゅうご), \"fifteen,\" and 五十 (ごじゅう), \"fifty.\" The order changes the number.\n\n## Synonyms and antonyms\n\n[五つ](五つ.md) (いつつ) counts five things in the native counting series. 五人 (ごにん) means five people, and 五冊 (ごさつ) means five books or other bound volumes.\n\n## Distinctive meaning\n\nThe numeral does not replace every counter expression. Five days is 五日 (いつか), whereas May is 五月 (ごがつ). Learn these complete forms rather than assigning ご automatically to every occurrence of 五. There is no meaningful lexical antonym of a number.\n\nSource: [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html), entry 1268060, sense 1.\n",
+       "after": "tags: [kango, number]\nquiz_exclusions: [五つ]\n---\n\n# 五 (ご) — five\n\n## Meaning\n\n五 is the number five, read ご in ordinary number recitation and many number-plus-counter combinations. It can also be written 5.\n\n一から五まで数えます。 (いちからごまでかぞえます。) — I count from one to five.\n\n**Formal spelling, for recognition:** [伍](../kanji/伍.md) (ご) can\nwrite the same numeral in financial or other formal documents.\n\n書類の「伍万円」は、五万円という意味です。 (しょるいの「ごまんえん」は、ごまんえんといういみです。) — “伍万円” in the document means fifty thousand yen.\n\nThis explains a spelling you may encounter, not a rule that every\ndocument must use it.\n\n## How the kanji combine\n\n[五](../kanji/五.md) uses the on reading ゴ here. It combines with other number characters: 十五 (じゅうご), \"fifteen,\" and 五十 (ごじゅう), \"fifty.\" The order changes the number.\n\n## Synonyms and antonyms\n\n[五つ](五つ.md) (いつつ) counts five things in the native counting series. 五人 (ごにん) means five people, and 五冊 (ごさつ) means five books or other bound volumes.\n\n## Distinctive meaning\n\nThe numeral does not replace every counter expression. Five days is 五日 (いつか), whereas May is 五月 (ごがつ). Learn these complete forms rather than assigning ご automatically to every occurrence of 五. There is no meaningful lexical antonym of a number.\n\nSource: [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html), entry 1268060, sense 1. Formal numeral spelling: [Digital Daijisen, 伍](https://kotobank.jp/word/伍-493441), lexical sense 2.\n",
+       "reason": "Bounded reciprocal link/source note or the exact same-family 伍 numeral explanation; retain identity, reading, level and unrelated teaching. A direct 五/五つ guard, if present, is separately recorded.",
+       "baseGitSha256": "e332db5c39fe7ee83acabb1f7862cb802ed2ec357c970b3607225eb7ecea145d",
+-      "draftNormalizedSha256": "c27f288e5fb4cf4dcdafb886bd17bbe5152569d680b4a7158c1a48fd29fd7cca"
++      "draftNormalizedSha256": "63353f9a38cd4b476a5519fbd7896c1e2e62f1b403d503f8373e7057da38cdf1"
++    },
++    {
++      "article": "words/五.md",
++      "before": "tags: [kango, number]\nquiz_exclusions: [五つ]\n",
++      "after": "tags: [kango, number]\ntyping_hint: Use the ordinary numeral kanji.\nquiz_exclusions: [五つ]\n",
++      "typingHintChange": {
++        "before": null,
++        "after": "Use the ordinary numeral kanji.",
++        "reason": "B203 teaches the valid formal spelling 伍, but the pinned native Type grader rejects it for 五. The visible Type-only cue requests the ordinary numeral; it does not change grading, word identity, reading, level or multiple-choice hints."
++      },
++      "reason": "Exact typing-only spelling safeguard supported by the same-source native before/after reproduction; the formal-spelling paragraph remains intact.",
++      "baseGitSha256": "e332db5c39fe7ee83acabb1f7862cb802ed2ec357c970b3607225eb7ecea145d",
++      "draftNormalizedSha256": "63353f9a38cd4b476a5519fbd7896c1e2e62f1b403d503f8373e7057da38cdf1"
+     }
+   ],
+   "dictionaryPackets": [
+     {
+       "selection": "batch-203-lexical-selection.json",
+@@ -917,16 +935,22 @@
+       }
+     },
+     "readingSafetyAdditions": {
+       "亮": [],
+       "伊": [],
+-      "伍": [],
++      "伍": [
++        "い",
++        "いつ"
++      ],
+       "伶": [],
+       "伽": [
+         "ギャ"
+       ]
+     },
++    "readingSafetyQualifications": {
++      "伍": "The bare い and いつ come from the complete pinned JMdict numeral family 1268060. They are conservative safety inventory only, not claims of unrestricted productive standalone 伍 readings. The frozen ゴ/いつつ metadata and selected ゴ remain unchanged. The general extra-reading audit now names them; supported-stack availability is separately checked with the actual native selector and an explicit reduced-pool counterexample."
++    },
+     "reusedReadingSafetyAdditions": {},
+     "supplementalWordReadings": {},
+     "authorSelection": {
+       "baseCommit": "32498175e80dfa17a5c3846d5a3c058bcd053bcd",
+       "status": "source-grounded-author-selection-not-reviewed",
+diff --git a/kanji/亮.md b/kanji/亮.md
+index 862419b6b..b89d16951 100644
+--- a/kanji/亮.md
++++ b/kanji/亮.md
+@@ -34,11 +34,11 @@ horizontal stroke.
+ ## Readings
+ 
+ | Reading | Type | Example or qualification |
+ | --- | --- | --- |
+ | リョウ | on | [亮察](../words/亮察.md) りょうさつ — sympathetic consideration. 亮 supplies りょう and 察 supplies さつ. |
+-| あきらか | kun, source-only | Kanjipedia records [亮らか](https://www.kanjipedia.jp/kotoba/0007159700) (あきらか), clear or bright. 亮 writes あき and らか remains kana; the source metadata preserves the undotted form あきらか. This spelling is for recognition, not a selected reading question. |
++| あきらか | kun, source-only | Kanjipedia records [亮らか](https://www.kanjipedia.jp/kotoba/0007159700) (あきらか), clear or bright. 亮 writes あき and らか remains kana. This spelling is for recognition, not a selected reading question. |
+ 
+ For the usual clear/obvious adjective, see [明らか](../words/明らか.md)
+ (あきらか). A matching pronunciation does not license replacing 明
+ with 亮 in every word.
+ 
+diff --git a/kanji/伽.md b/kanji/伽.md
+index 3138e2c90..e9e8987f9 100644
+--- a/kanji/伽.md
++++ b/kanji/伽.md
+@@ -63,10 +63,11 @@ these are not きや and ぎや.
+   [臨](臨.md) can mean attending an occasion, a different use of
+   English attend from attending to a person here.
+ - Kanjipedia's main on-list gives カ, ガ and キャ; it also
+   illustrates ギャ in 僧伽. One word's reading is not a free
+   alternative in another: 伽藍 is がらん.
+-- The source's name-use classification does not make these Buddhist
+-  terms personal names. Name readings remain outside this lesson.
++- KANJIDIC2 lists 伽 as a name-use (jinmeiyō) kanji.
++  That category does not make these Buddhist terms personal names.
++  Name readings remain outside this lesson.

@@ -1,0 +1,23 @@
+{
+  "reviewerSession": "094c176a-b8a5-4f0e-b6d4-975fad117e06",
+  "originalReceiptSha256": "deb7952c9eeeec3e6f79cc1fc38450f247e41b95fb84e91e207ab302d22059ce",
+  "toolCallId": "call_oO96DptEKEdqiCpBtQLyky2V",
+  "eventPrefixBytes": 2799173,
+  "eventPrefixSha256": "927ecbe942c0039fc07bff88f65d06e050b368c468558dcbda8d4ab6ed9b74b3",
+  "returnedContentSha256": "0572e32614655173f71d9922fbbe3bc4c26a37d35822004af59b241ef675f443",
+  "snapshots": [
+    {
+      "packet": "packet",
+      "snapshotSha256": "486ba636f8f3a3e5358791a5feae18a56b55eab251221ad7e08a7bba90df44d3",
+      "lineCount": 12,
+      "missingLines": []
+    },
+    {
+      "packet": "mechanical",
+      "snapshotSha256": "553ae0f48beb0f188ef10500c85eef2b5bb5af08102a55af696d3c49b4070dac",
+      "lineCount": 10,
+      "missingLines": []
+    }
+  ],
+  "conclusion": "Both complete snapshot files were exposed through the bounded second PowerShell result. The original view-only receipt does not credit shell output, so its 12-line commonMissing entry is not an actual snapshot-read gap. The first oversized output was not relied on. Original receipt and report remain unchanged. Exposure establishes returned text, not comprehension."
+}

@@ -1,7 +1,11 @@
+from pathlib import Path
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
-from audit_n1_batch import (lexical_pair, reused_changes, runtime_delta,
+import yaml
+
+from audit_n1_batch import (lexical_pair, metadata, reused_changes, runtime_delta,
                             support_mapping_rows, support_spelling)
 
 
@@ -100,6 +104,113 @@ class N1BatchReusedChangesTest(unittest.TestCase):
     def test_rejects_ambiguous_replacement(self):
         with self.assertRaisesRegex(ValueError, "exactly once"):
             reused_changes(self.old + "A is a noun.\n", self.new, self.rows)
+
+    def typing_hint_edit(self, hint="Use the ordinary numeral kanji."):
+        row = {
+            "before": "reading: a\n",
+            "after": f"reading: a\ntyping_hint: {hint}\n",
+            "typingHintChange": {
+                "before": None, "after": hint,
+                "reason": "The taught alternate spelling is not accepted by Type.",
+            },
+        }
+        return self.old.replace(row["before"], row["after"]), row
+
+    def test_accepts_exact_recorded_word_typing_hint(self):
+        for hint in ("Use the ordinary numeral kanji.", "5", "Use X---Y.", "-", "?"):
+            with self.subTest(hint=hint):
+                new, row = self.typing_hint_edit(hint)
+                try:
+                    reused_changes(self.old, new, [row])
+                except (ValueError, yaml.YAMLError) as error:
+                    self.fail(f"A recorded word-only spelling cue must be accepted: {error}")
+
+    def test_typing_hint_still_requires_a_separate_decision(self):
+        new, row = self.typing_hint_edit()
+        del row["typingHintChange"]
+        with self.assertRaisesRegex(ValueError, "metadata changed"):
+            reused_changes(self.old, new, [row])
+
+    def test_coercion_equivalent_typing_hint_change_requires_a_decision(self):
+        for previous, replacement in (("5", "05"), ("true", "yes")):
+            with self.subTest(previous=previous, replacement=replacement):
+                old, _ = self.typing_hint_edit(previous)
+                row = {"before": f"typing_hint: {previous}\n",
+                       "after": f"typing_hint: {replacement}\n"}
+                new = old.replace(row["before"], row["after"])
+                with self.assertRaisesRegex(ValueError, "metadata changed"):
+                    reused_changes(old, new, [row])
+                row["typingHintChange"] = {
+                    "before": previous, "after": replacement,
+                    "reason": "The displayed spelling cue changes.",
+                }
+                reused_changes(old, new, [row])
+
+    def test_preserves_plain_typing_hint_during_body_only_edit(self):
+        for hint in ("Use X---Y.", "-", "?"):
+            with self.subTest(hint=hint):
+                old, _ = self.typing_hint_edit(hint)
+                new = old.replace(self.rows[0]["before"], self.rows[0]["after"])
+                try:
+                    reused_changes(old, new, self.rows)
+                except (ValueError, yaml.YAMLError) as error:
+                    self.fail(f"An unchanged valid plain spelling cue must be preserved: {error}")
+
+    def test_batch_metadata_reader_preserves_accepted_raw_cues_and_later_fields(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            article = root / "words" / "A.md"
+            article.parent.mkdir()
+            for hint in ("5", "Use X---Y.", "-", "?"):
+                with self.subTest(hint=hint):
+                    text, _ = self.typing_hint_edit(hint)
+                    article.write_text(text, encoding="utf-8")
+                    try:
+                        parsed = metadata(root, article.relative_to(root))
+                    except (ValueError, yaml.YAMLError) as error:
+                        self.fail(f"The batch must read an accepted spelling cue: {error}")
+                    self.assertEqual(hint, parsed["typing_hint"])
+                    self.assertEqual(["B"], parsed["quiz_exclusions"])
+
+    def test_typing_hint_decision_must_bind_the_old_value_and_reason(self):
+        for change in ({"before": "An absent old cue."}, {"reason": " "}):
+            with self.subTest(change=change):
+                new, row = self.typing_hint_edit()
+                row["typingHintChange"].update(change)
+                with self.assertRaises(ValueError):
+                    reused_changes(self.old, new, [row])
+
+    def test_recorded_typing_hint_must_satisfy_the_reader_limit(self):
+        new, row = self.typing_hint_edit("Use the extraordinarily long spelling.")
+        with self.assertRaises(ValueError):
+            reused_changes(self.old, new, [row])
+
+    def test_recorded_typing_hint_requires_one_plain_declaration(self):
+        hint = "Use the ordinary numeral kanji."
+        declaration = f"typing_hint: {hint}\n"
+        for invalid in (f'typing_hint: "{hint}"\n', declaration * 2):
+            with self.subTest(declaration=invalid):
+                new, row = self.typing_hint_edit(hint)
+                row["after"] = row["after"].replace(declaration, invalid)
+                with self.assertRaises(ValueError):
+                    reused_changes(self.old, new.replace(declaration, invalid), [row])
+
+    def test_typing_hint_does_not_authorize_other_metadata_or_kanji_hints(self):
+        new, row = self.typing_hint_edit()
+        changed_reading = {"before": "reading: a\n", "after": "reading: b\n"}
+        with self.assertRaisesRegex(ValueError, "metadata changed"):
+            reused_changes(self.old, new.replace("reading: a\n", "reading: b\n"),
+                           [row, changed_reading])
+        with self.assertRaises(ValueError):
+            reused_changes(self.old.replace("word: A\n", "kanji: A\n"),
+                           new.replace("word: A\n", "kanji: A\n"), [row])
+
+    def test_rejects_duplicate_typing_hint_decisions(self):
+        new, row = self.typing_hint_edit()
+        duplicate = {"before": "A is a noun.", "after": "A is a noun.",
+                     "typingHintChange": dict(row["typingHintChange"])}
+        with self.assertRaises(ValueError):
+            reused_changes(self.old, new, [row, duplicate])
 
 
 class N1BatchLexicalPairTest(unittest.TestCase):

@@ -1,0 +1,31 @@
+    val holders = all.filter { card ->
+        card.kanji != target.kanji && card.quizReadings(onKind).any { ReadingKey.key(it) == "い" }
+    }
+    check(holders.any { it.kanji == "伊" })
+    val pools = listOf("N1" to n1, "All" to all, "Starter+伍" to (starter + target)) +
+        holders.map { holder -> ("Starter+伍+" + holder.kanji) to
+            (starter + target + holder).distinctBy { it.kanji } }
+    var draws = 0
+    var failures = 0
+    for ((label, pool) in pools) for (kind in ReadingKind.entries) {
+        for (raw in target.quizReadings(kind)) {
+            val correct = ReadingKey.key(raw)
+            var hits = 0
+            var witness = ""
+            repeat(64) { seed ->
+                val q = checkNotNull(KanjiReadingQuiz.question(target, kind, pool, Random(seed), reading = correct))
+                check(q.correctKey == correct && q.options.size == 4)
+                check(q.options.map { it.key }.distinct().size == 4)
+                if (q.options.any { it.key in setOf("い", "いつ") && it.key != correct }) {
+                    hits++
+                    witness = "$seed:" + q.options.joinToString(",") { "${it.key}:${it.label}" }
+                }
+                draws++
+            }
+            failures += hits
+            println(listOf("case", label, kind.name, raw, hits, witness).joinToString("\t"))
+        }
+    }
+    println(listOf("result", all.size, starter.size, pools.size, draws, failures).joinToString("\t"))
+    check(failures == 0) { "Attested 伍/い appeared as a wrong option in $failures native draws" }
+}

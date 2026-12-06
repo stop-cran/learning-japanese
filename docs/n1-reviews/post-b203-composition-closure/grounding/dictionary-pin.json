@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "governingIssue": 60,
+  "purpose": "Explicit replacement-source pin for the 2026-12-01 N1 takeover. The known full-source and cache directories from the previous writer PC are absent on this host. Historical frozen and 2026-11-17 continuation pins and batch evidence remain unchanged. B171 is not yet authored or reviewed; its saved lookup fields match this actual source, but complete current restrictions still require author inspection before teaching reuse.",
+  "firstBatch": 171,
+  "extractorPin": "continuation-20261201",
+  "inputs": {
+    "n1-continuation-20261201-JMdict_e.gz": {
+      "url": "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz",
+      "sha256": "b73d8e46647f8183fa92ebe419f016b278223fb4db2b7458edfffc2bb0a86417",
+      "bytes": 10626434,
+      "httpLastModified": "Tue, 01 Dec 2026 03:30:28 GMT",
+      "retrievedUtc": "2026-12-01T05:42:49Z",
+      "creationDate": "2026-12-01",
+      "xmlSha256": "8e1c2077467b19554cfeb6def63a7bebfca0e81fe831a13706c24fe062f03d20",
+      "xmlBytes": 63379161
+    }
+  },
+  "historicalPins": [
+    "../n1-source-snapshot.json",
+    "continuation-inputs.json"
+  ],
+  "b171RecoveryCheck": {
+    "handoffCommit": "74cecafa6bfdbaa2320880f76466ab7292a16001",
+    "verifiedHandoffInventoryFiles": 81,
+    "savedLookupFiles": 8,
+    "savedLookupRecordsIncludingRepeatedEntries": 420,
+    "distinctEntryFamilies": 141,
+    "changedRecordsInSavedFields": 0,
+    "currentCompleteFamiliesSha256": "c1e378584f842469c6ebd91fd1a87586f3b20e61486b999fce4e0f446ff4829f",
+    "method": "Verify every handoff inventory hash and byte count; collect all entry IDs in evidence/b171/b171-jm*.json; extract the complete current families with the dated pin; compare each historical lookup's preserved fields against its corresponding current projection, including the compact lookup's inherited part-of-speech values.",
+    "limits": "All 420 saved lookup projections match. This does not compare fields omitted from those projections or prove byte identity with the unavailable historical full families. Complete current restrictions still require author inspection before teaching reuse. The recovered XML and detailed comparison are local continuation artifacts, not reviewed batch evidence or a publication receipt."
+  },
+  "unchanged": {
+    "kanjidic2": "Card metadata keeps the frozen 2026-11-02 KANJIDIC2 records in source-index.json and kanjidic2-selected.xml.",
+    "kanjivg": "Stroke geometry keeps the frozen KanjiVG revision and converter; saved B171 draft strokes remain unreviewed.",
+    "membership": "The original 1,232-member source and 1,228-addition scope are unchanged."
+  },
+  "limits": "Raw dictionary bytes remain outside Git. This pin does not certify teaching, complete a batch, or establish that a historical lookup remains current. Retain complete applicable families and inspect spelling, reading and sense restrictions for each later batch. The extractor still defaults to the original frozen pin; selecting this replacement is explicit."
+}

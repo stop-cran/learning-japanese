@@ -1,0 +1,31 @@
+SOURCE: tools/test_validate.py; lines 790-818
+
+    def test_word_plain_key_rule_preserves_legacy_kanji_parsing(self):
+        self.write("kanji/日.md", KANJI_HEADER + "\n" + r'"\u006alpt": 4' + "\njlpt: 5", KANJI_BODY)
+        self.check_card(self.kanji_path)
+        self.assertEqual([], validate.errors)
+
+    def test_word_closing_marker_prefix_cannot_hide_declarations(self):
+        for marker in ("---not-a-delimiter: ignored", "---: ignored", "----: ignored",
+                       "--- notes: ignored", "---#not-separated: ignored"):
+            with self.subTest(marker=marker):
+                validate.errors.clear()
+                header = WORD_HEADER + "\n" + marker + "\n" + r'"\u0071uiz_exclusions": [場所]'
+                self.write("words/土地.md", header + "\nquiz_exclusions: []", WORD_BODY)
+                self.check_card(self.word_path)
+                self.assert_error("word front matter must end with a standalone '---' delimiter")
+
+    def test_word_closing_marker_allows_whitespace_and_separated_comments(self):
+        for closing in ("---", "--- \t", "--- # closing comment", "---\u00a0# closing comment"):
+            with self.subTest(closing=closing):
+                text = f"---\n{WORD_HEADER}\nquiz_exclusions: []\n{closing}\n{WORD_BODY}"
+                self.word_path.write_text(text, encoding="utf-8")
+                self.check_card(self.word_path)
+                self.assertEqual([], validate.errors)
+
+    def test_word_closing_rule_preserves_legacy_kanji_parsing(self):
+        self.write("kanji/日.md", KANJI_HEADER + "\n---not-a-delimiter: ignored", KANJI_BODY)
+        meta, _ = validate.parse(self.kanji_path)
+        self.assertEqual("日", meta["kanji"])
+        self.assertEqual([], validate.errors)
+

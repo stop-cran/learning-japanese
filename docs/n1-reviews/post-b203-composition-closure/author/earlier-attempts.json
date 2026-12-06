@@ -1,0 +1,13 @@
+{
+  "freezeFailure": {
+    "cause": "The initial author freeze helper expected a words map; build_manifest.py writes the Markdown map as files.",
+    "occurredBeforeStaging": true,
+    "recovery": "Trace the manifest producer, correct that one guard, and retain successful freeze-v2 evidence separately.",
+    "originalScriptSha256": "641e6abd99ac830ebbe5d53b012546e4134ac36c6e625b229a4636b93bdd201d"
+  },
+  "provenanceCaptureFailure": {
+    "cause": "The first extraction assumed transport wrappers lived in parent data.content. They are in transformedContent; data.content already is the exact forwarded report.",
+    "recovery": "Inspect the actual schema, then retain data.content without editing the report."
+  },
+  "launchFailure": "The named custom agent was unavailable at App-child construction. No session or source read resulted; the ordinary App child was not an access-denial workaround."
+}

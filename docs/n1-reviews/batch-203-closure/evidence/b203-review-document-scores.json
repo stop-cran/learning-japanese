@@ -1,0 +1,113 @@
+{
+  "baseline": "4dceeea9541e674633d5a7419694160651a6a6b7",
+  "audience": "English-speaking Japanese learners recognizing these kanji and words and using the existing app quizzes.",
+  "scope": "Four review-driven edits and their surrounding context. This is an author scorecard, not independent linguistic certification or a renewed audit of all inherited content.",
+  "target": {
+    "average": 4.5,
+    "minimum": 4
+  },
+  "dimensions": [
+    "Correctness",
+    "Purpose and positioning",
+    "Readability",
+    "Structure",
+    "Time to first success",
+    "Completeness",
+    "Scannability and visuals",
+    "Economy",
+    "Maintainability",
+    "Consistency and accessibility"
+  ],
+  "commonEvidence": [
+    "Pinned metadata/families and headed publisher evidence ground claims; the 五 Type-prompt defect is separately reproduced in native code.",
+    "Each opening states the meaning and recognition scope; no new audience or purpose is introduced.",
+    "Baseline lint passes for all four; the two kanji still have demonstrated unexplained wording despite the mechanical pass.",
+    "All four follow the required kanji or word section order.",
+    "First success means recognizing a spelling/construction or answering the specified quiz, not running a developer command.",
+    "The 亮察 する attachment and 五 Type spelling boundary need the specific additions recorded below.",
+    "The initial blind visual reviewer reports both widths and the right table edges; revised captures are still required.",
+    "Edits stay at the four demonstrated gaps; optional expansion is not included.",
+    "Exact source records and the existing typing_hint mechanism are reused rather than introducing a second spelling article or copied configuration.",
+    "Translations, kana, relative links and source-only qualifications stay in the existing format; no Android/device approval is implied."
+  ],
+  "round0": {
+    "kanji/亮.md": {
+      "scores": [5, 5, 3, 5, 4, 4, 5, 4, 5, 5],
+      "average": 4.5,
+      "lowest": "Readability",
+      "evidence": "Line38 introduces undotted without explaining the metadata separator. The useful あき + らか allocation is already explicit.",
+      "lint": "PASS sentences 12.9 words per sentence; PASS filler none; 2/2 checks pass."
+    },
+    "kanji/伽.md": {
+      "scores": [5, 5, 3, 5, 4, 4, 5, 4, 5, 5],
+      "average": 4.5,
+      "lowest": "Readability",
+      "evidence": "Lines68-69 refer to the source's name-use classification before naming that classification for the reader.",
+      "lint": "PASS sentences 12.0 words per sentence; PASS filler none; 2/2 checks pass."
+    },
+    "words/亮察.md": {
+      "scores": [5, 5, 4, 5, 3, 3, 5, 4, 5, 5],
+      "average": 4.4,
+      "lowest": "Time to first success",
+      "evidence": "Lines16-25 teach the noun/する classification but give only metalinguistic examples. Daijisen's headed example supplies the missing を construction without attesting the 亮 spelling.",
+      "lint": "PASS sentences 12.2 words per sentence; PASS filler none; 2/2 checks pass."
+    },
+    "words/五.md": {
+      "scores": [3, 5, 5, 5, 3, 4, 5, 4, 5, 5],
+      "average": 4.4,
+      "lowest": "Correctness",
+      "evidence": "The newly taught 伍 alias is Wrong in native Type grading; both locale caption expressions omit a spelling cue. The shared multiple-choice hint is number.",
+      "lint": "PASS sentences 11.8 words per sentence; PASS filler none; 2/2 checks pass."
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "contentVersion": "b088cf159de0befb",
+      "files": {
+        "kanji/亮.md": {
+          "dimension": "Readability",
+          "edit": "Remove unexplained undotted metadata jargon while retaining the explicit kanji/okurigana allocation.",
+          "scores": [5, 5, 4, 5, 4, 4, 5, 4, 5, 5],
+          "average": 4.6,
+          "decision": "keep",
+          "evidence": "Revised line38 is explicit; full-file readability passes; desktop and scrolled mobile row inspected. All other scored scope remains unchanged."
+        },
+        "kanji/伽.md": {
+          "dimension": "Readability",
+          "edit": "Name KANJIDIC2's name-use classification before explaining what it does not imply.",
+          "scores": [5, 5, 4, 5, 4, 4, 5, 4, 5, 5],
+          "average": 4.6,
+          "decision": "keep",
+          "evidence": "The final Notes bullet now has a visible antecedent; full-file readability passes. Desktop, mobile and unscaled lower tile show the whole note. Frozen metadata and practice scope are unchanged."
+        },
+        "words/亮察.md": {
+          "dimension": "Time to first success",
+          "edit": "Add the headed Daijisen を/する construction using its actual 了察 spelling, with kana, translation and an explicit attestation boundary.",
+          "scores": [5, 5, 4, 5, 4, 4, 5, 4, 5, 5],
+          "average": 4.6,
+          "decision": "keep",
+          "evidence": "The reader now sees an object-taking construction, not only metalinguistic mentions. The headed 了察 and 苦衷 observations ground the note. Lint and both rendered widths pass; no broader modern-frequency claim is introduced."
+        },
+        "words/五.md": {
+          "dimension": "Correctness",
+          "edit": "Add the existing typing-only cue: Use the ordinary numeral kanji.",
+          "scores": [4, 5, 5, 5, 4, 4, 5, 4, 5, 5],
+          "average": 4.6,
+          "decision": "keep",
+          "evidence": "The same native assertion source fails before the cue and passes afterward: both locale captions now include it; the shared hint remains number. Article body, identity, reading and level are unchanged by this revision. Native Compose/device behavior is not claimed."
+        }
+      }
+    }
+  ],
+  "render": {
+    "renderer": "GitHub Markdown API mode=gfm; local responsive CSS; headless Microsoft Edge",
+    "desktop": "All four revised articles inspected at 1280px.",
+    "mobile": "All four inspected at 390px, including both reading-table right edges and four unscaled long-page tiles.",
+    "observations": "b203-review-visual-observations.json",
+    "unresolvedFailures": [],
+    "limits": "Browser-only author inspection, not independent review or Android/device/font acceptance. Existing GFM hard-break wrapping and the split キャ source-list token remain nonblocking."
+  },
+  "stoppingReason": "Target met for the bounded author edits: every document averages4.6, all dimensions at least4, with no score decrease.",
+  "status": "author-round-complete; original-reviewer confirmations and publication pending"
+}

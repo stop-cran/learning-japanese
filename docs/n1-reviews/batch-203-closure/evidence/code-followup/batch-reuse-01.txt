@@ -1,0 +1,122 @@
+SOURCE: tools/audit_n1_batch.py; lines 1-120
+
+#!/usr/bin/env python3
+"""Audit one later N1 batch against its exact base; not linguistic acceptance."""
+import argparse
+import copy
+import hashlib
+import json
+import re
+import subprocess
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from audit_n1_pilot import metadata, metadata_and_hint, offered_keys, quiz_readings
+from build_manifest import build_manifest
+from freeze_n1_sources import KVG_REVISION, require
+from validate import valid_word_typing_hint
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def runtime_delta(before, after, additions, changed):
+    def metadata_fields(manifest):
+        return {key: value for key, value in manifest.items()
+                if key != "contentVersion" and not isinstance(value, dict)}
+
+    def payload(manifest):
+        return {(section, name): value
+                for section, entries in manifest.items() if isinstance(entries, dict)
+                for name, value in entries.items()}
+
+    require(metadata_fields(before) == metadata_fields(after),
+            "Baseline runtime metadata changed")
+    require({key for key, value in before.items() if isinstance(value, dict)}
+            == {key for key, value in after.items() if isinstance(value, dict)},
+            "Baseline runtime sections changed")
+    old, new = payload(before), payload(after)
+    require(not old.keys() - new.keys(), "Baseline runtime payload removed")
+    require(new.keys() - old.keys() == {("files", name) for name in additions},
+            "Runtime additions differ from this batch")
+    actual_changes = {name for name in old if old[name] != new[name]}
+    require(actual_changes == {("files", name) for name in changed},
+            "Changed baseline payload differs from recorded reused passages")
+
+
+def lexical_pair(entry, spelling, reading, *, reject_search_only_readings=False):
+    spellings = {v.text for v in entry.findall("k_ele/keb")}
+    if spelling not in spellings:
+        return False
+    for row in entry.findall("r_ele"):
+        restrictions = {v.text for v in row.findall("re_restr")}
+        if (row.findtext("reb") == reading and row.find("re_nokanji") is None
+                and (not restrictions or spelling in restrictions)
+                and (not reject_search_only_readings
+                     or all("search-only" not in (flag.text or "").lower()
+                            for flag in row.findall("re_inf")))):
+            return True
+    return False
+
+
+def support_spelling(row, meta, text, kanji, entries=()):
+    spelling = row.get("spelling")
+    if spelling is None:
+        return meta["word"]
+    if meta.get("kanji") and spelling != meta["word"]:
+        sense = row.get("senseNumber")
+        require(isinstance(spelling, str) and kanji in spelling and spelling in text
+                and type(sense) is int and any(
+                    all(teachable_lexical_pair(entry, form, meta["reading"], sense)
+                        for form in (spelling, meta["word"])) for entry in entries),
+                f"Alternate spelling lacks a shared reading and sense: {row['article']}")
+        return spelling
+    require(isinstance(spelling, str) and meta["word"] == meta["reading"]
+            and not meta.get("kanji") and kanji in spelling and spelling in text,
+            f"Invalid kana-headed support spelling: {row['article']}")
+    return spelling
+
+
+def base_file(root, commit, name):
+    return subprocess.check_output(
+        ["git", "--no-pager", "show", f"{commit}:{name}"], cwd=root).decode("utf-8")
+
+
+def reused_changes(old, new, rows, exclusions=None, distractor_change=None):
+    old = old.replace("\r\n", "\n")
+    new = new.replace("\r\n", "\n")
+    expected = old
+    for row in rows:
+        require(expected.count(row["before"]) == 1,
+                "Reused passage must match exactly once")
+        expected = expected.replace(row["before"], row["after"], 1)
+    require(expected == new, "Reused passage exceeds recorded exact edits")
+    before, old_hints = metadata_and_hint(old)
+    after, new_hints = metadata_and_hint(new)
+    if exclusions is not None:
+        previous = before.get("quiz_exclusions", [])
+        require(len(exclusions) == len(set(exclusions))
+                and set(previous) < set(exclusions),
+                "Reused exclusions must be distinct additive safeguards")
+        before["quiz_exclusions"] = exclusions
+    if distractor_change is not None:
+        required_fields(distractor_change, {"before", "after", "reason"},
+                        "Reused distractor change")
+        replacements = distractor_change["after"]
+        require("kanji" in before
+                and distractor_change["before"] == before.get("distractors")
+                and isinstance(replacements, list) and len(replacements) == 3
+                and all(safe_identifier(c) and len(c) == 1 for c in replacements)
+                and len(set(replacements)) == 3 and before["kanji"] not in replacements
+                and replacements != distractor_change["before"]
+                and isinstance(distractor_change["reason"], str)
+                and distractor_change["reason"].strip(),
+                "Invalid reused distractor change")
+        before["distractors"] = replacements
+    hint_changes = [row["typingHintChange"] for row in rows if "typingHintChange" in row]
+    require(len(hint_changes) <= 1, "Reused typing hint change must be recorded once")
+    if hint_changes:
+        change = hint_changes[0]
+        required_fields(change, {"before", "after", "reason"}, "Reused typing hint change")
+        previous = [] if change["before"] is None else [("typing_hint", change["before"], False)]
+        require(isinstance(before.get("word"), str)
+                and old_hints == previous

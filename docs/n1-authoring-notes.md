@@ -415,6 +415,24 @@ bounded mechanical safeguard, not evidence that the new choices are
 linguistically correct; source review and actual-pool before/after checks
 remain in the [batch record](n1-sources/batch-175-progress.json).
 
+B203's native Type check rejects the taught formal spelling 伍 for the existing
+五 word. Its correction requests the ordinary numeral in a Type-only cue, rather
+than changing the grader or the word's identity. A reused word's exact
+`changedReusedPassages` row can record one `typingHintChange` object with
+`before` (`null` when absent), `after` and an evidence-grounded `reason`.
+The auditor binds the old and new plain field declarations, applies the same
+1–32-code-point value check as the content validator, and rejects duplicate
+decisions, non-word cues and unrelated metadata edits. This is not a generic
+metadata exemption or proof that a cue is pedagogically sufficient; the
+[B203 record](n1-sources/batch-203-progress.json) retains the native
+before/after evidence and review disposition.
+
+Without a separate decision, the raw declarations must still match: `5` and
+`05` are different cues. Standalone front-matter delimiters bound the header,
+and cue text is compared outside YAML so valid punctuation is not reinterpreted
+as YAML syntax. The batch's regular metadata reader uses the same handling for
+valid cues.
+
 ## Batch 159: published
 
 Batch 159 adds the cards 厘 又 叔 叙 吉 后 吏 吟 呈 呉 (source rows 135, 137, 139,

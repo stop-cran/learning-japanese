@@ -1,0 +1,27 @@
+......F................................
+======================================================================
+FAIL: test_accepts_exact_recorded_word_typing_hint (test_audit_n1_batch.N1BatchReusedChangesTest.test_accepts_exact_recorded_word_typing_hint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 118, in test_accepts_exact_recorded_word_typing_hint
+    reused_changes(self.old, new, [row])
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\audit_n1_batch.py", line 114, in reused_changes
+    require(before == after, "Reused metadata changed outside recorded safeguards")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\freeze_n1_sources.py", line 65, in require
+    raise ValueError(message)
+ValueError: Reused metadata changed outside recorded safeguards
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 120, in test_accepts_exact_recorded_word_typing_hint
+    self.fail(f"A recorded word-only spelling cue must be accepted: {error}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: A recorded word-only spelling cue must be accepted: Reused metadata changed outside recorded safeguards
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.016s
+
+FAILED (failures=1)

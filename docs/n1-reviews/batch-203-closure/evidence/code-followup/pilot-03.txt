@@ -1,0 +1,39 @@
+SOURCE: tools/audit_n1_pilot.py; lines 241-277
+
+    require(legacy_source_only_offered == recorded_source_only,
+            "Historical source-only offered-key ledger mismatch")
+    require(not source_only_offered, "Source-only reading still offered by pilot curation")
+    for r in mappings:
+        name, c = r["article"], r["kanji"]
+        meta = metadata(root, name)
+        require(meta["reading"] == r["primaryReading"], f"Primary support reading mismatch: {name}")
+        entries = [families[seq] for seq in r["entryIds"]]
+        require(any(meta["reading"] in [v.text for v in e.findall("r_ele/reb")]
+                    and (meta["word"] in [v.text for v in e.findall("k_ele/keb")]
+                         or meta["word"] == meta["reading"]) for e in entries),
+                f"No matching lexical identity/reading: {name}")
+        word_body = (root / name).read_text(encoding="utf-8")
+        kanji_body = (root / source[c]["article"]).read_text(encoding="utf-8")
+        require(f"(../kanji/{c}.md)" in word_body, f"Missing support backlink: {name} -> {c}")
+        require(f"(../{name})" in kanji_body, f"Missing kanji forward link: {c} -> {name}")
+    candidates = json.loads((evidence / "baseline-word-candidates.json").read_text(encoding="utf-8"))
+    activated = {(r["kanji"], r["article"]) for r in candidates if r["kanji"] in members}
+    require(activated <= pairs, "Activated baseline candidate missing from mappings")
+    for r in ledger["newWordQuizAudit"]["directExclusions"]:
+        require(metadata(root, f"words/{r['word']}.md")["quiz_exclusions"] == r["exclude"],
+                f"Word exclusion ledger mismatch: {r['word']}")
+    return {**counts, "draftKanji": len(members),
+            "newWords": len({r["article"] for r in mappings if r["newArticle"]}),
+            "requiredReciprocalPairs": len(pairs), "activatedDeclaredPairs": len(activated),
+            "readingDispositions": len(actual_readings), "sourceOnlyReadings": sum(
+                bool(r.get("sourceOnly")) for r in dispositions),
+            "legacySourceOnlyOfferedKeys": len(legacy_source_only_offered),
+            "curatedOfferedKeys": curated_key_count,
+            "sourceOnlyOfferedKeys": len(source_only_offered), "dictionaryFamilies": len(families),
+            "manifestFresh": True, "contentVersion": current["contentVersion"],
+            "accountedMainManifestChanges": len(main_changes),
+            "limits": "Mechanical draft audit; not independent content review, app execution, native/phone acceptance or publication."}
+
+
+if __name__ == "__main__":
+    print(json.dumps(audit(ROOT), ensure_ascii=False, indent=2))

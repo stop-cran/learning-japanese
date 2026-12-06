@@ -1,0 +1,76 @@
+{
+  "article": "kanji/人.md",
+  "baseSha256": "5e9e493725ddd18a1dce6422545aeb2354f6d70631e13c247bbe6db7907caf5a",
+  "currentSha256": "d1e262a2cefcecc2a0e62331a4644240439da8bf9c8056e84b3d733c572c5cd4",
+  "cause": "The existing index blob is CRLF, unlike adjacent LF-index files. The added line has only its inherited CRLF terminator, not a trailing space or tab. Default diff --check diagnoses that CR as trailing whitespace.",
+  "disposition": "Preserve the existing file's newline convention and all learner bytes. Check only this file with explicit CR-at-EOL handling; all other changed paths use the default check. No repository or global configuration was changed.",
+  "original": {
+    "args": [
+      "diff",
+      "--check",
+      "--",
+      "kanji/人.md"
+    ],
+    "exitCode": 2,
+    "stdout": "kanji/人.md:45: trailing whitespace.\n+- [伶人](../words/伶人.md) れいじん — musician, especially a gagaku performer; 人 supplies ジン\r\n",
+    "stderr": ""
+  },
+  "crAware": {
+    "args": [
+      "-c",
+      "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+      "diff",
+      "--check",
+      "--",
+      "kanji/人.md"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "defaultForOtherPaths": {
+    "args": [
+      "diff",
+      "--check",
+      "--",
+      ".",
+      ":(exclude)kanji/人.md"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "warning: in the working copy of 'kanji/藍.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'manifest.json', LF will be replaced by CRLF the next time Git touches it\n"
+  },
+  "cleanCrlfControl": {
+    "args": [
+      "-c",
+      "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+      "diff",
+      "--no-index",
+      "--check",
+      "--",
+      "before.txt",
+      "after.txt"
+    ],
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "trailingBlankNegativeControl": {
+    "args": [
+      "-c",
+      "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+      "diff",
+      "--no-index",
+      "--check",
+      "--",
+      "before.txt",
+      "after.txt"
+    ],
+    "exitCode": 3,
+    "stdout": "after.txt:2: trailing whitespace.\n+new \n",
+    "stderr": ""
+  },
+  "controlExitSemantics": "No-index diff adds the ordinary difference bit:1 is clean changed content;3 additionally reports trailing whitespace. Repository diff --check uses0/2.",
+  "fixtureRemoved": true,
+  "contentChanged": false
+}

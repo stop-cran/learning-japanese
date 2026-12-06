@@ -1,0 +1,20 @@
+F...
+======================================================================
+FAIL: test_merge_before_review_accepts_the_actual_reviewed_head (__main__.PublicationLineage.test_merge_before_review_accepts_the_actual_reviewed_head)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b202_publication_lineage_test.py", line 56, in test_merge_before_review_accepts_the_actual_reviewed_head
+    self.check(copy.deepcopy(self.ledger))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b202_publication_lineage_test.py", line 52, in check
+    exec(self.gate, {"ledger": ledger, "git": git, "json": json,
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "ROOT": root, "CLOSURE": CLOSURE})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "publisher-lineage-gate", line 190, in <module>
+AssertionError
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.483s
+
+FAILED (failures=1)

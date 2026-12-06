@@ -1,0 +1,122 @@
+SOURCE: tools/audit_n1_pilot.py; lines 1-120
+
+#!/usr/bin/env python3
+"""Audit the bounded N1 pilot mechanically; not linguistic or native acceptance."""
+import json
+import re
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import yaml
+
+from build_manifest import build_manifest
+from freeze_n1_sources import KVG_REVISION, digest, require
+from validate import KOTLIN_WHITESPACE, valid_word_typing_hint, word_declarations
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def reading_key(raw):
+    folded = "".join(chr(ord(c) - 0x60) if "\u30a1" <= c <= "\u30f6" else c for c in raw)
+    return "".join(c for c in folded if c not in ".-・" and not c.isspace())
+
+
+def offered_keys(readings):
+    """Mirror the pinned ReadingCard.quizReadings, not app execution."""
+    stems, keys, result = set(), set(), []
+    for raw in readings:
+        key = reading_key(raw)
+        stem = reading_key(raw.split(".", 1)[0])
+        if not key or stem in stems:
+            continue
+        stems.add(stem)
+        if key not in keys:
+            keys.add(key)
+            result.append(key)
+    return result[:3]
+
+
+def quiz_readings(meta, field):
+    readings = meta.get("quiz" + field[0].upper() + field[1:], meta[field])
+    require(isinstance(readings, list) and all(isinstance(r, str) and r for r in readings),
+            f"Invalid curated readings: {field}")
+    require(len(readings) == len(set(readings)) and set(readings) <= set(meta[field]),
+            f"Curated readings are not an exact distinct source subset: {field}")
+    return readings
+
+
+def metadata_and_hint(text):
+    match = re.match(r"\A\ufeff?---\n(.*?)\n---([^\n]*)(?:\n|\Z)",
+                     text.replace("\r\n", "\n"), re.S)
+    require(match is not None, "Article must have front-matter delimiters on separate lines")
+    header, suffix = match.groups()
+    hints = word_declarations(header, "typing_hint")
+    # The reader displays raw cue text, even when YAML would coerce or reject it.
+    other_fields = "\n".join(line for line in header.split("\n")
+                             if not word_declarations(line, "typing_hint"))
+    meta = yaml.safe_load(other_fields)
+    require(isinstance(meta, dict), "Front matter must be a mapping")
+    if "word" in meta:
+        require(not suffix.strip(KOTLIN_WHITESPACE)
+                or suffix[0] in KOTLIN_WHITESPACE
+                and suffix.lstrip(KOTLIN_WHITESPACE).startswith("#"),
+                "Word front matter must end with a standalone '---' delimiter")
+    return meta, hints
+
+
+def metadata(root, name):
+    meta, hints = metadata_and_hint((root / name).read_text(encoding="utf-8"))
+    if hints:
+        require(isinstance(meta.get("word"), str) and len(hints) == 1
+                and hints[0][0] == "typing_hint" and not hints[0][2]
+                and valid_word_typing_hint(hints[0][1]),
+                f"Invalid word typing hint: {name}")
+        meta["typing_hint"] = hints[0][1]
+    return meta
+
+
+def reconciled_baseline_manifest(baseline, current, changes):
+    result = {key: dict(value) if isinstance(value, dict) else value
+              for key, value in baseline.items()}
+    seen = set()
+    for row in changes:
+        require(set(row) == {"section", "path", "before", "after", "sourceCommit"},
+                "Malformed integrated-main manifest change")
+        section, name = row["section"], row["path"]
+        require(section in {"images", "scenes"} and name.startswith(section + "/"),
+                "Integrated-main exception must be an image or scene")
+        require(len(row["sourceCommit"]) == 40
+                and all(c in "0123456789abcdef" for c in row["sourceCommit"]),
+                "Integrated-main exception needs an exact source commit")
+        require((section, name) not in seen, "Duplicate integrated-main exception")
+        seen.add((section, name))
+        require(row["before"] is not None and row["before"] != row["after"]
+                and baseline.get(section, {}).get(name) == row["before"]
+                and current.get(section, {}).get(name) == row["after"],
+                f"Integrated-main before/after hash mismatch: {name}")
+        if row["after"] is None:
+            result[section].pop(name)
+        else:
+            result[section][name] = row["after"]
+    return result
+
+
+def audit(root):
+    evidence = root / "docs" / "n1-sources"
+    baseline = json.loads((evidence / "baseline-inventory.json").read_text(encoding="utf-8"))
+    ledger = json.loads((evidence / "pilot-progress.json").read_text(encoding="utf-8"))
+    curation = json.loads((evidence / "pilot-curated-readings.json").read_text(encoding="utf-8"))
+    frozen = json.loads((evidence / "pilot-membership.json").read_text(encoding="utf-8"))
+    members = [r["kanji"] for r in frozen["members"]]
+    require(ledger["membership"] == members, "Pilot membership/order changed")
+    require([r["kanji"] for r in curation["cards"]] == members,
+            "Curated pilot membership/order changed")
+    curated = {r["kanji"]: r for r in curation["cards"]}
+    require(set(ledger["drafted"]) == set(members) and not ledger["pendingTeaching"],
+            "This audit requires the complete pilot draft")
+    rows = json.loads((evidence / "source-index.json").read_text(encoding="utf-8"))
+    source = {r["kanji"]: r for r in rows}
+    community = json.loads((evidence / "community-list-20261102.json").read_text(encoding="utf-8"))
+    require([r["kanji"] for r in rows] == community, "Source membership/order mismatch")
+    current = build_manifest(root)
+    require(json.loads((root / "manifest.json").read_text(encoding="utf-8")) == current,

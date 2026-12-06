@@ -1,0 +1,92 @@
+[
+  {
+    "label": "validate",
+    "command": [
+      "<user-home>\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "tools\\validate.py"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "manifest",
+    "command": [
+      "<user-home>\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "tools\\build_manifest.py"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "de449f31a31b710848be6d34f3092c0efd0340902da74bf9f33eea4a6e603a1e",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "whitespace",
+    "command": [
+      "git",
+      "-c",
+      "core.whitespace=cr-at-eol",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSha256": "be7a8a535fff7cf6b42684a9a8a1f500d5b99d518dd146b4f4c9c4919c11c365"
+  },
+  {
+    "label": "stage",
+    "command": [
+      "git",
+      "add",
+      "--",
+      "words/合唱.md",
+      "words/啓発.md",
+      "words/喚起.md",
+      "words/喪失.md",
+      "words/嗣子.md",
+      "manifest.json"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSha256": "be7a8a535fff7cf6b42684a9a8a1f500d5b99d518dd146b4f4c9c4919c11c365"
+  },
+  {
+    "label": "commit",
+    "command": [
+      "git",
+      "-c",
+      "user.name=stop-cran",
+      "-c",
+      "user.email=stop-cran@list.ru",
+      "-c",
+      "user.signingkey=D4C9A275A218AF747B787AFA9D94B9D311BD26A7",
+      "commit",
+      "-SD4C9A275A218AF747B787AFA9D94B9D311BD26A7",
+      "-m",
+      "Explain composition in five N1 support word cards",
+      "-m",
+      "Restore contextual constituent meanings and qualify the historical waking sense of 喚起. Preserve all quiz metadata, examples, readings and the frozen historical candidate chain.",
+      "-m",
+      "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "0fec1f7009eb964c8a80f367b0047afac4464fb3c09acead8c16e61fa544548d",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "signature",
+    "command": [
+      "git",
+      "verify-commit",
+      "549483ef6887f10b43dccea990bde2bf0f69511c"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSha256": "918c1f7e7167798a198a0bb732d15e5669f45d40e82758cc28f8b51376035608"
+  }
+]
