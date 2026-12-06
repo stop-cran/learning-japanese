@@ -195,6 +195,13 @@ def check_word_jlpt_declaration(path: Path, header: str) -> None:
         err(path, "'jlpt' must be a single top-level unquoted integer from 1 to 5")
 
 
+def valid_word_typing_hint(hint: object) -> bool:
+    return (isinstance(hint, str) and 1 <= len(hint) <= MAX_TYPING_HINT_CODE_POINTS
+            and not any(unicodedata.category(char) == "Cc" or char in TYPING_HINT_FORBIDDEN
+                        for char in hint)
+            and hint not in {"~", "null", "Null", "NULL"} and not hint.startswith(("- ", "? ")))
+
+
 def check_word_typing_hint_declaration(path: Path, header: str) -> str | None:
     declarations = word_declarations(header, "typing_hint")
     if not declarations:
@@ -203,9 +210,7 @@ def check_word_typing_hint_declaration(path: Path, header: str) -> str | None:
         err(path, "'typing_hint' must be a single top-level unquoted key")
         return None
     hint = declarations[0][1]
-    if (not 1 <= len(hint) <= MAX_TYPING_HINT_CODE_POINTS
-            or any(unicodedata.category(char) == "Cc" or char in TYPING_HINT_FORBIDDEN for char in hint)
-            or hint in {"~", "null", "Null", "NULL"} or hint.startswith(("- ", "? "))):
+    if not valid_word_typing_hint(hint):
         err(path, "'typing_hint' must be 1-32 code points of plain, unquoted single-line text "
             "without YAML syntax, null literals or control characters")
         return None
