@@ -1,0 +1,586 @@
+{
+  "schemaVersion": 1,
+  "batch": "205",
+  "contentVersion": "e43c81ed1ef15980",
+  "observedHead": "03ab49d3433cd84540495b3de317877f33a68f0f",
+  "uncommittedCandidateIncluded": true,
+  "status": "author checks recorded; independent review and publication pending",
+  "canonicalAudit": {
+    "batch": "205",
+    "baseCommit": "03ab49d3433cd84540495b3de317877f33a68f0f",
+    "draftKanji": 6,
+    "newWords": 7,
+    "changedReusedArticles": 4,
+    "requiredReciprocalPairs": 12,
+    "activatedBaselinePairs": 0,
+    "readingDispositions": 18,
+    "curatedOfferedKeys": 6,
+    "sourceOnlyOfferedKeys": 0,
+    "dictionaryFamilies": 130,
+    "exactBaseRuntimePreservedOutsideRecordedChanges": true,
+    "manifestFresh": true,
+    "contentVersion": "e43c81ed1ef15980",
+    "limits": "Mechanical draft audit, not lexical-allocation/naturalness verification, independent review, native/phone acceptance or publication."
+  },
+  "unitTests": {
+    "passed": 510,
+    "rawLog": "b205-author-final-gates-v1/unittest.txt"
+  },
+  "rawGateExitCodes": {
+    "quiz_safety": 0,
+    "lint": 1,
+    "meta_scan": 0,
+    "word_quiz": 0,
+    "budget": 0
+  },
+  "nativeRuns": [
+    {
+      "report": "b205-native-reading/author-v3/report.json",
+      "reportSha256": "25802488b5041af0de49eab8bde9d28210584753bb46e6bc5444dba9cc74dddf",
+      "resultLines": [
+        "projection\t叶\t2\tかなえる",
+        "projection\t納\tなっ\tなっ",
+        "result\t2045\t118\t6\t77\t4928\t0"
+      ],
+      "exitCode": 0,
+      "limits": [
+        "All 2045 installed manifest-bound kanji; no proposed headers or private reading activation overlaid.",
+        "Actual current FrontMatter parser, ReadingCard and KanjiReadingQuiz fragment with retained hash-bound compile stand-ins.",
+        "Baseline pools remove only the six additions; retained metadata equality to the accepted base is a separate canonical-audit assertion.",
+        "Seven selected raw readings project to six new native prompts; retained 納 remains ナッ-only on and おさ.める kun.",
+        "64 Kotlin seeds per named full/N1/Starter/one-holder fixture; not exhaustive arbitrary-pool safety.",
+        "喬/ぎょう remains a conservative lower-authority alternative, not a frozen metadata reading.",
+        "Not the importer, database, app UI, Android runtime, phone, font or linguistic-certification path."
+      ]
+    },
+    {
+      "report": "b205-native-meaning/author-v3/report.json",
+      "reportSha256": "89d292417993955bb9065d9336fc8922f4082c70af9b496aa560d6024f6327f6",
+      "resultLines": [
+        "result\t2045\t29\t11136\t4480\t0"
+      ],
+      "exitCode": 0,
+      "limits": [
+        "Actual FrontMatter and QuizBuilder, freshly byte-bound to fb79ecd86659; only package/import relocation.",
+        "ContentException is a compile stand-in; valid-header tests do not exercise that exception path.",
+        "Literal29-pair author expectations are independent of metadata; two pool orders and 64 seeds each.",
+        "Four-card partial fixtures include only the pair plus inspected 土 and 犬; two wrong alternatives remain after guarding.",
+        "Full-pool execution is sampled, not exhaustive random reachability or linguistic certification.",
+        "Not the importer, KanjiEntity/database, UI, native Android runtime, font or physical-device path.",
+        "Existing hash-bound Java/Kotlin artifacts reused without dependency downloads."
+      ]
+    },
+    {
+      "report": "b205-native-words-v2/meaning-guarded-v2/report.json",
+      "reportSha256": "6b15432943555e83e0abb4694c8a14180d994ea450a7ab55b56043e88df09327",
+      "resultLines": [
+        "result\tmeaning\t5808\t37\t39\t28416\t28416\t9984\t0"
+      ],
+      "exitCode": 0,
+      "limits": [
+        "Exact native WordCard, hasReadingToLearn, WordOption, WordQuizBuilder and ReadingOptions fragments.",
+        "A six-value WordDirection compile stand-in supplies identities, not scheduling, gating or UI properties.",
+        "Python YAML serialization supplies all eleven WordCard constructor fields, including actual typingAlternatives; not the native importer/entity/database path.",
+        "The original 15 typing_hint source fields are not consumed by these selectors; no typed-answer claim.",
+        "Meaning counterfactual removes only seven new words' direct exclusions from the current corpus; it is not an earlier published snapshot.",
+        "Both meaning directions, pair/neutral targets and two pool orders use 64 seeds. Three returned choices are distinct from four-choice availability.",
+        "Reading includes two full-pool orders, a stocked small pool, and an explicitly undersized diagnostic pool; the latter does not require four choices.",
+        "喬木/たかぎ is a separate place-name identity used conservatively in the forbidden-wrong reading inventory.",
+        "Finite JVM selection witnesses, not exhaustive random, arbitrary-pool, full-app, Android, device, font or linguistic certification."
+      ]
+    },
+    {
+      "report": "b205-native-words-v2/reading-guarded-v2/report.json",
+      "reportSha256": "09a82695783d5029e77b8a73beb83deaed4ebcffdce50c9b3d50ea3eaf78b73f",
+      "resultLines": [
+        "result\treading\t5808\t7\t28\t1792\t0"
+      ],
+      "exitCode": 0,
+      "limits": [
+        "Exact native WordCard, hasReadingToLearn, WordOption, WordQuizBuilder and ReadingOptions fragments.",
+        "A six-value WordDirection compile stand-in supplies identities, not scheduling, gating or UI properties.",
+        "Python YAML serialization supplies all eleven WordCard constructor fields, including actual typingAlternatives; not the native importer/entity/database path.",
+        "The original 15 typing_hint source fields are not consumed by these selectors; no typed-answer claim.",
+        "Meaning counterfactual removes only seven new words' direct exclusions from the current corpus; it is not an earlier published snapshot.",
+        "Both meaning directions, pair/neutral targets and two pool orders use 64 seeds. Three returned choices are distinct from four-choice availability.",
+        "Reading includes two full-pool orders, a stocked small pool, and an explicitly undersized diagnostic pool; the latter does not require four choices.",
+        "喬木/たかぎ is a separate place-name identity used conservatively in the forbidden-wrong reading inventory.",
+        "Finite JVM selection witnesses, not exhaustive random, arbitrary-pool, full-app, Android, device, font or linguistic certification."
+      ]
+    }
+  ],
+  "dispositions": {
+    "lint": {
+      "exitCode": 1,
+      "errors": 6,
+      "warnings": 15,
+      "raw": [
+        "kanji checked: 10, words checked: 31",
+        "WARN  kanji/快.md: not in the N1 source index; source comparison skipped",
+        "WARN  kanji/快.md: no quizOnyomi",
+        "WARN  kanji/快.md: no quizKunyomi",
+        "WARN  kanji/木.md: not in the N1 source index; source comparison skipped",
+        "WARN  kanji/木.md: no quizOnyomi",
+        "WARN  kanji/木.md: no quizKunyomi",
+        "WARN  kanji/角.md: not in the N1 source index; source comparison skipped",
+        "WARN  kanji/角.md: no quizOnyomi",
+        "WARN  kanji/角.md: no quizKunyomi",
+        "WARN  words/大木.md: no Dictionary: line",
+        "WARN  words/木材.md: Dictionary: line cites no JMdict entry id",
+        "WARN  words/植木.md: Dictionary: line cites no JMdict entry id",
+        "WARN  words/直角.md: Dictionary: line cites no JMdict entry id",
+        "WARN  words/街角.md: Dictionary: line cites no JMdict entry id",
+        "WARN  words/角.md: no Dictionary: line",
+        "ERROR kanji/啄.md: unknown keys ['phonetic']",
+        "ERROR kanji/啄.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+        "ERROR kanji/喬.md: tags ['jlpt-n1', 'grade-9', 'compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+        "ERROR kanji/嘉.md: unknown keys ['phonetic']",
+        "ERROR kanji/嘉.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+        "ERROR kanji/圭.md: tags ['jlpt-n1', 'grade-9', 'pictograph'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+        "6 error(s), 15 warning(s)"
+      ],
+      "errorsDisposition": "Legacy lint permits neither the canonical optional phonetic key (啄/嘉) nor the established structural tags (啄/喬/嘉/圭). Current content-structure instructions explicitly permit both with source grounding. Kanjipedia supplies 啄/嘉 phonetic analyses and 喬's attributed compound analysis; the separately named 字通 supplies 圭's pictograph analysis. Preserve the raw mismatch rather than changing sourced metadata to satisfy this narrower checker.",
+      "warningsDisposition": "Nine warnings concern unchanged baseline 快/木/角 indexing/legacy curation. Six concern existing comparison article citation formats: 大木, 木材, 植木, 直角, 街角, 角. These are not claimed repaired by B205."
+    },
+    "quiz_safety": {
+      "exitCode": 0,
+      "errors": 0,
+      "warningCount": 22,
+      "warnings": [
+        "WARN  叶 (grant a wish; come true): exclusion 与 is not mentioned in Notes",
+        "WARN  叶 (grant a wish; come true): exclusion 授 is not mentioned in Notes",
+        "WARN  叶 (grant a wish; come true): exclusion 遂 is not mentioned in Notes",
+        "WARN  叶 (grant a wish; come true): exclusion 達 is not mentioned in Notes",
+        "WARN  叶 (grant a wish; come true): exclusion 成 is not mentioned in Notes",
+        "WARN  叶 (grant a wish; come true): exclusion 合 is not mentioned in Notes",
+        "WARN  叶 (grant a wish; come true): exclusion 和 is not mentioned in Notes",
+        "WARN  哉 (exclamatory or questioning particle): exclusion 嘆 is not mentioned in Notes",
+        "WARN  啄 (peck): exclusion 突 is not mentioned in Notes",
+        "WARN  喬 (tall; lofty): exclusion 崇 is not mentioned in Notes",
+        "WARN  喬 (tall; lofty): exclusion 尊 is not mentioned in Notes",
+        "WARN  喬 (tall; lofty): exclusion 誇 is not mentioned in Notes",
+        "WARN  喬 (tall; lofty): exclusion 慢 is not mentioned in Notes",
+        "WARN  嘉 (praiseworthy; auspicious): exclusion 良 is not mentioned in Notes",
+        "WARN  嘉 (praiseworthy; auspicious): exclusion 善 is not mentioned in Notes",
+        "WARN  嘉 (praiseworthy; auspicious): exclusion 慶 is not mentioned in Notes",
+        "WARN  嘉 (praiseworthy; auspicious): exclusion 褒 is not mentioned in Notes",
+        "WARN  嘉 (praiseworthy; auspicious): exclusion 称 is not mentioned in Notes",
+        "WARN  嘉 (praiseworthy; auspicious): exclusion 賛 is not mentioned in Notes",
+        "WARN  嘉 (praiseworthy; auspicious): exclusion 賞 is not mentioned in Notes",
+        "WARN  嘉 (praiseworthy; auspicious): exclusion 幸 is not mentioned in Notes",
+        "WARN  嘉 (praiseworthy; auspicious): exclusion 福 is not mentioned in Notes"
+      ],
+      "disposition": "The missing direct distractor explanations were fixed. These residual warnings concern exclusions not individually named in Notes. Source meanings/context and literal pairs were inspected; do not pad learner notes with every conservative guard. This is an author disposition, not independent semantic approval."
+    },
+    "meta_scan": {
+      "exitCode": 0,
+      "wholeRunSignals": 17,
+      "substringSignals": 8,
+      "raw": [
+        "喬.md:32: 高い 1283190 not listed",
+        "喬.md:38: 高木 1808780 not listed",
+        "嘉.md:34: 良い 1605820 not listed",
+        "圭.md:23: 字通 5743792 not listed",
+        "木.md:30: 木曜日 1534890 not listed",
+        "木.md:30: 木材 1534660 not listed",
+        "木.md:30: 木製 1534690 not listed",
+        "木.md:31: 大木 1415090 not listed",
+        "木.md:31: 土木 1445570 not listed",
+        "木.md:32: 木々 1591090 not listed",
+        "木.md:32: 並木 1599640 not listed",
+        "木.md:33: 木陰 1534570 not listed",
+        "木.md:33: 木の葉 1534560 not listed",
+        "木.md:33: 木立 1593260 not listed",
+        "木.md:35: 木綿 1534870/2261050 not listed",
+        "納.md:49: 御用 1270720 not listed",
+        "納.md:49: 納め 2060670 not listed",
+        "-- whole-run gaps: 17; part-of-run matches not listed: 8",
+        "   哉.md:39: 叫ぶ 1235910 not listed part of 快哉を叫ぶ",
+        "   木.md:30: 木曜 1534880 not listed part of 木曜日",
+        "   木.md:30: 曜日 1545770 not listed part of 木曜日",
+        "   納.md:23: 納め 2060670 not listed part of 納める",
+        "   納.md:46: 御用 1270720 not listed part of 御用納め",
+        "   納.md:46: 納め 2060670 not listed part of 御用納め",
+        "   納.md:51: 収め 2060670 not listed part of 収める",
+        "   角.md:36: 四つ 1307040 not listed part of 四つ角"
+      ],
+      "repairedNewCitationSignals": [
+        "哉: 快哉を叫ぶ1863680",
+        "啄: 啄木鳥1415740"
+      ],
+      "remaining": [
+        "喬/高い1283190 and 嘉/良い1605820 are linked comparisons, with complete families in the 130-entry packet, not licenses to assign those spellings to the new kanji.",
+        "喬/高木1808780 is a scanner identity candidate. The actual botanical こうぼく reference was verified under Digital Daijisen's 高木 heading; do not replace its identity by the scanner's unrelated reading/sense candidate.",
+        "圭/字通5743792 matches the dictionary's title rather than a taught lexical example.",
+        "Eleven 木 example signals concern unchanged legacy examples; 材木1296660 was the narrowly corrected reading-row assignment, not a rewrite of every old citation.",
+        "納/御用 and 納め signals and the eight substring matches do not establish headword/reading identity. The old 納/木/角 teaching is preserved; 哉's complete expression1863680 is explicitly cited."
+      ],
+      "limit": "Exit zero and substring detection are not semantic acceptance. Historical source-format gaps remain explicit."
+    },
+    "word_quiz": "Exit zero: no checked attested-reading/too-few problems. This scanner is not an exhaustive semantic ambiguity oracle.",
+    "budget": "Exit zero on the local Windows tree; no legacy ZIP warning. These are local byte measurements, not CI or immutable-download certification.",
+    "previousFailures": "Original two Notes errors, 快哉 filler/readability failure, preselection reading failures and rejected private 納/ノウ activation remain in their original artifacts. The V2 37-pair test first failed with 7,178 occurrences on the old 28-pair metadata; its nine new partial cases accounted for 6,912 plus 266 full-pool occurrences. This establishes finite native reachability of literal author cases, not linguistic ambiguity by itself."
+  },
+  "render": {
+    "contentVersion": "e43c81ed1ef15980",
+    "actualFullImagesViewed": 34,
+    "actualMobileRightEdgeImagesViewed": 10,
+    "actualUnscaledDetailCropsViewed": 5,
+    "images": [
+      {
+        "path": "b205-author-v3-render/desktop-00.png",
+        "sha256": "af4411ad96e98f596aa30bf3b9ef1a68fe20bbc8a0109f81bdf818ea617326c0",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/desktop-01.png",
+        "sha256": "f36742fe6e58f06f3df7f83acacf28b901dd08c302e56df74b9f45b210d86631",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/desktop-02.png",
+        "sha256": "6b0afe91bb14abc2ba4e88a5eb47dc4a16994b80abcda42aef70fcb70400b0b9",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/desktop-03.png",
+        "sha256": "636c5fee00bf55d67db34d574c5fda5bb28e8640887a014130634627bdaf5dd3",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/desktop-04.png",
+        "sha256": "d72238aa6eedc123ac75a84a54e9be5e0e6415c6615f1a36fd25ce67767a0859",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/desktop-05.png",
+        "sha256": "6d8954b207168dff321a4ec943ac49c253b2100cf088c3bc78e4038d8977d10f",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/desktop-06.png",
+        "sha256": "2b3762f46ea7254038abc059ff28cf0d3ea964d567a5f7f65a0414c90a3ad2b7",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/desktop-07.png",
+        "sha256": "82c83d5435c1c528032059831b62240c7be8045a58e04ca96ea5aceaa82b8a3d",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/desktop-08.png",
+        "sha256": "673c88e0c0401752bd104aab8ce619ff6750a0e86a54c9a2ad6c43bc02dee779",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/desktop-09.png",
+        "sha256": "b44e0dab695a25ad9918812d2f0c123fd9d7abb851de45cf7e414d85003da066",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/desktop-10.png",
+        "sha256": "f776fc2c246592bef836275875a4a4821e18e1aa1388264bc880bf88f443370e",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/desktop-11.png",
+        "sha256": "b44574243b278555f08ee24634eef4b3cd78cc9927afed2919274c472b705417",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/desktop-12.png",
+        "sha256": "ffbfe12cf943244dbb4984cc509e1d9b4e323e83776bb933a22ac0727ea1f756",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/desktop-13.png",
+        "sha256": "a16cc0b29d509b5b5652f49e2b2c0812271d0a99d7b52e1f5983a17ef93dfd4f",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/desktop-14.png",
+        "sha256": "b6c99a17376f79e481a8d7b53d480431dd638711d6ea0a0987f005d00bc72956",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/desktop-15.png",
+        "sha256": "d6ab4e8eb588adee6d3bd8b32d362597c251387c0378c24102785c7974fe6409",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/desktop-16.png",
+        "sha256": "6baf5bc9a9828b8b418716ca48df21fb1a8bc56bd9de1552e3d7c4a28eb97277",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/mobile-00.png",
+        "sha256": "31be5390ef829a84b51827968e57b196f7b50aedf93d10cc258f6f401768a7f9",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/mobile-01.png",
+        "sha256": "44cf813b2865c501fb4cd4130b647f37f23cad0bd6bfd04204531396eaeafa51",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/mobile-02.png",
+        "sha256": "a7466da9469a106db55cad2161ece66c5b54634e06efa2449a4b6c82546eea37",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/mobile-03.png",
+        "sha256": "e2d4ae9e8cd64d4618709d1531dafabee9ba028d39de6022c283e9f0af3b9d1d",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/mobile-04.png",
+        "sha256": "3ec139a2b1d9b07fe4c2f39df8cadec0d5ad10fcdb3c6462115182231e801ac9",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/mobile-05.png",
+        "sha256": "c06d047a65f13f8f5db0755bcda4f2dfb45610511ad5ec5b14d0199ab2618331",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/mobile-06.png",
+        "sha256": "cb15d06e92aa64e6c16be564a6bb0807cafe9706b755a8bd6d72d97dff30a09f",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/mobile-07.png",
+        "sha256": "2d2991f269dcdc8035c9cdbe21d2281d43252c9088c01f53448aa2ff70372511",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/mobile-08.png",
+        "sha256": "e591f13fca682eb229b9e9d1d3c762eab232e809ecbd574da3ee80ed5eac5f78",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/mobile-09.png",
+        "sha256": "458c4835e222d4a73f5aee983596195bbae498049df914284e026880103d59f3",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/mobile-10.png",
+        "sha256": "b6dea8010d7f2a3b2699236591df3c85104d09bf19fc1aaf566142d12237d429",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/mobile-11.png",
+        "sha256": "e70d8fa396aeec25e53c6afd5eed0905bea05a47f9d15c1a62b4b9f04a8e141b",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/mobile-12.png",
+        "sha256": "69805d2d9dba8b173c5a2f7dce40385deb334421406b26af9834e66e3b9be84e",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/mobile-13.png",
+        "sha256": "5714572cf6dd33860ab0083dc080d8e6e9e3e17e1cf195da165c83d7de12dfc8",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/mobile-14.png",
+        "sha256": "3b5e503f7e4dad3e69178531a28fc947e3d3a9078a4518b5e99a535e0c676429",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/mobile-15.png",
+        "sha256": "4ac94b4a6f54325752654a6e8569bc376d964d6d5f0a5806bc8e7883f5cebfa5",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render/mobile-16.png",
+        "sha256": "58cf783191090c44d9c8b635b1a9efa55509d1dab59f69b79548b98c73c39f43",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-table-edges/mobile-00-table-00.png",
+        "sha256": "b8b18e09e9b3d9bf28c15c250d7a3ebac1077e7c11b6c58d27e643c0f18d4725",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-table-edges/mobile-01-table-00.png",
+        "sha256": "fc4df1b71263455521aa867ad162b94927493ead028ea28cd45b0c69fe3bcb5f",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-table-edges/mobile-02-table-00.png",
+        "sha256": "bb1bf417a40c10e720f641df42ec68509bb63f5ab71b31686dc84e65f71334cc",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-table-edges/mobile-03-table-00.png",
+        "sha256": "0bb276a924ae6cd6d4978d150faed22e6e46e6258fa928045584e555d443f47c",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-table-edges/mobile-04-table-00.png",
+        "sha256": "7688786b5139292995ee6a42cc3d70026a6024b16d1ab4c0c962b735fd4a3624",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-table-edges/mobile-05-table-00.png",
+        "sha256": "ca20825636a1d4d7dc32059451ba47e652f8b9c2f59b22ca1d7359e8ef4c854d",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-table-edges/mobile-06-table-00.png",
+        "sha256": "af5bf862f0da29bce6f2d4ff39f6336c8bf29e3548aaa4d2d8d1e60657848845",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-table-edges/mobile-07-table-00.png",
+        "sha256": "7c54511f81aa5607941b9201da6e8d8460c03f499f80c765c88819a66f6f6b90",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-table-edges/mobile-08-table-00.png",
+        "sha256": "5f378cebeeb957767f364ecb3c4137b2802bceed9953146b2676c2d84a9f97b9",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-table-edges/mobile-09-table-00.png",
+        "sha256": "994cb15c8b1418cd4eb70460eb9cdf1abacf25b04aaff37bfb7eabe7f652612d",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render-detail/mobile-08-part-0.png",
+        "sha256": "95d6c194a73694d3f64cb43be6832824acfdcc07e42321efb66531779fca5f7e",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render-detail/mobile-08-part-1.png",
+        "sha256": "1c67c6fa738000116d14566a37a3c6aa8d3aa33e31365dd267b53efb48fdba03",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render-detail/mobile-08-part-2.png",
+        "sha256": "ca31165b8c47dabcc588f1d2d777b1167989d177c47dad94c1df0560b025102e",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render-detail/mobile-09-part-0.png",
+        "sha256": "b3c5b2d90145c6fd26f35f8fbb6d63301a819d4d29824fb20f424d4c77a247b9",
+        "actualAuthorInspection": true
+      },
+      {
+        "path": "b205-author-v3-render-detail/mobile-09-part-1.png",
+        "sha256": "69271b6509c9cdea9d092f662135edfeb8ea0987537ba9869e121e647a2fcd1a",
+        "actualAuthorInspection": true
+      }
+    ],
+    "desktopWidth": 1280,
+    "mobileWidth": 390,
+    "renderer": "GitHub Markdown API bodies with local responsive CSS; Playwright headless Microsoft Edge",
+    "result": "No actionable visual failure observed on the retained candidate. Existing wide reading tables require horizontal scrolling and their right edges were actually inspected. Front matter is excluded.",
+    "limits": "Author visual observation, not independent peer exposure, Android/device/font/screen-reader certification or a global accessibility verdict."
+  },
+  "documentRubric": {
+    "record": "batch-205-author-scorecard.json",
+    "sha256": "82b7f5dbd9ce46bd23732d79d2d26d4d9b3c8ff6fc4541690344c1d03a3f88b4",
+    "targetMet": false,
+    "stoppingReason": "Two consecutive trials without a retained gain. The bounded formatting experiment stops below target; the original e43c81ed1ef15980 corpus remains byte-for-byte unchanged.",
+    "limits": "All 13 new cards retain a 3 for the strict generic comparison-table criterion and average 4.45. Four retained-edit scopes average 4.55. This is not a full-rubric pass or proof that other formatting alternatives could never help."
+  },
+  "artifactBindings": {
+    "b205-gates-author-v3/results.json": "74c10db4d3a6a99c45709266dc37a60abe8a4b1c38e05811bfacfeb5500a5a45",
+    "b205-gates-author-v3/quiz_safety.txt": "92b18702b1e0ea488026665172e8e021a4943e17ba0f9ea49df3b5571c904290",
+    "b205-gates-author-v3/lint.txt": "6e65f737f70b163bd8ee8851a411348bc57060943a2e4a56f88f8799fa363b9c",
+    "b205-gates-author-v3/meta_scan.txt": "35ee68b834c649adc4fff3a69a770c772b93ae3df8aa520fdc7cd30cc436deeb",
+    "b205-gates-author-v3/word_quiz.txt": "ee77f3392561c49bbda1152748257cfd87d096af764d2750e33ed99ef99c1ff3",
+    "b205-gates-author-v3/budget.txt": "0510832afdae2109ceb926c89f72b2415ee25390b7c5a07f2dfbc2a0981e170a",
+    "b205-author-final-gates-v1/audit.json": "945e51745f8784e4f0c05ce5c4c0497c45426a0182ebd39f263cb447c4beca75",
+    "b205-author-final-gates-v1/validate.txt": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5",
+    "b205-author-final-gates-v1/manifest.txt": "2bfe3ff2bc27963a765ae8609151a5745f2f3041cc1885b3882fd29a4aa40a46",
+    "b205-author-final-gates-v1/unittest.txt": "f3497e159a210ed835a174c1ced3a3eba533d2bf165251475a406fa321599c6d",
+    "b205-draft-readability-round3/results.json": "1c9b686db9d91520175f8db48c183e5981c3afe6035abcfda2991bd1080d2efc",
+    "b205-native-reading/author-v3/report.json": "25802488b5041af0de49eab8bde9d28210584753bb46e6bc5444dba9cc74dddf",
+    "b205-native-reading/author-v3/stdout.tsv": "1ea4f52b97b2ff57f851c2af05fa34fc5b6dced374364b9a6e693a2aa60e2cc9",
+    "b205-native-reading/author-v3/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "b205-native-reading/author-v3/kanji.bin": "90e3470bc2e48e05853284f796fd77d89210ca181c7f437f10054247331f5ae8",
+    "b205-native-meaning/author-v3/report.json": "89d292417993955bb9065d9336fc8922f4082c70af9b496aa560d6024f6327f6",
+    "b205-native-meaning/author-v3/stdout.tsv": "3c6b17238c17d6e6612edc3f973c56e36243c556f17cf4087087c6c87469bf13",
+    "b205-native-meaning/author-v3/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "b205-native-meaning/author-v3/kanji.bin": "90e3470bc2e48e05853284f796fd77d89210ca181c7f437f10054247331f5ae8",
+    "b205-native-words-v2/meaning-guarded-v2/report.json": "6b15432943555e83e0abb4694c8a14180d994ea450a7ab55b56043e88df09327",
+    "b205-native-words-v2/meaning-guarded-v2/stdout.tsv": "1d9dc88665b1291329f5d793efabcd8ccb6b0fc1846ccd53fe7b674afd4bdfd3",
+    "b205-native-words-v2/meaning-guarded-v2/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "b205-native-words-v2/meaning-guarded-v2/words.bin": "328bdebfc95f9db93133aa51fd4b3951ed30730df216b29eea9d29a488d44035",
+    "b205-native-words-v2/reading-guarded-v2/report.json": "09a82695783d5029e77b8a73beb83deaed4ebcffdce50c9b3d50ea3eaf78b73f",
+    "b205-native-words-v2/reading-guarded-v2/stdout.tsv": "807146fa196e770e918c90e231182fbefe912cb13551c1a1fbc6fe8fde7e011e",
+    "b205-native-words-v2/reading-guarded-v2/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "b205-native-words-v2/reading-guarded-v2/words.bin": "328bdebfc95f9db93133aa51fd4b3951ed30730df216b29eea9d29a488d44035",
+    "b205-author-v3-render/results.json": "dbd54081942a43d415b1502ebbf62e3498096111a1c5182030dbe50b5657c836",
+    "b205-author-v3-render/desktop-00.png": "af4411ad96e98f596aa30bf3b9ef1a68fe20bbc8a0109f81bdf818ea617326c0",
+    "b205-author-v3-render/desktop-01.png": "f36742fe6e58f06f3df7f83acacf28b901dd08c302e56df74b9f45b210d86631",
+    "b205-author-v3-render/desktop-02.png": "6b0afe91bb14abc2ba4e88a5eb47dc4a16994b80abcda42aef70fcb70400b0b9",
+    "b205-author-v3-render/desktop-03.png": "636c5fee00bf55d67db34d574c5fda5bb28e8640887a014130634627bdaf5dd3",
+    "b205-author-v3-render/desktop-04.png": "d72238aa6eedc123ac75a84a54e9be5e0e6415c6615f1a36fd25ce67767a0859",
+    "b205-author-v3-render/desktop-05.png": "6d8954b207168dff321a4ec943ac49c253b2100cf088c3bc78e4038d8977d10f",
+    "b205-author-v3-render/desktop-06.png": "2b3762f46ea7254038abc059ff28cf0d3ea964d567a5f7f65a0414c90a3ad2b7",
+    "b205-author-v3-render/desktop-07.png": "82c83d5435c1c528032059831b62240c7be8045a58e04ca96ea5aceaa82b8a3d",
+    "b205-author-v3-render/desktop-08.png": "673c88e0c0401752bd104aab8ce619ff6750a0e86a54c9a2ad6c43bc02dee779",
+    "b205-author-v3-render/desktop-09.png": "b44e0dab695a25ad9918812d2f0c123fd9d7abb851de45cf7e414d85003da066",
+    "b205-author-v3-render/desktop-10.png": "f776fc2c246592bef836275875a4a4821e18e1aa1388264bc880bf88f443370e",
+    "b205-author-v3-render/desktop-11.png": "b44574243b278555f08ee24634eef4b3cd78cc9927afed2919274c472b705417",
+    "b205-author-v3-render/desktop-12.png": "ffbfe12cf943244dbb4984cc509e1d9b4e323e83776bb933a22ac0727ea1f756",
+    "b205-author-v3-render/desktop-13.png": "a16cc0b29d509b5b5652f49e2b2c0812271d0a99d7b52e1f5983a17ef93dfd4f",
+    "b205-author-v3-render/desktop-14.png": "b6c99a17376f79e481a8d7b53d480431dd638711d6ea0a0987f005d00bc72956",
+    "b205-author-v3-render/desktop-15.png": "d6ab4e8eb588adee6d3bd8b32d362597c251387c0378c24102785c7974fe6409",
+    "b205-author-v3-render/desktop-16.png": "6baf5bc9a9828b8b418716ca48df21fb1a8bc56bd9de1552e3d7c4a28eb97277",
+    "b205-author-v3-render/mobile-00.png": "31be5390ef829a84b51827968e57b196f7b50aedf93d10cc258f6f401768a7f9",
+    "b205-author-v3-render/mobile-01.png": "44cf813b2865c501fb4cd4130b647f37f23cad0bd6bfd04204531396eaeafa51",
+    "b205-author-v3-render/mobile-02.png": "a7466da9469a106db55cad2161ece66c5b54634e06efa2449a4b6c82546eea37",
+    "b205-author-v3-render/mobile-03.png": "e2d4ae9e8cd64d4618709d1531dafabee9ba028d39de6022c283e9f0af3b9d1d",
+    "b205-author-v3-render/mobile-04.png": "3ec139a2b1d9b07fe4c2f39df8cadec0d5ad10fcdb3c6462115182231e801ac9",
+    "b205-author-v3-render/mobile-05.png": "c06d047a65f13f8f5db0755bcda4f2dfb45610511ad5ec5b14d0199ab2618331",
+    "b205-author-v3-render/mobile-06.png": "cb15d06e92aa64e6c16be564a6bb0807cafe9706b755a8bd6d72d97dff30a09f",
+    "b205-author-v3-render/mobile-07.png": "2d2991f269dcdc8035c9cdbe21d2281d43252c9088c01f53448aa2ff70372511",
+    "b205-author-v3-render/mobile-08.png": "e591f13fca682eb229b9e9d1d3c762eab232e809ecbd574da3ee80ed5eac5f78",
+    "b205-author-v3-render/mobile-09.png": "458c4835e222d4a73f5aee983596195bbae498049df914284e026880103d59f3",
+    "b205-author-v3-render/mobile-10.png": "b6dea8010d7f2a3b2699236591df3c85104d09bf19fc1aaf566142d12237d429",
+    "b205-author-v3-render/mobile-11.png": "e70d8fa396aeec25e53c6afd5eed0905bea05a47f9d15c1a62b4b9f04a8e141b",
+    "b205-author-v3-render/mobile-12.png": "69805d2d9dba8b173c5a2f7dce40385deb334421406b26af9834e66e3b9be84e",
+    "b205-author-v3-render/mobile-13.png": "5714572cf6dd33860ab0083dc080d8e6e9e3e17e1cf195da165c83d7de12dfc8",
+    "b205-author-v3-render/mobile-14.png": "3b5e503f7e4dad3e69178531a28fc947e3d3a9078a4518b5e99a535e0c676429",
+    "b205-author-v3-render/mobile-15.png": "4ac94b4a6f54325752654a6e8569bc376d964d6d5f0a5806bc8e7883f5cebfa5",
+    "b205-author-v3-render/mobile-16.png": "58cf783191090c44d9c8b635b1a9efa55509d1dab59f69b79548b98c73c39f43",
+    "b205-author-v3-table-edges/results.json": "64e23f3a60ffce03c6fb5a21c44d808ae6be8a91dc3a5129912a699fc234af84",
+    "b205-author-v3-table-edges/mobile-00-table-00.png": "b8b18e09e9b3d9bf28c15c250d7a3ebac1077e7c11b6c58d27e643c0f18d4725",
+    "b205-author-v3-table-edges/mobile-01-table-00.png": "fc4df1b71263455521aa867ad162b94927493ead028ea28cd45b0c69fe3bcb5f",
+    "b205-author-v3-table-edges/mobile-02-table-00.png": "bb1bf417a40c10e720f641df42ec68509bb63f5ab71b31686dc84e65f71334cc",
+    "b205-author-v3-table-edges/mobile-03-table-00.png": "0bb276a924ae6cd6d4978d150faed22e6e46e6258fa928045584e555d443f47c",
+    "b205-author-v3-table-edges/mobile-04-table-00.png": "7688786b5139292995ee6a42cc3d70026a6024b16d1ab4c0c962b735fd4a3624",
+    "b205-author-v3-table-edges/mobile-05-table-00.png": "ca20825636a1d4d7dc32059451ba47e652f8b9c2f59b22ca1d7359e8ef4c854d",
+    "b205-author-v3-table-edges/mobile-06-table-00.png": "af5bf862f0da29bce6f2d4ff39f6336c8bf29e3548aaa4d2d8d1e60657848845",
+    "b205-author-v3-table-edges/mobile-07-table-00.png": "7c54511f81aa5607941b9201da6e8d8460c03f499f80c765c88819a66f6f6b90",
+    "b205-author-v3-table-edges/mobile-08-table-00.png": "5f378cebeeb957767f364ecb3c4137b2802bceed9953146b2676c2d84a9f97b9",
+    "b205-author-v3-table-edges/mobile-09-table-00.png": "994cb15c8b1418cd4eb70460eb9cdf1abacf25b04aaff37bfb7eabe7f652612d",
+    "b205-author-v3-render-detail/inventory.json": "7e57fec25ecf2a8bf9a47eafd7164978e0d65fa199793bbd9d9226c8616dff2c",
+    "b205-author-v3-render-detail/mobile-08-part-0.png": "95d6c194a73694d3f64cb43be6832824acfdcc07e42321efb66531779fca5f7e",
+    "b205-author-v3-render-detail/mobile-08-part-1.png": "1c67c6fa738000116d14566a37a3c6aa8d3aa33e31365dd267b53efb48fdba03",
+    "b205-author-v3-render-detail/mobile-08-part-2.png": "ca31165b8c47dabcc588f1d2d777b1167989d177c47dad94c1df0560b025102e",
+    "b205-author-v3-render-detail/mobile-09-part-0.png": "b3c5b2d90145c6fd26f35f8fbb6d63301a819d4d29824fb20f424d4c77a247b9",
+    "b205-author-v3-render-detail/mobile-09-part-1.png": "69271b6509c9cdea9d092f662135edfeb8ea0987537ba9869e121e647a2fcd1a",
+    "b205-author-v3-preview/inventory.json": "3713cabb64bbe59b6cb80cf098aa17c1ea262cfffb1302f885b6c940a36908ed",
+    "b205-author-v3-preview/cache-reuse.json": "483f08f9e5c455b3ace04925860a63d34d32ec641611294fea2decbcce06fe9b",
+    "b205-author-meaning-tier-inventory-v2.json": "585953ebd9918142d2dd1ed48e6b0c9c03104cd314cfb87d4a7d015236e3df87",
+    "b205-author-meaning-tier-compact-v2.txt": "6dd250f4e7e00913e668502d1a555e358f48e112574aa4955fbfe5c1781a9749",
+    "b205-native-words-v2/meaning-pre-guards-v2/report.json": "7ac309b8fa9666acbfc351ad2de39b8434897ca9f8da74db96fa5248eb46c33d",
+    "b205-native-words-v2/meaning-pre-guards-v2/stdout.tsv": "87054f72f21e527d97396c4ac730dd7cf3df2e7fa70bf4b88ec633aa66b6ca1c",
+    "b205-native-words-v2/meaning-pre-guards-v2/stderr.txt": "5c8579ed1cc2552b1c48e1d5dad1e798e1fddcb24584034a7da6b9e9f424ccc4",
+    "b205-gates-author-v1/quiz_safety.txt": "992a39438288f4ceca04ed86478c0ce7dbdd5cdceadb99b2046a22ff95746027",
+    "b205-draft-readability-round0/results.json": "21695e1481d0cddb65cbbab6b020f6fae36360ea25d0afa7969a3a4f154bdac1",
+    "b205-draft-readability-round1/results.json": "6f206ed18c799676ff97b0497ad99aaac5da202ba08d71b2dc7d73dde04f4cb3",
+    "b205-draft-readability-round2/results.json": "3b59ae6769e5a6bbb5d082d8ff1c763fb71f2330179b237ea007c6b5cb0284aa"
+  },
+  "limits": [
+    "The four native witnesses are finite and retain their extraction/serialization/stand-in limits.",
+    "Support/meaning choices and conservative exclusions still require independent review.",
+    "No publication, exact-SHA CI or downloaded-package/ZIP claim is made by this author record."
+  ]
+}
