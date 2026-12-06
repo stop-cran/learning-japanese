@@ -53,6 +53,17 @@ class ListeningTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate_document(changed, "listening/example.json")
 
+    def test_explicit_null_audio_or_review_is_rejected_not_a_silent_draft(self):
+        approved = passage()
+        approved["audio"] = {"path": "audio/example.ogg", "sha256": "a" * 64, "contentSha256": content_hash(approved),
+                             "durationMs": 20000, "turns": [{"id": "one", "startMs": 250, "endMs": 19500}]}
+        for base, name in ((passage(), "audio"), (passage(), "audioReview"), (approved, "audioReview")):
+            with self.subTest(name=name, has_audio="audio" in base):
+                data = copy.deepcopy(base)
+                data[name] = None
+                with self.assertRaisesRegex(ValueError, f"omit {name}"):
+                    validate_document(data, "listening/example.json")
+
     def test_strict_n5_questions_and_evidence(self):
         for mutation in (
             lambda d: d.update(jlpt=True), lambda d: d.update(jlpt=4),

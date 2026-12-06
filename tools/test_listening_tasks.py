@@ -874,6 +874,19 @@ class ListeningPoolTests(unittest.TestCase):
             report = pool.check_root(root)
             self.assertEqual([document["id"]], [item["id"] for item in report["excluded"]])
 
+    def test_published_reading_catalog_is_part_of_the_current_manifest(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "reading").mkdir()
+            (root / "reading" / "story.json").write_text("{}\n", encoding="utf-8")
+            published = build_manifest.build_manifest(root, publish_reading=True)
+            self.assertIn("reading", published)
+            (root / "manifest.json").write_text(json.dumps(published), encoding="utf-8")
+            self.assertEqual(published["contentVersion"], pool.check_root(root)["contentVersion"])
+            (root / "manifest.json").write_text(json.dumps(build_manifest.build_manifest(root)), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Manifest is stale"):
+                pool.check_root(root)
+
 
 class SharedOpusTests(unittest.TestCase):
     def test_new_short_and_long_bounds_preserve_legacy_defaults(self):

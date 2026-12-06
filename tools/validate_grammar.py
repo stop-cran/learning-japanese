@@ -46,7 +46,7 @@ def check_grammar(err, root: Path = ROOT) -> int:
             err(path, f"duplicate set ID '{set_id}'")
             continue
         set_ids.add(set_id)
-        if data.get("schemaVersion") != 1:
+        if type(data.get("schemaVersion")) is not int or data["schemaVersion"] != 1:
             err(path, "'schemaVersion' must be 1")
         if not isinstance(data.get("title"), str) or not data["title"].strip():
             err(path, "missing 'title'")

@@ -78,6 +78,12 @@ class VocabularyCoverageTests(unittest.TestCase):
         write_json(self.path, {"exercises": [self.exercise, self.exercise | {"id": "new"}]})
         self.assertTrue(any("no coverage record" in p for p in coverage_problems(self.root, self.inventory)))
 
+    def test_inventory_schema_version_must_be_the_integer_one(self):
+        for version in (True, 1.0, "1", 2):
+            with self.subTest(version=version):
+                inventory = self.inventory | {"schemaVersion": version}
+                self.assertEqual(["Invalid vocabulary inventory schema/stage"], coverage_problems(self.root, inventory))
+
 
 if __name__ == "__main__":
     unittest.main()

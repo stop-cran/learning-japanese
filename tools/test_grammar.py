@@ -66,6 +66,12 @@ class GrammarValidationTests(unittest.TestCase):
                 self.assertEqual(1, count)
                 self.assertEqual([], problems)
 
+    def test_set_schema_version_must_be_the_integer_one(self):
+        for version in (True, 1.0, "1", 2):
+            with self.subTest(version=version):
+                _, problems = self.check(lambda data: data.update(schemaVersion=version))
+                self.assertIn("'schemaVersion' must be 1", problems)
+
     @staticmethod
     def add_correct_options(data):
         exercise = data["exercises"][0]
