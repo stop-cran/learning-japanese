@@ -1,0 +1,72 @@
+{
+  "snapshot": "549483ef6887f10b43dccea990bde2bf0f69511c",
+  "reviewSession": "93a91653-35a4-486a-b88e-50956d7a42d8",
+  "receiptSha256": "66de1c06a24c57ba12239ae70d152a0e801521862e37470df0f0b25c15cc8ab2",
+  "eventPrefixSha256": "8d8e1d8906a4631ebc76eb08274a53040556bf8aa57be1346c6c86628262a7e4",
+  "eventPrefixBytes": 2893946,
+  "forwardedFirstReport": {
+    "parentEventSha256": "683f00d6d4e81e27ecb360e72f17bbeee1f1021c93e6801b2758a37b70b33ae0",
+    "sourceToolCallId": "call_AYsWdxMG2iaCecSHDMhMRVXU",
+    "file": "forwarded-first-report.md",
+    "sha256": "275abc8dfd5732900543d8e9d03a80fc7bdaa99d12a50f863109f3da2fad7bac",
+    "bytes": 9937,
+    "custody": "Exact user.message data.content retained from the writer's received cross-session message; transport wrappers are in transformedContent, not this field. Its originating tool event is absent from the retained child prefix."
+  },
+  "laterReports": [
+    {
+      "toolCallId": "toolu_019HnGR7qBUbJnZ8DinZ8pRp",
+      "sha256": "04bd5e4604a9ddca434e4787e0b5fc2d2d897622eba0a17d8c640adb97c02bb1",
+      "bytes": 8933
+    },
+    {
+      "toolCallId": "toolu_01GBPm2nEJifELmfWX2w6z9f",
+      "sha256": "9c5c976b1364880c831ce6bac893d3133ccae470fe78fc01b9282c2f9b55f81f",
+      "bytes": 4796
+    }
+  ],
+  "snapshotShellEvidence": [
+    {
+      "toolCallId": "toolu_01J69ro3w3Mu5KwcJjjpuM7y",
+      "snapshotSha256": "c267fb0791330cb276a0988505e9c3f75d388f886f8be802feeb1f63a1ed0ed9",
+      "outputSha256": "9efef7c8614411f8e40f0aefec4ef48d675ac4d3efee225eda35c73a9810e7a0",
+      "matchedLines": 114,
+      "method": "Complete exact snapshot text occurs in successful shell output, normalizing CRLF and trimming outer whitespace only."
+    }
+  ],
+  "allEightRequiredTextFilesHaveCompleteMatchedViewRanges": true,
+  "allNineBoundTextArtifactsHaveCompleteReturnedText": true,
+  "usageModelCounts": {
+    "gpt-6-astra": 42,
+    "gpt-6.2-sol": 7,
+    "claude-opus-5.5": 41
+  },
+  "usageModelSequence": [
+    "gpt-6-astra",
+    "gpt-6.2-sol",
+    "claude-opus-5.5"
+  ],
+  "selectedModel": "auto",
+  "toolSurfaceModels": {
+    "gpt-6-astra": 1,
+    "claude-opus-5.5": 1
+  },
+  "observedResponseModels": {
+    "claude-opus-5.5": 41
+  },
+  "toolExecutionStartModels": {
+    "claude-opus-5.5": 40
+  },
+  "provenanceLimits": [
+    "One Auto-routed App child, not two independent reviewers or a verified independent multi-family comparison.",
+    "The first report is preserved from the parent's received message. The retained child tool/report events identify the later pass; aggregate usage or an initial tool-surface label does not bind the first report to a specific response model.",
+    "The later report and terminal summary have corresponding Claude Opus 5.5 response and tool-start labels, with matching usage labels; these are recorded observations, not the reviewer's self-identification.",
+    "All 40 retained tool starts and finishes are timestamped in a roughly 0.21-second window. They cannot establish original execution duration or physical concurrency. One tool request per retained assistant response and the recorded event order support serial requesting only.",
+    "The reviewer reports that it repeated the review because a session-store query had no tool rows. That query is not proof that the earlier review did not execute.",
+    "Ten successful image requests and exact hashes are recorded. The reviewer reports pixel inspection and no image limit; serialized results do not independently establish pixel exposure."
+  ],
+  "recordedToolWindow": {
+    "first": "2026-12-06T03:34:04.918Z",
+    "last": "2026-12-06T03:34:05.124Z"
+  },
+  "sourceMembershipCredit": 0
+}
