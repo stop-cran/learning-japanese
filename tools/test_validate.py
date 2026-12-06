@@ -680,6 +680,54 @@ class ValidateTests(unittest.TestCase):
                 self.check_card(self.word_path)
                 self.assertEqual([], validate.errors)
 
+    def test_word_typing_alternatives_are_optional_and_one_sided(self):
+        other_header = WORD_HEADER.replace("土地", "場所").replace("とち", "ばしょ")
+        other_header = other_header.replace("[土, 地]", "[場, 所]")
+        self.check_card(self.write("words/場所.md", other_header, WORD_BODY.replace("土地", "場所")))
+        for extra in ("", "\ntyping_alternatives: []", "\ntyping_alternatives: [場所]",
+                      "\ntyping_alternatives: [場所]\nquiz_exclusions: [場所]",
+                      "\ntyping_hint: 扌\ntyping_alternatives: ['場所']"):
+            with self.subTest(extra=extra):
+                self.write("words/土地.md", WORD_HEADER + extra, WORD_BODY)
+                meta = self.check_card(self.word_path)
+                self.assertEqual([], validate.errors)
+                self.assertEqual("場所" in extra, meta.get("typing_alternatives") == ["場所"])
+
+    def test_word_typing_alternatives_reject_malformed_declarations(self):
+        for extra in ("\ntyping_alternatives: 場所", "\ntyping_alternatives: null", "\ntyping_alternatives: [1]",
+                      "\ntyping_alternatives: []\ntyping_alternatives: []",
+                      "\ntyping_alternatives: []\nnote: |\n  typing_alternatives: []",
+                      "\n'typing_alternatives': []", "\ntyping_alternatives: [] # comment",
+                      "\ntyping_alternatives:\n  - 場所"):
+            with self.subTest(extra=extra):
+                validate.errors.clear()
+                self.write("words/土地.md", WORD_HEADER + extra, WORD_BODY)
+                self.check_card(self.word_path)
+                self.assert_error("'typing_alternatives'")
+        for indent in (" ", "\t", "\u00a0"):
+            with self.subTest(indent=repr(indent)):
+                validate.errors.clear()
+                self.write("words/土地.md", WORD_HEADER + f"\n{indent}typing_alternatives: []", WORD_BODY)
+                validate.parse(self.word_path)
+                self.assert_error("'typing_alternatives' must be a single top-level")
+
+    def test_word_typing_alternatives_reject_duplicate_self_and_unknown_ids(self):
+        (self.root / "words" / "場所.md").touch()
+        original, _ = validate.parse(self.word_path)
+        for choices, message in (
+                (["場所", "場所"], "must not contain repeated entries"),
+                (["土地"], "must not include the word itself"),
+                (["不明"], "has no word article with that exact ID"),
+                ([""], "has no word article with that exact ID"),
+                (["../words/場所"], "has no word article with that exact ID")):
+            with self.subTest(choices=choices):
+                validate.errors.clear()
+                validate.check_word(self.word_path, dict(original, typing_alternatives=choices))
+                self.assert_error(message)
+        validate.errors.clear()
+        validate.check_word(self.word_path, dict(original, typing_alternatives=["場所"]), set())
+        self.assert_error("has no word article with that exact ID")
+
     def test_kanji_quiz_exclusions_are_optional_and_one_sided(self):
         (self.root / "kanji" / "𠮷.md").touch()
         for field in ("", "quiz_exclusions: []", "quiz_exclusions: [ ]",
