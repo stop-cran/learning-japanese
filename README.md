@@ -202,21 +202,21 @@ retained (the legacy [importer limit is 64 MiB](https://github.com/stop-cran/kan
 commit has no package release) keep their last accepted content. Run with `--strict-legacy` to
 make them fail again.
 
-The N2 baseline (`7535831`) has 7,964 public ZIP entries. The current
+The N2 baseline (`7535831`) had 7,964 public ZIP entries. The
 [N1 kanji-only expansion](docs/n1-authoring-notes.md) uses
 [kanjiapi.dev's 1,232-kanji community set](https://kanjiapi.dev/v1/kanji/jlpt-1):
-1,228 additions to the 985-card implementation baseline. Its twelve-card pilot needs
-nine new support word articles and reuses eight; these are not an N1 vocabulary-list expansion.
+1,228 additions to the 985-card implementation baseline. Its twelve-card pilot added
+nine support word articles and reused eight. Neither the pilot nor later kanji support is an N1 vocabulary-list expansion.
 The [accepted-pilot recalibration](docs/n1-sources/pilot-accepted-recalibration.json)
-measures **8,101 entries / 43,393,072 retained bytes** before publication documentation.
+measured **8,101 entries / 43,393,072 retained bytes** before publication documentation.
 At the pilot's mean card/stroke/manifest sizes, full kanji coverage with 9, 921 or 1,228
 total new support articles would use approximately **10,533 / 11,445 / 11,752 entries**
 and **47.100 / 48.755 / 49.312 MiB retained**. These are capacity sensitivities,
 not support-count forecasts, targets, upper bounds or permission to spend media budgets.
 The deliberately risk-heavy pilot does not establish future compressed/inflated sizes or effort.
-At most 15 kanji per later batch means a floor of **83 batches / 166 initial review assignments**;
-the pilot's separate curation pair already adds two assignments beyond that floor.
-The later owner-main scene retirement (`7f40d40`) leaves **8,100 entries /
+The pilot projected a floor of **83 batches / 166 initial review assignments** at 15 kanji per batch;
+that was a planning assumption, not the subsequent batch size or the number of completed reviews.
+The later owner-main scene retirement (`7f40d40`) left **8,100 entries /
 43,365,235 retained bytes** in the integrated tree without changing N1 teaching.
 The [publication ledger](docs/n1-sources/pilot-publication.json) distinguishes
 that integration from the original pilot/native measurement basis above.
@@ -243,12 +243,12 @@ pinned commit. They are transport only and do not change the manifest or this ZI
 
 ### Content package releases
 
-The legacy source ZIP above stays the supported path for existing app versions; the package
-releases are additive. After the `validate` job passes on a push to `main`, the `publish-packages`
+Indexed clients use the commit-bound packages; the source ZIP remains available to older
+clients within their import limits. After the `validate` job passes on a push to `main`, the `publish-packages`
 job of [`validate.yml`](.github/workflows/validate.yml) does the following for that exact commit `C`:
 
 1. Downloads GitHub's zipball of `C` and checks it with `tools/verify_legacy_zip.py`, the maintained copy of the
-   batch-112 verifier. The legacy guards and receipt keys are unchanged, and a failure stops publication.
+   batch-112 verifier. Unsafe paths, per-file or media limit violations, and name or hash mismatches stop publication. Aggregate legacy ZIP limits produce warnings.
 2. Builds the [#68](https://github.com/stop-cran/learning-japanese/issues/68) package index and archives
    from the Git blobs of `C` (`tools/content_packages.py build`).
 3. Runs `tools/publish_content_release.py`. It uploads the assets to a **draft** release tagged `content-C`,
@@ -273,20 +273,26 @@ documentation-only commits, gets its own `content-C` release, so a client resolv
 not at all if publication fails, so a client must treat a missing release as "not yet available" and keep its current
 content or use the legacy ZIP. Releases are created by `github-actions[bot]` from the owner-signed commit on `main`; nobody
 creates `content-*` tags or releases by hand. Repository settings can additionally enable GitHub's immutable releases.
-Do not retire the legacy ZIP guards until the indexed Android client has shipped and the minimum
-supported client policy says so.
+Keep reporting the legacy ZIP measurements for clients that still depend on that transport.
 
 ### Content inventory
 
-- `kanji/` – one card per kanji (997): meaning, radical, readings, common words, and origin notes or explicitly labelled modern-shape mnemonics.
+At [published commit `1790fe151075`](https://github.com/stop-cran/learning-japanese/commit/1790fe15107584831b73ce46b41a573937fd4602),
+the release contained **2,045 kanji cards, 2,045 stroke files and 5,808 word articles**.
+Of the 1,228 planned additions, **1,055** had cards: 1,049 labelled N1 and 6 deliberately
+[taught at N2](docs/jlpt-levels.md#n3n2-supplementary-study-placements). The four original source members
+and the separate 妖 exception are not additions. Study levels across the whole collection:
+80 N5, 166 N4, 371 N3, 374 N2, 1,054 N1.
+See the [manifest](manifest.json) and [publication checkpoints](https://github.com/stop-cran/learning-japanese/issues/60).
+
+- `kanji/` – one card per kanji: meaning, radical, readings, common words, and origin notes or explicitly labelled modern-shape mnemonics.
   The deck covers all 79 N5, 166 N4, 367 N3 and 367 N2 kanji in the selected [kanjiapi.dev](https://kanjiapi.dev) community sets.
-  It also includes 分 as a documented N5 exception, five N1 article-subject additions and the twelve-card N1 pilot:
-  80 N5, 166 N4, 367 N3, 367 N2 and 17 N1. The [N2 expansion](docs/n2-review.md) added 365 cards
+  分 is a documented N5 exception. The [N2 expansion](docs/n2-review.md) added 365 cards
   to the two existing N2 cards in twenty-four 15-card batches and a final five-card batch.
   All 25 batches have independent GPT/Claude review and reconciled reports, including changed-passage confirmations.
   These community level sets are not official JLPT kanji lists.
   The `starter` tag identifies the original 118-card cohort, not the later expansions.
-- `words/` – one article per written word form (5,339): native words, Sino-Japanese compounds and loanwords, including kana-only spellings.
+- `words/` – one article per written word form: native words, Sino-Japanese compounds and loanwords, including kana-only spellings.
   Articles explain meaning, spelling or formation, synonyms, antonyms and usage distinctions.
   The selected community vocabulary list's 684 N5 and 640 additional N4 rows are covered by 1,308 articles:
   924 new articles and 384 reused ones. Multiple source readings can share an article.
@@ -297,7 +303,8 @@ supported client policy says so.
   independent GPT/Claude reviews, reconciled findings and post-review confirmations.
   Word and applicable existing N2 kanji cards link reciprocally; the
   [completion audit](docs/n2-vocabulary-completion-audit.json) records the exact coverage and limits.
-  Nine additional articles support the N1 kanji pilot; their vocabulary levels are not inferred from kanji membership.
+  The N1 kanji batches add supporting words when an existing article does not teach the needed spelling,
+  reading and sense. Their vocabulary levels are not inferred from kanji membership.
 - `strokes/` – generated stroke data. Validate with `python tools/validate.py`.
 - `grammar/` – versioned, contrast-focused exercises for the app's Grammar section: the original 8-exercise pilot, an
   18-exercise foundations batch on nominalization and negative meanings, 12 exercises on ability, occurrence, decisions and

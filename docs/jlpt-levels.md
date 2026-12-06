@@ -17,11 +17,13 @@ For **kanji**, use the community sets exposed by [kanjiapi.dev](https://kanjiapi
   365 additions and the preserved existing 珍 and 短 cards.
 - [N1](https://kanjiapi.dev/v1/kanji/jlpt-1): 1,232 distinct characters in the
   [2026-11-02 implementation freeze](n1-source-snapshot.json). Existing members
-  士・奇・怪・訳 are preserved; **1,228 additions remain pending** at that freeze.
-  The [N1 kanji notes](n1-authoring-notes.md) distinguish source preparation from
-  authored, independently reviewed and published coverage. The separate 妖
-  exception below remains unchanged. This is not yet a delivered N1 study set.
-  The twelve-card pilot adds 幹・氏・扱・乃・凹・凸・矛・鷹・彗・漱・栞・莉;
+  士・奇・怪・訳 were already present, leaving **1,228 additions**. The separate
+  妖 exception is not a member of that source set. Count a source member taught earlier
+  at [N2](#n3n2-supplementary-study-placements) once; do not make a second N1-labelled card.
+  The [publication checkpoints](https://github.com/stop-cran/learning-japanese/issues/60)
+  record delivery; the [source index](n1-sources/source-index.json) records membership, not delivery.
+
+  The following are historical checkpoints. The twelve-card pilot added 幹・氏・扱・乃・凹・凸・矛・鷹・彗・漱・栞・莉;
   its [acceptance record](n1-reviews/pilot-native-single-import-acceptance.md)
   distinguishes local bounded owner-testing acceptance from publication.
   The published pilot and four-card [batch 002](n1-sources/batch-002-publication.json)
