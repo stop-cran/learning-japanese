@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "batch": "205",
+  "status": "Corrections installed; original-reviewer confirmations and publication pending.",
+  "originalSnapshot": "1319c8e35ea327d6c9742c0a6ca7d9d3b1a875b1",
+  "originalContentVersion": "e43c81ed1ef15980",
+  "candidateContentVersion": "0f55c38aad02f21e",
+  "sourceAddendum": "batch-205-review-sources.json",
+  "artifactNames": "Session-relative names below are sealed evidence inputs to the closure custody map; they are not public URLs.",
+  "initialReviews": [
+    {
+      "facet": "correctness and scoped coverage",
+      "session": "18201f79-568a-4436-bbc5-b163e6476e05",
+      "actualModel": "gpt-6.2-sol",
+      "responseRecords": 52,
+      "usageRecords": 51,
+      "report": "b205-review-runs/correctness-report-1.md",
+      "reportSha256": "388ef6572cd36b09b22618f839cba3129462ffc8c95dc285b706368cc513fd8b",
+      "executionReceipt": "b205-review-runs/correctness-c019b3f16d39-receipt.json",
+      "deliveryReceipt": "b205-review-runs/correctness-supplement-c019b3f16d39-cc78b0177b05.json",
+      "toolSerialization": "Maximum one call per response; no observed overlaps.",
+      "scope": "All 17 shared bodies and all 130 complete pinned families; 53 of 125 comparison bodies. No images. See the complete report for exact included and excluded evidence."
+    },
+    {
+      "facet": "consistency, quiz safety and scoped coverage",
+      "session": "255a9dea-ccd4-497a-b519-c1acc2a8e905",
+      "actualModel": "claude-opus-5.5",
+      "responseRecords": 61,
+      "usageRecords": 61,
+      "report": "b205-review-runs/consistency-report-1.md",
+      "reportSha256": "78c4c09b7466e35b46a004212e5bc4055824a1d19ecb0b5919cdb46d99eed01f",
+      "executionReceipt": "b205-review-runs/consistency-0c2c5184542d-receipt.json",
+      "deliveryReceipt": "b205-review-runs/consistency-supplement-0c2c5184542d-4dafbba58c2f.json",
+      "toolSerialization": "The original report's strict-serial claim is contradicted by three overlapping pairs of view calls. Maximum two calls per response. No overlap with another reviewer process was observed.",
+      "scope": "All 17 shared bodies; targeted dictionary and comparison reads; native source reads plus a separately qualified Python reachability projection. No images; not all 130 families or 125 comparison bodies. See the full report.",
+      "processException": {
+        "status": "Preserved and disclosed; bounded serial confirmation and correction of the claim pending.",
+        "overlappingReads": [
+          {"at": "2026-12-06T13:54:46Z", "files": ["support-policy-01.txt", "rubric-01.txt"]},
+          {"at": "2026-12-06T14:00:35Z", "file": "reviewer temporary b205reach.txt", "ranges": [[1278, 1300], [1715, 1750]]},
+          {"at": "2026-12-06T14:04:29Z", "files": ["comparison-19.txt", "comparison-17.txt"], "requestedRanges": [[45, 120], [162, 270]], "firstReturnedLines": 75}
+        ],
+        "boundary": "Do not erase the original report, pretend the initial run was serial, or treat a later serial confirmation as retroactive compliance."
+      }
+    },
+    {
+      "facet": "comprehensibility and scoped coverage",
+      "session": "1b735895-702d-42a0-8cf6-825c1b42f28a",
+      "actualModel": "gemini-4-neon",
+      "responseRecords": 46,
+      "usageRecords": 46,
+      "report": "b205-review-runs/comprehensibility-report-1.md",
+      "reportSha256": "2aa3af49eb506b66423cbb7b25efc5f3f82bcb91f87654ce622415d5a235baa0",
+      "executionReceipt": "b205-review-runs/comprehensibility-2675166052e9-receipt.json",
+      "deliveryReceipt": "b205-review-runs/comprehensibility-supplement-2675166052e9-93027b742379.json",
+      "toolSerialization": "Maximum one call per response; no observed overlaps.",
+      "scope": "All 17 shared bodies, targeted source records and 21 of 49 browser PNGs. Actual image-delivery records match that scope. No independent correctness or quiz-safety certification."
+    }
+  ],
+  "findings": [
+    {
+      "id": "C1",
+      "severity": "medium",
+      "facets": ["correctness"],
+      "articles": ["kanji/嘉.md"],
+      "disposition": "partially resolved",
+      "correction": "Replace the categorical 嘉/佳 spelling prohibition with a lexical boundary: verified 嘉日/佳日, but no 佳納 in the selected 嘉納 family.",
+      "remaining": "Original correctness reviewer confirmation."
+    },
+    {
+      "id": "C2",
+      "severity": "medium",
+      "facets": ["correctness", "scoped coverage"],
+      "articles": ["kanji/喬.md", "words/喬木.md"],
+      "disposition": "partially resolved",
+      "correction": "Keep 喬木 for recognition, explicitly recommend current 高木, and replace the unqualified garden-planning model with recognition in an old illustrated guide.",
+      "remaining": "Original correctness reviewer confirmation."
+    },
+    {
+      "id": "C3",
+      "severity": "low",
+      "facets": ["scoped coverage"],
+      "articles": ["kanji/喬.md"],
+      "disposition": "partially resolved",
+      "correction": "Add the verified 喬い/たかい reference spelling and its standing/growing-straight-and-tall meaning, with たか plus written い. No new quiz selection.",
+      "remaining": "Original correctness reviewer confirmation."
+    },
+    {
+      "id": "C4",
+      "severity": "low",
+      "facets": ["scoped coverage"],
+      "articles": ["kanji/啄.md", "kanji/嘉.md"],
+      "disposition": "partially resolved",
+      "correction": "Give each frozen reading its verified character-level semantic explanation and bounded lack-of-verified-written-example statement. Preserve all metadata. The governing issue body explicitly permits qualified source-only explanations for on and kun.",
+      "remaining": "Original reviewer must reassess the written-example objection under the existing task-specific route and verify the actual revised attribution and limits. No lexical example or new owner waiver is claimed."
+    },
+    {
+      "id": "S1",
+      "severity": "minor",
+      "facets": ["consistency", "correctness"],
+      "articles": ["words/啄木.md"],
+      "disposition": "partially resolved",
+      "correction": "Qualify the whole-word warning as applying when 啄木鳥 is read きつつき; mention the separately listed regular たくぼくちょう and cite family 1415740.",
+      "overlap": "The correctness reviewer also discussed the regular reading under support decisions and optional advice. The source observation is shared, not a unique discovery based on its differing finding label.",
+      "remaining": "Original consistency reviewer confirmation and correctness regression check."
+    },
+    {
+      "id": "S2",
+      "severity": "low",
+      "facets": ["consistency", "source navigation"],
+      "articles": ["words/圭角.md"],
+      "disposition": "partially resolved",
+      "correction": "Cite 1206110 sense 3 for figurative 角/かど and explicitly state that the linked article teaches physical corners/edges.",
+      "remaining": "Original consistency reviewer confirmation."
+    },
+    {
+      "id": "H1",
+      "severity": "minor",
+      "facets": ["comprehensibility"],
+      "articles": ["kanji/圭.md"],
+      "disposition": "partially resolved",
+      "correction": "Introduce 字通 (じつう) as a Japanese character dictionary and remove the dangling separate-entry reference. Replace internal frozen-metadata wording with the named source.",
+      "remaining": "Original comprehensibility reviewer confirmation on the revised rendering."
+    },
+    {
+      "id": "S-O2",
+      "severity": "minor",
+      "facets": ["quiz safety"],
+      "articles": ["words/喬木.md"],
+      "disposition": "partially resolved",
+      "correction": "Add the single direct 杏 exclusion. The existing peer's tree label and inspected botanical sources contradict the small-tree dismissal. Native replay reproduces then removes the category/member collision.",
+      "nativeEvidence": {
+        "driver": "b205_native_words_review.py",
+        "cases": "b205-word-cases-v3.json",
+        "literalPairs": 38,
+        "sourceRevision": "fb79ecd86659cbb8f6e458aee1acbe6e85cc4f20",
+        "preGuardReport": "b205-native-words-review-v3/meaning-pre-guard/report.json",
+        "preGuardContentVersion": "e43c81ed1ef15980",
+        "preGuardExit": 1,
+        "preGuardViolations": 838,
+        "preGuardPartialViolations": 768,
+        "preGuardFullPoolViolations": 70,
+        "guardedReport": "b205-native-words-review-v3/meaning-guarded-v1/report.json",
+        "guardedContentVersion": "0f55c38aad02f21e",
+        "guardedExit": 0,
+        "guardedViolations": 0,
+        "scope": "All 5,808 words serialized into the source-bound JVM witness; 38 literal pairs, both meaning directions, normal/reversed order, partial fixtures and finite 64-seed full-pool samples. Not exhaustive reachability, Type grading, importer, UI, device or native-speaker evidence."
+      },
+      "remaining": "Original consistency reviewer confirmation."
+    }
+  ],
+  "optionalDispositions": [
+    {"id": "C-O1", "disposition": "optional", "decision": "No extra 圭 ritual-tablet/generic-gem expansion; the original reviewer found the component explanation defensible."},
+    {"id": "S-O1", "disposition": "optional", "decision": "No 嘉 cluster completion. The initial reviewer established no shipped-pool path for 倖 and no need for transitive exclusion closure. Custom-pool behavior is not certified."},
+    {"id": "S-O3", "disposition": "optional", "decision": "No speculative literary-name title, spelling hint or typing alternative for 啄木. A Type-mode acceptance claim was not tested; the proposed literary qualification lacks source support. Existing dictionary restrictions and primary identity remain unchanged."},
+    {"id": "S-O4", "disposition": "optional", "decision": "No 快哉/めでたい guard: the initial projection did not reach the pair in either direction. That projection is not a native exhaustive proof."},
+    {"id": "H-O1", "disposition": "resolved", "decision": "Use KANJIDIC2 rather than frozen metadata in 圭, together with H1."},
+    {"id": "H-O2", "disposition": "optional", "decision": "Retain 納's explicit post-table selection explanation; no metadata change or new ノウ activation, and no extra table repetition."},
+    {"id": "H-O3", "disposition": "partially resolved", "decision": "Add the dictionary-backed Japanese-lute gloss for biwa; confirmation accompanies the revised 啄木 passage."}
+  ],
+  "invariants": [
+    "All six new kanji identities, frozen fields and 18 raw readings unchanged; seven selected raw readings still collapse to six native prompt keys.",
+    "All seven word identities, readings, titles and levels unchanged. Only word frontmatter change: append 杏 to 喬木 quiz_exclusions.",
+    "All four retained headers and 12 required reciprocal pairs preserved.",
+    "Original packets, reports, failed probes and rejected formatting trials retained rather than rewritten.",
+    "Original below-target document-scoring result is not relabeled a pass."
+  ],
+  "authoringDiagnostics": [
+    {
+      "artifact": "b205-gates-review-corrections-v1/audit.txt",
+      "observation": "The first corrected-tree audit failed with Word exclusion ledger mismatch.",
+      "cause": "The 喬木 card and literal native expectation had the new 杏 exclusion, but the canonical wordQuizAudit.directExclusions row still had only 木 and 大木.",
+      "correction": "Append 杏 to that row. Preserve the separate historical 37-pair author screen unchanged.",
+      "confirmation": "b205-gates-review-ledger-v2/audit.txt: exact corrected-tree audit exit 0, contentVersion 0f55c38aad02f21e; the original failure is retained."
+    },
+    {
+      "artifact": "b205-review-correction-package-v1.txt",
+      "observation": "The package command explicitly reported committed HEAD 1319c8e35ea3 and contentVersion e43c81ed1ef15980.",
+      "boundary": "That success checks the original committed snapshot, not the corrected worktree. Rerun after the signed corrected snapshot and bind its reported revision/version before crediting candidate package verification."
+    }
+  ],
+  "confirmations": [],
+  "limits": [
+    "This record does not close independent review, authorize publication or change accepted delivery counts.",
+    "The initial consistency run breached tool-call serialization despite serial reviewer processes. Preserve and correct that process claim during the bounded follow-up.",
+    "Type grading, Android rendering/importer/device behavior and native-speaker acceptance remain outside the finite witnesses.",
+    "The overall N1 mission, deferred source rows and historical reconciliation remain open."
+  ]
+}

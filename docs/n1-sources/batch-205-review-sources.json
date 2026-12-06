@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "batch": "205",
+  "baseCommit": "03ab49d3433cd84540495b3de317877f33a68f0f",
+  "originalSnapshot": "1319c8e35ea327d6c9742c0a6ca7d9d3b1a875b1",
+  "observedDate": "2026-12-06",
+  "entryIds": [
+    "1486250",
+    "1586930"
+  ],
+  "dictionarySupplement": {
+    "file": "batch-205-review-jmdict.xml",
+    "sha256": "7f914c2a651c36643a59af9549a9b173760309c5f2b80ce19b7c6914c67b894c",
+    "pinGzipSha256": "b73d8e46647f8183fa92ebe419f016b278223fb4db2b7458edfffc2bb0a86417",
+    "pinSnapshot": "2026-12-01",
+    "completeFamilies": 2,
+    "purpose": "Complete biwa and apricot context families. Neither changes the target-spelling selection.",
+    "originalPacket": "batch-205-jmdict.xml",
+    "originalPacketSha256": "ef80dcb90b85a8c677019e99700ba150444cd5522e6444f950ee342abe9e8c70",
+    "originalFamilies": 130,
+    "availableFamiliesAcrossBothPackets": 132,
+    "preservation": "The original 130-family packet and its selection record are unchanged. Extraction uses full entries with resolved entities; it does not prove that a reviewer read every available family."
+  },
+  "governingSourceOnlyRoute": {
+    "url": "https://github.com/stop-cran/learning-japanese/issues/60",
+    "bodyLine": 78,
+    "issueUpdatedAt": "2026-12-06T10:57:18Z",
+    "retrievedRecordSha256": "767e74bc4ad21f0b35df68f1247314dbbf004a6f5b45541f348dd168c0aa8d8e",
+    "quote": "- Audit **every on/kun metadata reading** against an exact, dictionary-verified example or an explicitly qualified source-only explanation. Include affix examples and spelling boundaries. The current validator ratchets kunyomi explanation only for N5/N4; passing it does not close this N1 audit.",
+    "qualification": "The next bullet prohibits manufactured everyday examples. This existing task-specific route covers on and kun; it is not a new owner waiver or automatic acceptance of the revised explanations. The initial comment-only search missed this clause in the governing issue body.",
+    "relatedCheckedInGuidance": [
+      ".github/copilot-instructions.md:110-114 permits a qualified source-only explanation.",
+      ".github/instructions/content-structure.instructions.md:43-45 contains the general every-kun written-example rule.",
+      "docs/content-format.md:140-152 preserves full metadata, requires linked examples for selected readings, and requires reasons for excluded readings."
+    ]
+  },
+  "observations": [
+    {
+      "id": "C1-lexical-spelling",
+      "articles": ["kanji/嘉.md"],
+      "source": "batch-205-jmdict.xml",
+      "entryIds": ["1189740", "1189840", "1191290", "1590310", "1617650"],
+      "observation": "The first four complete families allow 嘉/佳 spellings of particular words. 嘉日/佳日 is read かじつ. The complete 嘉納 family 1617650 does not list 佳納.",
+      "boundary": "Lexical alternatives neither authorize free replacement nor justify duplicate primary articles."
+    },
+    {
+      "id": "C2-current-use",
+      "articles": ["kanji/喬.md", "words/喬木.md"],
+      "url": "https://kotobank.jp/word/%E5%96%AC%E6%9C%A8-53043",
+      "publisherSections": ["Nikkoku", "Digital Daijisen", "Nipponica"],
+      "observation": "The named Nikkoku entry says 高木 is now used in place of 喬木; Daijisen and Nipponica cross-refer to 高木. The botanical reading is きょうぼく, distinct from the separate たかぎ place-name entry.",
+      "boundary": "Teach recognition of 喬木 and recommend 高木 for current production. This is not a claim that no modern writer uses 喬木 or that every dictionary uses the same height cutoff."
+    },
+    {
+      "id": "C3-written-reference",
+      "articles": ["kanji/喬.md"],
+      "url": "https://www.kanjipedia.jp/kotoba/0001531000",
+      "publisherSections": ["Kanjipedia 喬い headword"],
+      "observation": "The actual headword 喬い is read たかい and describes standing or growing straight and tall, such as a tree. 喬 writes たか; the final い remains kana.",
+      "boundary": "A verified reference spelling, not a frequency estimate, new primary word, or additional quiz selection."
+    },
+    {
+      "id": "C4-peck-character-reading",
+      "articles": ["kanji/啄.md"],
+      "url": "https://www.kanjipedia.jp/kanji/0004530900",
+      "entryIds": ["2008990"],
+      "observation": "Frozen KANJIDIC2 records つつ.く. Kanjipedia's character gloss uses つつく for beak action but does not head a written 啄く word. Complete JMdict family 2008990 gives ついばむ for 啄む/啄ばむ, not つつく.",
+      "boundary": "Retain the frozen reading and explicitly explain its character-level peck meaning and lack of a verified written word here. No historical or global absence claim."
+    },
+    {
+      "id": "C4-good-character-reading",
+      "articles": ["kanji/嘉.md"],
+      "url": "https://www.kanjipedia.jp/kanji/0000708200",
+      "entryIds": ["1605820"],
+      "observation": "Kanjipedia supplies 嘉's character reading よい and good/auspicious gloss. Complete JMdict family 1605820 does not list 嘉 among よい spellings.",
+      "boundary": "Explain character-level information without inventing 嘉い, changing metadata, or asserting that a historical spelling cannot exist."
+    },
+    {
+      "id": "S1-woodpecker-readings",
+      "articles": ["words/啄木.md"],
+      "source": "batch-205-jmdict.xml",
+      "entryIds": ["1415740"],
+      "observation": "啄木鳥 readings きつつき, けら and けらつつき carry whole-word reading flags. The same complete family also lists unflagged regular たくぼくちょう; キツツキ is no-kanji and the sense is usually kana.",
+      "boundary": "Limit the whole-word allocation warning to きつつき rather than denying every regular reading of the written form."
+    },
+    {
+      "id": "S2-figurative-corner",
+      "articles": ["words/圭角.md"],
+      "source": "batch-205-jmdict.xml",
+      "entryIds": ["1206110"],
+      "observation": "Sense 3 of 角/かど includes figurative rough edges, abrasiveness, harshness and sharpness. The existing linked word article teaches the physical corner/edge senses.",
+      "boundary": "Cite the exact sense on 圭角 and state the navigation boundary rather than claiming the linked article teaches that figurative sense."
+    },
+    {
+      "id": "H1-dictionary-name",
+      "articles": ["kanji/圭.md"],
+      "urls": [
+        "https://kotobank.jp/word/%E5%9C%AD-58532",
+        "https://kotobank.jp/dictionary/jitsu/",
+        "https://ci.nii.ac.jp/ncid/BN1517523X"
+      ],
+      "observation": "The actual 字通 entry supplies the pictograph classification. Kotobank's publisher information identifies the work as Shirakawa Shizuka's kanji dictionary; the CiNii bibliography gives the title reading ジツウ, publisher Heibonsha and 1996.10 publication.",
+      "boundary": "Introduce 字通 (じつう) as a Japanese character dictionary, without a dangling reference to another entry. Only the relevant entry, publisher information and bibliography were inspected, not the long library-holdings list."
+    },
+    {
+      "id": "H3-biwa-gloss",
+      "articles": ["words/啄木.md"],
+      "source": "batch-205-review-jmdict.xml",
+      "entryIds": ["1486250"],
+      "observation": "The complete 琵琶/びわ family glosses the instrument as a Japanese lute.",
+      "boundary": "Gloss the instrument in the already separated music-title note; do not make that title an example of the bird sense."
+    },
+    {
+      "id": "S-O2-apricot-tree",
+      "articles": ["words/喬木.md", "words/杏.md"],
+      "source": "batch-205-review-jmdict.xml",
+      "entryIds": ["1586930"],
+      "url": "https://kotobank.jp/word/%E3%81%82%E3%82%93%E3%81%9A-1730201",
+      "publisherSections": ["Nipponica", "Revised Sekai Daihyakka", "Shoku no Igakukan"],
+      "observation": "The existing 杏 card's displayed label includes the apricot tree, not just its fruit. Nipponica classifies it as a deciduous medium/tall tree; Revised Sekai Daihyakka as a deciduous tall tree; the separately attributed Shoku no Igakukan section explicitly uses 喬木.",
+      "boundary": "These botanical classifications justify a conservative category/member quiz exclusion, not lexical synonymy or a claim that fruit is a tree. No unrelated medical claims from that page are adopted. Native pre-guard and guarded runs independently establish the observed display collision and its removal."
+    }
+  ],
+  "limits": [
+    "Author reconciliation evidence, not independent confirmation or publication acceptance.",
+    "Live publisher observations were inspected during the initial review and author reconciliation on the stated date; packaging this record is not a second live retrieval.",
+    "No usage frequency, general botanical completeness, native-speaker certification, Android rendering or Type-grading proof is claimed."
+  ]
+}
