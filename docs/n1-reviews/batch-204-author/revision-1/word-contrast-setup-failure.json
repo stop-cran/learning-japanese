@@ -1,0 +1,15 @@
+{
+  "kind": "writer-harness-setup-error",
+  "failedScriptSha256": "1d59877167026027675ec87dd2889f4b228e146b4aa7c9006b171a36f044fd65",
+  "failedAssertion": "assert kt.read_text(\"utf-8\") == source and jar.is_file()",
+  "sourceCrLfCount": 565,
+  "fileCrLfCount": 565,
+  "rawUtf8SourceEqual": true,
+  "universalNewlineTextEqual": false,
+  "lfNormalizedTextEqual": true,
+  "compiledJarExisted": true,
+  "redRunDirectoryExisted": false,
+  "cause": "The original compiled-source prefix retains CRLF. Path.read_text normalizes it to LF, so the wrapper rejected identical serialized source after successful compilation.",
+  "correction": "Compare decoded raw bytes with the exact source string. The existing compiled source and JAR are unchanged.",
+  "scope": "No native contrast test ran in this attempt; this is not the expected content RED result."
+}

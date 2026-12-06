@@ -1,0 +1,10 @@
+{
+  "stage": "preconditions-before-artifact-or-ledger-writes",
+  "scriptSha256": "cf493064bbe0f0a24d891877b0b3eb6c8fda13b2a5a43e9956a9a4c4f69f59ba",
+  "expectedLiteralHex": "2a202d746578740a",
+  "observedAttributeHex": "2a202d746578740d0a",
+  "attributeSha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+  "diagnosis": "apply_patch created an ordinary CRLF attribute line; its -text rule is unchanged. The freeze adapter unnecessarily required an LF-only file.",
+  "plannedCorrection": "Compare the exact one-line rule after CRLF-to-LF normalization, preserving the actual file bytes.",
+  "nativeOrLearnerFailure": false
+}
