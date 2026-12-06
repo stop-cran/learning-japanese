@@ -1,7 +1,11 @@
+from pathlib import Path
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
-from audit_n1_batch import (lexical_pair, reused_changes, runtime_delta,
+import yaml
+
+from audit_n1_batch import (lexical_pair, metadata, reused_changes, runtime_delta,
                             support_mapping_rows, support_spelling)
 
 
@@ -113,12 +117,12 @@ class N1BatchReusedChangesTest(unittest.TestCase):
         return self.old.replace(row["before"], row["after"]), row
 
     def test_accepts_exact_recorded_word_typing_hint(self):
-        for hint in ("Use the ordinary numeral kanji.", "5"):
+        for hint in ("Use the ordinary numeral kanji.", "5", "Use X---Y.", "-", "?"):
             with self.subTest(hint=hint):
                 new, row = self.typing_hint_edit(hint)
                 try:
                     reused_changes(self.old, new, [row])
-                except ValueError as error:
+                except (ValueError, yaml.YAMLError) as error:
                     self.fail(f"A recorded word-only spelling cue must be accepted: {error}")
 
     def test_typing_hint_still_requires_a_separate_decision(self):
@@ -126,6 +130,47 @@ class N1BatchReusedChangesTest(unittest.TestCase):
         del row["typingHintChange"]
         with self.assertRaisesRegex(ValueError, "metadata changed"):
             reused_changes(self.old, new, [row])
+
+    def test_coercion_equivalent_typing_hint_change_requires_a_decision(self):
+        for previous, replacement in (("5", "05"), ("true", "yes")):
+            with self.subTest(previous=previous, replacement=replacement):
+                old, _ = self.typing_hint_edit(previous)
+                row = {"before": f"typing_hint: {previous}\n",
+                       "after": f"typing_hint: {replacement}\n"}
+                new = old.replace(row["before"], row["after"])
+                with self.assertRaisesRegex(ValueError, "metadata changed"):
+                    reused_changes(old, new, [row])
+                row["typingHintChange"] = {
+                    "before": previous, "after": replacement,
+                    "reason": "The displayed spelling cue changes.",
+                }
+                reused_changes(old, new, [row])
+
+    def test_preserves_plain_typing_hint_during_body_only_edit(self):
+        for hint in ("Use X---Y.", "-", "?"):
+            with self.subTest(hint=hint):
+                old, _ = self.typing_hint_edit(hint)
+                new = old.replace(self.rows[0]["before"], self.rows[0]["after"])
+                try:
+                    reused_changes(old, new, self.rows)
+                except (ValueError, yaml.YAMLError) as error:
+                    self.fail(f"An unchanged valid plain spelling cue must be preserved: {error}")
+
+    def test_batch_metadata_reader_preserves_accepted_raw_cues_and_later_fields(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            article = root / "words" / "A.md"
+            article.parent.mkdir()
+            for hint in ("5", "Use X---Y.", "-", "?"):
+                with self.subTest(hint=hint):
+                    text, _ = self.typing_hint_edit(hint)
+                    article.write_text(text, encoding="utf-8")
+                    try:
+                        parsed = metadata(root, article.relative_to(root))
+                    except (ValueError, yaml.YAMLError) as error:
+                        self.fail(f"The batch must read an accepted spelling cue: {error}")
+                    self.assertEqual(hint, parsed["typing_hint"])
+                    self.assertEqual(["B"], parsed["quiz_exclusions"])
 
     def test_typing_hint_decision_must_bind_the_old_value_and_reason(self):
         for change in ({"before": "An absent old cue."}, {"reason": " "}):

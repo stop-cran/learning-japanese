@@ -427,6 +427,12 @@ metadata exemption or proof that a cue is pedagogically sufficient; the
 [B203 record](n1-sources/batch-203-progress.json) retains the native
 before/after evidence and review disposition.
 
+Without a separate decision, the raw declarations must still match: `5` and
+`05` are different cues. Standalone front-matter delimiters bound the header,
+and cue text is compared outside YAML so valid punctuation is not reinterpreted
+as YAML syntax. The batch's regular metadata reader uses the same handling for
+valid cues.
+
 ## Batch 159: published
 
 Batch 159 adds the cards 厘 又 叔 叙 吉 后 吏 吟 呈 呉 (source rows 135, 137, 139,

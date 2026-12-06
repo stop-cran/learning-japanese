@@ -9,12 +9,10 @@ import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-import yaml
-
-from audit_n1_pilot import metadata, offered_keys, quiz_readings
+from audit_n1_pilot import metadata, metadata_and_hint, offered_keys, quiz_readings
 from build_manifest import build_manifest
 from freeze_n1_sources import KVG_REVISION, require
-from validate import valid_word_typing_hint, word_declarations
+from validate import valid_word_typing_hint
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -90,9 +88,8 @@ def reused_changes(old, new, rows, exclusions=None, distractor_change=None):
                 "Reused passage must match exactly once")
         expected = expected.replace(row["before"], row["after"], 1)
     require(expected == new, "Reused passage exceeds recorded exact edits")
-    old_header, new_header = old.split("---", 2)[1], new.split("---", 2)[1]
-    before = yaml.safe_load(old_header)
-    after = yaml.safe_load(new_header)
+    before, old_hints = metadata_and_hint(old)
+    after, new_hints = metadata_and_hint(new)
     if exclusions is not None:
         previous = before.get("quiz_exclusions", [])
         require(len(exclusions) == len(set(exclusions))
@@ -120,14 +117,14 @@ def reused_changes(old, new, rows, exclusions=None, distractor_change=None):
         required_fields(change, {"before", "after", "reason"}, "Reused typing hint change")
         previous = [] if change["before"] is None else [("typing_hint", change["before"], False)]
         require(isinstance(before.get("word"), str)
-                and word_declarations(old_header, "typing_hint") == previous
+                and old_hints == previous
                 and valid_word_typing_hint(change["after"])
-                and word_declarations(new_header, "typing_hint")
-                == [("typing_hint", change["after"], False)]
+                and new_hints == [("typing_hint", change["after"], False)]
                 and change["after"] != change["before"]
                 and isinstance(change["reason"], str) and change["reason"].strip(),
                 "Invalid reused typing hint change")
-        before["typing_hint"] = after["typing_hint"]
+    else:
+        require(old_hints == new_hints, "Reused metadata changed outside recorded safeguards")
     require(before == after, "Reused metadata changed outside recorded safeguards")
 
 

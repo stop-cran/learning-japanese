@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Audit the bounded N1 pilot mechanically; not linguistic or native acceptance."""
 import json
+import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -8,6 +9,7 @@ import yaml
 
 from build_manifest import build_manifest
 from freeze_n1_sources import KVG_REVISION, digest, require
+from validate import KOTLIN_WHITESPACE, valid_word_typing_hint, word_declarations
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -41,8 +43,34 @@ def quiz_readings(meta, field):
     return readings
 
 
+def metadata_and_hint(text):
+    match = re.match(r"\A\ufeff?---\n(.*?)\n---([^\n]*)(?:\n|\Z)",
+                     text.replace("\r\n", "\n"), re.S)
+    require(match is not None, "Article must have front-matter delimiters on separate lines")
+    header, suffix = match.groups()
+    hints = word_declarations(header, "typing_hint")
+    # The reader displays raw cue text, even when YAML would coerce or reject it.
+    other_fields = "\n".join(line for line in header.split("\n")
+                             if not word_declarations(line, "typing_hint"))
+    meta = yaml.safe_load(other_fields)
+    require(isinstance(meta, dict), "Front matter must be a mapping")
+    if "word" in meta:
+        require(not suffix.strip(KOTLIN_WHITESPACE)
+                or suffix[0] in KOTLIN_WHITESPACE
+                and suffix.lstrip(KOTLIN_WHITESPACE).startswith("#"),
+                "Word front matter must end with a standalone '---' delimiter")
+    return meta, hints
+
+
 def metadata(root, name):
-    return yaml.safe_load((root / name).read_text(encoding="utf-8").split("---", 2)[1])
+    meta, hints = metadata_and_hint((root / name).read_text(encoding="utf-8"))
+    if hints:
+        require(isinstance(meta.get("word"), str) and len(hints) == 1
+                and hints[0][0] == "typing_hint" and not hints[0][2]
+                and valid_word_typing_hint(hints[0][1]),
+                f"Invalid word typing hint: {name}")
+        meta["typing_hint"] = hints[0][1]
+    return meta
 
 
 def reconciled_baseline_manifest(baseline, current, changes):
