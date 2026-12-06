@@ -1,0 +1,50 @@
+{
+  "originalHelperExitCode": 1,
+  "canonicalValidate": "0 errors",
+  "canonicalAudit": {
+    "batch": "206",
+    "baseCommit": "12d2748770667f2a39a975d090d441b1b11e4733",
+    "draftKanji": 5,
+    "newWords": 4,
+    "changedReusedArticles": 3,
+    "requiredReciprocalPairs": 7,
+    "activatedBaselinePairs": 0,
+    "readingDispositions": 14,
+    "curatedOfferedKeys": 5,
+    "sourceOnlyOfferedKeys": 0,
+    "dictionaryFamilies": 89,
+    "exactBaseRuntimePreservedOutsideRecordedChanges": true,
+    "manifestFresh": true,
+    "contentVersion": "f908699273b0b8a7",
+    "limits": "Mechanical draft audit, not lexical-allocation/naturalness verification, independent review, native/phone acceptance or publication."
+  },
+  "newArticleReadability": {
+    "articles": 9,
+    "checksPassed": 18
+  },
+  "wholeChangedArticleReadability": {
+    "articles": 12,
+    "passingArticles": 11,
+    "failingArticles": 1
+  },
+  "retainedFailure": {
+    "article": "kanji/壮.md",
+    "current": {
+      "article": "kanji/壮.md",
+      "rawSha256": "1e078af8130dcef9d2b7a73011c26816231556c5fd307e24bf726c52671b9a36",
+      "exitCode": 1,
+      "output": "PASS  sentences     10.4 words per sentence\r\nFAIL  filler        robust\r\n1/2 checks pass\r\n",
+      "stderr": ""
+    },
+    "baselineExitCode": 1,
+    "baselineOutput": "PASS  sentences     10.4 words per sentence\r\nFAIL  filler        robust\r\n1/2 checks pass\r\n",
+    "baselineGitBlobSha256": "a1a4435e2bafbc27a6cbaec1f4b4df65fc5ecffe7c04fbc54828451c029e91e0",
+    "identicalFlaggedLines": [
+      "title: robust; grand in scale",
+      "# 壮 — robust; grand in scale",
+      "[状](状.md) ends in 犬, whereas 壮 ends in 士. Find the shape of 壮 above the clothing element in [装](装.md) and below the grass top in [荘](荘.md). [健](健.md) means healthy or robust. [強](強.md), [剛](剛.md) and [豪](豪.md) can also suggest strength or power; in 壮大 the impression is grandeur, not a measurement of force."
+    ],
+    "disposition": "The generic filler pattern flags the literal inherited sense word robust. The same lines fail on the accepted base; B206 only adds the 宏壮 backlink/example. Preserve this valid existing gloss and raw failure rather than changing the article or weakening the checker."
+  },
+  "scope": "The finalizer's assumption that all twelve whole articles would pass was false. Its already-written v3 seal, validator, manifest and canonical audit are intact; this follow-up classifies the exact preserved-baseline failure, not a rerun or fabricated all-green result."
+}

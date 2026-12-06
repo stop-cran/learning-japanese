@@ -1,0 +1,15 @@
+{
+  "target": "b206-ledger-confirm-426eef6f49fa",
+  "isDirectory": true,
+  "isFile": false,
+  "directoryViews": [
+    {
+      "toolCallId": "call_ucxE9ztOTYyekxBn988Q1PFg",
+      "viewSucceeded": true,
+      "directoryListingLines": 9
+    }
+  ],
+  "failedHelperSha256": "b15b2b8bb49015194ad9dcbb1eb84ebb1f7adc3f81a197825dfc550703143573",
+  "cause": "The added delivery auditor called Path.read_bytes on a successful directory-view target. Windows reports PermissionError13 for this path-kind error; this was not a content-exclusion or reviewer access denial. The established receipt helper already skips non-files.",
+  "fix": "Retain a directory-listing-only record, never credit it as a file read, and audit the individual file views separately."
+}

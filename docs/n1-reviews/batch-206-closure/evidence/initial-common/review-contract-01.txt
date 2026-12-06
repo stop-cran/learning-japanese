@@ -1,0 +1,38 @@
+# Review process
+
+How the kanji and word content is reviewed. The reviewers are Copilot custom agents stored in [.github/agents](.github/agents); the report format and evidence rules are in [.github/copilot-instructions.md](.github/copilot-instructions.md).
+
+## Reviewers
+
+| Agent | Looks at | Typical question |
+| --- | --- | --- |
+| [kanji-accuracy-reviewer](.github/agents/kanji-accuracy-reviewer.agent.md) | One batch of cards and their words | Are readings, stroke counts, radicals, word types, origins, look-alikes and examples true? |
+| [kanji-comprehension-reviewer](.github/agents/kanji-comprehension-reviewer.agent.md) | One batch of cards and their words | Can an N5 learner on a phone follow it? Is jargon explained, are rare items marked, is the quiz title unambiguous? |
+| [content-consistency-reviewer](.github/agents/content-consistency-reviewer.agent.md) | The whole repository | Do schema, links, titles, distractors, coverage, strokes and the manifest agree? |
+
+Reviewers are read-only. They report; the maintainer decides what to apply.
+
+## Running a review
+
+1. Run `python tools/validate.py` (on Windows set `PYTHONIOENCODING=utf-8`).
+2. Start one accuracy and one comprehension reviewer per batch of about 15 kanji, and one consistency reviewer for everything. Point each at its scope, for example "kanji cards for 右左高安新… plus the words whose `kanji:` contains any of them".
+3. Collect findings; treat them as hypotheses and check disputed claims against a dictionary (kanjiapi.dev, Jisho/JMdict, Wiktionary, KanjiVG).
+4. Apply fixes, run `validate.py`, then `python tools/build_manifest.py` and commit the manifest with the change.
+
+For large additions, reviewers may handle several explicitly enumerated small batches within one bounded facet. Assign accuracy
+and comprehension coverage to every batch, plus a whole-set consistency pass; use at least two model families for each batch.
+A new word card or learner article (a new file under `words/` or `articles/`) instead needs the three separate reviewers from three
+model families described in [Independent review and reconciliation](.github/copilot-instructions.md#independent-review-and-reconciliation).
+Do not send the entire repository to every reviewer as an unspecified "check everything" task.
+
+When comparing models, first freeze a shared sample and send the same files and rubric to each model independently. Preserve the
+initial reports before sharing findings or applying fixes. Record actual model IDs and unavailable-model failures, without silently
+substituting another model under the requested name. For each underlying issue, record severity, evidence, confidence, which reviewers
+found it, and disposition (resolved, partial, unresolved, withdrawn, or optional). Count a unique contribution only after adjudication;
+different assigned facets are a confound, not evidence that one model is better. Send changed passages and the diff back to the original
+reviewers for reconciliation. The comparison describes this sample, not a general ranking of model quality.
+
+The machine checks cover app format, not the truth of origins or naturalness of examples. Source records must identify actual dictionary
+entries and preserve spelling/reading restrictions. See the [authoring checks](.github/instructions/content-structure.instructions.md#authoring-checks)
+and [JLPT policy](docs/jlpt-levels.md). These additions address the observed YAML/parser gap, incomplete word metadata, and the requested
+N4 cross-model review (2026-10-08); the older review records below remain historical rather than guarantees for new content.

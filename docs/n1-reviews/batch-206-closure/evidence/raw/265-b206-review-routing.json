@@ -1,0 +1,47 @@
+{
+  "snapshot": "27f0c05ca057d1db4e4dd7b48db6dc40bda6da3e",
+  "baseCommit": "12d2748770667f2a39a975d090d441b1b11e4733",
+  "contentVersion": "f908699273b0b8a7",
+  "requiredFacets": [
+    "correctness",
+    "consistency",
+    "comprehensibility"
+  ],
+  "reviewers": {
+    "correctness": {
+      "appSessionId": "215e976d-010b-4f6d-9430-7af2764a82d1",
+      "requestedModel": "claude-opus-5.5",
+      "requestedFamily": "Anthropic",
+      "actualModelProvenance": {
+        "initialResponseRecords": {
+          "claude-opus-5.5": 38
+        },
+        "toolSurfaceModel": "claude-opus-5.5",
+        "toolExecutionStartRecords": {
+          "claude-opus-5.5": 38
+        },
+        "receipt": "b206-review-runs/correctness-a7e78b0b27c8-receipt.json",
+        "deliverySupplement": "b206-correctness-initial-delivery.json",
+        "limit": "Recorded launch, tool and response labels are separate evidence; no undisclosed backend dispatch identity is inferred."
+      },
+      "modelProvenance": "b206-correctness-model-provenance.json",
+      "status": "complete; original plus two additive reports retained; final correctness and scoped coverage CLEAN within assigned limits"
+    },
+    "consistency": {
+      "appSessionId": "4ebe0a3d-0764-4888-93ac-d4961c5ce45c",
+      "requestedModel": "gpt-6.2-sol",
+      "requestedFamily": "OpenAI",
+      "actualModelProvenance": "b206-consistency-model-provenance.json",
+      "status": "initial complete: 112 matching GPT-6.2 Sol response/usage records; one Minor finding pending native regression and narrow correction"
+    },
+    "comprehensibility": {
+      "appSessionId": "fd7a60c9-2b3c-47b9-9b39-c9c5a1eb75c9",
+      "requestedModel": "gemini-4-neon",
+      "requestedFamily": "Google",
+      "actualModelProvenance": "pending completed execution audit",
+      "status": "launched after consistency reviewer completed; unchanged common sample with lossless visual plates"
+    }
+  },
+  "concurrencyRequirement": "one active reviewer, one direct tool call per response; initial correctness: maximum one call, zero overlaps and no parallel wrappers; later turns pending audit",
+  "published": false
+}

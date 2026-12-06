@@ -1,0 +1,122 @@
+{
+  "snapshot": "b53d172f397de43874395f39146358922d5bb5d0",
+  "facet": "correctness",
+  "sessionId": "215e976d-010b-4f6d-9430-7af2764a82d1",
+  "requestedModel": "claude-opus-5.5",
+  "selectedModel": "claude-opus-5.5",
+  "observedResponseModels": {
+    "claude-opus-5.5": 4
+  },
+  "eventBytes": 223567,
+  "eventSha256": "08f175c690060ce1e18b776a1577448a4e0d4d2db1b622b826d4fb45dbd96cd6",
+  "maxCallsPerResponse": 1,
+  "overlappingCalls": [],
+  "timings": [
+    {
+      "tool": "view",
+      "id": "toolu_01CStB1SrczujK9S9iQ365Nf",
+      "start": "2026-12-06T21:03:10.284Z",
+      "end": "2026-12-06T21:03:11.128Z",
+      "success": true
+    },
+    {
+      "tool": "grep",
+      "id": "toolu_01EvdvL4L93GbM24wqekpNE1",
+      "start": "2026-12-06T21:03:13.860Z",
+      "end": "2026-12-06T21:03:14.657Z",
+      "success": true
+    },
+    {
+      "tool": "send_session_message",
+      "id": "toolu_01MRuN7CM9sbHc8vDNoVPyq2",
+      "start": "2026-12-06T21:03:25.657Z",
+      "end": "2026-12-06T21:03:26.882Z",
+      "success": true
+    },
+    {
+      "tool": "task_complete",
+      "id": "toolu_01LwGRq9bti3MDitQNRmAhVa",
+      "start": "2026-12-06T21:03:31.118Z",
+      "end": "2026-12-06T21:03:32.608Z",
+      "success": true
+    }
+  ],
+  "sourceSha256": {
+    "sources/learner.diff": "79be8658859d3066547972707d5f4a31b00056a694e33780358ee897bb553cdf"
+  },
+  "views": [
+    {
+      "source": "sources/learner.diff",
+      "toolCallId": "toolu_01CStB1SrczujK9S9iQ365Nf",
+      "requested": null,
+      "first": 1,
+      "matched": 56,
+      "outputSha256": "79be8658859d3066547972707d5f4a31b00056a694e33780358ee897bb553cdf"
+    }
+  ],
+  "commonMissing": {},
+  "rangesLimit": "Matched delivery is not proof of comprehension. Unmatched, shell, external and other reads are not credited as packet view ranges. No separate dispatch identity claimed.",
+  "reports": [
+    {
+      "toolCallId": "toolu_01MRuN7CM9sbHc8vDNoVPyq2",
+      "sha256": "c979bc7cd4ab0339fd1f7f6510d28a8500dd821c898af6daa915031d6565c6be",
+      "bytes": 2476
+    },
+    {
+      "toolCallId": "toolu_01LwGRq9bti3MDitQNRmAhVa",
+      "sha256": "bfacc97ac033302f5885e56230e5a35676670acc06563a6efb8612af8b4c5c36",
+      "bytes": 996
+    }
+  ],
+  "toolSurfaceModels": {
+    "claude-opus-5.5": 1
+  },
+  "toolExecutionStartModels": {
+    "claude-opus-5.5": 4
+  },
+  "modelProvenanceLimit": "Launch selection, tool-surface, tool-execution-start and actual assistant-response labels are recorded separately. No undisclosed backend dispatch identity is inferred.",
+  "imageProvenanceLimit": "A successful image-view request and matching file hash are not proof that pixels were exposed. Omission notices found in retained result text are recorded; their absence does not prove exposure or establish the timing of later history-retention omissions. Any reviewer visual observations require a separately qualified scope.",
+  "batchWrapperCalls": [],
+  "completeTextFiles": [
+    "sources/learner.diff"
+  ],
+  "partialTextFiles": {},
+  "stage": "fix-confirmation",
+  "priorReceipt": "b206-qualification-addendum-runs/correctness-fdef91420661-receipt.json",
+  "priorReceiptSha256": "70602e7ad65c2c517acb6c9ebaf50fdef25db88e301dfad144be89cd1f5e7b4a",
+  "priorEventPrefixBytes": 1820452,
+  "priorEventPrefixSha256": "42e378cdc1f473269f7d20a08207c29b16ad6ff5d5022f3854f6c7500a2d5931",
+  "cumulativeEventBytes": 2044019,
+  "cumulativeEventSha256": "9c5b9b4870359be943f8d198371ee111301618b30cd6ec241ee2a4afa1cce115",
+  "scopeLimit": "This receipt covers only the additive event segment. It does not replace the original report, transfer prior reads into this segment, or establish new full-scope review.",
+  "eventTypes": {
+    "hook.start": 14,
+    "hook.end": 14,
+    "session.shutdown": 1,
+    "session.resume": 1,
+    "session.info": 1,
+    "user.message": 2,
+    "system.message": 1,
+    "assistant.turn_start": 4,
+    "session.tool_baseline": 1,
+    "session.usage_record": 4,
+    "assistant.message": 4,
+    "tool.execution_start": 4,
+    "tool.execution_complete": 4,
+    "assistant.turn_end": 4,
+    "external_tool.requested": 1,
+    "external_tool.completed": 1,
+    "session.task_complete": 1,
+    "session.usage_checkpoint": 1
+  },
+  "observedUsageModels": {
+    "claude-opus-5.5": 4
+  },
+  "requestedContextFiles": [
+    "snapshot.txt",
+    "learner.diff",
+    "articles-01.txt",
+    "revision-bindings.json"
+  ],
+  "confirmationScopeLimit": "The correctness reviewer explicitly used the complete actual diff plus a targeted grep, carrying the previously complete article/source reads; no fresh full packet read is credited. Other facets have the four context files as the bounded common sample. The writer adjudicates the stated scope rather than converting missing views into reads."
+}

@@ -1,0 +1,15 @@
+**B206 follow-up: consistency and quiz safety CLEAN; scoped coverage CLEAN.** The 宏壮–莫大 finding is resolved, and the optional 孟春 usage cue was added in all four relevant places. I sent the bounded confirmation to the coordinating writer; the original review remains intact.
+
+| Changed article | Consistency / quiz safety | Scoped coverage |
+|---|---|---|
+| `words/宏壮.md` | CLEAN | CLEAN |
+| `kanji/孟.md` | CLEAN | CLEAN |
+| `kanji/春.md` | CLEAN | CLEAN |
+
+**宏壮–莫大 — resolved.** The direct guard at `words/宏壮.md:8` prevents ambiguous quiz options without claiming the Japanese words are interchangeable. Pinned JMdict entry 1476060 supports the displayed size gloss for 莫大. The supplied production-selector red run recorded 768 bounded partial-pool exposures and six full-pool exposures for 宏壮, but none for 莫大 as the full-pool target. The green run found zero violations across 17,664 guarded partial and 6,912 full-pool draws for 23 literal pairs. The extracts cover both targets, both quiz directions, both input orders and neutral カメラ. The separate 17,664 counterfactual draws are not counted as guarded successes. Word Reading recorded zero violations in 1,024 draws.
+
+**Optional 孟春 cue — resolved.** The reading tables and Common words rows (`kanji/孟.md:33,40`; `kanji/春.md:28,37`) now match the unchanged 孟春 lesson: recognition in seasonal or historical writing, not casual usage or the separately obsolete lunar-month sense. Both kanji headers, the links and the support mapping are unchanged. The separate docs-only successor fixes the stale 春 after-text and hash in the ledger. I matched the corrected record to the exact learner blob; the supplied final audit and validation both exited 0. The original failed audit remains historical evidence.
+
+**Snapshots and evidence.** Initial `27f0c05ca057d1db4e4dd7b48db6dc40bda6da3e`; signed learner `b53d172f397de43874395f39146358922d5bb5d0`, content version `6a780488f52bc7e8`; docs-only successor `426eef6f49fae0aafc96bca9f917b791cf03119d`. I read the complete bounded learner sample, literal fixture, pinned dictionary entry, word reports and extracts, and ledger addendum, and independently checked the exact-commit changed paths, article hashes, and byte-identical learner/successor manifests. The green word runs used dirty initial HEAD with supplied equality bindings for 5,812 word hashes; I did not rerun the JVM or rehash the whole corpus. Kanji evidence carries over on 2,050 unchanged headers, and the revised reverse-Reading binding preserves 7,862 consumed rows without a rerun. The earlier helper omitted 春 from its raw changed-file set, not from the consumed projection. Reviewer: GPT-6.2 Sol (`gpt-6.2-sol`); no independent family attestation.
+
+No new regression was found in scope. Type grading, importer/Room, arbitrary custom states and device behavior were not verified. Neither successor is published; accepted base `12d2748770667f2a39a975d090d441b1b11e4733` remains at 1,055/1,228 delivered, with 173 absent. No files were edited or posted externally.

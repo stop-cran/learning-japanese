@@ -1,0 +1,172 @@
+{
+  "phase": "completed B206 content-review acceptance, not future publication or posting review",
+  "initialRouting": "b206-review-routing.json",
+  "initialRoutingSha256": "7c6eee32770607d7966e479aaafd29a624acd62d54034c7cce93480d5c1815c9",
+  "initialSnapshot": "27f0c05ca057d1db4e4dd7b48db6dc40bda6da3e",
+  "learnerReviewedSnapshot": "b53d172f397de43874395f39146358922d5bb5d0",
+  "integratedSnapshot": "426eef6f49fae0aafc96bca9f917b791cf03119d",
+  "contentVersion": "6a780488f52bc7e8",
+  "acceptanceSha256": "6f028c3c722256c3f9734bde194aea3ccd5549208691c438b6b98ae3872903fc",
+  "reviewers": {
+    "correctness": {
+      "sessionId": "215e976d-010b-4f6d-9430-7af2764a82d1",
+      "actualResponseAndUsageModel": "claude-opus-5.5",
+      "family": "Anthropic",
+      "responseCounts": {
+        "initial": 38,
+        "source-addendum": 15,
+        "qualification-addendum": 4,
+        "confirmation": 4
+      },
+      "usageCounts": {
+        "initial": 38,
+        "source-addendum": 15,
+        "qualification-addendum": 4,
+        "confirmation": 4
+      },
+      "receipts": {
+        "initial": {
+          "path": "b206-review-runs/correctness-a7e78b0b27c8-receipt.json",
+          "sha256": "5930367d03019572b0244cb24ac3145075a37d4752a2ec0a2ee3b127e43c9331",
+          "additionalDelivery": "b206-correctness-initial-delivery.json",
+          "additionalDeliverySha256": "6c8fee26e689b34df30d56e3e183f8e8cec300a5b1923bb5a2aa2af9bcd54ca6",
+          "readCoverageClarification": "The view-only receipt misses snapshot.txt; its complete text is independently matched in a successful shell result. The original receipt and supplement remain unchanged."
+        },
+        "source-addendum": {
+          "path": "b206-source-addendum-runs/correctness-1995fd75e9b6-receipt.json",
+          "sha256": "a72a9a3f33f354ff9a4878dbd92cad3d165ccd941a02e27a8af30a8f9e5417ba"
+        },
+        "qualification-addendum": {
+          "path": "b206-qualification-addendum-runs/correctness-fdef91420661-receipt.json",
+          "sha256": "70602e7ad65c2c517acb6c9ebaf50fdef25db88e301dfad144be89cd1f5e7b4a"
+        },
+        "confirmation": {
+          "path": "b206-fix-confirmation-runs/correctness-08f175c69006-receipt.json",
+          "sha256": "fbc50a074f5ae61f3c21d66e5dd693043a27885e638cb34e4e21f2b4bd236ac1",
+          "delivery": "b206-fix-confirmation-runs/correctness-delivery-08f175c69006.json",
+          "deliverySha256": "55c2b67475afefe597d7fa829f827783cb527ee797c98e66fdb9753da3afb0a7"
+        }
+      },
+      "status": "content review complete; idle observed before closure"
+    },
+    "consistency": {
+      "sessionId": "4ebe0a3d-0764-4888-93ac-d4961c5ce45c",
+      "actualResponseAndUsageModel": "gpt-6.2-sol",
+      "family": "OpenAI",
+      "responseCounts": {
+        "initial": 112,
+        "confirmation": 27
+      },
+      "usageCounts": {
+        "initial": 112,
+        "confirmation": 27
+      },
+      "receipts": {
+        "initial": {
+          "path": "b206-review-runs/consistency-c6987effd05a-receipt.json",
+          "sha256": "3212b83bcb3b115eab27f2880a1094fb6bfd2751c64d1c55b8c698c960daa219"
+        },
+        "confirmation": {
+          "path": "b206-fix-confirmation-runs/consistency-d74f5d04e1d0-receipt.json",
+          "sha256": "c38602e25281b85cea5cd5b90c06f0d114b45f5da854e67ce3800b969c40ce88",
+          "delivery": "b206-fix-confirmation-runs/consistency-delivery-d74f5d04e1d0.json",
+          "deliverySha256": "50e090a7e962d26c650277145add17e81f64c416e55da06c39d7daa042ca1cd2"
+        }
+      },
+      "status": "content review complete; idle observed before closure"
+    },
+    "comprehensibility": {
+      "sessionId": "fd7a60c9-2b3c-47b9-9b39-c9c5a1eb75c9",
+      "actualResponseAndUsageModel": "gemini-4-neon",
+      "family": "Google",
+      "responseCounts": {
+        "initial": 32,
+        "confirmation": 15
+      },
+      "usageCounts": {
+        "initial": 32,
+        "confirmation": 15
+      },
+      "receipts": {
+        "initial": {
+          "path": "b206-review-runs/comprehensibility-5bda9f76772c-receipt.json",
+          "sha256": "d1486cdf6a4163b883bccb32f14f14edbbf5668ff0e74076317cc0ef1693330a"
+        },
+        "confirmation": {
+          "path": "b206-fix-confirmation-runs/comprehensibility-b8757fae057e-receipt.json",
+          "sha256": "4130cf9a8670fa5b209ca27b84a30e5a0b391063a95f39c04952a49f0adff798",
+          "delivery": "b206-fix-confirmation-runs/comprehensibility-delivery-b8757fae057e.json",
+          "deliverySha256": "963f7291272501dd656af36882912f6de7a613d11515ace28d1c91115daa0259"
+        }
+      },
+      "status": "content review complete; idle observed before closure"
+    }
+  },
+  "execution": {
+    "reviewIntervals": [
+      {
+        "facet": "correctness",
+        "stage": "initial",
+        "sessionId": "215e976d-010b-4f6d-9430-7af2764a82d1",
+        "start": "2026-12-06T19:57:28.692Z",
+        "end": "2026-12-06T20:02:09.256Z"
+      },
+      {
+        "facet": "correctness",
+        "stage": "source-addendum",
+        "sessionId": "215e976d-010b-4f6d-9430-7af2764a82d1",
+        "start": "2026-12-06T20:08:58.153Z",
+        "end": "2026-12-06T20:10:48.921Z"
+      },
+      {
+        "facet": "correctness",
+        "stage": "qualification-addendum",
+        "sessionId": "215e976d-010b-4f6d-9430-7af2764a82d1",
+        "start": "2026-12-06T20:15:41.735Z",
+        "end": "2026-12-06T20:16:06.017Z"
+      },
+      {
+        "facet": "consistency",
+        "stage": "initial",
+        "sessionId": "4ebe0a3d-0764-4888-93ac-d4961c5ce45c",
+        "start": "2026-12-06T20:21:03.894Z",
+        "end": "2026-12-06T20:33:13.804Z"
+      },
+      {
+        "facet": "comprehensibility",
+        "stage": "initial",
+        "sessionId": "fd7a60c9-2b3c-47b9-9b39-c9c5a1eb75c9",
+        "start": "2026-12-06T20:37:30.935Z",
+        "end": "2026-12-06T20:44:07.099Z"
+      },
+      {
+        "facet": "correctness",
+        "stage": "confirmation",
+        "sessionId": "215e976d-010b-4f6d-9430-7af2764a82d1",
+        "start": "2026-12-06T21:03:07.547Z",
+        "end": "2026-12-06T21:03:32.650Z"
+      },
+      {
+        "facet": "consistency",
+        "stage": "confirmation",
+        "sessionId": "4ebe0a3d-0764-4888-93ac-d4961c5ce45c",
+        "start": "2026-12-06T21:20:19.839Z",
+        "end": "2026-12-06T21:22:17.932Z"
+      },
+      {
+        "facet": "comprehensibility",
+        "stage": "confirmation",
+        "sessionId": "fd7a60c9-2b3c-47b9-9b39-c9c5a1eb75c9",
+        "start": "2026-12-06T21:23:41.524Z",
+        "end": "2026-12-06T21:26:05.597Z"
+      }
+    ],
+    "overlappingReviewIntervals": [],
+    "maxDirectCallsPerResponse": 1,
+    "overlappingToolCalls": [],
+    "parallelWrapperCalls": [],
+    "handoffs": "Writer checked the original App children idle before each next reviewer. Observed turns and calls are serial; this is not an OS process-exit assertion.",
+    "provenanceLimit": "Launch selections and exposed actual response/usage labels agree. No undisclosed backend dispatch identity is inferred."
+  },
+  "runtimePublished": false
+}
