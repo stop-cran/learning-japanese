@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "snapshot": "99ac2eecf46bc3785924a96e3988ee57982fa4a1",
+  "baseCommit": "078eff5f436e8b8e4800e48184feef739d624d89",
+  "approved": true,
+  "openFindings": [],
+  "reviewerSession": "7e74f7c2-2217-490d-b747-452bd63cbaf4",
+  "scope": "Only the two existing typing_hint additions, their implications and integration. No new learner file; proportional single-reviewer review.",
+  "phases": [
+    {
+      "phase": "initial",
+      "receipt": "review/initial/retained-metadata-d33e508778eb-receipt.json",
+      "receiptSha256": "167fb4973a29869395c46ba7f9b2402bbe731b7f58d45b3277eedceeefcdbdd1",
+      "observedResponseModels": {
+        "claude-opus-5.5": 28
+      },
+      "observedUsageModels": {
+        "claude-opus-5.5": 28
+      },
+      "maxCallsPerResponse": 1,
+      "overlappingCalls": [],
+      "completePacketViewCoverage": true
+    },
+    {
+      "phase": "clarification",
+      "receipt": "review/clarification/retained-metadata-11195412b7d4-receipt.json",
+      "receiptSha256": "3ac06c81cf8d31b2115a4540fc9b0c43c28148883e6e5f755bbe59baa102fcdf",
+      "observedResponseModels": {
+        "claude-opus-5.5": 4
+      },
+      "observedUsageModels": {
+        "claude-opus-5.5": 4
+      },
+      "maxCallsPerResponse": 1,
+      "overlappingCalls": [],
+      "completePacketViewCoverage": false
+    }
+  ],
+  "reports": [
+    {
+      "path": "review/initial/retained-metadata-report-1.md",
+      "sha256": "f0d82dd31549d6f94d489ee1f32b414593a6de39c001e03c601908e65b92c3fc"
+    },
+    {
+      "path": "review/initial/retained-metadata-report-2.md",
+      "sha256": "e043f6aa94606ae53df88ab61c902569bb79f8c67c546728669842c1b321314e"
+    },
+    {
+      "path": "review/clarification/retained-metadata-report-1.md",
+      "sha256": "42ce93717497e01249deef5d65a41da500194bbbac80bcfc55ce9e7efff37e75"
+    },
+    {
+      "path": "review/clarification/retained-metadata-report-2.md",
+      "sha256": "d29e1229a76620a08eb98e9d169f446c3c61f1ca01f5e6fe381060478643afb9"
+    }
+  ],
+  "perCardVerdicts": {
+    "words/ぜひ.md": {
+      "correctness": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "consistencyQuizSafety": "CLEAN"
+    },
+    "words/ぜひとも.md": {
+      "correctness": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "consistencyQuizSafety": "CLEAN"
+    }
+  },
+  "reconciliation": [
+    {
+      "item": "Explicit trial binding",
+      "status": "resolved",
+      "action": "Added the base-manifest-plus-two-overlays note and verified each after-hash against the signed candidate manifest. No rerun on the signed commit is implied."
+    },
+    {
+      "item": "Baseline diagnostic wording",
+      "status": "resolved",
+      "action": "Preserved the original report and added its author's clarification. The archived log includes the FAIL line interleaved with stdout; the numeric exit status remains carried."
+    },
+    {
+      "item": "PASS vocabulary",
+      "status": "resolved",
+      "action": "Original reports retained verbatim; the author's clarification maps PASS to bounded CLEAN, not exhaustive certification."
+    },
+    {
+      "item": "Potential Type-title collision / untested cross-inputs",
+      "status": "optional",
+      "action": "Not established or repaired by this script-cue change. Parked for final reconciliation, not a prerequisite to the next roster batch."
+    },
+    {
+      "item": "Cross-edition cue localization",
+      "status": "optional",
+      "action": "Retained the existing hiragana convention. Any broader localization change is outside this two-word repair."
+    }
+  ],
+  "fresh": "Reviewer read all 16 packet files, checked exact Git blobs/manifest deltas, attributes, inventories, metadata-control code and static UI sources. Author rechecked overlay hashes and source accounting.",
+  "carried": "JVM executions, metadata-control execution and canonical gates are preserved prior runs, not independent re-executions.",
+  "limits": [
+    "CLEAN means no actionable defect established in this bounded scope, not recertification of unchanged prose.",
+    "Auto launch selection was not a model-family attestation; response and usage labels in each receipt establish the recorded models.",
+    "The failed custom-agent constructor started no reviewer. Its exact failure is preserved; the actual review used a new default-agent App child.",
+    "View delivery establishes supplied extents, not comprehension; shell and other reads are not credited as packet view ranges.",
+    "Static source establishes intended Type-only display, not observed Android rendering, importer/Room propagation, scheduler behavior or phone acceptance.",
+    "No exhaustive Type-prompt uniqueness, whole-corpus grading, B206 linguistic/editorial re-review or whole-N1 acceptance.",
+    "The overlay note and closure bookkeeping are author-verified documentation, not another independent review."
+  ]
+}

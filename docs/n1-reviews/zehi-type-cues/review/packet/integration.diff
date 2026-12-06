@@ -1,0 +1,71 @@
+diff --git a/.gitattributes b/.gitattributes
+index 1e84e7e91..0e33e8d95 100644
+--- a/.gitattributes
++++ b/.gitattributes
+@@ -1,20 +1,22 @@
+-images/* binary
+-reading/*.json text eol=lf
+-# The scene plan pins the raw bytes of these cards across checkout platforms.
+-words/ばっさり.md text eol=lf
+-words/ひやひや.md text eol=lf
+-words/どきどき.md text eol=lf
+-words/はらはら.md text eol=lf
+-words/ひんやり.md text eol=lf
+-words/さっぱり.md text eol=lf
+-# Package fixture bytes are hashed exactly; never convert line endings.
+-docs/content-packages/fixture-v1/** -text
+-# Preserve the exact captured review and execution evidence.
+-docs/n1-reviews/issue-073-closure/** -text
+-
+-/.github export-ignore
+-/.github/** export-ignore
+-/docs export-ignore
+-/docs/** export-ignore
+-/tools export-ignore
+-/tools/** export-ignore
++images/* binary
++reading/*.json text eol=lf
++# The scene plan pins the raw bytes of these cards across checkout platforms.
++words/ばっさり.md text eol=lf
++words/ひやひや.md text eol=lf
++words/どきどき.md text eol=lf
++words/はらはら.md text eol=lf
++words/ひんやり.md text eol=lf
++words/さっぱり.md text eol=lf
++# Package fixture bytes are hashed exactly; never convert line endings.
++docs/content-packages/fixture-v1/** -text
++# Preserve the exact captured review and execution evidence.
++docs/n1-reviews/issue-073-closure/** -text
++docs/n1-reviews/batch-206-publication/checkpoint-review/** -text
++docs/n1-reviews/zehi-type-cues/** -text
++
++/.github export-ignore
++/.github/** export-ignore
++/docs export-ignore
++/docs/** export-ignore
++/tools export-ignore
++/tools/** export-ignore
+diff --git a/manifest.json b/manifest.json
+index 6747a6fdb..53b0199e2 100644
+--- a/manifest.json
++++ b/manifest.json
+@@ -38,7 +38,7 @@
+   "audio/n5-weekend-plans.ogg": "782a7bbb6cf7439f1453bb1c139d14b2b07527bd7cc01bf6af91ade4abfdbb4f"
+  },
+  "baseLanguage": "en",
+- "contentVersion": "6a780488f52bc7e8",
++ "contentVersion": "011b861a14d50832",
+  "curriculum": {
+   "curriculum/grammar.json": "8c105df3ddd62785cf462bf1aae61130e3e3b0c72a6a5455b8dc7e24d687d8b3"
+  },
+@@ -4887,8 +4887,8 @@
+   "words/せっけん.md": "c1cfeb01122b8f2e1f48ba8c4b029961b03bc44df2dcc76a2be967ea4fcc1973",
+   "words/せっせと.md": "103e7c58eedf7d9a225cb271bce31388385aca45f8408e31770d2a3cf64f87ec",
+   "words/せめて.md": "b44d80869b73814baa7fdf76b49e1758840117344b22a748b9d127aaf706331a",
+-  "words/ぜひ.md": "5998ab3d7b5f16fa6a898cc0fb65bb4c51b68ff142c63450aea16bbc9684be95",
+-  "words/ぜひとも.md": "05ed5cd0f1bd4d6c299e6ac3b8f00f8ec08b5d2c6506d65f7b7f712b3a6044be",
++  "words/ぜひ.md": "6063879ae39c08fa2b154ee6abc5e9334fad42a68f9a95343decdfa348b32ac9",
++  "words/ぜひとも.md": "2b70d873ff560be23d56b5e848187fcfb684cf91bd0ee4775575e7dcf09a5ccf",
+   "words/そう.md": "aa97a3680a34b153da7975c983049a8d8f66bbeae574dd1310a9ebaf582c6ad4",
+   "words/そういえば.md": "cb98e10fd36a600599e5b5d4bb296e3b920deb991d2ad71a4949fd0ef1f6af07",
+   "words/そうして.md": "d133cdae225c876a9486d5561460e84566b6ae6b68a24c2f63c2f67098192207",

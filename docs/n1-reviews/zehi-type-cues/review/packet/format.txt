@@ -1,0 +1,104 @@
+FILE docs/content-format.md; commit 99ac2eecf46bc3785924a96e3988ee57982fa4a1; SHA256 f747b868cd57140898cac415dd76390edfd8b495b873c6eb878ef053a8890b43
+L160:
+L161:## Word article
+L162:
+L163:Word-header keys must be unquoted, unindented identifiers matching `[A-Za-z_][A-Za-z0-9_-]*`;
+L164:whitespace before the colon is allowed. Quoted, escaped, tagged and anchored keys are unsupported, even if a later plain
+L165:declaration repeats the same field. This is checked before YAML can decode or collapse duplicate names.
+L166:The closing `---` delimiter may have trailing whitespace or a whitespace-separated `#` comment; this exception does not allow
+L167:inline comments on fields. A prefix such as `---notes` is not a closing delimiter.
+L168:
+L169:| Field | Meaning |
+L170:| --- | --- |
+L171:| `word` | The word as written; must equal the file name. |
+L172:| `reading` | Kana reading. |
+L173:| `title` | Short English gloss. |
+L174:| `jlpt` | Optional integer 1–5 identifying the word's sourced community vocabulary level, independently of its kanji. Declare it once at the top level with an unquoted key and number. Omit when no level is established; do not use a blank, `null`, a quoted number, a duplicate declaration, or an inferred level. |
+L175:| `type` | `kango`, `wago`, `jukujikun` or `gairaigo`. Mixed on+kun words (e.g. 円高 えんだか) have no type of their own: use `kango` for an on-first compound and say in the body that it is mixed (jūbakoyomi). |
+L176:| `kanji` | Every distinct kanji occurring in the written word, including characters whose cards have not been added. Use `[]` for a kana-only spelling. Do not omit a character merely to avoid a missing-card reference. |
+L177:| `tags` | Free tags. |
+L178:| `typing_hint` | Optional plain-text spelling cue shown only in Words → Type. It is not a tag, meaning label or multiple-choice hint. See [typing-only spelling hints](#typing-only-spelling-hints). |
+L179:| `typing_alternatives` | Optional inline list of other exact `word` IDs whose spelling is also accepted for this card's Type prompt only. Explicit and one-directional: no reciprocity, transitivity or gloss/tag inference. Declare once with a top-level unquoted key; no repeated, self or missing IDs. Needs an alternatives-aware client; older apps ignore it. See [typing alternatives](#typing-alternatives). |
+L180:| `quiz_distractors` | Optional inline list of up to 3 other exact `word` IDs that make good wrong choices for this word (plausible but clearly different, e.g. 今日 vs 今朝). Used first, before the automatic tag/kanji scoring, in both directions. Must exist, must not repeat, include the word itself, or overlap `quiz_exclusions`. Omission means automatic choices only. |
+L181:| `quiz_exclusions` | Optional inline list of other exact `word` IDs that must not appear together as quiz choices. Omission or `[]` means no curated exclusions. Use one top-level unquoted key; reject duplicate declarations, repeated/self IDs and missing targets. |
+L182:| `image`, `image_scene` | Optional legacy fallback, given together. `image` is a flat `images/<name>.webp` path (WebP, at most 100 KiB, owned by one word only); `image_scene` is its English description. This fallback is always quiz-eligible and must contain no answer-bearing text. With a scene catalog, it must match an eligible scene and its description exactly. Omit both fields for an article-only image; see the catalog contract below. |
+L183:
+L184:Body: meaning and usage, how the kanji combine, synonyms and antonyms, and the distinctive nuance.
+L185:For kana-only words (`kanji: []`), the `## How the kanji combine` section is optional: omit it unless there is a spelling or
+L186:word-formation point worth making. The other three sections remain required, in order.
+L187:
+L188:When `word` and `reading` are exactly the same string and the written word contains no ideographic code point,
+L189:omit the redundant parenthetical reading from its H1: `# よく — often; well`, not `# よく (よく) — often; well`.
+L190:Keep the required front-matter `reading`, the heading's spelling and gloss, and useful body examples and spelling notes.
+L191:This is exact string equality, without trimming, kana conversion or Unicode normalization; a distinct reading remains useful.
+L192:The heading validator uses the Unicode 13.0 Ideographic ranges from Java 17 `Character.isIdeographic(int)`, matching
+L193:the app's code-point test rather than relying on the `kanji` list or broad Han blocks.
+L194:
+L195:Vocabulary-aware app versions use an explicit word `jlpt` first. For legacy articles without this field, they retain the previous
+L196:fallback based on the hardest known written kanji; that fallback is not a vocabulary-level source. Earlier app versions ignore
+L197:word `jlpt` and always use the kanji-based calculation. N4 word study includes N5; N3 word study includes N5 and N4.
+L198:Unlike kanji cards, word articles do not require a matching JLPT tag; `tags` remain free study metadata.
+L199:
+L200:The word quiz also uses `title` as the English answer label. The earlier
+L201:[candidate builder](https://github.com/stop-cran/kanji-cards-android/blob/8c9713f77083a1ff8b10b5ccb4438b51f0231fec/app/src/main/java/io/github/stopcran/kanji/core/words/Words.kt)
+L202:deduplicates exact titles and written forms, not semantic equivalents. Related tags, word type and shared kanji influence candidate
+L203:selection. Check glosses against actual meaning and register; different English wording alone does not make two synonyms valid
+L204:opposing choices. Do not distort a word's meaning merely to make its title look unique.
+L205:
+L206:Exclusion-aware app versions additionally honor `quiz_exclusions`, for example `quiz_exclusions: [気分]` on 気.
+L207:That pair is excluded in both directions even if only one article declares it. Exclusions also apply between other choices
+L208:within a question, in both Japanese-to-English and English-to-Japanese quizzes. They are pairwise, not transitive:
+L209:excluding A/B and B/C does not automatically exclude A/C. The app never restores an excluded choice just to fill four slots;
+L210:a small pool can yield fewer options, as with exact-title deduplication.
+L211:
+L212:Curate these pairs from actual overlapping meanings and register, not merely shared tags or similar spelling. This mechanism
+L213:does not discover every synonym or guarantee semantic uniqueness for uncurated pairs. Earlier apps ignore this field.
+L214:The validator checks declaration shape and reference integrity; editorial review establishes which pairs belong in the list.
+L215:
+L216:When to add one: a pair needs an exclusion when a learner could reasonably accept either `title` as the answer for either word
+L217:(for example あげる/くれる, 開く/開ける, 良い/いい). Titles that are exactly equal need none, because the app already keeps them apart.
+L218:Homophones such as 暑い/熱い need none either: the reading quiz asks for the reading of a written word and compares readings, and
+L219:the meaning quizzes show different titles. Work through the pairs in [confusable-words.md](confusable-words.md) when you add or
+L220:reword a `title`; declare the exclusion on one of the two cards.
+L221:
+L222:### Typing-only spelling hints
+L223:
+L224:Use a hint when the meaning and reading do not identify the expected spelling. For example, 搾る uses `typing_hint: 扌`
+L225:and 絞る uses `typing_hint: 糸`. Explain the two components in the articles too; the cue does not make the words
+L226:interchangeable in every expression. Do not put these cues in shared `tags`, which also appear beside multiple-choice questions.
+L227:
+L228:A near-synonym collision, where the shown `title` and tags fit two words and no honest distinction can be put in the title, is not
+L229:a spelling problem: do not hide it behind a cue, and use [typing alternatives](#typing-alternatives) instead. First sharpen a
+L230:meaning title when a real distinction exists, and use the smallest script cue, such as a first kana, a first character or a
+L231:component, only when the spelling really is the distinction. Do not add hints in bulk.
+L232:
+L233:Declare `typing_hint` once, with a top-level unquoted key and a plain, unquoted, single-line value of 1–32 Unicode code points
+L234:after trimming surrounding whitespace. Prefer language-neutral values such as radicals: the app displays the value verbatim
+L235:after a localized "Spelling hint" caption. These characters are forbidden:
+L236:
+L237:```text
+L238:[]{}'"#:&*!|>%@`\
+L239:```
+L240:
+L241:Control characters, the null literals `~`, `null`, `Null`, `NULL`, and prefixes `- ` or `? ` are also forbidden.
+L242:The value is text even when it resembles a number, boolean or date. Other word-header rules still apply.
+L243:
+L244:Authoring validation rejects invalid or duplicate hints. A typing-hint-aware app
+L245:([stop-cran/kanji-cards-android#153](https://github.com/stop-cran/kanji-cards-android/issues/153)) defensively drops only that hint
+L246:from an otherwise valid word. Block or multiline values still reject the whole file under the existing header rules.
+L247:Older apps ignore the new field. Updated apps show it only in Type, not in English→Japanese choices or other directions;
+L248:it changes neither answer grading nor word identity. Keep both existing word IDs and their separate review histories.
+L249:
+L250:### Typing alternatives
+L251:
+L252:`typing_alternatives` names other words whose spelling is also accepted when this card's Words → Type prompt is answered. Use it for
+L253:a confirmed near-synonym collision: the shown English `title` and tags fit both words and no honest distinction can be put in the
+L254:title. ちょっと declares `typing_alternatives: [少し]` and 少し declares `typing_alternatives: [ちょっと]`; each side is declared
+L255:explicitly, not inferred from their similar titles "a little; somewhat" and "a little; a bit". ちょっと also keeps a
+L256:`quiz_exclusions: [少し]` entry, declared on one card and applied in both directions, for the multiple-choice quizzes;
+L257:alternatives do not replace exclusions. First sharpen a meaning title when a real distinction exists.
+L258:
+L259:Field semantics:
+L260:
+L261:- Values are exact `word` IDs (the file stem under `words/`, such as 少し), not readings, titles, variant spellings such as 一寸,
+L262:  or kanji IDs.

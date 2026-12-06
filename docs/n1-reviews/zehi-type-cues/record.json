@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "retained-word-type-spelling-cues",
-  "status": "candidate; independent review pending; not published",
+  "status": "review closed; publication pending",
   "baseCommit": "078eff5f436e8b8e4800e48184feef739d624d89",
   "request": "https://github.com/stop-cran/learning-japanese/issues/60#issuecomment-7463651781",
   "scope": [
@@ -73,7 +73,8 @@
     "contentValidationErrors": 0,
     "pythonUnitTests": 515,
     "pythonUnitResult": "OK",
-    "localBudget": "Passed on the Windows checkout; raw CRLF-sensitive figures are not shipped ZIP sizes."
+    "localBudget": "Passed on the Windows checkout; raw CRLF-sensitive figures are not shipped ZIP sizes.",
+    "trialBinding": "trial.json is the accepted base manifest plus exactly two overlays; their after-hashes equal the signed candidate manifest entries. The private run and later working-tree replay are not relabelled as executions on the signed commit."
   },
   "sourceAccounting": {
     "delivered": 1060,
@@ -85,8 +86,10 @@
     "evidence": "../batch-206-publication/checkpoint-review/inventory.json"
   },
   "review": {
-    "status": "pending",
-    "scope": "Two retained metadata additions and their implications; unchanged prose is not being recertified."
+    "status": "accepted",
+    "acceptance": "review-acceptance.json",
+    "acceptanceSha256": "9f75c012e989df8ef5f9118817e3684077bc4e087c36c94b8136e2f4390af754",
+    "scope": "Only the two existing typing_hint additions, their implications and integration. No new learner file; proportional single-reviewer review."
   },
   "runtimePublished": false,
   "limits": [
@@ -94,5 +97,6 @@
     "The 23 pre-B206 alternate-spelling witnesses plus three controls are a bounded sample, not an exhaustive current-mapping or Type-prompt-uniqueness audit.",
     "This is a script-cue repair, not a general synonym-acceptance fix; no typing_alternatives or grading behavior is changed.",
     "The 168 remaining name-use additions, final reconciliation and the separate pre-existing Android rare-font issue remain open."
-  ]
+  ],
+  "reviewedSnapshot": "99ac2eecf46bc3785924a96e3988ee57982fa4a1"
 }
