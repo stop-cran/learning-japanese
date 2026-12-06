@@ -134,9 +134,12 @@ the [content format](../docs/content-format.md) remains canonical.
 
 ### N1 kanji batches
 
-These apply to the JLPT N1 kanji expansion (issue 60). The current state and next steps are in the
-[notes](../docs/n1-authoring-notes.md#continuation-state-after-b170-2026-11-25) and the
-[2026-11-25 hand-off](../docs/n1-handoffs/2026-11-25/README.md); each rule below comes from a batch that hit it.
+These apply to the JLPT N1 kanji expansion (issue 60). Take the current state from `origin/main`: the newest
+`docs/n1-sources/batch-N-progress.json` (`status`, `published`, `acceptedBaselineAccounting`) and its
+`docs/n1-reviews/batch-N-publication/` receipts, cross-checked as in "Evidence of delivery" below. The
+[continuation state after B170](../docs/n1-authoring-notes.md#continuation-state-after-b170-2026-11-25) and the
+[2026-11-25 hand-off](../docs/n1-handoffs/2026-11-25/README.md) are dated history that still explain the batch scripts
+and gates; each rule below comes from a batch that hit it.
 
 - **Evidence of delivery.** Fetch `origin/main` and re-derive the counts from `docs/n1-sources/source-index.json` and the
   publication receipts before planning, because other sessions merge to `main` meanwhile. A `batch-N-progress.json`
@@ -274,8 +277,9 @@ and unperformed pilot/device tests remain explicit; no manufactured finding quot
 
 ## Editing cards (any file under `kanji/`, `words/`, `articles/`, `strokes/`)
 
-After every content edit, before committing: `python tools/validate.py` and `python tools/build_manifest.py`, and commit the regenerated
-`manifest.json` with the change. CI fails on a stale manifest, and the app drops any file whose hash no longer matches (a card silently
+After every edit to app content, before committing: `python tools/validate.py` and `python tools/build_manifest.py`, and commit the regenerated
+`manifest.json` with the change. This covers every path `build_manifest.py` hashes, including `grammar/`, `counters/` and `curriculum/`,
+not only card folders; see the [manifest rule](instructions/content-structure.instructions.md#structure). CI fails on a stale manifest, and the app drops any file whose hash no longer matches (a card silently
 disappears, and cards that reference it fail to parse). Then check pairs in [docs/confusable-words.md](../docs/confusable-words.md) against
 `quiz_exclusions` (see `docs/content-format.md`) whenever a word `title` is added or reworded.
 
@@ -314,6 +318,11 @@ These checks concern the local clone and the push, not learner content; they car
 
 For each revision of the review rules, add a rule grounded in an observed failure, retire one that has not proved useful, or resolve a demonstrated conflict. Record the evidence and add/remove/regroup decision in the commit or PR and a short entry below. Do not add speculative process.
 
+- **2026-12-06 - Stale state pointers (clarify):** A review of the instructions and tools at `03ab49d34`, with each finding
+  rechecked by blind judges, found that the N1 subsection still pointed at the B170 state although later ledgers exist, and that
+  the manifest rule sat under "Editing cards" although `build_manifest.py` also hashes `grammar/`, `counters/` and `curriculum/`.
+  The N1 intro now names the newest ledger and its receipts as the state source, and the manifest rule names every hashed folder.
+  Neither change alters a learner-facing rule.
 - **2026-12-03 - Signing identity (clarify):** B190's `916a8b36`, `612ec459`, `c825cd88` and `8645767c` passed local
   signature verification with the registered key but GitHub returned `bad_email`. Their committer emails were absent from
   that key's registered identities; content head `1fe760b5` used a matching identity and is verified. Extend the existing

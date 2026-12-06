@@ -21,6 +21,8 @@ Reviewers are read-only. They report; the maintainer decides what to apply.
 
 For large additions, reviewers may handle several explicitly enumerated small batches within one bounded facet. Assign accuracy
 and comprehension coverage to every batch, plus a whole-set consistency pass; use at least two model families for each batch.
+A new word card or learner article (a new file under `words/` or `articles/`) instead needs the three separate reviewers from three
+model families described in [Independent review and reconciliation](.github/copilot-instructions.md#independent-review-and-reconciliation).
 Do not send the entire repository to every reviewer as an unspecified "check everything" task.
 
 When comparing models, first freeze a shared sample and send the same files and rubric to each model independently. Preserve the

@@ -56,7 +56,8 @@ authorize generation. Use the [RU checkpoint plan](https://github.com/stop-cran/
 ## N5 listening
 
 The [listening authoring and schema guide](listening-n5.md) specifies original short dialogues/monologues, exactly three
-questions per passage, four stock voices, mild N5 pacing, optional context images and hash-bound final-recording approval.
+questions per passage, one stock voice per speaker (one for a monologue, two for a dialogue) varied across the collection,
+mild N5 pacing, optional context images and hash-bound final-recording approval.
 Listening difficulty includes essential spoken vocabulary and speech demands, not written kanji lists or grammar alone.
 Draft JSON without audio is valid but unavailable for scoring. Never treat automated validation as actual listening approval.
 Run `tools/check_content_budget.py` as well as validation and manifest regeneration before publishing media.
@@ -381,6 +382,12 @@ the importer requires at least two finite two-coordinate points per stroke.
 
 ## Grammar exercises
 
+This section mixes the format contract with delivery history. Paragraphs that describe what a named set "adds", the inventory
+growth record under [Vocabulary support](#vocabulary-support) and the subsections from [Initial conditionals set](#initial-conditionals-set)
+onward are historical installment records: their exercise, file, group and coverage counts describe their own snapshots, not
+current totals. Recount current totals from `grammar/*.json`, `curriculum/grammar.json` and the vocabulary inventory.
+The format, review and grading rules in those passages still apply unless a later passage or the validator supersedes them.
+
 For research starting points, consult the [grammar authoring source guide](grammar-authoring-sources.md).
 It links inspected examples and existing batch records, with source-specific retrieval caveats; it does not replace
 per-batch provenance or editorial review.
@@ -546,10 +553,14 @@ chapters, retaining every supporting leaf pair. Do not invent transitive arrows 
 Validate both the full leaf graph and the collapsed chapter graph: an acyclic leaf graph can still collapse into a chapter cycle.
 Repair chapter boundaries/staging rather than deleting genuine gates for layout convenience. When changing a group, check incoming as
 well as outgoing edges, partial availability, external/unmapped foundations, ownership, compatibility and stable identities.
-Run `python tools/validate.py`, focused grammar tests, vocabulary checks, manifest regeneration and the real Android importer.
+Run `python -B tools/validate.py` (it includes the grammar and curriculum checks),
+`python -B -m unittest discover -s tools -p "test_grammar*.py"`, `python -B tools/grammar_vocabulary.py check`
+and `python -B tools/build_manifest.py`, then commit any regenerated `manifest.json`. This repository has no command for the
+real Android importer; run it in the Android project, or record it as not performed.
 
-The current catalog places all **439 authored groups in 21 chapters**, with **23 immediate leaf prerequisites** and **9 derived
-chapter arrows**. The 471 recommendations are all soft links. The 112 unowned exercises remain compatibility practice, not fabricated
+At `d6208227b` (2026-12-06) the catalog placed all **450 authored groups in 21 chapters**, with **23 immediate leaf prerequisites**
+and **9 derived chapter arrows**; recount from `grammar/*.json` and `curriculum/grammar.json` rather than relying on this snapshot.
+The 471 recommendations were all soft links. The 112 unowned exercises remain compatibility practice, not fabricated
 chapter/readiness credentials. The ledger distinguishes the earlier partial-mapping pilot from current ownership and records each
 edge's precise scope. The installment summaries below describe their original delivery snapshots; their original zero-prerequisite
 counts do not override the current `foundationRequirements` declarations.
