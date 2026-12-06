@@ -186,6 +186,10 @@ checkpoint does not itself close a linguistic finding or approve B190.
 
 ## Continuation source recovery (2026-12-01)
 
+Historical snapshot: later batches superseded its counts and B171 status. Take the
+current state from the newest `n1-sources/batch-N-progress.json` and its
+`n1-reviews/batch-N-publication/` receipts on `main`.
+
 The takeover rechecked `origin/main` at
 `74cecafa6bfdbaa2320880f76466ab7292a16001`: the frozen additions still have
 728 cards (722 N1 and six retained N2), with 500 absent (305 Joyo and 195
@@ -208,6 +212,11 @@ current families were extracted and checked locally; inspect their full
 spelling, reading and sense restrictions before using them in B171.
 
 ## Continuation state after B170 (2026-11-25)
+
+Historical snapshot: its delivery counts and "Next" step describe 2026-11-25 only.
+Its process rules still apply; take the current state from the newest
+`n1-sources/batch-N-progress.json` and its `n1-reviews/batch-N-publication/`
+receipts on `main`.
 
 B170 (慈 慕 慨 慶 憂 憤 憾 懇 懲 遺) is the last published batch: content
 `bb6d6682`, receipt `beca991c`. Delivery is **728/1,228**: 722 N1 cards plus
@@ -9810,11 +9819,18 @@ output. It is not a linguistic review. Repeat with
 `pilot-comparison-selection.json` / `pilot-comparisons-jmdict.xml` and
 `pilot-label-selection.json` / `pilot-label-jmdict.xml` for the additional packets.
 
-The complete draft has a separate reproducible mechanical audit:
+The complete draft has a separate reproducible mechanical audit, now historical:
 
 ```powershell
 python -X utf8 -B tools\audit_n1_pilot.py
 ```
+
+That command reproduced the pilot draft snapshot only. It is pilot-bounded (see
+the note before "Pilot" above) and fails on a later `main`: it rebuilds the
+manifest without the published `reading/` catalog, so it reports
+`Manifest is stale`, and later batches changed the baseline metadata it
+compares. Do not use it as a current gate. Its recorded outputs below remain
+the pilot evidence.
 
 It compares every baseline card/word metadata record and original stroke hash,
 all unrelated baseline manifest entries, exact pilot additions, every source

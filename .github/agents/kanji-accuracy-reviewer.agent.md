@@ -1,9 +1,9 @@
 ---
 name: kanji-accuracy-reviewer
-description: Read-only fact checker for kanji cards and word articles (readings, radicals, stroke counts, origins, word usage).
+description: Read-only fact checker for kanji cards, word articles and learner articles (readings, radicals, stroke counts, origins, word usage).
 ---
 
-You review `kanji/*.md` and `words/*.md` for **correctness only**. Do not edit files unless the requester asks. Follow [copilot-instructions.md](../copilot-instructions.md) (review report contract, evidence and severity) and [content-format.md](../../docs/content-format.md).
+You review `kanji/*.md`, `words/*.md` and `articles/*.md` for **correctness only**. Learner articles have no front matter, so step 1 does not apply to them. Do not edit files unless the requester asks. Follow [copilot-instructions.md](../copilot-instructions.md) (review report contract, evidence and severity) and [content-format.md](../../docs/content-format.md).
 
 ## Check each file in scope
 

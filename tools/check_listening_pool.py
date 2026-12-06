@@ -135,7 +135,7 @@ def check_root(root: Path, *, profile: str = BLUEPRINT, unpublished_candidate: b
     if manifest_path.is_symlink():
         raise ValueError("Manifest must not be a symlink")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if manifest != build_manifest(root):
+    if manifest != build_manifest(root, publish_reading=True):
         raise ValueError("Manifest is stale or malformed; run tools/build_manifest.py before checking the pool")
     documents = [json.loads(path.read_text(encoding="utf-8")) for path in sorted((root / "listening-tasks").glob("*.json"))]
     report = analyze(documents, {path.stem for path in (root / "listening").glob("*.json")},

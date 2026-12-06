@@ -183,6 +183,8 @@ def validate_document(document: dict, path: str, root: Path | None = None) -> bo
             _require((root / image["path"]).is_file(), "missing listening image")
             _require(hashlib.sha256((root / image["path"]).read_bytes()).hexdigest() == image["sha256"], "listening image hash mismatch")
     current_hash = content_hash(document)
+    for name in ("audio", "audioReview"):
+        _require(name not in document or document[name] is not None, f"omit {name} instead of setting it to null")
     audio, review = document.get("audio"), document.get("audioReview")
     if audio is None:
         _require(review is None, "audio review without audio")

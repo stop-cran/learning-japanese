@@ -1,4 +1,4 @@
-# Japanese listening task packages: schema 1 contract
+# Japanese listening task packages: schema 1 and 2 contract
 
 The [N4 profile and rollout](listening-n4.md) defines the implemented schema-2/N4 extension
 with the same task shapes and guided policy. Eight N4 pilots have separate
@@ -283,17 +283,34 @@ amendment without erasing prior charges or increasing the owner's monetary alloc
 Do not estimate one model's token consumption using another model's image-price calculator.
 An uncertain response is not permission for an automatic second potentially billed request.
 
-For an **image-only revision**, keep the original plan, packages and media immutable.
-Create a new plan with the unchanged draft documents and the selected WebP files.
-Reuse only request-matching verified stage/preview receipts and byte-identical encoded
-audio: text, `spokenText`, voice/rate, renderer identity, stage order and every timing
-binding must still match. Verify the rebuilt packages with the normal renderer/validator;
-the new image path/hash changes the complete `mediaSha256`, not the learning-content hash.
-Do not copy spending authorization, preview/package/device declarations or old release
-approval into the new run. Record the precise scope of any owner acceptance against
-the selected bytes, then satisfy the applicable release gates or explicit owner-testing authorization.
-No synthesis is necessary
-when all required audio is already verified.
+For an **image-only revision**, keep the original run, plan, packages and media immutable.
+`plan` a **new** run directory with the unchanged draft documents, the same preview turns
+and the selected WebP files, then copy its recordings from the earlier run:
+
+```powershell
+python -B tools\render_listening_tasks.py --engine $engine --run $newRun reuse-audio --from $earlierRun
+```
+
+`reuse-audio` makes no network request. It copies only a stage/preview receipt whose
+synthesis request matches exactly (renderer/validator identity, text, `spokenText`,
+voice/rate and stage turns) and re-verifies the encoded audio's hash and decoded duration.
+If any required recording is missing it copies nothing. The renderer identity hashes the
+engine pipeline, `render_listening_tasks.py` itself, the budget module and both listening
+validators, so any change to them (including the one that added `reuse-audio`) leaves no
+matching receipt in runs rendered before it; such a revision needs speech re-rendered
+under fresh spending authorization.
+
+The new plan has its own hash, so the earlier `authorization.json` and `preview-approval.json`
+do not apply. `render` still requires a fresh `authorize` with positive ceilings in the new run
+and still resolves the frozen resource/subscription and creates the engine's token provider;
+when every recording was reused it sends no synthesis request and spends nothing.
+`render --phase complete` also requires a new `approve-preview` for the new plan (or an
+explicitly authorized `--defer-preview-approval`, which still blocks `approve-task` and
+`export`). The rebuilt packages pass the normal renderer/validator; the new image path/hash
+changes the complete `mediaSha256`, not the learning-content hash. Do not copy spending
+authorization, preview/package/device declarations or old release approval into the new run.
+Record the precise scope of any owner acceptance against the selected bytes, then satisfy
+the applicable release gates or explicit owner-testing authorization.
 
 The selected WebPs and their former SVG schematics remain in `docs/` for authoring and
 comparison, outside the runtime image map. Include **both** in complete-archive budget checks;

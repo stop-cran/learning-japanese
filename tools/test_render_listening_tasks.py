@@ -349,6 +349,44 @@ class RendererTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "never rebind"):
             renderer.export(self.run, self.engine, [identifier], replace=True)
 
+    def test_image_only_revision_reuses_exact_recordings_without_synthesis_or_copied_approval(self):
+        self.complete()
+        earlier = self.run
+        old_plan = renderer.load_plan(earlier, self.engine)
+        identifier = next(iter(self.images))
+        old_package = renderer.verified_package(earlier, old_plan, identifier, self.engine)
+        self.images[identifier].write_bytes(image_bytes(3, 3))
+        self.run = self.base / "image-revision-run"
+        self.create_plan()
+        with self.assertRaisesRegex(ValueError, "nothing was copied"):
+            renderer.reuse_audio(self.run, self.base / "empty-run", self.engine)
+        self.assertFalse((self.run / "records").exists())
+        entry = old_plan["tasks"][-1]
+        stage = entry["document"]["stages"][-1]
+        receipt = renderer.clip_receipt(earlier, renderer.clip_request(entry, stage["turns"], self.engine))
+        saved_receipt = receipt.read_bytes()
+        receipt.unlink()
+        self.assertTrue(any((earlier / "records").glob("stage-*.json")))
+        with self.assertRaisesRegex(ValueError, "nothing was copied"):
+            renderer.reuse_audio(self.run, earlier, self.engine)
+        self.assertFalse((self.run / "records").exists())
+        self.assertFalse((self.run / "task-audio").exists())
+        receipt.write_bytes(saved_receipt)
+        self.assertGreater(renderer.reuse_audio(self.run, earlier, self.engine), 0)
+        self.assertEqual(0, renderer.reuse_audio(self.run, earlier, self.engine))
+        before = self.raw.post.call_count
+        self.authorize()
+        renderer.approve_preview(self.run, self.engine, "Synthetic fixture, not real listening", date.today().isoformat())
+        with patch.object(self.engine, "cached_pcm", side_effect=AssertionError("speech was synthesized")):
+            self.render("complete")
+        self.assertEqual(before, self.raw.post.call_count)
+        plan = renderer.load_plan(self.run, self.engine)
+        package = renderer.verified_package(self.run, plan, identifier, self.engine)
+        self.assertEqual(old_package["media"]["audio"], package["media"]["audio"])
+        self.assertNotEqual(old_package["media"]["image"], package["media"]["image"])
+        self.assertNotIn("approval", package)
+        self.assertFalse((self.run / "reviews").exists())
+
     def test_fresh_reviewed_revision_exports_reencoded_speech_without_overwriting_old_assets(self):
         self.complete()
         identifier = self.sources[0].stem

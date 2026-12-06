@@ -396,11 +396,15 @@ remains N5; established ことにしている practice uses the N3 ことにす�
 without changing exercise identities or resetting progress. Prior linguistic-review verdicts do not certify this new
 metadata pass; the source record identifies it as author classification, not independent review.
 
-### Current classified practice
+### Classified practice snapshot (2026-10-23)
+
+This section and its table record the classification pass as of 2026-10-23; they are not the current totals. Later
+sets were added afterwards, and not every later exercise carries `jlpt`. Count the `jlpt` fields in
+`grammar/*.json` for current figures.
 
 The original 2026-10-22 pass classified 721 exercises in 40 sets. With 125 N5 foundations, 54 pointing/questions,
 32 noun-description, 38 wants/plans, 34 reasons/contrasts, 42 comparisons/change, 36 giving/receiving,
-52 explanations/endings and 34 desire-comparison additions, current practice has **1168 exercises in 54 sets**:
+52 explanations/endings and 34 desire-comparison additions, practice at that date had **1168 exercises in 54 sets**:
 **587 N5, 240 N4, 235 N3, 102 N2 and four N1**.
 The original 19 pilot labels are unchanged. No exercise remains unclassified in this snapshot, but omission remains the
 correct representation for future unresolved cases. These counts are coverage of our existing exercises, not coverage

@@ -44,8 +44,8 @@ Each `listening/<id>.json` contains:
 | `evidence` | Nonempty unique turn IDs supporting the answer |
 | `vocabulary` | Optional `{surface, reading, gloss, word?}` tips; `word`, when present, identifies an existing word article |
 | `image` | Optional `{path, sha256}` for `images/<name>.webp`, bound to the existing image manifest |
-| `audio` | Optional generated recording metadata described below; absent while authoring |
-| `audioReview` | Optional declared listening approval described below; absent until an actual listener approves |
+| `audio` | Optional generated recording metadata described below; absent while authoring (omit the key: `null` is invalid) |
+| `audioReview` | Optional declared listening approval described below; absent until an actual listener approves (omit the key: `null` is invalid) |
 
 IDs use ASCII lowercase letters, digits and hyphens. Keep one semantic identity across cosmetic corrections and equivalent voice
 renders. Changed answer-bearing facts or tested skills require a new passage ID, not inherited mastery.
@@ -75,8 +75,11 @@ Keep the recordings' synthetic origin disclosed; this collection is language-lea
 ## Manifest and budgets
 
 Use optional `listening` (LF-normalized JSON hashes) and `audio` (raw-byte hashes) manifest maps, never legacy `files`.
-Include both maps in `contentVersion`. Keep the app's existing 50 MiB retained, 100 MiB inflated and 30 MiB downloaded
-archive limits; the pilot budget check retains headroom. Invalid audio, review bindings, paths or timing metadata are errors,
+Include both maps in `contentVersion`. Size limits are not restated here: follow the current
+[indexed-package limits](content-packages.md#limits) and the per-file checks in `tools/check_content_budget.py`.
+The 50 MiB retained / 100 MiB inflated / 30 MiB downloaded archive limits of this pilot's era
+are [historical single-archive capacities](listening-tasks.md#full-tree-budget-and-rollout), not current gates.
+Invalid audio, review bindings, paths or timing metadata are errors,
 not successful fallbacks. They must not produce learner failures.
 
 **An unapproved passage can still be listed in the manifest.** For example, a text-only translation of

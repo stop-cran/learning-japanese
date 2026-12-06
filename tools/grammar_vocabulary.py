@@ -70,7 +70,8 @@ def annotations(prompt, segments):
 
 def coverage_problems(root, inventory, require_complete=False):
     problems, entries = [], corpus(root)
-    if inventory.get("schemaVersion") != 1 or inventory.get("stage") not in ("pilot", "complete"):
+    if (type(inventory.get("schemaVersion")) is not int or inventory["schemaVersion"] != 1
+            or inventory.get("stage") not in ("pilot", "complete")):
         return ["Invalid vocabulary inventory schema/stage"]
     seen = set()
     for record in inventory["records"]:
