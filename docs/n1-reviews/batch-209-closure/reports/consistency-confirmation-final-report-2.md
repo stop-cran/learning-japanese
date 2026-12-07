@@ -1,0 +1,3 @@
+**B209 F4 is resolved.** The audit now rejects malformed lists in both old and new declarations, including rewrites that preserve the YAML value. Valid quoted forms and the existing safeguards remain intact. I reran the 36-case native parser probe and confirmed that the repository accepts none of the cases Android rejects.
+
+**Code integration is CLEAN.** All 17 learner verdicts remain **CLEAN** based on matching article and manifest hashes, not a fresh learner review. Sent the confirmation to the writer. No files were changed or published.

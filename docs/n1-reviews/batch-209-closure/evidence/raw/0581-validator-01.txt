@@ -1,0 +1,301 @@
+=== tools/validate.py @ a1aa440db479c2d22fb742971b93ef4ebd2d895d; lines 1-299; full blob SHA256 6e022842578658a47aecaebbf72c98e728ded30269a7ee9675b2488a39a1c3ba ===
+L1:#!/usr/bin/env python3
+L2:"""Validate kanji/, words/, articles/ and strokes/ of this content repo.
+L3:
+L4:Usage: python tools/validate.py
+L5:Requires: pip install pyyaml
+L6:Exit code 1 when any error is found.
+L7:"""
+L8:import json
+L9:import math
+L10:import re
+L11:import sys
+L12:import unicodedata
+L13:from pathlib import Path
+L14:from urllib.parse import unquote
+L15:
+L16:import yaml
+L17:
+L18:from validate_scenes import IMAGE_PATH, check_scenes
+L19:from content_language import HEADINGS, read_language
+L20:
+L21:ROOT = Path(__file__).resolve().parent.parent
+L22:# Kotlin Char.isWhitespace includes Unicode separators, but not U+0085 (NEL).
+L23:KOTLIN_WHITESPACE = ("\t\n\v\f\r\x1c\x1d\x1e\x1f \u00a0\u1680"
+L24:                     "\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
+L25:                     "\u2028\u2029\u202f\u205f\u3000")
+L26:LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)")
+L27:KANA = re.compile(r"^[ぁ-ゟァ-ヿー.\-]+$")
+L28:RAW_HTML = re.compile(r"<\s*/?\s*(script|iframe|style|object|embed|img|a|div|span|svg)\b", re.I)
+L29:
+L30:KANJI_REQUIRED = ["kanji", "title", "jlpt", "tags", "strokes", "radical", "radicalNumber", "onyomi", "kunyomi"]
+L31:WORD_REQUIRED = ["word", "reading", "title", "type", "kanji", "tags"]
+L32:WORD_TYPES = {"kango", "wago", "jukujikun", "gairaigo"}
+L33:KANJI_LISTS = ("tags", "onyomi", "kunyomi", "distractors", "quizOnyomi", "quizKunyomi", "quiz_exclusions")
+L34:WORD_LISTS = ("kanji", "tags", "quiz_exclusions", "quiz_distractors", "typing_alternatives")
+L35:MAX_QUIZ_DISTRACTORS = 3
+L36:MAX_TYPING_HINT_CODE_POINTS = 32
+L37:TYPING_HINT_FORBIDDEN = set("[]{}'\"#:&*!|>%@`\\")
+L38:# FrontMatter.parseStringList rejects these even when PyYAML reads them as strings.
+L39:ANDROID_NON_STRING_SCALAR = re.compile(
+L40:    r"~|null|true|false|yes|no|on|off|"
+L41:    r"[-+]?(?:[0-9][0-9_]*(?:\.[0-9_]*)?|\.[0-9_]+)(?:e[-+]?[0-9]+)?|"
+L42:    r"[-+]?0(?:x[0-9a-f_]+|o[0-7_]+|b[01_]+)|[-+]?\.(?:inf|nan)|"
+L43:    r"[0-9]{4}-[0-9]{1,2}-[0-9]{1,2}(?:[Tt ].*)?",
+L44:    re.IGNORECASE | re.ASCII,
+L45:)
+L46:MAX_IMAGE_BYTES = 100 * 1024
+L47:MAX_IMAGES_TOTAL_BYTES = 25 * 1024 * 1024
+L48:KANJI_INTS = ("jlpt", "strokes", "radicalNumber")
+L49:KANJI_SECTIONS = ["Meaning and origin", "Readings", "Common words", "Notes"]
+L50:KANJI_COMBINE_SECTION = "How the kanji combine"
+L51:WORD_SECTIONS = ["Meaning", KANJI_COMBINE_SECTION, "Synonyms and antonyms", "Distinctive meaning"]
+L52:# Generated from Java 17 Character.isIdeographic(int), Unicode 13.0, as used by the app.
+L53:IDEOGRAPHIC_RANGES = (
+L54:    (0x3006, 0x3007),
+L55:    (0x3021, 0x3029),
+L56:    (0x3038, 0x303A),
+L57:    (0x3400, 0x4DBF),
+L58:    (0x4E00, 0x9FFC),
+L59:    (0xF900, 0xFA6D),
+L60:    (0xFA70, 0xFAD9),
+L61:    (0x16FE4, 0x16FE4),
+L62:    (0x17000, 0x187F7),
+L63:    (0x18800, 0x18CD5),
+L64:    (0x18D00, 0x18D08),
+L65:    (0x1B170, 0x1B2FB),
+L66:    (0x20000, 0x2A6DD),
+L67:    (0x2A700, 0x2B734),
+L68:    (0x2B740, 0x2B81D),
+L69:    (0x2B820, 0x2CEA1),
+L70:    (0x2CEB0, 0x2EBE0),
+L71:    (0x2F800, 0x2FA1D),
+L72:    (0x30000, 0x3134A),
+L73:)
+L74:
+L75:errors: list[str] = []
+L76:
+L77:
+L78:def err(path: Path, message: str) -> None:
+L79:    errors.append(f"{path.relative_to(ROOT).as_posix()}: {message}")
+L80:
+L81:
+L82:def parse(path: Path):
+L83:    try:
+L84:        text = path.read_bytes().decode("utf-8")
+L85:    except UnicodeDecodeError as exc:
+L86:        err(path, f"not valid UTF-8: {exc}")
+L87:        return None, ""
+L88:    text = text.removeprefix("\ufeff").replace("\r\n", "\n")
+L89:    end = text.find("\n---", 4) if text.startswith("---\n") else -1
+L90:    if end < 0:
+L91:        return None, text
+L92:    header = text[4:end]
+L93:    yaml_header = header
+L94:    after_marker = text.find("\n", end + 1)
+L95:    body = text[after_marker + 1:].lstrip("\n") if after_marker >= 0 else ""
+L96:    fields = parse_android_header(header)
+L97:    if path.parent.name == "kanji":
+L98:        for key in ("quizOnyomi", "quizKunyomi"):
+L99:            check_word_list_declaration(path, header, key)
+L100:        check_kanji_quiz_exclusions_declaration(path, header)
+L101:    if path.parent.name == "words":
+L102:        suffix = text[end + 4:after_marker] if after_marker >= 0 else text[end + 4:]
+L103:        if suffix.strip(KOTLIN_WHITESPACE) and (
+L104:                suffix[0] not in KOTLIN_WHITESPACE
+L105:                or not suffix.lstrip(KOTLIN_WHITESPACE).startswith("#")):
+L106:            err(path, "word front matter must end with a standalone '---' delimiter")
+L107:        check_word_header_keys(path, header)
+L108:        check_word_jlpt_declaration(path, header)
+L109:        check_word_quiz_exclusions_declaration(path, header)
+L110:        check_word_list_declaration(path, header, "quiz_distractors")
+L111:        check_word_list_declaration(path, header, "typing_alternatives")
+L112:        typing_hint = check_word_typing_hint_declaration(path, header)
+L113:        if typing_hint is not None:
+L114:            # Android retains this field as raw text, not a YAML boolean, number or date.
+L115:            yaml_header = "\n".join(
+L116:                "typing_hint: " + json.dumps(typing_hint, ensure_ascii=False)
+L117:                if line.partition(":")[0].rstrip(KOTLIN_WHITESPACE) == "typing_hint" else line
+L118:                for line in header.split("\n"))
+L119:    article = path.parent.name == "articles"
+L120:    try:
+L121:        if article and fields is None and not has_yaml_mapping_root(header):
+L122:            return None, text
+L123:        meta = yaml.safe_load(yaml_header)
+L124:    except RecursionError:
+L125:        err(path, "front matter YAML nesting is too deep")
+L126:        return None, text
+L127:    except (yaml.YAMLError, ValueError) as exc:
+L128:        err(path, f"invalid front matter YAML: {exc}")
+L129:        return None, text
+L130:    if article and meta is None and fields == {}:
+L131:        meta = {}
+L132:    if not isinstance(meta, dict):
+L133:        err(path, "front matter must be a mapping of field names to values")
+L134:        return None, body
+L135:    check_android_front_matter(path, fields, meta)
+L136:    return meta, text if article and fields is None else body
+L137:
+L138:
+L139:def has_yaml_mapping_root(header: str) -> bool:
+L140:    """Distinguish intended article metadata from ordinary Markdown after a thematic break."""
+L141:    try:
+L142:        for event in yaml.parse(header):
+L143:            if isinstance(event, (yaml.MappingStartEvent, yaml.SequenceStartEvent,
+L144:                                  yaml.ScalarEvent, yaml.AliasEvent)):
+L145:                return isinstance(event, yaml.MappingStartEvent)
+L146:    except yaml.YAMLError:
+L147:        return False
+L148:    return False
+L149:
+L150:
+L151:def parse_android_header(header: str) -> dict[str, str | list[str]] | None:
+L152:    """Mirror FrontMatter.kt at kanji-cards-android 8c130a25, including its whitespace."""
+L153:    def unquote(value: str) -> str:
+L154:        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+L155:            return value[1:-1]
+L156:        return value
+L157:
+L158:    fields: dict[str, str | list[str]] = {}
+L159:    for line in header.split("\n"):
+L160:        if not line.strip(KOTLIN_WHITESPACE) or line.lstrip(KOTLIN_WHITESPACE).startswith("#"):
+L161:            continue
+L162:        key, colon, raw = line.partition(":")
+L163:        if not colon or not key:
+L164:            return None
+L165:        raw = raw.strip(KOTLIN_WHITESPACE)
+L166:        if raw.startswith("[") and raw.endswith("]"):
+L167:            inner = raw[1:-1]
+L168:            value = ([unquote(item.strip(KOTLIN_WHITESPACE)) for item in inner.split(",")]
+L169:                     if inner.strip(KOTLIN_WHITESPACE) else [])
+L170:        else:
+L171:            value = unquote(raw)
+L172:        fields[key.strip(KOTLIN_WHITESPACE)] = value
+L173:    return fields
+L174:
+L175:
+L176:def check_word_header_keys(path: Path, header: str) -> None:
+L177:    # Validate raw keys before YAML can decode aliases or collapse duplicate names.
+L178:    for line in header.split("\n"):
+L179:        if not line.strip(KOTLIN_WHITESPACE) or line.lstrip(KOTLIN_WHITESPACE).startswith("#"):
+L180:            continue
+L181:        key, colon, _ = line.partition(":")
+L182:        if colon and (line[0] in KOTLIN_WHITESPACE
+L183:                      or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]*", key.strip(KOTLIN_WHITESPACE))):
+L184:            err(path, "word front matter keys must be unquoted, unindented plain identifiers")
+L185:
+L186:
+L187:def word_declarations(header: str, name: str) -> list[tuple[str, str, bool]]:
+L188:    declarations = []
+L189:    for line in header.split("\n"):
+L190:        if not line.strip(KOTLIN_WHITESPACE) or line.lstrip(KOTLIN_WHITESPACE).startswith("#"):
+L191:            continue
+L192:        key, colon, raw = line.partition(":")
+L193:        key = key.strip(KOTLIN_WHITESPACE)
+L194:        if colon and key.strip("'\"") == name:
+L195:            declarations.append((key, raw.strip(KOTLIN_WHITESPACE), line[0] in KOTLIN_WHITESPACE))
+L196:    return declarations
+L197:
+L198:
+L199:def check_word_jlpt_declaration(path: Path, header: str) -> None:
+L200:    # Last-value-wins parsing can hide duplicate or indented declarations.
+L201:    declarations = word_declarations(header, "jlpt")
+L202:    if declarations and (len(declarations) != 1 or declarations[0][0] != "jlpt"
+L203:                         or declarations[0][2] or not re.fullmatch("[1-5]", declarations[0][1])):
+L204:        err(path, "'jlpt' must be a single top-level unquoted integer from 1 to 5")
+L205:
+L206:
+L207:def valid_word_typing_hint(hint: object) -> bool:
+L208:    return (isinstance(hint, str) and 1 <= len(hint) <= MAX_TYPING_HINT_CODE_POINTS
+L209:            and not any(unicodedata.category(char) == "Cc" or char in TYPING_HINT_FORBIDDEN
+L210:                        for char in hint)
+L211:            and hint not in {"~", "null", "Null", "NULL"} and not hint.startswith(("- ", "? ")))
+L212:
+L213:
+L214:def check_word_typing_hint_declaration(path: Path, header: str) -> str | None:
+L215:    declarations = word_declarations(header, "typing_hint")
+L216:    if not declarations:
+L217:        return None
+L218:    if len(declarations) != 1 or declarations[0][0] != "typing_hint" or declarations[0][2]:
+L219:        err(path, "'typing_hint' must be a single top-level unquoted key")
+L220:        return None
+L221:    hint = declarations[0][1]
+L222:    if not valid_word_typing_hint(hint):
+L223:        err(path, "'typing_hint' must be 1-32 code points of plain, unquoted single-line text "
+L224:            "without YAML syntax, null literals or control characters")
+L225:        return None
+L226:    return hint
+L227:
+L228:
+L229:def valid_word_string_list(raw: str) -> bool:
+L230:    """Check native string syntax within the repository's comma-free-item subset."""
+L231:    if not raw.startswith("[") or not raw.endswith("]"):
+L232:        return False
+L233:    inner = raw[1:-1]
+L234:    if not inner.strip(KOTLIN_WHITESPACE):
+L235:        return True
+L236:    for token in inner.split(","):
+L237:        item = token.strip(KOTLIN_WHITESPACE)
+L238:        if len(item) >= 2 and item[0] == item[-1] and item[0] in "'\"":
+L239:            value = item[1:-1]
+L240:            if item[0] in value or "\\" in value:
+L241:                return False
+L242:        elif (not item or any(char in "[]{}'\",:&*!#?|>@`\\" for char in item)
+L243:              or ANDROID_NON_STRING_SCALAR.fullmatch(item)):
+L244:            return False
+L245:    return True
+L246:
+L247:
+L248:def check_word_list_declaration(path: Path, header: str, name: str) -> None:
+L249:    declarations = word_declarations(header, name)
+L250:    if declarations and (len(declarations) != 1 or declarations[0][0] != name
+L251:                         or declarations[0][2] or not valid_word_string_list(declarations[0][1])):
+L252:        err(path, f"'{name}' must be a single top-level unquoted key with an inline list "
+L253:            "of native-compatible strings")
+L254:
+L255:
+L256:def check_word_quiz_exclusions_declaration(path: Path, header: str) -> None:
+L257:    check_word_list_declaration(path, header, "quiz_exclusions")
+L258:
+L259:
+L260:def check_kanji_quiz_exclusions_declaration(path: Path, header: str) -> None:
+L261:    check_word_list_declaration(path, header, "quiz_exclusions")
+L262:    # YAML decoding can conceal a quoted, escaped, tagged or anchored duplicate key.
+L263:    try:
+L264:        root = yaml.compose(header)
+L265:    except (yaml.YAMLError, ValueError, RecursionError):
+L266:        return  # The normal front-matter parse reports malformed YAML.
+L267:    if not isinstance(root, yaml.MappingNode):
+L268:        return
+L269:    decoded = [key for key, _ in root.value
+L270:               if isinstance(key, yaml.ScalarNode) and key.value == "quiz_exclusions"]
+L271:    raw = word_declarations(header, "quiz_exclusions")
+L272:    if len(decoded) != len(raw):
+L273:        err(path, "'quiz_exclusions' must be a single top-level unquoted key with an inline list")
+L274:
+L275:
+L276:def check_android_front_matter(path: Path, fields: dict | None, meta: dict) -> None:
+L277:    if fields is None:
+L278:        err(path, "Android front matter requires 'key: value' on each non-comment header line")
+L279:        return
+L280:    if path.parent.name == "kanji":
+L281:        known = KANJI_REQUIRED + ["phonetic", "distractors", "quizOnyomi", "quizKunyomi", "quiz_exclusions"]
+L282:    elif path.parent.name == "words":
+L283:        known = WORD_REQUIRED + ["jlpt", "quiz_exclusions", "quiz_distractors", "image", "image_scene",
+L284:                                 "typing_hint", "typing_alternatives"]
+L285:    else:
+L286:        known = ["title"]
+L287:    for key in known:
+L288:        if key not in meta and key not in fields:
+L289:            continue
+L290:        yaml_value = meta.get(key)
+L291:        expected = yaml_value if isinstance(yaml_value, list) else str(yaml_value)
+L292:        if key not in meta or key not in fields or fields[key] != expected:
+L293:            err(path, f"'{key}' is interpreted differently by YAML and Android; "
+L294:                "use flat scalars or inline lists without YAML escapes, inline comments, "
+L295:                "or commas inside list values")
+L296:
+L297:
+L298:def check_metadata(path: Path, meta: dict, required: list[str],
+L299:                   lists: tuple[str, ...], integers: tuple[str, ...] = (),
+

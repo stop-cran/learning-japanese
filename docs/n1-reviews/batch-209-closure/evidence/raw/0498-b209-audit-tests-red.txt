@@ -1,0 +1,126 @@
+..........FFF...............F.........................................FF..............................................
+======================================================================
+FAIL: test_accepts_recorded_additive_word_typing_alternatives (test_audit_n1_batch.N1BatchReusedChangesTest.test_accepts_recorded_additive_word_typing_alternatives) (previous=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 238, in test_accepts_recorded_additive_word_typing_alternatives
+    reused_changes(old, new, [row])
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\audit_n1_batch.py", line 128, in reused_changes
+    require(before == after, "Reused metadata changed outside recorded safeguards")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\freeze_n1_sources.py", line 65, in require
+    raise ValueError(message)
+ValueError: Reused metadata changed outside recorded safeguards
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 240, in test_accepts_recorded_additive_word_typing_alternatives
+    self.fail(f"A separately recorded additive Type alternative must be accepted: {error}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: A separately recorded additive Type alternative must be accepted: Reused metadata changed outside recorded safeguards
+
+======================================================================
+FAIL: test_accepts_recorded_additive_word_typing_alternatives (test_audit_n1_batch.N1BatchReusedChangesTest.test_accepts_recorded_additive_word_typing_alternatives) (previous=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 238, in test_accepts_recorded_additive_word_typing_alternatives
+    reused_changes(old, new, [row])
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\audit_n1_batch.py", line 128, in reused_changes
+    require(before == after, "Reused metadata changed outside recorded safeguards")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\freeze_n1_sources.py", line 65, in require
+    raise ValueError(message)
+ValueError: Reused metadata changed outside recorded safeguards
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 240, in test_accepts_recorded_additive_word_typing_alternatives
+    self.fail(f"A separately recorded additive Type alternative must be accepted: {error}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: A separately recorded additive Type alternative must be accepted: Reused metadata changed outside recorded safeguards
+
+======================================================================
+FAIL: test_accepts_recorded_additive_word_typing_alternatives (test_audit_n1_batch.N1BatchReusedChangesTest.test_accepts_recorded_additive_word_typing_alternatives) (previous=['B'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 238, in test_accepts_recorded_additive_word_typing_alternatives
+    reused_changes(old, new, [row])
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\audit_n1_batch.py", line 128, in reused_changes
+    require(before == after, "Reused metadata changed outside recorded safeguards")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\freeze_n1_sources.py", line 65, in require
+    raise ValueError(message)
+ValueError: Reused metadata changed outside recorded safeguards
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 240, in test_accepts_recorded_additive_word_typing_alternatives
+    self.fail(f"A separately recorded additive Type alternative must be accepted: {error}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: A separately recorded additive Type alternative must be accepted: Reused metadata changed outside recorded safeguards
+
+======================================================================
+FAIL: test_typing_alternatives_require_exact_separate_additive_decision (test_audit_n1_batch.N1BatchReusedChangesTest.test_typing_alternatives_require_exact_separate_additive_decision) (previous=['B'], alternatives=['B'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 254, in test_typing_alternatives_require_exact_separate_additive_decision
+    with self.subTest(previous=previous, alternatives=alternatives), self.assertRaises(ValueError):
+                                                                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_legacy_reused_typing_alternative_requires_a_current_word (test_audit_n1_source_plan.N1SourcePlanAuditTest.test_legacy_reused_typing_alternative_requires_a_current_word) (target='甲未')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_source_plan.py", line 907, in test_legacy_reused_typing_alternative_requires_a_current_word
+    self.run_audit()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_source_plan.py", line 282, in run_audit
+    return audit(self.root, self.batch)
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\audit_n1_batch.py", line 762, in audit
+    reused_changes(base_file(root, commit, name),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   (root / name).read_text(encoding="utf-8"), rows,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   exclusion_rows[0]["exclude"] if exclusion_rows else None,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   distractor_changes.get(name))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\audit_n1_batch.py", line 128, in reused_changes
+    require(before == after, "Reused metadata changed outside recorded safeguards")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\freeze_n1_sources.py", line 65, in require
+    raise ValueError(message)
+ValueError: Reused metadata changed outside recorded safeguards
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_source_plan.py", line 909, in test_legacy_reused_typing_alternative_requires_a_current_word
+    self.fail(f"A recorded alternative to a current word must pass: {error}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: A recorded alternative to a current word must pass: Reused metadata changed outside recorded safeguards
+
+======================================================================
+FAIL: test_legacy_reused_typing_alternative_requires_a_current_word (test_audit_n1_source_plan.N1SourcePlanAuditTest.test_legacy_reused_typing_alternative_requires_a_current_word) (target='未収録')
+----------------------------------------------------------------------
+ValueError: Reused metadata changed outside recorded safeguards
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_source_plan.py", line 911, in test_legacy_reused_typing_alternative_requires_a_current_word
+    with self.assertRaisesRegex(ValueError, "typing alternative.*missing"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "typing alternative.*missing" does not match "Reused metadata changed outside recorded safeguards"
+
+----------------------------------------------------------------------
+Ran 115 tests in 5.459s
+
+FAILED (failures=6)

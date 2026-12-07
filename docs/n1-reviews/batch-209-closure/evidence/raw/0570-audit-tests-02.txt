@@ -1,0 +1,61 @@
+L285:                reused_changes(old, old.replace(plain, invalid),
+L286:                               [{"before": plain, "after": invalid}])
+L287:
+L288:    def test_typing_alternative_decision_checks_the_old_raw_list(self):
+L289:        old, new, row = self.typing_alternatives_edit(["C"], ["C", "D"])
+L290:        row["before"] = row["before"].replace("[C]", "[C,]")
+L291:        with self.assertRaises(ValueError):
+L292:            reused_changes(old.replace("[C]", "[C,]"), new, [row])
+L293:        for item, quoted in (("1e3", "'1e3'"), ("A'B", '"A\'B"')):
+L294:            with self.subTest(item=item):
+L295:                old, new, row = self.typing_alternatives_edit([item], [item, "C"])
+L296:                valid = f"[{quoted}, C]"
+L297:                row["after"] = row["after"].replace(f"[{item}, C]", valid)
+L298:                with self.assertRaises(ValueError):
+L299:                    reused_changes(old, new.replace(f"[{item}, C]", valid), [row])
+L300:
+L301:    def test_equivalent_rewrite_cannot_remove_required_item_quoting(self):
+L302:        for item, quoted in (("1e3", "'1e3'"), ("A'B", '"A\'B"')):
+L303:            with self.subTest(item=item):
+L304:                declaration = f"typing_alternatives: [{quoted}]\n"
+L305:                unquoted = f"typing_alternatives: [{item}]\n"
+L306:                old = self.old.replace("reading: a\n", "reading: a\n" + declaration)
+L307:                with self.assertRaises(ValueError):
+L308:                    reused_changes(old, old.replace(declaration, unquoted),
+L309:                                   [{"before": declaration, "after": unquoted}])
+L310:
+L311:    def test_accepts_native_quoted_strings_in_alternative_lists(self):
+L312:        for item, quoted in (("1e3", "'1e3'"), ("A'B", '"A\'B"')):
+L313:            with self.subTest(item=item):
+L314:                old, new, row = self.typing_alternatives_edit(alternatives=[item])
+L315:                row["after"] = row["after"].replace(f"[{item}]", f"[{quoted}]")
+L316:                new = new.replace(f"[{item}]", f"[{quoted}]")
+L317:                reused_changes(old, new, [row])
+L318:                reused_changes(new, new.replace("A is a noun.", "A is the model word."),
+L319:                               [{"before": "A is a noun.", "after": "A is the model word."}])
+L320:
+L321:    def test_rejects_duplicate_or_shadowed_typing_alternative_records(self):
+L322:        old, new, row = self.typing_alternatives_edit()
+L323:        duplicate = {"before": "A is a noun.", "after": "A is a noun.",
+L324:                     "typingAlternativesChange": dict(row["typingAlternativesChange"])}
+L325:        with self.assertRaises(ValueError):
+L326:            reused_changes(old, new, [row, duplicate])
+L327:        declaration = "typing_alternatives: [C]\n"
+L328:        for invalid in (declaration * 2, "'typing_alternatives': [C]\n",
+L329:                        "typing_alternatives:\n  - C\n",
+L330:                        declaration + '"typing_alternative\\u0073": [C]\n'):
+L331:            with self.subTest(declaration=invalid), self.assertRaises(ValueError):
+L332:                reused_changes(old, new.replace(declaration, invalid),
+L333:                               [{**row, "after": row["after"].replace(declaration, invalid)}])
+L334:
+L335:
+L336:class N1BatchLexicalPairTest(unittest.TestCase):
+L337:    def setUp(self):
+L338:        self.entry = ET.fromstring("""<entry>
+L339:<k_ele><keb>A</keb></k_ele><k_ele><keb>B</keb></k_ele>
+L340:<r_ele><reb>a</reb><re_restr>A</re_restr></r_ele>
+L341:<r_ele><reb>b</reb></r_ele>
+L342:<r_ele><reb>katakana</reb><re_nokanji/></r_ele>
+L343:</entry>""")
+L344:
+

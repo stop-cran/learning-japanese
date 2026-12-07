@@ -1,0 +1,285 @@
+=== tools/test_audit_n1_batch.py @ a1aa440db479c2d22fb742971b93ef4ebd2d895d; lines 1-344; full blob SHA256 2029f2584e28fb8e78e2c775c9751506726e54392fee2340c970fe10a1d85ca0 ===
+L1:from pathlib import Path
+L2:import tempfile
+L3:import unittest
+L4:import xml.etree.ElementTree as ET
+L5:
+L6:import yaml
+L7:
+L8:from audit_n1_batch import (lexical_pair, metadata, reused_changes, runtime_delta,
+L9:                            support_mapping_rows, support_spelling)
+L10:
+L11:
+L12:class N1BatchRuntimeDeltaTest(unittest.TestCase):
+L13:    def setUp(self):
+L14:        self.before = {"contentVersion": "old", "files": {"words/a.md": "a"},
+L15:                       "images": {"images/a.webp": "b"}}
+L16:        self.after = {"contentVersion": "new",
+L17:                      "files": {"words/a.md": "c", "kanji/x.md": "d"},
+L18:                      "images": {"images/a.webp": "b"}}
+L19:
+L20:    def test_exact_additions_and_recorded_reused_change(self):
+L21:        runtime_delta(self.before, self.after, {"kanji/x.md"}, {"words/a.md"})
+L22:
+L23:    def test_rejects_unaccounted_addition(self):
+L24:        with self.assertRaisesRegex(ValueError, "additions differ"):
+L25:            runtime_delta(self.before, self.after, set(), {"words/a.md"})
+L26:
+L27:    def test_rejects_removed_baseline(self):
+L28:        self.after["images"].clear()
+L29:        with self.assertRaisesRegex(ValueError, "removed"):
+L30:            runtime_delta(self.before, self.after, {"kanji/x.md"}, {"words/a.md"})
+L31:
+L32:    def test_rejects_unrecorded_baseline_change(self):
+L33:        with self.assertRaisesRegex(ValueError, "Changed baseline"):
+L34:            runtime_delta(self.before, self.after, {"kanji/x.md"}, set())
+L35:
+L36:    def test_cannot_allow_image_changes_as_reused_word_passage(self):
+L37:        self.after["images"]["images/a.webp"] = "changed"
+L38:        with self.assertRaisesRegex(ValueError, "Changed baseline"):
+L39:            runtime_delta(self.before, self.after, {"kanji/x.md"},
+L40:                          {"words/a.md", "images/a.webp"})
+L41:
+L42:    def test_rejects_missing_recorded_change(self):
+L43:        self.after["files"]["words/a.md"] = "a"
+L44:        with self.assertRaisesRegex(ValueError, "Changed baseline"):
+L45:            runtime_delta(self.before, self.after, {"kanji/x.md"}, {"words/a.md"})
+L46:
+L47:
+L48:class N1BatchReusedChangesTest(unittest.TestCase):
+L49:    def setUp(self):
+L50:        self.old = "---\nword: A\nreading: a\nquiz_exclusions: [B]\n---\nA is a noun.\n"
+L51:        self.rows = [{"before": "A is a noun.", "after": "[A](../kanji/A.md) is a noun."}]
+L52:        self.new = self.old.replace("A is a noun.", self.rows[0]["after"])
+L53:
+L54:    def test_accepts_legacy_link_only_edit(self):
+L55:        reused_changes(self.old, self.new, self.rows)
+L56:
+L57:    def test_accepts_crlf_baseline_with_lf_recorded_insertion(self):
+L58:        rows = [{"before": "A is a noun.\n", "after": "A is a noun.\nA linked example.\n"}]
+L59:        new = self.old.replace(rows[0]["before"], rows[0]["after"])
+L60:        reused_changes(self.old.replace("\n", "\r\n"), new, rows)
+L61:
+L62:    def test_accepts_crlf_current_text(self):
+L63:        reused_changes(self.old, self.new.replace("\n", "\r\n"), self.rows)
+L64:
+L65:    def test_crlf_does_not_hide_unrecorded_prose(self):
+L66:        with self.assertRaisesRegex(ValueError, "exact edits"):
+L67:            reused_changes(self.old.replace("\n", "\r\n"),
+L68:                           self.new + "Extra prose.\n", self.rows)
+L69:
+L70:    def test_crlf_does_not_allow_metadata_change(self):
+L71:        rows = [{"before": "reading: a\n", "after": "reading: b\n"}]
+L72:        with self.assertRaisesRegex(ValueError, "metadata changed"):
+L73:            reused_changes(self.old.replace("\n", "\r\n"),
+L74:                           self.old.replace("reading: a", "reading: b"), rows)
+L75:
+L76:    def test_accepts_multiple_exact_edits_and_additive_exclusions(self):
+L77:        self.rows.append({"before": "quiz_exclusions: [B]", "after": "quiz_exclusions: [B, C]"})
+L78:        reused_changes(self.old, self.new.replace("[B]", "[B, C]"), self.rows, ["B", "C"])
+L79:
+L80:    def test_accepts_first_recorded_exclusion(self):
+L81:        old = self.old.replace("quiz_exclusions: [B]\n", "")
+L82:        new = old.replace("reading: a\n", "reading: a\nquiz_exclusions: [C]\n")
+L83:        reused_changes(old, new, [{"before": "reading: a\n",
+L84:                                  "after": "reading: a\nquiz_exclusions: [C]\n"}], ["C"])
+L85:
+L86:    def test_rejects_unrecorded_metadata_change(self):
+L87:        rows = [{"before": "reading: a", "after": "reading: b"}]
+L88:        with self.assertRaisesRegex(ValueError, "metadata changed"):
+L89:            reused_changes(self.old, self.old.replace("reading: a", "reading: b"), rows)
+L90:
+L91:    def test_rejects_removed_original_exclusion(self):
+L92:        rows = [{"before": "[B]", "after": "[C]"}]
+L93:        with self.assertRaisesRegex(ValueError, "additive safeguards"):
+L94:            reused_changes(self.old, self.old.replace("[B]", "[C]"), rows, ["C"])
+L95:
+L96:    def test_rejects_duplicate_exclusion(self):
+L97:        with self.assertRaisesRegex(ValueError, "additive safeguards"):
+L98:            reused_changes(self.old, self.new, self.rows, ["B", "B"])
+L99:
+L100:    def test_rejects_unrecorded_prose(self):
+L101:        with self.assertRaisesRegex(ValueError, "exact edits"):
+L102:            reused_changes(self.old, self.new + "Extra prose.\n", self.rows)
+L103:
+L104:    def test_rejects_ambiguous_replacement(self):
+L105:        with self.assertRaisesRegex(ValueError, "exactly once"):
+L106:            reused_changes(self.old + "A is a noun.\n", self.new, self.rows)
+L107:
+L108:    def typing_hint_edit(self, hint="Use the ordinary numeral kanji."):
+L109:        row = {
+L110:            "before": "reading: a\n",
+L111:            "after": f"reading: a\ntyping_hint: {hint}\n",
+L112:            "typingHintChange": {
+L113:                "before": None, "after": hint,
+L114:                "reason": "The taught alternate spelling is not accepted by Type.",
+L115:            },
+L116:        }
+L117:        return self.old.replace(row["before"], row["after"]), row
+L118:
+L119:    def test_accepts_exact_recorded_word_typing_hint(self):
+L120:        for hint in ("Use the ordinary numeral kanji.", "5", "Use X---Y.", "-", "?"):
+L121:            with self.subTest(hint=hint):
+L122:                new, row = self.typing_hint_edit(hint)
+L123:                try:
+L124:                    reused_changes(self.old, new, [row])
+L125:                except (ValueError, yaml.YAMLError) as error:
+L126:                    self.fail(f"A recorded word-only spelling cue must be accepted: {error}")
+L127:
+L128:    def test_typing_hint_still_requires_a_separate_decision(self):
+L129:        new, row = self.typing_hint_edit()
+L130:        del row["typingHintChange"]
+L131:        with self.assertRaisesRegex(ValueError, "metadata changed"):
+L132:            reused_changes(self.old, new, [row])
+L133:
+L134:    def test_coercion_equivalent_typing_hint_change_requires_a_decision(self):
+L135:        for previous, replacement in (("5", "05"), ("true", "yes")):
+L136:            with self.subTest(previous=previous, replacement=replacement):
+L137:                old, _ = self.typing_hint_edit(previous)
+L138:                row = {"before": f"typing_hint: {previous}\n",
+L139:                       "after": f"typing_hint: {replacement}\n"}
+L140:                new = old.replace(row["before"], row["after"])
+L141:                with self.assertRaisesRegex(ValueError, "metadata changed"):
+L142:                    reused_changes(old, new, [row])
+L143:                row["typingHintChange"] = {
+L144:                    "before": previous, "after": replacement,
+L145:                    "reason": "The displayed spelling cue changes.",
+L146:                }
+L147:                reused_changes(old, new, [row])
+L148:
+L149:    def test_preserves_plain_typing_hint_during_body_only_edit(self):
+L150:        for hint in ("Use X---Y.", "-", "?"):
+L151:            with self.subTest(hint=hint):
+L152:                old, _ = self.typing_hint_edit(hint)
+L153:                new = old.replace(self.rows[0]["before"], self.rows[0]["after"])
+L154:                try:
+L155:                    reused_changes(old, new, self.rows)
+L156:                except (ValueError, yaml.YAMLError) as error:
+L157:                    self.fail(f"An unchanged valid plain spelling cue must be preserved: {error}")
+L158:
+L159:    def test_batch_metadata_reader_preserves_accepted_raw_cues_and_later_fields(self):
+L160:        with tempfile.TemporaryDirectory() as directory:
+L161:            root = Path(directory)
+L162:            article = root / "words" / "A.md"
+L163:            article.parent.mkdir()
+L164:            for hint in ("5", "Use X---Y.", "-", "?"):
+L165:                with self.subTest(hint=hint):
+L166:                    text, _ = self.typing_hint_edit(hint)
+L167:                    article.write_text(text, encoding="utf-8")
+L168:                    try:
+L169:                        parsed = metadata(root, article.relative_to(root))
+L170:                    except (ValueError, yaml.YAMLError) as error:
+L171:                        self.fail(f"The batch must read an accepted spelling cue: {error}")
+L172:                    self.assertEqual(hint, parsed["typing_hint"])
+L173:                    self.assertEqual(["B"], parsed["quiz_exclusions"])
+L174:
+L175:    def test_typing_hint_decision_must_bind_the_old_value_and_reason(self):
+L176:        for change in ({"before": "An absent old cue."}, {"reason": " "}):
+L177:            with self.subTest(change=change):
+L178:                new, row = self.typing_hint_edit()
+L179:                row["typingHintChange"].update(change)
+L180:                with self.assertRaises(ValueError):
+L181:                    reused_changes(self.old, new, [row])
+L182:
+L183:    def test_recorded_typing_hint_must_satisfy_the_reader_limit(self):
+L184:        new, row = self.typing_hint_edit("Use the extraordinarily long spelling.")
+L185:        with self.assertRaises(ValueError):
+L186:            reused_changes(self.old, new, [row])
+L187:
+L188:    def test_recorded_typing_hint_requires_one_plain_declaration(self):
+L189:        hint = "Use the ordinary numeral kanji."
+L190:        declaration = f"typing_hint: {hint}\n"
+L191:        for invalid in (f'typing_hint: "{hint}"\n', declaration * 2):
+L192:            with self.subTest(declaration=invalid):
+L193:                new, row = self.typing_hint_edit(hint)
+L194:                row["after"] = row["after"].replace(declaration, invalid)
+L195:                with self.assertRaises(ValueError):
+L196:                    reused_changes(self.old, new.replace(declaration, invalid), [row])
+L197:
+L198:    def test_typing_hint_does_not_authorize_other_metadata_or_kanji_hints(self):
+L199:        new, row = self.typing_hint_edit()
+L200:        changed_reading = {"before": "reading: a\n", "after": "reading: b\n"}
+L201:        with self.assertRaisesRegex(ValueError, "metadata changed"):
+L202:            reused_changes(self.old, new.replace("reading: a\n", "reading: b\n"),
+L203:                           [row, changed_reading])
+L204:        with self.assertRaises(ValueError):
+L205:            reused_changes(self.old.replace("word: A\n", "kanji: A\n"),
+L206:                           new.replace("word: A\n", "kanji: A\n"), [row])
+L207:
+L208:    def test_rejects_duplicate_typing_hint_decisions(self):
+L209:        new, row = self.typing_hint_edit()
+L210:        duplicate = {"before": "A is a noun.", "after": "A is a noun.",
+L211:                     "typingHintChange": dict(row["typingHintChange"])}
+L212:        with self.assertRaises(ValueError):
+L213:            reused_changes(self.old, new, [row, duplicate])
+L214:
+L215:    def typing_alternatives_edit(self, previous=None, alternatives=None):
+L216:        alternatives = ["C"] if alternatives is None else alternatives
+L217:        old = self.old
+L218:        anchor = "reading: a\n"
+L219:        if previous is not None:
+L220:            anchor = "typing_alternatives: [" + ", ".join(previous) + "]\n"
+L221:            old = old.replace("reading: a\n", "reading: a\n" + anchor)
+L222:        declaration = "typing_alternatives: [" + ", ".join(alternatives) + "]\n"
+L223:        row = {
+L224:            "before": anchor,
+L225:            "after": ("reading: a\n" if previous is None else "") + declaration,
+L226:            "typingAlternativesChange": {
+L227:                "before": previous, "after": alternatives,
+L228:                "reason": "The source-backed Type clues overlap.",
+L229:            },
+L230:        }
+L231:        return old, old.replace(row["before"], row["after"]), row
+L232:
+L233:    def test_accepts_recorded_additive_word_typing_alternatives(self):
+L234:        for previous, alternatives in ((None, ["C"]), ([], ["C"]), (["B"], ["B", "C"])):
+L235:            with self.subTest(previous=previous):
+L236:                old, new, row = self.typing_alternatives_edit(previous, alternatives)
+L237:                try:
+L238:                    reused_changes(old, new, [row])
+L239:                except ValueError as error:
+L240:                    self.fail(f"A separately recorded additive Type alternative must be accepted: {error}")
+L241:
+L242:    def test_typing_alternatives_require_exact_separate_additive_decision(self):
+L243:        old, new, row = self.typing_alternatives_edit()
+L244:        unrecorded = {key: value for key, value in row.items() if key != "typingAlternativesChange"}
+L245:        with self.assertRaisesRegex(ValueError, "metadata changed"):
+L246:            reused_changes(old, new, [unrecorded])
+L247:        for change in ({"before": ["B"]}, {"after": ["B"]}, {"reason": " "}):
+L248:            with self.subTest(change=change), self.assertRaises(ValueError):
+L249:                reused_changes(old, new, [{**row, "typingAlternativesChange": {
+L250:                    **row["typingAlternativesChange"], **change}}])
+L251:        for previous, alternatives in ((["B"], ["C"]), (["B", "C"], ["C", "B", "D"]),
+L252:                                       (None, []), (None, ["C", "C"]), (None, ["A"]),
+L253:                                       (None, ["../C"]), (["B"], ["B"])):
+L254:            with self.subTest(previous=previous, alternatives=alternatives), self.assertRaises(ValueError):
+L255:                old, new, row = self.typing_alternatives_edit(previous, alternatives)
+L256:                reused_changes(old, new, [row])
+L257:
+L258:    def test_typing_alternatives_do_not_exempt_other_metadata_or_nonwords(self):
+L259:        old, new, row = self.typing_alternatives_edit()
+L260:        other = {"before": "reading: a\n", "after": "reading: b\n"}
+L261:        with self.assertRaisesRegex(ValueError, "metadata changed"):
+L262:            reused_changes(old, new.replace("reading: a\n", "reading: b\n"), [row, other])
+L263:        with self.assertRaises(ValueError):
+L264:            reused_changes(old.replace("word: A\n", "kanji: A\n"),
+L265:                           new.replace("word: A\n", "kanji: A\n"), [row])
+L266:
+L267:    def test_typing_alternative_decision_binds_runtime_list_parsing(self):
+L268:        for raw, alternatives in (("[C,]", ["C"]), ("['C,D']", ["C,D"]),
+L269:                                  ('["\\u0043"]', ["C"]), ("[1e3]", ["1e3"]),
+L270:                                  ("[A'B]", ["A'B"])):
+L271:            with self.subTest(raw=raw):
+L272:                old, new, row = self.typing_alternatives_edit(alternatives=alternatives)
+L273:                plain = "typing_alternatives: [" + ", ".join(alternatives) + "]\n"
+L274:                invalid = f"typing_alternatives: {raw}\n"
+L275:                row["after"] = row["after"].replace(plain, invalid)
+L276:                with self.assertRaises(ValueError):
+L277:                    reused_changes(old, new.replace(plain, invalid), [row])
+L278:
+L279:    def test_yaml_equivalent_alternative_rewrite_cannot_hide_bad_declarations(self):
+L280:        plain = "typing_alternatives: [C]\n"
+L281:        old = self.old.replace("reading: a\n", "reading: a\n" + plain)
+L282:        for invalid in ("typing_alternatives: [C,]\n", plain * 2,
+L283:                        plain + '"typing_alternative\\u0073": [C]\n'):
+L284:            with self.subTest(declaration=invalid), self.assertRaises(ValueError):

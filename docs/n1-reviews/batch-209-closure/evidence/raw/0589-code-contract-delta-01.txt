@@ -1,0 +1,127 @@
+diff --git a/docs/n1-authoring-notes.md b/docs/n1-authoring-notes.md
+index c9dacb7de..9ccf70dee 100644
+--- a/docs/n1-authoring-notes.md
++++ b/docs/n1-authoring-notes.md
+@@ -448,10 +448,13 @@ word's identity. A reused word's `changedReusedPassages` row can record one
+ `typingAlternativesChange` with `before` (`null` when absent), `after` and an
+ evidence-grounded `reason`. The audit permits only appending distinct, non-self
+ word IDs, preserves the old list's order, and requires every target in the current
+ manifest. Exact passage records and all unrelated metadata checks still apply;
+ duplicate decisions, malformed declarations and removal of old alternatives fail.
++Both raw lists must agree with the validator's Android-header parser. This also
++rejects shadowed declarations of that field and YAML-equivalent invalid rewrites
++without a separate decision, such as changing `[C]` to `[C,]`.
+ The content validator separately checks the complete front-matter contract.
+ This records an explicit, one-directional Type decision, not automatic reciprocity
+ or a finding that every use of the words is interchangeable. Pairwise source and
+ native evidence remain required before publication.
+ 
+diff --git a/tools/audit_n1_batch.py b/tools/audit_n1_batch.py
+index faeb98bd8..9479cb46b 100644
+--- a/tools/audit_n1_batch.py
++++ b/tools/audit_n1_batch.py
+@@ -10,11 +10,11 @@ import xml.etree.ElementTree as ET
+ from pathlib import Path
+ 
+ from audit_n1_pilot import metadata, metadata_and_hint, offered_keys, quiz_readings
+ from build_manifest import build_manifest
+ from freeze_n1_sources import KVG_REVISION, require
+-from validate import valid_word_typing_hint, word_declarations
++from validate import parse_android_header, valid_word_typing_hint, word_declarations
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+ 
+ 
+ def runtime_delta(before, after, additions, changed):
+@@ -88,10 +88,23 @@ def reused_changes(old, new, rows, exclusions=None, distractor_change=None):
+                 "Reused passage must match exactly once")
+         expected = expected.replace(row["before"], row["after"], 1)
+     require(expected == new, "Reused passage exceeds recorded exact edits")
+     before, old_hints = metadata_and_hint(old)
+     after, new_hints = metadata_and_hint(new)
++    for text, meta in ((old, before), (new, after)):
++        header = text.split("\n---", 1)[0].partition("\n")[2]
++        declarations = word_declarations(header, "typing_alternatives")
++        if not declarations and "typing_alternatives" not in meta:
++            continue
++        require(len(declarations) == 1 and declarations[0][0] == "typing_alternatives"
++                and not declarations[0][2] and declarations[0][1].startswith("[")
++                and declarations[0][1].endswith("]"),
++                "Reused typing alternatives require one plain inline declaration")
++        fields = parse_android_header(header)
++        require(fields is not None and set(fields) - {"typing_hint"} == set(meta)
++                and fields.get("typing_alternatives") == meta.get("typing_alternatives"),
++                "Reused typing alternatives must match Android raw-list parsing")
+     if exclusions is not None:
+         previous = before.get("quiz_exclusions", [])
+         require(len(exclusions) == len(set(exclusions))
+                 and set(previous) < set(exclusions),
+                 "Reused exclusions must be distinct additive safeguards")
+@@ -125,17 +138,10 @@ def reused_changes(old, new, rows, exclusions=None, distractor_change=None):
+                 and len(replacements) == len(set(replacements))
+                 and len(replacements) > len(previous)
+                 and replacements[:len(previous)] == previous
+                 and isinstance(change["reason"], str) and change["reason"].strip(),
+                 "Invalid additive reused typing alternatives")
+-        for text, absent in ((old, change["before"] is None), (new, False)):
+-            declarations = word_declarations(text.split("\n---", 1)[0], "typing_alternatives")
+-            require(not declarations if absent else
+-                    len(declarations) == 1 and declarations[0][0] == "typing_alternatives"
+-                    and not declarations[0][2] and declarations[0][1].startswith("[")
+-                    and declarations[0][1].endswith("]"),
+-                    "Reused typing alternatives require one plain inline declaration")
+         before["typing_alternatives"] = replacements
+     hint_changes = [row["typingHintChange"] for row in rows if "typingHintChange" in row]
+     require(len(hint_changes) <= 1, "Reused typing hint change must be recorded once")
+     if hint_changes:
+         change = hint_changes[0]
+diff --git a/tools/test_audit_n1_batch.py b/tools/test_audit_n1_batch.py
+index 77fa7599f..3a87f32a1 100644
+--- a/tools/test_audit_n1_batch.py
++++ b/tools/test_audit_n1_batch.py
+@@ -262,19 +262,46 @@ class N1BatchReusedChangesTest(unittest.TestCase):
+             reused_changes(old, new.replace("reading: a\n", "reading: b\n"), [row, other])
+         with self.assertRaises(ValueError):
+             reused_changes(old.replace("word: A\n", "kanji: A\n"),
+                            new.replace("word: A\n", "kanji: A\n"), [row])
+ 
++    def test_typing_alternative_decision_binds_runtime_list_parsing(self):
++        for raw, alternatives in (("[C,]", ["C"]), ("['C,D']", ["C,D"]),
++                                  ('["\\u0043"]', ["C"])):
++            with self.subTest(raw=raw):
++                old, new, row = self.typing_alternatives_edit(alternatives=alternatives)
++                plain = "typing_alternatives: [" + ", ".join(alternatives) + "]\n"
++                invalid = f"typing_alternatives: {raw}\n"
++                row["after"] = row["after"].replace(plain, invalid)
++                with self.assertRaises(ValueError):
++                    reused_changes(old, new.replace(plain, invalid), [row])
++
++    def test_yaml_equivalent_alternative_rewrite_cannot_hide_bad_declarations(self):
++        plain = "typing_alternatives: [C]\n"
++        old = self.old.replace("reading: a\n", "reading: a\n" + plain)
++        for invalid in ("typing_alternatives: [C,]\n", plain * 2,
++                        plain + '"typing_alternative\\u0073": [C]\n'):
++            with self.subTest(declaration=invalid), self.assertRaises(ValueError):
++                reused_changes(old, old.replace(plain, invalid),
++                               [{"before": plain, "after": invalid}])
++
++    def test_typing_alternative_decision_checks_the_old_raw_list(self):
++        old, new, row = self.typing_alternatives_edit(["C"], ["C", "D"])
++        row["before"] = row["before"].replace("[C]", "[C,]")
++        with self.assertRaises(ValueError):
++            reused_changes(old.replace("[C]", "[C,]"), new, [row])
++
+     def test_rejects_duplicate_or_shadowed_typing_alternative_records(self):
+         old, new, row = self.typing_alternatives_edit()
+         duplicate = {"before": "A is a noun.", "after": "A is a noun.",
+                      "typingAlternativesChange": dict(row["typingAlternativesChange"])}
+         with self.assertRaises(ValueError):
+             reused_changes(old, new, [row, duplicate])
+         declaration = "typing_alternatives: [C]\n"
+         for invalid in (declaration * 2, "'typing_alternatives': [C]\n",
+-                        "typing_alternatives:\n  - C\n"):
++                        "typing_alternatives:\n  - C\n",
++                        declaration + '"typing_alternative\\u0073": [C]\n'):
+             with self.subTest(declaration=invalid), self.assertRaises(ValueError):
+                 reused_changes(old, new.replace(declaration, invalid),
+                                [{**row, "after": row["after"].replace(declaration, invalid)}])

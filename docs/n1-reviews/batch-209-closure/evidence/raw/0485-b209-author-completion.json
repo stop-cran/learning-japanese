@@ -1,0 +1,118 @@
+{
+  "recordedAtUtc": "2026-12-07T10:15:13.493529+00:00",
+  "baseCommit": "48921d4f1b586fd53e14c2e9c91a31f3487a2a3f",
+  "contentVersion": "a2108c4cfdb10a72",
+  "manifestSha256": "345460bc46d3b7dcdbb5e5b08b63dce0d22a858c22009a7455bc85deb1f92971",
+  "status": "Author evidence complete; independent review and publication pending.",
+  "render": {
+    "file": "b209-author-render-inspection.json",
+    "sha256": "5a47dd40ccc62c5480e155a679d1ae17a424a0d0a6960cc18f523c270934464f"
+  },
+  "rubric": {
+    "file": "b209-document-final.json",
+    "sha256": "7f448314b9b7e0a6a8c746f10c5a0fef9142ea46b683011bdfe7e8abc499e5f7"
+  },
+  "currentNativeEvidence": [
+    {
+      "file": "b209-native-kanji-v3/reading-five/report.json",
+      "sha256": "f764a8f487e4f19b4477a137a06905555c518e1a21f0e242a8c535230b4a9f17"
+    },
+    {
+      "file": "b209-native-kanji-v3/meaning-five/report.json",
+      "sha256": "8274508c84c73b2e770046594bde5a9c53b8e0cdb89a8a0e083ccab72c0f7f40"
+    },
+    {
+      "file": "b209-native-words-v3/reading-five/report.json",
+      "sha256": "3788ce5b63b4dee16810c0530341d02f4e039eb8f49f1232670127d8c4c06600"
+    },
+    {
+      "file": "b209-native-words-v3/meaning-five/report.json",
+      "sha256": "cf80aef885daba92f0be7f8f3e7ae46d685b26c5955666916b79138b14a08bb2"
+    },
+    {
+      "file": "b209-native-type-five-v3/report.json",
+      "sha256": "d5e0c99fbfd4367ddae9cfbec3bc550e072b717b802bb450a54e997a84e2d72d"
+    }
+  ],
+  "toolsTests": {
+    "count": 520,
+    "exitCode": 0,
+    "file": "b209-final-tools-tests-v3.txt",
+    "sha256": "9cd54f658afa44ef542bb38f1dbb1ebabbd0464d8dc2d5f96a442c31b32e432e"
+  },
+  "acceptedBase": {
+    "file": "b209-live-base-confirmation-v3.json",
+    "sha256": "8099ba1f228d626e1140e562bf405dc97722a5f707748ee88f81b1a194e06e07"
+  },
+  "deferral": {
+    "file": "b209-pre-deferral/deferral.json",
+    "sha256": "4e84abc60ee06b78511e6fb3581819bf4b6c8629471ad058934b85963e284926"
+  },
+  "gates": {
+    "audit": 0,
+    "quiz_safety": 1,
+    "reading_exposure": 0,
+    "reading_options": 0,
+    "lint": 1,
+    "meta_scan": 0,
+    "word_quiz": 0,
+    "budget": 0,
+    "grammar": 0
+  },
+  "nonzeroGateDispositions": [
+    {
+      "gate": "quiz_safety",
+      "exitCode": 1,
+      "errors": 1,
+      "warnings": 24,
+      "observed": "ERROR 恕 (forgive; consider others): distractor 怒 is not mentioned in Notes",
+      "evidence": "kanji/恕.md:26 already explains 如 versus 怒's 奴 in Meaning and origin. The legacy script's Notes-only section predicate misses that existing explanation.",
+      "ruling": "Retain the direct explanation in its present section rather than duplicate it solely for this legacy diagnostic. Keep the nonzero result for independent adjudication.",
+      "costIfWrong": "If the location leaves a genuine learner-facing gap, move or clarify the explanation after independent review."
+    },
+    {
+      "gate": "lint",
+      "exitCode": 1,
+      "errors": 10,
+      "warnings": 15,
+      "observed": "Each of five new kanji is flagged for phonetic metadata and the expectation of structure-unclassified.",
+      "evidence": ".github/instructions/content-structure.instructions.md permits source-verified phonetic fields and phonetic-compound classes; the headed publisher accounts are recorded.",
+      "ruling": "Preserve the source-backed metadata and class; do not alter the legacy checker or relabel it green.",
+      "costIfWrong": "Any unsupported particular phonetic claim still requires correction; canonical schema acceptance alone is not historical proof."
+    }
+  ],
+  "whitespace": {
+    "defaultDiffCheck": "Nonzero: CR at the end of added lines in three already-CRLF Git blobs was reported as trailing whitespace. No trailing space/tab found.",
+    "used": "git -c core.whitespace=cr-at-eol diff --check",
+    "result": "exit 0",
+    "ruling": "Use Git's CRLF-aware interpretation for this check, preserving existing file endings. No repository configuration or unrelated files changed; ordinary space/tab checks remain active."
+  },
+  "reverseWordScreen": {
+    "file": "b209-five-v3-reverse-word-screen.json",
+    "sha256": "7a6aaa72d1c2dd723fa2486ba5121b87a0d6ca1d8c84fc347ea21e9e82650260"
+  },
+  "reverseKanjiScreen": {
+    "file": "b209-author-v3-bound-reverse-kanji.json",
+    "sha256": "f4cdd78e1d1ef1e9f8d8b31fd054bfb41ee134304e67c20b561d5fac246da920"
+  },
+  "rareHan": [
+    {
+      "article": "kanji/総.md",
+      "codepoints": [
+        "U+2EAF"
+      ],
+      "allPresentInAcceptedBase": true
+    }
+  ],
+  "rulings": [
+    "Defer unpublished 悌 after the full-pin reverse screen and controlled native partial-pool exposure. The five surviving cards are not affected by its removal. No claim of invalid Japanese, production UI reachability, or a repaired selector.",
+    "Use the established mission ledger/SQL and immutable batch artifacts rather than create a new generic plan after compaction. The explicit three-family content-review contract overrides a generic one-reviewer execution default.",
+    "Preserve all original failed author diagnostics, supplemental scanner correction and nonzero legacy outputs. Author scores do not authorize publication."
+  ],
+  "limits": [
+    "Three name-only newly drawable イ cases occur in the reverse kanji screen; nanori are outside the selected teaching scope.",
+    "The inherited rare glyph and corpus-wide Android font issue remain separate; no font repair or device acceptance is claimed.",
+    "The budget observation is local and not the future exact published ZIP receipt.",
+    "The ledger's creation-time render-pending wording is historical. This additive record supersedes only that author-stage status."
+  ]
+}

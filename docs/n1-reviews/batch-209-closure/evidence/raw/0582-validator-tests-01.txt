@@ -1,0 +1,201 @@
+=== tools/test_validate.py @ a1aa440db479c2d22fb742971b93ef4ebd2d895d; lines 1-111; full blob SHA256 2d46b9d69a0a5bb334c12fe74fc816cc937dbe3635d8b166b3da41bfac1c5402 ===
+L1:"""Regression tests for authoring rules and the Android front-matter subset."""
+L2:import copy
+L3:import io
+L4:import json
+L5:import sys
+L6:import tempfile
+L7:import unittest
+L8:from contextlib import redirect_stdout
+L9:from pathlib import Path
+L10:from unittest.mock import patch
+L11:
+L12:import validate
+L13:
+L14:
+L15:REPO = validate.ROOT
+L16:KANJI_HEADER = """kanji: 日
+L17:title: sun, day
+L18:jlpt: 5
+L19:tags: [jlpt-n5, starter]
+L20:strokes: 4
+L21:radical: 日
+L22:radicalNumber: 72
+L23:onyomi: [ニチ, ジツ]
+L24:kunyomi: [ひ, -び, -か]
+L25:distractors: [月, 口]"""
+L26:KANJI_BODY = """# 日 — sun, day
+L27:
+L28:**Strokes:** 4 · **Key (radical):** 日 (no. 72) · **JLPT:** N5
+L29:
+L30:## Meaning and origin
+L31:Meaning.
+L32:## Readings
+L33:ひ (sun), -び (voiced), -か (day count).
+L34:## Common words
+L35:Words.
+L36:## Notes
+L37:Notes.
+L38:"""
+L39:WORD_HEADER = """word: 土地
+L40:reading: とち
+L41:title: land; plot
+L42:type: kango
+L43:kanji: [土, 地]
+L44:tags: [kango]"""
+L45:WORD_BODY = """# 土地 (とち) — land
+L46:
+L47:## Meaning
+L48:Meaning.
+L49:## How the kanji combine
+L50:Combination.
+L51:## Synonyms and antonyms
+L52:Synonyms.
+L53:## Distinctive meaning
+L54:Nuance.
+L55:"""
+L56:
+L57:
+L58:def webp(extra):
+L59:    return b"RIFF" + (extra + 4).to_bytes(4, "little") + b"WEBP" + b"x" * extra
+L60:
+L61:
+L62:class ValidateTests(unittest.TestCase):
+L63:    def setUp(self):
+L64:        temporary = tempfile.TemporaryDirectory()
+L65:        self.addCleanup(temporary.cleanup)
+L66:        self.root = Path(temporary.name)
+L67:        for folder in ("kanji", "words", "articles", "strokes"):
+L68:            (self.root / folder).mkdir()
+L69:        self.root_patch = patch.object(validate, "ROOT", self.root)
+L70:        self.root_patch.start()
+L71:        self.addCleanup(self.root_patch.stop)
+L72:        errors_patch = patch.object(validate, "errors", [])
+L73:        errors_patch.start()
+L74:        self.addCleanup(errors_patch.stop)
+L75:        self.kanji_path = self.write("kanji/日.md", KANJI_HEADER, KANJI_BODY)
+L76:        self.word_path = self.write("words/土地.md", WORD_HEADER, WORD_BODY)
+L77:        for char in ("月", "口"):
+L78:            (self.root / "kanji" / f"{char}.md").touch()
+L79:        self.stroke_path = self.root / "strokes" / "日.json"
+L80:        self.stroke_data = {
+L81:            "schemaVersion": 1, "kanji": "日", "viewBox": [0, 0, 109, 109], "strokeCount": 4,
+L82:            "strokes": [{"id": index, "points": [[0, 0], [1.5, 2]]} for index in range(1, 5)],
+L83:        }
+L84:        self.write_strokes(self.stroke_data)
+L85:
+L86:    def write(self, name, header, body=""):
+L87:        path = self.root / name
+L88:        path.write_text(f"---\n{header}\n---\n{body}", encoding="utf-8")
+L89:        return path
+L90:
+L91:    def assert_error(self, text):
+L92:        self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+L93:
+L94:    def write_strokes(self, data):
+L95:        self.stroke_path.write_text(json.dumps(data), encoding="utf-8")
+L96:
+L97:    def check_card(self, path):
+L98:        meta, body = validate.parse(path)
+L99:        self.assertIsNotNone(meta, validate.errors)
+L100:        if path.parent.name == "kanji":
+L101:            validate.check_kanji(path, meta, {})
+L102:        else:
+L103:            validate.check_word(path, meta)
+L104:        validate.check_body(path, meta, body)
+L105:        validate.check_links(path, body)
+L106:        return meta
+L107:
+L108:    def test_valid_fixtures_and_optional_phonetic(self):
+L109:        self.check_card(self.kanji_path)
+L110:        self.check_card(self.word_path)
+L111:        meta = self.check_card(self.kanji_path)
+
+=== tools/test_validate.py @ a1aa440db479c2d22fb742971b93ef4ebd2d895d; lines 650-735; full blob SHA256 2d46b9d69a0a5bb334c12fe74fc816cc937dbe3635d8b166b3da41bfac1c5402 ===
+L650:                validate.errors.clear()
+L651:                self.write("words/土地.md", WORD_HEADER + f"\n{indent}quiz_exclusions: []", WORD_BODY)
+L652:                validate.parse(self.word_path)
+L653:                self.assert_error("'quiz_exclusions' must be a single top-level")
+L654:
+L655:    def test_word_quiz_exclusions_reject_duplicate_self_and_unknown_ids(self):
+L656:        (self.root / "words" / "場所.md").touch()
+L657:        original, _ = validate.parse(self.word_path)
+L658:        for choices, message in (
+L659:                (["場所", "場所"], "must not contain repeated entries"),
+L660:                (["土地"], "must not include the word itself"),
+L661:                (["不明"], "has no word article with that exact ID"),
+L662:                ([""], "has no word article with that exact ID"),
+L663:                (["場所 "], "has no word article with that exact ID"),
+L664:                (["../words/場所"], "has no word article with that exact ID"),
+L665:                (["..\\words\\場所"], "has no word article with that exact ID")):
+L666:            with self.subTest(choices=choices):
+L667:                validate.errors.clear()
+L668:                validate.check_word(self.word_path, dict(original, quiz_exclusions=choices))
+L669:                self.assert_error(message)
+L670:        validate.errors.clear()
+L671:        validate.check_word(self.word_path, dict(original, quiz_exclusions=["場所"]), set())
+L672:        self.assert_error("has no word article with that exact ID")
+L673:
+L674:    def test_word_quiz_exclusions_ignore_comments_and_unrelated_scalar_text(self):
+L675:        for extra in ("\n# quiz_exclusions: [不明]\nquiz_exclusions: []",
+L676:                      "\n  # quiz_exclusions: [不明]\nquiz_exclusions: []",
+L677:                      "\nnote: 'quiz_exclusions: [不明]'\nquiz_exclusions: []"):
+L678:            with self.subTest(extra=extra):
+L679:                self.write("words/土地.md", WORD_HEADER + extra, WORD_BODY)
+L680:                self.check_card(self.word_path)
+L681:                self.assertEqual([], validate.errors)
+L682:
+L683:    def test_word_typing_alternatives_are_optional_and_one_sided(self):
+L684:        other_header = WORD_HEADER.replace("土地", "場所").replace("とち", "ばしょ")
+L685:        other_header = other_header.replace("[土, 地]", "[場, 所]")
+L686:        self.check_card(self.write("words/場所.md", other_header, WORD_BODY.replace("土地", "場所")))
+L687:        for extra in ("", "\ntyping_alternatives: []", "\ntyping_alternatives: [場所]",
+L688:                      "\ntyping_alternatives: [場所]\nquiz_exclusions: [場所]",
+L689:                      "\ntyping_hint: 扌\ntyping_alternatives: ['場所']"):
+L690:            with self.subTest(extra=extra):
+L691:                self.write("words/土地.md", WORD_HEADER + extra, WORD_BODY)
+L692:                meta = self.check_card(self.word_path)
+L693:                self.assertEqual([], validate.errors)
+L694:                self.assertEqual("場所" in extra, meta.get("typing_alternatives") == ["場所"])
+L695:
+L696:    def test_word_alternative_items_obey_native_string_syntax(self):
+L697:        for item, quoted in (("1e3", "'1e3'"), ("A'B", '"A\'B"')):
+L698:            for raw, accepted in ((f"[{item}]", False), (f"[{quoted}]", True)):
+L699:                with self.subTest(raw=raw):
+L700:                    validate.errors.clear()
+L701:                    self.write("words/土地.md", WORD_HEADER + f"\ntyping_alternatives: {raw}", WORD_BODY)
+L702:                    meta, _ = validate.parse(self.word_path)
+L703:                    if accepted:
+L704:                        self.assertEqual([item], meta["typing_alternatives"])
+L705:                        self.assertEqual([], validate.errors)
+L706:                    else:
+L707:                        self.assert_error("'typing_alternatives'")
+L708:
+L709:    def test_word_typing_alternatives_reject_malformed_declarations(self):
+L710:        for extra in ("\ntyping_alternatives: 場所", "\ntyping_alternatives: null", "\ntyping_alternatives: [1]",
+L711:                      "\ntyping_alternatives: []\ntyping_alternatives: []",
+L712:                      "\ntyping_alternatives: []\nnote: |\n  typing_alternatives: []",
+L713:                      "\n'typing_alternatives': []", "\ntyping_alternatives: [] # comment",
+L714:                      "\ntyping_alternatives:\n  - 場所"):
+L715:            with self.subTest(extra=extra):
+L716:                validate.errors.clear()
+L717:                self.write("words/土地.md", WORD_HEADER + extra, WORD_BODY)
+L718:                self.check_card(self.word_path)
+L719:                self.assert_error("'typing_alternatives'")
+L720:        for indent in (" ", "\t", "\u00a0"):
+L721:            with self.subTest(indent=repr(indent)):
+L722:                validate.errors.clear()
+L723:                self.write("words/土地.md", WORD_HEADER + f"\n{indent}typing_alternatives: []", WORD_BODY)
+L724:                validate.parse(self.word_path)
+L725:                self.assert_error("'typing_alternatives' must be a single top-level")
+L726:
+L727:    def test_word_typing_alternatives_reject_duplicate_self_and_unknown_ids(self):
+L728:        (self.root / "words" / "場所.md").touch()
+L729:        original, _ = validate.parse(self.word_path)
+L730:        for choices, message in (
+L731:                (["場所", "場所"], "must not contain repeated entries"),
+L732:                (["土地"], "must not include the word itself"),
+L733:                (["不明"], "has no word article with that exact ID"),
+L734:                ([""], "has no word article with that exact ID"),
+L735:                (["../words/場所"], "has no word article with that exact ID")):
+

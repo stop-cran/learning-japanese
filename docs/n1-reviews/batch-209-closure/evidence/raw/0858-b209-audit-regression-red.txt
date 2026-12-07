@@ -1,0 +1,77 @@
+....................F....FFFF.....FFF................
+======================================================================
+FAIL: test_rejects_duplicate_or_shadowed_typing_alternative_records (test_audit_n1_batch.N1BatchReusedChangesTest.test_rejects_duplicate_or_shadowed_typing_alternative_records) (declaration='typing_alternatives: [C]\n"typing_alternative\\u0073": [C]\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 303, in test_rejects_duplicate_or_shadowed_typing_alternative_records
+    with self.subTest(declaration=invalid), self.assertRaises(ValueError):
+                                            ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_typing_alternative_decision_binds_runtime_list_parsing (test_audit_n1_batch.N1BatchReusedChangesTest.test_typing_alternative_decision_binds_runtime_list_parsing) (raw='[C,]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 275, in test_typing_alternative_decision_binds_runtime_list_parsing
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_typing_alternative_decision_binds_runtime_list_parsing (test_audit_n1_batch.N1BatchReusedChangesTest.test_typing_alternative_decision_binds_runtime_list_parsing) (raw="['C,D']")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 275, in test_typing_alternative_decision_binds_runtime_list_parsing
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_typing_alternative_decision_binds_runtime_list_parsing (test_audit_n1_batch.N1BatchReusedChangesTest.test_typing_alternative_decision_binds_runtime_list_parsing) (raw='["\\u0043"]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 275, in test_typing_alternative_decision_binds_runtime_list_parsing
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_typing_alternative_decision_checks_the_old_raw_list (test_audit_n1_batch.N1BatchReusedChangesTest.test_typing_alternative_decision_checks_the_old_raw_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 290, in test_typing_alternative_decision_checks_the_old_raw_list
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_yaml_equivalent_alternative_rewrite_cannot_hide_bad_declarations (test_audit_n1_batch.N1BatchReusedChangesTest.test_yaml_equivalent_alternative_rewrite_cannot_hide_bad_declarations) (declaration='typing_alternatives: [C,]\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 283, in test_yaml_equivalent_alternative_rewrite_cannot_hide_bad_declarations
+    with self.subTest(declaration=invalid), self.assertRaises(ValueError):
+                                            ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_yaml_equivalent_alternative_rewrite_cannot_hide_bad_declarations (test_audit_n1_batch.N1BatchReusedChangesTest.test_yaml_equivalent_alternative_rewrite_cannot_hide_bad_declarations) (declaration='typing_alternatives: [C]\ntyping_alternatives: [C]\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 283, in test_yaml_equivalent_alternative_rewrite_cannot_hide_bad_declarations
+    with self.subTest(declaration=invalid), self.assertRaises(ValueError):
+                                            ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_yaml_equivalent_alternative_rewrite_cannot_hide_bad_declarations (test_audit_n1_batch.N1BatchReusedChangesTest.test_yaml_equivalent_alternative_rewrite_cannot_hide_bad_declarations) (declaration='typing_alternatives: [C]\n"typing_alternative\\u0073": [C]\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 283, in test_yaml_equivalent_alternative_rewrite_cannot_hide_bad_declarations
+    with self.subTest(declaration=invalid), self.assertRaises(ValueError):
+                                            ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 49 tests in 0.085s
+
+FAILED (failures=8)

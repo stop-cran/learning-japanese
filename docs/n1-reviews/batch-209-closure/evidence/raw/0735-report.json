@@ -1,0 +1,369 @@
+{
+  "headAtExecution": "f58b959706e0b96ab087a58c9a4fdfcde6e56e03",
+  "workingTreeChangesAtExecution": [
+    "docs/n1-authoring-notes.md",
+    "tools/audit_n1_batch.py",
+    "tools/test_audit_n1_batch.py",
+    "tools/test_validate.py",
+    "tools/validate.py"
+  ],
+  "androidRevision": "fb79ecd86659cbb8f6e458aee1acbe6e85cc4f20",
+  "coreJarSha256": "bd178c1a06a38d54da3d7babbefe17e67269a2fa5178e9f12c088c91480ce7a0",
+  "stdlibSha256": "f31cc53f105a7e48c093683bbd5437561d1233920513774b470805641bedbc09",
+  "sourceFiles": {
+    "tools/validate.py": "6e022842578658a47aecaebbf72c98e728ded30269a7ee9675b2488a39a1c3ba",
+    "tools/audit_n1_batch.py": "a94b8c6214ac4373376f59978ac9d733c9ad9a5d7b78a0fdc1db4b183b7c5d44",
+    "tools/test_validate.py": "2d46b9d69a0a5bb334c12fe74fc816cc937dbe3635d8b166b3da41bfac1c5402",
+    "tools/test_audit_n1_batch.py": "2029f2584e28fb8e78e2c775c9751506726e54392fee2340c970fe10a1d85ca0",
+    "docs/n1-authoring-notes.md": "1f3fc1763b24e8e27fd1d2a27c3147d4e17c202c3e50e3614b7ea7d13d4fb5ef"
+  },
+  "cases": [
+    {
+      "id": "empty",
+      "raw": "[]",
+      "nativeValues": [],
+      "repositoryStringSyntaxAccepted": true,
+      "expectedNativeValues": [],
+      "expectedRepositoryAcceptance": true
+    },
+    {
+      "id": "blank",
+      "raw": "[ ]",
+      "nativeValues": [],
+      "repositoryStringSyntaxAccepted": true,
+      "expectedNativeValues": [],
+      "expectedRepositoryAcceptance": true
+    },
+    {
+      "id": "ordinary",
+      "raw": "[惣菜, おかず]",
+      "nativeValues": [
+        "惣菜",
+        "おかず"
+      ],
+      "repositoryStringSyntaxAccepted": true,
+      "expectedNativeValues": [
+        "惣菜",
+        "おかず"
+      ],
+      "expectedRepositoryAcceptance": true
+    },
+    {
+      "id": "quoted-empty",
+      "raw": "['']",
+      "nativeValues": [
+        ""
+      ],
+      "repositoryStringSyntaxAccepted": true,
+      "expectedNativeValues": [
+        ""
+      ],
+      "expectedRepositoryAcceptance": true
+    },
+    {
+      "id": "exponent",
+      "raw": "[1e3]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "quoted-exponent",
+      "raw": "['1e3']",
+      "nativeValues": [
+        "1e3"
+      ],
+      "repositoryStringSyntaxAccepted": true,
+      "expectedNativeValues": [
+        "1e3"
+      ],
+      "expectedRepositoryAcceptance": true
+    },
+    {
+      "id": "apostrophe",
+      "raw": "[A'B]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "quoted-apostrophe",
+      "raw": "[\"A'B\"]",
+      "nativeValues": [
+        "A'B"
+      ],
+      "repositoryStringSyntaxAccepted": true,
+      "expectedNativeValues": [
+        "A'B"
+      ],
+      "expectedRepositoryAcceptance": true
+    },
+    {
+      "id": "double-quote",
+      "raw": "[A\"B]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "quoted-double-quote",
+      "raw": "['A\"B']",
+      "nativeValues": [
+        "A\"B"
+      ],
+      "repositoryStringSyntaxAccepted": true,
+      "expectedNativeValues": [
+        "A\"B"
+      ],
+      "expectedRepositoryAcceptance": true
+    },
+    {
+      "id": "quoted-comma",
+      "raw": "['C,D']",
+      "nativeValues": [
+        "C,D"
+      ],
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": [
+        "C,D"
+      ],
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "trailing-comma",
+      "raw": "[C,]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "missing-item",
+      "raw": "[C,,D]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "unterminated-quote",
+      "raw": "['C]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "after-quote",
+      "raw": "['C' tail]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "repeated-quote",
+      "raw": "['C''D']",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "escape",
+      "raw": "[\"\\u0043\"]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "null",
+      "raw": "[Null]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "yes",
+      "raw": "[YES]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "quoted-yes",
+      "raw": "['YES']",
+      "nativeValues": [
+        "YES"
+      ],
+      "repositoryStringSyntaxAccepted": true,
+      "expectedNativeValues": [
+        "YES"
+      ],
+      "expectedRepositoryAcceptance": true
+    },
+    {
+      "id": "float",
+      "raw": "[+.5e-2]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "underscored-exponent",
+      "raw": "[1_0e3]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "hex",
+      "raw": "[0xFF]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "octal",
+      "raw": "[0o17]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "binary",
+      "raw": "[-0b11]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "nan",
+      "raw": "[.NaN]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "quoted-nan",
+      "raw": "['.NaN']",
+      "nativeValues": [
+        ".NaN"
+      ],
+      "repositoryStringSyntaxAccepted": true,
+      "expectedNativeValues": [
+        ".NaN"
+      ],
+      "expectedRepositoryAcceptance": true
+    },
+    {
+      "id": "date-like",
+      "raw": "[2026-1-1]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "quoted-date-like",
+      "raw": "['2026-1-1']",
+      "nativeValues": [
+        "2026-1-1"
+      ],
+      "repositoryStringSyntaxAccepted": true,
+      "expectedNativeValues": [
+        "2026-1-1"
+      ],
+      "expectedRepositoryAcceptance": true
+    },
+    {
+      "id": "timestamp-like",
+      "raw": "[2026-1-1T12:00]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "brace",
+      "raw": "[A{B]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "quoted-brace",
+      "raw": "['A{B']",
+      "nativeValues": [
+        "A{B"
+      ],
+      "repositoryStringSyntaxAccepted": true,
+      "expectedNativeValues": [
+        "A{B"
+      ],
+      "expectedRepositoryAcceptance": true
+    },
+    {
+      "id": "hash",
+      "raw": "[A#B]",
+      "nativeValues": null,
+      "repositoryStringSyntaxAccepted": false,
+      "expectedNativeValues": null,
+      "expectedRepositoryAcceptance": false
+    },
+    {
+      "id": "quoted-hash",
+      "raw": "['A#B']",
+      "nativeValues": [
+        "A#B"
+      ],
+      "repositoryStringSyntaxAccepted": true,
+      "expectedNativeValues": [
+        "A#B"
+      ],
+      "expectedRepositoryAcceptance": true
+    },
+    {
+      "id": "unicode-case",
+      "raw": "[.İnf]",
+      "nativeValues": [
+        ".İnf"
+      ],
+      "repositoryStringSyntaxAccepted": true,
+      "expectedNativeValues": [
+        ".İnf"
+      ],
+      "expectedRepositoryAcceptance": true
+    },
+    {
+      "id": "kotlin-whitespace",
+      "raw": "[ C ]",
+      "nativeValues": [
+        "C"
+      ],
+      "repositoryStringSyntaxAccepted": true,
+      "expectedNativeValues": [
+        "C"
+      ],
+      "expectedRepositoryAcceptance": true
+    }
+  ],
+  "caseCount": 36,
+  "repositoryAccepted": 14,
+  "nativeAccepted": 15,
+  "nativeRejectedRepositoryAcceptances": 0,
+  "limits": "Raw list syntax only, not full headers, word ID/manifest existence, import or UI. The native parser accepts a quoted comma; the documented repository subset rejects it. Empty quoted strings and Kotlin whitespace are parser probes, not approved article IDs. Execution used the exact real core JAR, not extracted or reimplemented Kotlin."
+}

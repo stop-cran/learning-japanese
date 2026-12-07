@@ -1,0 +1,83 @@
+................FF..........FFFF.................................................................................FF........................................
+======================================================================
+FAIL: test_equivalent_rewrite_cannot_remove_required_item_quoting (test_audit_n1_batch.N1BatchReusedChangesTest.test_equivalent_rewrite_cannot_remove_required_item_quoting) (item='1e3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 307, in test_equivalent_rewrite_cannot_remove_required_item_quoting
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_equivalent_rewrite_cannot_remove_required_item_quoting (test_audit_n1_batch.N1BatchReusedChangesTest.test_equivalent_rewrite_cannot_remove_required_item_quoting) (item="A'B")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 307, in test_equivalent_rewrite_cannot_remove_required_item_quoting
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_typing_alternative_decision_binds_runtime_list_parsing (test_audit_n1_batch.N1BatchReusedChangesTest.test_typing_alternative_decision_binds_runtime_list_parsing) (raw='[1e3]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 276, in test_typing_alternative_decision_binds_runtime_list_parsing
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_typing_alternative_decision_binds_runtime_list_parsing (test_audit_n1_batch.N1BatchReusedChangesTest.test_typing_alternative_decision_binds_runtime_list_parsing) (raw="[A'B]")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 276, in test_typing_alternative_decision_binds_runtime_list_parsing
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_typing_alternative_decision_checks_the_old_raw_list (test_audit_n1_batch.N1BatchReusedChangesTest.test_typing_alternative_decision_checks_the_old_raw_list) (item='1e3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 298, in test_typing_alternative_decision_checks_the_old_raw_list
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_typing_alternative_decision_checks_the_old_raw_list (test_audit_n1_batch.N1BatchReusedChangesTest.test_typing_alternative_decision_checks_the_old_raw_list) (item="A'B")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_audit_n1_batch.py", line 298, in test_typing_alternative_decision_checks_the_old_raw_list
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_word_alternative_items_obey_native_string_syntax (test_validate.ValidateTests.test_word_alternative_items_obey_native_string_syntax) (raw='[1e3]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 707, in test_word_alternative_items_obey_native_string_syntax
+    self.assert_error("'typing_alternatives'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_word_alternative_items_obey_native_string_syntax (test_validate.ValidateTests.test_word_alternative_items_obey_native_string_syntax) (raw="[A'B]")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 707, in test_word_alternative_items_obey_native_string_syntax
+    self.assert_error("'typing_alternatives'")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\romanko\repos\copilot-worktrees\learning-japanese\romanko-microsoft-miniature-barnacle\tools\test_validate.py", line 92, in assert_error
+    self.assertTrue(any(text in error for error in validate.errors), validate.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+----------------------------------------------------------------------
+Ran 151 tests in 8.328s
+
+FAILED (failures=8)

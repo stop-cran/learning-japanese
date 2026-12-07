@@ -1,0 +1,172 @@
+diff --git a/docs/n1-authoring-notes.md b/docs/n1-authoring-notes.md
+index 9ccf70dee..c0ba611d5 100644
+--- a/docs/n1-authoring-notes.md
++++ b/docs/n1-authoring-notes.md
+@@ -450,9 +450,13 @@ evidence-grounded `reason`. The audit permits only appending distinct, non-self
+ word IDs, preserves the old list's order, and requires every target in the current
+ manifest. Exact passage records and all unrelated metadata checks still apply;
+ duplicate decisions, malformed declarations and removal of old alternatives fail.
+-Both raw lists must agree with the validator's Android-header parser. This also
+-rejects shadowed declarations of that field and YAML-equivalent invalid rewrites
+-without a separate decision, such as changing `[C]` to `[C,]`.
++Both raw lists must satisfy the validator's shared native-string syntax check
++and agree with its Android-header projection. The projection alone is not the
++reader's strict string-list parser: for example, `['1e3']` and `["A'B"]` are valid
++quoted strings, but `[1e3]` and `[A'B]` are not valid unquoted string lists.
++Shadowed declarations of that field and YAML-equivalent invalid rewrites fail
++even without a separate decision. Commas inside quoted items remain outside the
++repository's format subset, although the current native parser accepts them.
+ The content validator separately checks the complete front-matter contract.
+ This records an explicit, one-directional Type decision, not automatic reciprocity
+ or a finding that every use of the words is interchangeable. Pairwise source and
+diff --git a/tools/audit_n1_batch.py b/tools/audit_n1_batch.py
+index 9479cb46b..6412d21e3 100644
+--- a/tools/audit_n1_batch.py
++++ b/tools/audit_n1_batch.py
+@@ -12,7 +12,9 @@ from pathlib import Path
+ from audit_n1_pilot import metadata, metadata_and_hint, offered_keys, quiz_readings
+ from build_manifest import build_manifest
+ from freeze_n1_sources import KVG_REVISION, require
+-from validate import parse_android_header, valid_word_typing_hint, word_declarations
++from validate import (
++    parse_android_header, valid_word_string_list, valid_word_typing_hint, word_declarations,
++)
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+ 
+@@ -96,8 +98,7 @@ def reused_changes(old, new, rows, exclusions=None, distractor_change=None):
+         if not declarations and "typing_alternatives" not in meta:
+             continue
+         require(len(declarations) == 1 and declarations[0][0] == "typing_alternatives"
+-                and not declarations[0][2] and declarations[0][1].startswith("[")
+-                and declarations[0][1].endswith("]"),
++                and not declarations[0][2] and valid_word_string_list(declarations[0][1]),
+                 "Reused typing alternatives require one plain inline declaration")
+         fields = parse_android_header(header)
+         require(fields is not None and set(fields) - {"typing_hint"} == set(meta)
+diff --git a/tools/test_audit_n1_batch.py b/tools/test_audit_n1_batch.py
+index 3a87f32a1..455eb940b 100644
+--- a/tools/test_audit_n1_batch.py
++++ b/tools/test_audit_n1_batch.py
+@@ -266,7 +266,8 @@ class N1BatchReusedChangesTest(unittest.TestCase):
+ 
+     def test_typing_alternative_decision_binds_runtime_list_parsing(self):
+         for raw, alternatives in (("[C,]", ["C"]), ("['C,D']", ["C,D"]),
+-                                  ('["\\u0043"]', ["C"])):
++                                  ('["\\u0043"]', ["C"]), ("[1e3]", ["1e3"]),
++                                  ("[A'B]", ["A'B"])):
+             with self.subTest(raw=raw):
+                 old, new, row = self.typing_alternatives_edit(alternatives=alternatives)
+                 plain = "typing_alternatives: [" + ", ".join(alternatives) + "]\n"
+@@ -289,6 +290,33 @@ class N1BatchReusedChangesTest(unittest.TestCase):
+         row["before"] = row["before"].replace("[C]", "[C,]")
+         with self.assertRaises(ValueError):
+             reused_changes(old.replace("[C]", "[C,]"), new, [row])
++        for item, quoted in (("1e3", "'1e3'"), ("A'B", '"A\'B"')):
++            with self.subTest(item=item):
++                old, new, row = self.typing_alternatives_edit([item], [item, "C"])
++                valid = f"[{quoted}, C]"
++                row["after"] = row["after"].replace(f"[{item}, C]", valid)
++                with self.assertRaises(ValueError):
++                    reused_changes(old, new.replace(f"[{item}, C]", valid), [row])
++
++    def test_equivalent_rewrite_cannot_remove_required_item_quoting(self):
++        for item, quoted in (("1e3", "'1e3'"), ("A'B", '"A\'B"')):
++            with self.subTest(item=item):
++                declaration = f"typing_alternatives: [{quoted}]\n"
++                unquoted = f"typing_alternatives: [{item}]\n"
++                old = self.old.replace("reading: a\n", "reading: a\n" + declaration)
++                with self.assertRaises(ValueError):
++                    reused_changes(old, old.replace(declaration, unquoted),
++                                   [{"before": declaration, "after": unquoted}])
++
++    def test_accepts_native_quoted_strings_in_alternative_lists(self):
++        for item, quoted in (("1e3", "'1e3'"), ("A'B", '"A\'B"')):
++            with self.subTest(item=item):
++                old, new, row = self.typing_alternatives_edit(alternatives=[item])
++                row["after"] = row["after"].replace(f"[{item}]", f"[{quoted}]")
++                new = new.replace(f"[{item}]", f"[{quoted}]")
++                reused_changes(old, new, [row])
++                reused_changes(new, new.replace("A is a noun.", "A is the model word."),
++                               [{"before": "A is a noun.", "after": "A is the model word."}])
+ 
+     def test_rejects_duplicate_or_shadowed_typing_alternative_records(self):
+         old, new, row = self.typing_alternatives_edit()
+diff --git a/tools/test_validate.py b/tools/test_validate.py
+index 1bedfcb85..fb7117eb1 100644
+--- a/tools/test_validate.py
++++ b/tools/test_validate.py
+@@ -693,6 +693,19 @@ class ValidateTests(unittest.TestCase):
+                 self.assertEqual([], validate.errors)
+                 self.assertEqual("場所" in extra, meta.get("typing_alternatives") == ["場所"])
+ 
++    def test_word_alternative_items_obey_native_string_syntax(self):
++        for item, quoted in (("1e3", "'1e3'"), ("A'B", '"A\'B"')):
++            for raw, accepted in ((f"[{item}]", False), (f"[{quoted}]", True)):
++                with self.subTest(raw=raw):
++                    validate.errors.clear()
++                    self.write("words/土地.md", WORD_HEADER + f"\ntyping_alternatives: {raw}", WORD_BODY)
++                    meta, _ = validate.parse(self.word_path)
++                    if accepted:
++                        self.assertEqual([item], meta["typing_alternatives"])
++                        self.assertEqual([], validate.errors)
++                    else:
++                        self.assert_error("'typing_alternatives'")
++
+     def test_word_typing_alternatives_reject_malformed_declarations(self):
+         for extra in ("\ntyping_alternatives: 場所", "\ntyping_alternatives: null", "\ntyping_alternatives: [1]",
+                       "\ntyping_alternatives: []\ntyping_alternatives: []",
+diff --git a/tools/validate.py b/tools/validate.py
+index c3914a760..40e33b06e 100644
+--- a/tools/validate.py
++++ b/tools/validate.py
+@@ -35,6 +35,14 @@ WORD_LISTS = ("kanji", "tags", "quiz_exclusions", "quiz_distractors", "typing_al
+ MAX_QUIZ_DISTRACTORS = 3
+ MAX_TYPING_HINT_CODE_POINTS = 32
+ TYPING_HINT_FORBIDDEN = set("[]{}'\"#:&*!|>%@`\\")
++# FrontMatter.parseStringList rejects these even when PyYAML reads them as strings.
++ANDROID_NON_STRING_SCALAR = re.compile(
++    r"~|null|true|false|yes|no|on|off|"
++    r"[-+]?(?:[0-9][0-9_]*(?:\.[0-9_]*)?|\.[0-9_]+)(?:e[-+]?[0-9]+)?|"
++    r"[-+]?0(?:x[0-9a-f_]+|o[0-7_]+|b[01_]+)|[-+]?\.(?:inf|nan)|"
++    r"[0-9]{4}-[0-9]{1,2}-[0-9]{1,2}(?:[Tt ].*)?",
++    re.IGNORECASE | re.ASCII,
++)
+ MAX_IMAGE_BYTES = 100 * 1024
+ MAX_IMAGES_TOTAL_BYTES = 25 * 1024 * 1024
+ KANJI_INTS = ("jlpt", "strokes", "radicalNumber")
+@@ -218,12 +226,31 @@ def check_word_typing_hint_declaration(path: Path, header: str) -> str | None:
+     return hint
+ 
+ 
++def valid_word_string_list(raw: str) -> bool:
++    """Check native string syntax within the repository's comma-free-item subset."""
++    if not raw.startswith("[") or not raw.endswith("]"):
++        return False
++    inner = raw[1:-1]
++    if not inner.strip(KOTLIN_WHITESPACE):
++        return True
++    for token in inner.split(","):
++        item = token.strip(KOTLIN_WHITESPACE)
++        if len(item) >= 2 and item[0] == item[-1] and item[0] in "'\"":
++            value = item[1:-1]
++            if item[0] in value or "\\" in value:
++                return False
++        elif (not item or any(char in "[]{}'\",:&*!#?|>@`\\" for char in item)
++              or ANDROID_NON_STRING_SCALAR.fullmatch(item)):
++            return False
++    return True
++
++
+ def check_word_list_declaration(path: Path, header: str, name: str) -> None:
+     declarations = word_declarations(header, name)
+     if declarations and (len(declarations) != 1 or declarations[0][0] != name
+-                         or declarations[0][2] or not declarations[0][1].startswith("[")
+-                         or not declarations[0][1].endswith("]")):
+-        err(path, f"'{name}' must be a single top-level unquoted key with an inline list")
++                         or declarations[0][2] or not valid_word_string_list(declarations[0][1])):
++        err(path, f"'{name}' must be a single top-level unquoted key with an inline list "
++            "of native-compatible strings")
+ 
+ 
+ def check_word_quiz_exclusions_declaration(path: Path, header: str) -> None:

@@ -1,0 +1,87 @@
+test_additive_decision_cannot_hide_an_escaped_duplicate_key (__main__.RawAlternativeAuditRegression.test_additive_decision_cannot_hide_an_escaped_duplicate_key) ... FAIL
+test_additive_decision_checks_the_old_raw_list (__main__.RawAlternativeAuditRegression.test_additive_decision_checks_the_old_raw_list) ... FAIL
+test_additive_decision_rejects_runtime_incompatible_list (__main__.RawAlternativeAuditRegression.test_additive_decision_rejects_runtime_incompatible_list) ... 
+  test_additive_decision_rejects_runtime_incompatible_list (__main__.RawAlternativeAuditRegression.test_additive_decision_rejects_runtime_incompatible_list) (raw='[C,]') ... FAIL
+  test_additive_decision_rejects_runtime_incompatible_list (__main__.RawAlternativeAuditRegression.test_additive_decision_rejects_runtime_incompatible_list) (raw="['C,D']") ... FAIL
+  test_additive_decision_rejects_runtime_incompatible_list (__main__.RawAlternativeAuditRegression.test_additive_decision_rejects_runtime_incompatible_list) (raw='["\\u0043"]') ... FAIL
+test_same_yaml_value_cannot_hide_bad_or_shadowed_declaration (__main__.RawAlternativeAuditRegression.test_same_yaml_value_cannot_hide_bad_or_shadowed_declaration) ... 
+  test_same_yaml_value_cannot_hide_bad_or_shadowed_declaration (__main__.RawAlternativeAuditRegression.test_same_yaml_value_cannot_hide_bad_or_shadowed_declaration) (raw='typing_alternatives: [C,]\n') ... FAIL
+  test_same_yaml_value_cannot_hide_bad_or_shadowed_declaration (__main__.RawAlternativeAuditRegression.test_same_yaml_value_cannot_hide_bad_or_shadowed_declaration) (raw='typing_alternatives: [C]\ntyping_alternatives: [C]\n') ... FAIL
+  test_same_yaml_value_cannot_hide_bad_or_shadowed_declaration (__main__.RawAlternativeAuditRegression.test_same_yaml_value_cannot_hide_bad_or_shadowed_declaration) (raw='typing_alternatives: [C]\n"typing_alternative\\u0073": [C]\n') ... FAIL
+
+======================================================================
+FAIL: test_additive_decision_cannot_hide_an_escaped_duplicate_key (__main__.RawAlternativeAuditRegression.test_additive_decision_cannot_hide_an_escaped_duplicate_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b209_audit_raw_red.py", line 49, in test_additive_decision_cannot_hide_an_escaped_duplicate_key
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_additive_decision_checks_the_old_raw_list (__main__.RawAlternativeAuditRegression.test_additive_decision_checks_the_old_raw_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b209_audit_raw_red.py", line 62, in test_additive_decision_checks_the_old_raw_list
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_additive_decision_rejects_runtime_incompatible_list (__main__.RawAlternativeAuditRegression.test_additive_decision_rejects_runtime_incompatible_list) (raw='[C,]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b209_audit_raw_red.py", line 26, in test_additive_decision_rejects_runtime_incompatible_list
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_additive_decision_rejects_runtime_incompatible_list (__main__.RawAlternativeAuditRegression.test_additive_decision_rejects_runtime_incompatible_list) (raw="['C,D']")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b209_audit_raw_red.py", line 26, in test_additive_decision_rejects_runtime_incompatible_list
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_additive_decision_rejects_runtime_incompatible_list (__main__.RawAlternativeAuditRegression.test_additive_decision_rejects_runtime_incompatible_list) (raw='["\\u0043"]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b209_audit_raw_red.py", line 26, in test_additive_decision_rejects_runtime_incompatible_list
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_same_yaml_value_cannot_hide_bad_or_shadowed_declaration (__main__.RawAlternativeAuditRegression.test_same_yaml_value_cannot_hide_bad_or_shadowed_declaration) (raw='typing_alternatives: [C,]\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b209_audit_raw_red.py", line 36, in test_same_yaml_value_cannot_hide_bad_or_shadowed_declaration
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_same_yaml_value_cannot_hide_bad_or_shadowed_declaration (__main__.RawAlternativeAuditRegression.test_same_yaml_value_cannot_hide_bad_or_shadowed_declaration) (raw='typing_alternatives: [C]\ntyping_alternatives: [C]\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b209_audit_raw_red.py", line 36, in test_same_yaml_value_cannot_hide_bad_or_shadowed_declaration
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_same_yaml_value_cannot_hide_bad_or_shadowed_declaration (__main__.RawAlternativeAuditRegression.test_same_yaml_value_cannot_hide_bad_or_shadowed_declaration) (raw='typing_alternatives: [C]\n"typing_alternative\\u0073": [C]\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\romanko\.copilot\session-state\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\files\b209_audit_raw_red.py", line 36, in test_same_yaml_value_cannot_hide_bad_or_shadowed_declaration
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.010s
+
+FAILED (failures=8)

@@ -1,0 +1,278 @@
+=== tools/audit_n1_batch.py @ a1aa440db479c2d22fb742971b93ef4ebd2d895d; lines 1-199; full blob SHA256 a94b8c6214ac4373376f59978ac9d733c9ad9a5d7b78a0fdc1db4b183b7c5d44 ===
+L1:#!/usr/bin/env python3
+L2:"""Audit one later N1 batch against its exact base; not linguistic acceptance."""
+L3:import argparse
+L4:import copy
+L5:import hashlib
+L6:import json
+L7:import re
+L8:import subprocess
+L9:import xml.etree.ElementTree as ET
+L10:from pathlib import Path
+L11:
+L12:from audit_n1_pilot import metadata, metadata_and_hint, offered_keys, quiz_readings
+L13:from build_manifest import build_manifest
+L14:from freeze_n1_sources import KVG_REVISION, require
+L15:from validate import (
+L16:    parse_android_header, valid_word_string_list, valid_word_typing_hint, word_declarations,
+L17:)
+L18:
+L19:ROOT = Path(__file__).resolve().parent.parent
+L20:
+L21:
+L22:def runtime_delta(before, after, additions, changed):
+L23:    def metadata_fields(manifest):
+L24:        return {key: value for key, value in manifest.items()
+L25:                if key != "contentVersion" and not isinstance(value, dict)}
+L26:
+L27:    def payload(manifest):
+L28:        return {(section, name): value
+L29:                for section, entries in manifest.items() if isinstance(entries, dict)
+L30:                for name, value in entries.items()}
+L31:
+L32:    require(metadata_fields(before) == metadata_fields(after),
+L33:            "Baseline runtime metadata changed")
+L34:    require({key for key, value in before.items() if isinstance(value, dict)}
+L35:            == {key for key, value in after.items() if isinstance(value, dict)},
+L36:            "Baseline runtime sections changed")
+L37:    old, new = payload(before), payload(after)
+L38:    require(not old.keys() - new.keys(), "Baseline runtime payload removed")
+L39:    require(new.keys() - old.keys() == {("files", name) for name in additions},
+L40:            "Runtime additions differ from this batch")
+L41:    actual_changes = {name for name in old if old[name] != new[name]}
+L42:    require(actual_changes == {("files", name) for name in changed},
+L43:            "Changed baseline payload differs from recorded reused passages")
+L44:
+L45:
+L46:def lexical_pair(entry, spelling, reading, *, reject_search_only_readings=False):
+L47:    spellings = {v.text for v in entry.findall("k_ele/keb")}
+L48:    if spelling not in spellings:
+L49:        return False
+L50:    for row in entry.findall("r_ele"):
+L51:        restrictions = {v.text for v in row.findall("re_restr")}
+L52:        if (row.findtext("reb") == reading and row.find("re_nokanji") is None
+L53:                and (not restrictions or spelling in restrictions)
+L54:                and (not reject_search_only_readings
+L55:                     or all("search-only" not in (flag.text or "").lower()
+L56:                            for flag in row.findall("re_inf")))):
+L57:            return True
+L58:    return False
+L59:
+L60:
+L61:def support_spelling(row, meta, text, kanji, entries=()):
+L62:    spelling = row.get("spelling")
+L63:    if spelling is None:
+L64:        return meta["word"]
+L65:    if meta.get("kanji") and spelling != meta["word"]:
+L66:        sense = row.get("senseNumber")
+L67:        require(isinstance(spelling, str) and kanji in spelling and spelling in text
+L68:                and type(sense) is int and any(
+L69:                    all(teachable_lexical_pair(entry, form, meta["reading"], sense)
+L70:                        for form in (spelling, meta["word"])) for entry in entries),
+L71:                f"Alternate spelling lacks a shared reading and sense: {row['article']}")
+L72:        return spelling
+L73:    require(isinstance(spelling, str) and meta["word"] == meta["reading"]
+L74:            and not meta.get("kanji") and kanji in spelling and spelling in text,
+L75:            f"Invalid kana-headed support spelling: {row['article']}")
+L76:    return spelling
+L77:
+L78:
+L79:def base_file(root, commit, name):
+L80:    return subprocess.check_output(
+L81:        ["git", "--no-pager", "show", f"{commit}:{name}"], cwd=root).decode("utf-8")
+L82:
+L83:
+L84:def reused_changes(old, new, rows, exclusions=None, distractor_change=None):
+L85:    old = old.replace("\r\n", "\n")
+L86:    new = new.replace("\r\n", "\n")
+L87:    expected = old
+L88:    for row in rows:
+L89:        require(expected.count(row["before"]) == 1,
+L90:                "Reused passage must match exactly once")
+L91:        expected = expected.replace(row["before"], row["after"], 1)
+L92:    require(expected == new, "Reused passage exceeds recorded exact edits")
+L93:    before, old_hints = metadata_and_hint(old)
+L94:    after, new_hints = metadata_and_hint(new)
+L95:    for text, meta in ((old, before), (new, after)):
+L96:        header = text.split("\n---", 1)[0].partition("\n")[2]
+L97:        declarations = word_declarations(header, "typing_alternatives")
+L98:        if not declarations and "typing_alternatives" not in meta:
+L99:            continue
+L100:        require(len(declarations) == 1 and declarations[0][0] == "typing_alternatives"
+L101:                and not declarations[0][2] and valid_word_string_list(declarations[0][1]),
+L102:                "Reused typing alternatives require one plain inline declaration")
+L103:        fields = parse_android_header(header)
+L104:        require(fields is not None and set(fields) - {"typing_hint"} == set(meta)
+L105:                and fields.get("typing_alternatives") == meta.get("typing_alternatives"),
+L106:                "Reused typing alternatives must match Android raw-list parsing")
+L107:    if exclusions is not None:
+L108:        previous = before.get("quiz_exclusions", [])
+L109:        require(len(exclusions) == len(set(exclusions))
+L110:                and set(previous) < set(exclusions),
+L111:                "Reused exclusions must be distinct additive safeguards")
+L112:        before["quiz_exclusions"] = exclusions
+L113:    if distractor_change is not None:
+L114:        required_fields(distractor_change, {"before", "after", "reason"},
+L115:                        "Reused distractor change")
+L116:        replacements = distractor_change["after"]
+L117:        require("kanji" in before
+L118:                and distractor_change["before"] == before.get("distractors")
+L119:                and isinstance(replacements, list) and len(replacements) == 3
+L120:                and all(safe_identifier(c) and len(c) == 1 for c in replacements)
+L121:                and len(set(replacements)) == 3 and before["kanji"] not in replacements
+L122:                and replacements != distractor_change["before"]
+L123:                and isinstance(distractor_change["reason"], str)
+L124:                and distractor_change["reason"].strip(),
+L125:                "Invalid reused distractor change")
+L126:        before["distractors"] = replacements
+L127:    alternative_changes = [row["typingAlternativesChange"] for row in rows
+L128:                           if "typingAlternativesChange" in row]
+L129:    require(len(alternative_changes) <= 1, "Reused typing alternatives must be recorded once")
+L130:    if alternative_changes:
+L131:        change = alternative_changes[0]
+L132:        required_fields(change, {"before", "after", "reason"}, "Reused typing alternatives")
+L133:        previous = before.get("typing_alternatives", [])
+L134:        replacements = change["after"]
+L135:        require(isinstance(before.get("word"), str)
+L136:                and change["before"] == before.get("typing_alternatives")
+L137:                and isinstance(previous, list) and isinstance(replacements, list)
+L138:                and all(safe_identifier(word) and word != before["word"] for word in replacements)
+L139:                and len(replacements) == len(set(replacements))
+L140:                and len(replacements) > len(previous)
+L141:                and replacements[:len(previous)] == previous
+L142:                and isinstance(change["reason"], str) and change["reason"].strip(),
+L143:                "Invalid additive reused typing alternatives")
+L144:        before["typing_alternatives"] = replacements
+L145:    hint_changes = [row["typingHintChange"] for row in rows if "typingHintChange" in row]
+L146:    require(len(hint_changes) <= 1, "Reused typing hint change must be recorded once")
+L147:    if hint_changes:
+L148:        change = hint_changes[0]
+L149:        required_fields(change, {"before", "after", "reason"}, "Reused typing hint change")
+L150:        previous = [] if change["before"] is None else [("typing_hint", change["before"], False)]
+L151:        require(isinstance(before.get("word"), str)
+L152:                and old_hints == previous
+L153:                and valid_word_typing_hint(change["after"])
+L154:                and new_hints == [("typing_hint", change["after"], False)]
+L155:                and change["after"] != change["before"]
+L156:                and isinstance(change["reason"], str) and change["reason"].strip(),
+L157:                "Invalid reused typing hint change")
+L158:    else:
+L159:        require(old_hints == new_hints, "Reused metadata changed outside recorded safeguards")
+L160:    require(before == after, "Reused metadata changed outside recorded safeguards")
+L161:
+L162:
+L163:def required_fields(value, fields, label):
+L164:    require(isinstance(value, dict), f"{label} must be an object")
+L165:    missing = sorted(set(fields) - value.keys())
+L166:    require(not missing, f"{label} missing required fields: {', '.join(missing)}")
+L167:
+L168:
+L169:def recorded_pairs(value, label):
+L170:    require(isinstance(value, list), f"{label} must be a list")
+L171:    require(all(isinstance(row, list) and len(row) == 2
+L172:                and all(isinstance(item, str) and item for item in row)
+L173:                for row in value), f"Invalid {label}")
+L174:    pairs = [tuple(row) for row in value]
+L175:    require(len(pairs) == len(set(pairs)), f"Duplicate {label}")
+L176:    return pairs
+L177:
+L178:
+L179:def safe_identifier(value):
+L180:    return (isinstance(value, str) and bool(value) and value not in {".", ".."}
+L181:            and not any(char in value for char in "/\\:\0"))
+L182:
+L183:
+L184:def activated_baseline_pairs(before, members, candidates):
+L185:    frozen = {(row["kanji"], row["article"]) for row in candidates if row["kanji"] in members}
+L186:    written = {(c, name) for name in before["files"]
+L187:               if name.startswith("words/") and name.endswith(".md")
+L188:               for c in members if c in name[len("words/"):-len(".md")]}
+L189:    return frozen | written
+L190:
+L191:
+L192:def support_mapping_rows(mappings, supplementary, members, baseline_files):
+L193:    require(isinstance(mappings, list) and isinstance(supplementary, list),
+L194:            "Support mappings must be lists")
+L195:    for row in mappings:
+L196:        require(isinstance(row, dict) and row.get("kanji") in members
+L197:                and isinstance(row.get("article"), str)
+L198:                and row["article"].startswith("words/") and row["article"].endswith(".md"),
+L199:                "Invalid support mapping")
+
+=== tools/audit_n1_batch.py @ a1aa440db479c2d22fb742971b93ef4ebd2d895d; lines 714-818; full blob SHA256 a94b8c6214ac4373376f59978ac9d733c9ad9a5d7b78a0fdc1db4b183b7c5d44 ===
+L714:def audit(root, batch):
+L715:    require(isinstance(batch, str) and len(batch) == 3 and batch.isascii() and batch.isdigit(),
+L716:            "Batch must be a three-digit number")
+L717:    folder = root / "docs" / "n1-sources"
+L718:    ledger = json.loads((folder / f"batch-{batch}-progress.json").read_text(encoding="utf-8"))
+L719:    frozen = json.loads((folder / f"batch-{batch}-membership.json").read_text(encoding="utf-8"))
+L720:    required_fields(ledger, {"batch", "membership", "baseCommit", "drafted"}, "Batch ledger")
+L721:    required_fields(frozen, {"batch", "membership", "baseCommit", "members"},
+L722:                    "Frozen membership")
+L723:    if "supportMappings" in ledger:
+L724:        required_fields(ledger, {"requiredReciprocalPairs", "changedReusedPassages", "wordQuizAudit",
+L725:                                 "dictionaryPackets", "readingDispositions", "curatedProjection", "quizAudit"},
+L726:                        "Legacy batch ledger")
+L727:        if "kanjiQuizAudit" in ledger:
+L728:            required_fields(ledger["kanjiQuizAudit"], {"directExclusions"}, "Kanji quiz audit")
+L729:            kanji_exclusions = ledger["kanjiQuizAudit"]["directExclusions"]
+L730:        else:
+L731:            kanji_exclusions = []
+L732:    else:
+L733:        required_fields(ledger, {"sourceCompletionPlan", "sourceCompletionAudit", "draftAudit"},
+L734:                        "Unsupported or incomplete batch ledger")
+L735:    members, commit = ledger["membership"], ledger["baseCommit"]
+L736:    require(isinstance(commit, str) and ledger["batch"] == frozen["batch"] == batch
+L737:            and commit == frozen["baseCommit"]
+L738:            and len(commit) == 40 and all(c in "0123456789abcdef" for c in commit),
+L739:            "Invalid batch/base identity")
+L740:    require(isinstance(members, list) and all(isinstance(c, str) and c for c in members)
+L741:            and isinstance(frozen["members"], list)
+L742:            and all(isinstance(row, dict) and {"kanji", "sourceRow"} <= row.keys()
+L743:                    for row in frozen["members"])
+L744:            and 0 < len(members) <= 15 and len(set(members)) == len(members)
+L745:            and members == frozen["membership"]
+L746:            and members == [row["kanji"] for row in frozen["members"]]
+L747:            and ledger["drafted"] == members, "Incomplete or changed frozen membership")
+L748:    source_name = "docs/n1-sources/source-index.json"
+L749:    require((root / source_name).read_text(encoding="utf-8")
+L750:            == base_file(root, commit, source_name).replace("\r\n", "\n"),
+L751:            "Immutable source index changed")
+L752:    source = {r["kanji"]: r for r in json.loads((root / source_name).read_text(encoding="utf-8"))}
+L753:    for row in frozen["members"]:
+L754:        require(source[row["kanji"]]["sourceRow"] == row["sourceRow"],
+L755:                "Frozen source-row identity changed")
+L756:    candidates_name = "docs/n1-sources/baseline-word-candidates.json"
+L757:    candidates_text = (root / candidates_name).read_text(encoding="utf-8")
+L758:    require(candidates_text == base_file(root, commit, candidates_name).replace("\r\n", "\n"),
+L759:            "Immutable baseline word candidates changed")
+L760:    candidates = json.loads(candidates_text)
+L761:    current = build_manifest(root, publish_reading=True)
+L762:    require(json.loads((root / "manifest.json").read_text(encoding="utf-8")) == current,
+L763:            "Manifest is stale")
+L764:    before = json.loads(base_file(root, commit, "manifest.json"))
+L765:    if "supportMappings" not in ledger:
+L766:        return audit_source_plan(root, batch, ledger, frozen, members, commit, source, before, current,
+L767:                                 candidates)
+L768:    all_mappings, pairs = support_mapping_rows(
+L769:        ledger["supportMappings"], ledger.get("supplementaryMappings", []),
+L770:        set(members), before["files"])
+L771:    recorded_pairs = [tuple(p) for p in ledger["requiredReciprocalPairs"]]
+L772:    require(len(all_mappings) == len(pairs) == len(recorded_pairs)
+L773:            and pairs == set(recorded_pairs), "Reciprocal mappings differ")
+L774:    new_words = {r["article"] for r in all_mappings if r["newArticle"]}
+L775:    additions = {f"{kind}/{c}.{suffix}" for c in members
+L776:                 for kind, suffix in (("kanji", "md"), ("strokes", "json"))} | new_words
+L777:    changes = {r["article"] for r in ledger["changedReusedPassages"]}
+L778:    runtime_delta(before, current, additions, changes)
+L779:    distractor_changes = ledger.get("reusedDistractorChanges", {})
+L780:    require(isinstance(distractor_changes, dict)
+L781:            and all(name in changes and name.startswith("kanji/") and isinstance(row, dict)
+L782:                    for name, row in distractor_changes.items()),
+L783:            "Reused distractor changes must name recorded existing kanji edits")
+L784:    for name in changes:
+L785:        rows = [r for r in ledger["changedReusedPassages"] if r["article"] == name]
+L786:        exclusion_rows = [
+L787:            r for r in ledger["wordQuizAudit"]["directExclusions"]
+L788:            if f"words/{r['word']}.md" == name
+L789:        ] + [

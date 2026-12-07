@@ -1,0 +1,10 @@
+def word_declarations(header: str, name: str) -> list[tuple[str, str, bool]]:
+    declarations = []
+    for line in header.split("\n"):
+        if not line.strip(KOTLIN_WHITESPACE) or line.lstrip(KOTLIN_WHITESPACE).startswith("#"):
+            continue
+        key, colon, raw = line.partition(":")
+        key = key.strip(KOTLIN_WHITESPACE)
+        if colon and key.strip("'\"") == name:
+            declarations.append((key, raw.strip(KOTLIN_WHITESPACE), line[0] in KOTLIN_WHITESPACE))
+    return declarations

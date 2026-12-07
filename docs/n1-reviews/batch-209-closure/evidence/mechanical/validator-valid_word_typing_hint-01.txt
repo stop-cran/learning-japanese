@@ -1,0 +1,5 @@
+def valid_word_typing_hint(hint: object) -> bool:
+    return (isinstance(hint, str) and 1 <= len(hint) <= MAX_TYPING_HINT_CODE_POINTS
+            and not any(unicodedata.category(char) == "Cc" or char in TYPING_HINT_FORBIDDEN
+                        for char in hint)
+            and hint not in {"~", "null", "Null", "NULL"} and not hint.startswith(("- ", "? ")))

@@ -1,0 +1,317 @@
+package io.github.stopcran.kanji.core.content
+
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import java.security.MessageDigest
+
+open class ContentException(message: String, cause: Throwable? = null) : Exception(message, cause)
+
+private object ManifestContractScanner {
+    fun decode(bytes: ByteArray, parser: Json): JsonObject = try {
+        val source = bytes.decodeToString()
+        val raw = parser.parseToJsonElement(source).jsonObject
+        val contractKeys = setOf("schemaVersion", "baseLanguage", "targetLanguage")
+        val duplicate = rootObjectKeys(source, parser).groupingBy { it }.eachCount()
+            .entries.firstOrNull { it.key in contractKeys && it.value > 1 }?.key
+        if (duplicate != null) throw ContentException("manifest.json contains duplicate '$duplicate' declarations")
+        raw
+    } catch (e: ContentException) {
+        throw e
+    } catch (e: IllegalArgumentException) {
+        throw ContentException("manifest.json is invalid: ${e.message}", e)
+    }
+
+    private fun rootObjectKeys(source: String, parser: Json): List<String> {
+        var index = skipWhitespace(source, 0)
+        require(source[index++] == '{')
+        val keys = mutableListOf<String>()
+        while (true) {
+            index = skipWhitespace(source, index)
+            if (source[index] == '}') return keys
+            val keyStart = index
+            index = skipString(source, index)
+            keys += (parser.parseToJsonElement(source.substring(keyStart, index)) as JsonPrimitive).content
+            index = skipWhitespace(source, index)
+            require(source[index++] == ':')
+            index = skipValue(source, skipWhitespace(source, index))
+            index = skipWhitespace(source, index)
+            if (source[index] == '}') return keys
+            require(source[index++] == ',')
+        }
+    }
+
+    private fun skipWhitespace(source: String, from: Int): Int {
+        var index = from
+        while (index < source.length && source[index].isWhitespace()) index++
+        return index
+    }
+
+    private fun skipString(source: String, from: Int): Int {
+        require(source[from] == '"')
+        var index = from + 1
+        while (index < source.length) {
+            when (source[index++]) {
+                '\\' -> index++
+                '"' -> return index
+            }
+        }
+        error("Unterminated JSON string")
+    }
+
+    private fun skipValue(source: String, from: Int): Int {
+        var depth = 0
+        var index = from
+        while (index < source.length) {
+            when (source[index]) {
+                '"' -> index = skipString(source, index)
+                '{', '[' -> { depth++; index++ }
+                '}', ']' -> if (depth == 0) return index else { depth--; index++ }
+                ',' -> if (depth == 0) return index else index++
+                else -> index++
+            }
+        }
+        return index
+    }
+}
+
+/** Turns a map of repo-relative path -> bytes into validated content. Everything here is treated as untrusted input. */
+object ContentParser {
+    const val GRAMMAR_PARSER_EPOCH = 6
+    const val KANJI_READING_PARSER_EPOCH = 1
+    const val KANJI_MEANING_PARSER_EPOCH = 1
+    /** Advances when newly retained word metadata (e.g. `typing_hint`, `typing_alternatives`) needs reimport. */
+    const val WORD_PARSER_EPOCH = 2
+    const val MAX_TYPING_HINT_CODE_POINTS = 32
+    /** Characters that would make `typing_hint` anything other than one plain YAML scalar. */
+    const val TYPING_HINT_FORBIDDEN = "[]{}'\"#:&*!|>%@`\\"
+    private val TYPING_HINT_YAML_NULLS = setOf("~", "null", "Null", "NULL")
+    const val MAX_QUIZ_DISTRACTORS = 3
+    const val MAX_IMAGE_BYTES = 150 * 1024
+    val IMAGE_PATH = Regex("images/[^/\\\\\\s]+\\.webp")
+
+    private val json = Json { ignoreUnknownKeys = true }
+    private val grammarLevel = Regex("[1-5]")
+
+    fun parse(
+        files: Map<String, ByteArray>,
+        imageValidator: (ByteArray) -> String? = { null },
+    ): ParsedContent {
+        val manifest = readManifest(files)
+        val text = readText(manifest, files)
+        val words = text.words
+        val problems = text.problems
+        resolveWordReferences(words, problems)
+        val titles = HashSet<String>()
+        val unique = text.kanji.filter { c ->
+            titles.add(c.title).also { if (!it) problems += "kanji/${c.kanji}.md: duplicate title '${c.title}'" }
+        }.toMutableList()
+        KanjiMeaningMetadata.resolveReferences(unique, problems)
+        val listeningCatalog = io.github.stopcran.kanji.core.listening.ListeningContent.read(manifest, files)
+        val verified = verifiedImages(manifest, files, problems, imageValidator)
+        val listeningImages = listeningCatalog.records.mapNotNullTo(hashSetOf()) { it.passage.image?.path }
+        val images = verified.only(SceneCatalog.resolve(manifest, files, words, verified, problems) + listeningImages)
+        val listening = io.github.stopcran.kanji.core.listening.ListeningContent.resolveReferences(
+            listeningCatalog, words.mapTo(hashSetOf()) { it.word }, images, manifest,
+        )
+        problems += listening.problems
+        val candidates = resolveGrammar(text.grammar, problems)
+        val articleIds = text.articles.mapTo(hashSetOf()) { "articles/${it.slug}.md" }
+        val grammarSets = candidates.filter { set ->
+            (set.article in articleIds).also {
+                if (!it) problems += "grammar/${set.id}.json: linked article '${set.article}' is missing"
+            }
+        }
+        val grammarResolution = GrammarGroups.resolve(grammarSets)
+        val grammarProblems = problems.filter { it.startsWith("grammar/") } + grammarResolution.errors
+        problems += grammarResolution.errors + grammarResolution.warnings
+        val vocabularySets = GrammarVocabulary.resolveWords(grammarResolution.sets, words.mapTo(hashSetOf()) { it.word })
+        vocabularySets.forEach { set ->
+            set.exercises.forEach { exercise ->
+                exercise.vocabularyProblem?.let { problems += "Vocabulary (${set.id}/${exercise.id}): $it" }
+            }
+        }
+        val curriculum = GrammarCurriculum.read(manifest, files, vocabularySets)
+        if (curriculum is GrammarCurriculumState.Invalid) problems += curriculum.reason
+        val tasks = io.github.stopcran.kanji.core.listening.ListeningTaskContent.read(
+            manifest, files, words.mapTo(hashSetOf()) { it.word },
+            manifest.listening.keys.mapTo(hashSetOf()) { it.removePrefix("listening/").removeSuffix(".json") }, imageValidator,
+        )
+        val counterFiles = text.counters.filter { f ->
+            (f.article == null || f.article in articleIds).also {
+                if (!it) problems += "counters/${f.id}.json: linked article '${f.article}' is missing"
+            }
+        }
+        val counters = resolveCounters(counterFiles, problems)
+        val reading = io.github.stopcran.kanji.core.readingtext.ReadingContent.read(manifest.reading, manifest.readingImages, files, imageValidator)
+        problems += reading.problems
+        val retainedCounterIds = counters.mapTo(hashSetOf()) { it.id }
+        val rejectedCounterQuestions = counterFiles.filter { it.id in retainedCounterIds }.sumOf { it.reverse.size } -
+            counters.sumOf { it.reverse.size }
+        return ParsedContent(
+            manifest, unique, words, text.articles, text.strokes, problems,
+            counters, images, vocabularySets, grammarProblems,
+            listening.records, listening.audio, listening.problems, curriculum, tasks, rejectedCounterQuestions, reading,
+        )
+    }
+
+    private fun readManifest(files: Map<String, ByteArray>): Manifest {
+        val manifestBytes = files["manifest.json"] ?: throw ContentException("manifest.json is missing")
+        val raw = ManifestContractScanner.decode(manifestBytes, json)
+        val manifest = try {
+            json.decodeFromString(Manifest.serializer(), manifestBytes.decodeToString())
+        } catch (e: Exception) {
+            throw ContentException("manifest.json is invalid: ${e.message}")
+        }
+        validateManifestLanguage(raw, manifest)
+        return if ("baseLanguage" !in raw) manifest.copy(baseLanguage = "en", targetLanguage = "ja") else manifest
+    }
+
+    private fun validateManifestLanguage(raw: JsonObject, manifest: Manifest) {
+        val metadataDeclared = "baseLanguage" in raw || "targetLanguage" in raw
+        if (!metadataDeclared) {
+            if (manifest.schemaVersion != 1) throw ContentException("Unsupported or incomplete manifest language/schema declaration")
+            return
+        }
+        val base = raw.languageField("baseLanguage")
+        val target = raw.languageField("targetLanguage")
+        if (!supportsLanguageSchema(manifest, base, target)) {
+            throw ContentException("Unsupported or incomplete manifest language/schema declaration")
+        }
+    }
+
+    private fun JsonObject.languageField(name: String): String? =
+        (this[name] as? JsonPrimitive)?.takeIf { it.isString }?.content
+
+    private fun supportsLanguageSchema(manifest: Manifest, base: String?, target: String?): Boolean = when (base) {
+        "en" -> target == "ja" && manifest.baseLanguage == "en" && manifest.targetLanguage == "ja" && manifest.schemaVersion == 1
+        "ru" -> target == "ja" && manifest.baseLanguage == "ru" && manifest.targetLanguage == "ja" && manifest.schemaVersion == 2
+        else -> false
+    }
+
+    private class TextContent {
+        val kanji = mutableListOf<KanjiCard>()
+        val words = mutableListOf<WordArticle>()
+        val articles = mutableListOf<Article>()
+        val strokes = mutableMapOf<String, StrokeData>()
+        val counters = mutableListOf<CounterFile>()
+        val grammar = mutableListOf<GrammarSet>()
+        val problems = mutableListOf<String>()
+
+        fun add(path: String, text: String, baseLanguage: String) {
+            when (path.substringBefore('/') to path.substringAfterLast('.')) {
+                "kanji" to "md" -> kanji += parseKanji(path, text)
+                "words" to "md" -> words += parseWord(path, text)
+                "articles" to "md" -> articles += parseArticle(path, text)
+                "counters" to "json" -> counters += parseCounter(path, text, baseLanguage)
+                "grammar" to "json" -> grammar += parseGrammar(path, text)
+                "strokes" to "json" -> parseStrokes(text).let { strokes[it.kanji] = it }
+            }
+        }
+    }
+
+    private fun parseStrokes(text: String): StrokeData {
+        val data = json.decodeFromString(StrokeData.serializer(), text)
+        require(data.schemaVersion == 1) { "unsupported strokes schema ${data.schemaVersion}" }
+        require(data.strokes.size == data.strokeCount) { "stroke count mismatch" }
+        require(data.strokes.all { it.points.size >= 2 && it.points.all { p -> p.size == 2 } }) { "bad stroke points" }
+        return data
+    }
+
+    private fun readText(manifest: Manifest, files: Map<String, ByteArray>): TextContent {
+        if (manifest.schemaVersion !in 1..2) {
+            throw ContentException("Unsupported content schema ${manifest.schemaVersion}; this app supports schemas 1 and 2")
+        }
+        val content = TextContent()
+        val baseLanguage = manifest.baseLanguage ?: "en"
+        for ((path, expectedHash) in manifest.files.toSortedMap()) {
+            val bytes = files[path]
+            val problem = textPathProblem(path, expectedHash, bytes)
+            if (problem != null) {
+                content.problems += "$path: $problem"
+                continue
+            }
+            try {
+                content.add(path, checkNotNull(bytes).decodeToString(), baseLanguage)
+            } catch (e: Exception) {
+                content.problems += "$path: ${e.message}"
+            }
+        }
+        return content
+    }
+
+    private fun textPathProblem(path: String, expectedHash: String, bytes: ByteArray?): String? = when {
+        !isSafePath(path) -> "unsafe path"
+        path.startsWith("scenes/") -> "catalogs must be listed only in manifest.scenes"
+        path.startsWith("curriculum/") -> "catalogs must be listed only in manifest.curriculum"
+        path.startsWith("listening/") || path.startsWith("audio/") -> "listening content needs its separate manifest namespace"
+        bytes == null -> "listed in manifest but missing"
+        sha256(bytes) != expectedHash -> "hash mismatch"
+        else -> null
+    }
+
+    private fun resolveWordReferences(words: MutableList<WordArticle>, problems: MutableList<String>) {
+        // A rejected word can make another word's references dangling; do not persist references to skipped files.
+        while (true) {
+            val wordIds = words.mapTo(hashSetOf()) { it.word }
+            val removed = words.removeAll { word ->
+                val missingExclusions = word.quizExclusions.filter { it !in wordIds }
+                val missingAlternatives = word.typingAlternatives.filter { it !in wordIds }
+                if (missingExclusions.isEmpty() && missingAlternatives.isEmpty()) false else {
+                    if (missingExclusions.isNotEmpty()) {
+                        problems += "words/${word.word}.md: 'quiz_exclusions' references missing words: ${missingExclusions.joinToString(", ")}"
+                    }
+                    if (missingAlternatives.isNotEmpty()) {
+                        problems += "words/${word.word}.md: 'typing_alternatives' references missing words: ${missingAlternatives.joinToString(", ")}"
+                    }
+                    true
+                }
+            }
+            if (!removed) break
+        }
+
+        // Missing curated distractors are dropped from the word (the word itself stays usable).
+        val knownWords = words.mapTo(hashSetOf()) { it.word }
+        for (i in words.indices) {
+            val w = words[i]
+            val kept = w.quizDistractors.filter { it in knownWords }
+            if (kept.size != w.quizDistractors.size) {
+                problems += "words/${w.word}.md: 'quiz_distractors' references missing words: ${(w.quizDistractors - kept.toSet()).joinToString(", ")}"
+                words[i] = w.copy(quizDistractors = kept)
+            }
+        }
+
+    }
+
+    fun parseGrammar(path: String, text: String): GrammarSet {
+        val (set, raw) = try {
+            val raw = json.parseToJsonElement(text).jsonObject
+            val groups = GrammarRequirements.apply(raw["foundationRequirements"], GrammarGroups.decode(raw["introductionGroups"]))
+            raw["exercises"]?.jsonArray?.forEach { item ->
+                val exercise = item.jsonObject
+                io.github.stopcran.kanji.core.grammar.GrammarChoices.validateDeclaration(exercise["additionalCorrectOptions"])
+                if ("jlpt" in exercise) {
+                    val level = exercise["jlpt"] as? JsonPrimitive
+                    require(level != null && !level.isString && grammarLevel.matches(level.content)) {
+                        "${exercise["id"]}: jlpt must be an integer from 1 to 5, or omitted"
+                    }
+                }
+            }
+            json.decodeFromJsonElement(GrammarSet.serializer(), GrammarVocabulary.withoutSupport(raw))
+                .copy(introductionGroups = groups) to raw
+        } catch (e: Exception) {
+            throw ContentException("invalid grammar JSON: ${e.message}")
+        }
+        validateGrammarSet(path, set)
+        GrammarGroups.validate(set)
+        return GrammarVocabulary.attach(set, raw)
+    }
+
+    internal fun validateGrammarSet(path: String, set: GrammarSet) {
+        require(set.schemaVersion == 1) { "unsupported grammar schema ${set.schemaVersion}" }
+        require(path == "grammar/${set.id}.json") { "grammar ID must match its file path" }
+        require(set.id.matches(Regex("[a-z0-9-]+"))) { "invalid grammar set ID" }

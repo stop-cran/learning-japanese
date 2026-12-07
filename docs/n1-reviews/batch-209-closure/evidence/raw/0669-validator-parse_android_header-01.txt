@@ -1,0 +1,23 @@
+def parse_android_header(header: str) -> dict[str, str | list[str]] | None:
+    """Mirror FrontMatter.kt at kanji-cards-android 8c130a25, including its whitespace."""
+    def unquote(value: str) -> str:
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            return value[1:-1]
+        return value
+
+    fields: dict[str, str | list[str]] = {}
+    for line in header.split("\n"):
+        if not line.strip(KOTLIN_WHITESPACE) or line.lstrip(KOTLIN_WHITESPACE).startswith("#"):
+            continue
+        key, colon, raw = line.partition(":")
+        if not colon or not key:
+            return None
+        raw = raw.strip(KOTLIN_WHITESPACE)
+        if raw.startswith("[") and raw.endswith("]"):
+            inner = raw[1:-1]
+            value = ([unquote(item.strip(KOTLIN_WHITESPACE)) for item in inner.split(",")]
+                     if inner.strip(KOTLIN_WHITESPACE) else [])
+        else:
+            value = unquote(raw)
+        fields[key.strip(KOTLIN_WHITESPACE)] = value
+    return fields

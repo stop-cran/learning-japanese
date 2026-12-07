@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""Audit one later N1 batch against its exact base; not linguistic acceptance."""
+import argparse
+import copy
+import hashlib
+import json
+import re
+import subprocess
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from audit_n1_pilot import metadata, metadata_and_hint, offered_keys, quiz_readings
+from build_manifest import build_manifest
+from freeze_n1_sources import KVG_REVISION, require
+from validate import parse_android_header, valid_word_typing_hint, word_declarations
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def runtime_delta(before, after, additions, changed):
+    def metadata_fields(manifest):
+        return {key: value for key, value in manifest.items()
+                if key != "contentVersion" and not isinstance(value, dict)}
+
+    def payload(manifest):
+        return {(section, name): value
+                for section, entries in manifest.items() if isinstance(entries, dict)
+                for name, value in entries.items()}
+
+    require(metadata_fields(before) == metadata_fields(after),
+            "Baseline runtime metadata changed")
+    require({key for key, value in before.items() if isinstance(value, dict)}
+            == {key for key, value in after.items() if isinstance(value, dict)},
+            "Baseline runtime sections changed")
+    old, new = payload(before), payload(after)
+    require(not old.keys() - new.keys(), "Baseline runtime payload removed")
+    require(new.keys() - old.keys() == {("files", name) for name in additions},
+            "Runtime additions differ from this batch")
+    actual_changes = {name for name in old if old[name] != new[name]}
+    require(actual_changes == {("files", name) for name in changed},
+            "Changed baseline payload differs from recorded reused passages")
+
+
+def lexical_pair(entry, spelling, reading, *, reject_search_only_readings=False):
+    spellings = {v.text for v in entry.findall("k_ele/keb")}
+    if spelling not in spellings:
+        return False
+    for row in entry.findall("r_ele"):
+        restrictions = {v.text for v in row.findall("re_restr")}
+        if (row.findtext("reb") == reading and row.find("re_nokanji") is None
+                and (not restrictions or spelling in restrictions)
+                and (not reject_search_only_readings
+                     or all("search-only" not in (flag.text or "").lower()
+                            for flag in row.findall("re_inf")))):
+            return True
+    return False
+
+
+def support_spelling(row, meta, text, kanji, entries=()):
+    spelling = row.get("spelling")
+    if spelling is None:
+        return meta["word"]
+    if meta.get("kanji") and spelling != meta["word"]:
+        sense = row.get("senseNumber")
+        require(isinstance(spelling, str) and kanji in spelling and spelling in text
+                and type(sense) is int and any(
+                    all(teachable_lexical_pair(entry, form, meta["reading"], sense)
+                        for form in (spelling, meta["word"])) for entry in entries),
+                f"Alternate spelling lacks a shared reading and sense: {row['article']}")
+        return spelling
+    require(isinstance(spelling, str) and meta["word"] == meta["reading"]
+            and not meta.get("kanji") and kanji in spelling and spelling in text,
+            f"Invalid kana-headed support spelling: {row['article']}")
+    return spelling
+
+
+def base_file(root, commit, name):
+    return subprocess.check_output(
+        ["git", "--no-pager", "show", f"{commit}:{name}"], cwd=root).decode("utf-8")
+
+
+def reused_changes(old, new, rows, exclusions=None, distractor_change=None):
+    old = old.replace("\r\n", "\n")
+    new = new.replace("\r\n", "\n")
+    expected = old
+    for row in rows:
+        require(expected.count(row["before"]) == 1,
+                "Reused passage must match exactly once")
+        expected = expected.replace(row["before"], row["after"], 1)
+    require(expected == new, "Reused passage exceeds recorded exact edits")
+    before, old_hints = metadata_and_hint(old)
+    after, new_hints = metadata_and_hint(new)
+    for text, meta in ((old, before), (new, after)):
+        header = text.split("\n---", 1)[0].partition("\n")[2]
+        declarations = word_declarations(header, "typing_alternatives")
+        if not declarations and "typing_alternatives" not in meta:
+            continue
+        require(len(declarations) == 1 and declarations[0][0] == "typing_alternatives"
+                and not declarations[0][2] and declarations[0][1].startswith("[")
+                and declarations[0][1].endswith("]"),
+                "Reused typing alternatives require one plain inline declaration")
+        fields = parse_android_header(header)
+        require(fields is not None and set(fields) - {"typing_hint"} == set(meta)
+                and fields.get("typing_alternatives") == meta.get("typing_alternatives"),
+                "Reused typing alternatives must match Android raw-list parsing")
+    if exclusions is not None:
+        previous = before.get("quiz_exclusions", [])
+        require(len(exclusions) == len(set(exclusions))
+                and set(previous) < set(exclusions),
+                "Reused exclusions must be distinct additive safeguards")
+        before["quiz_exclusions"] = exclusions
+    if distractor_change is not None:
+        required_fields(distractor_change, {"before", "after", "reason"},
+                        "Reused distractor change")
+        replacements = distractor_change["after"]
+        require("kanji" in before
+                and distractor_change["before"] == before.get("distractors")
+                and isinstance(replacements, list) and len(replacements) == 3
+                and all(safe_identifier(c) and len(c) == 1 for c in replacements)
+                and len(set(replacements)) == 3 and before["kanji"] not in replacements
+                and replacements != distractor_change["before"]
+                and isinstance(distractor_change["reason"], str)
+                and distractor_change["reason"].strip(),
+                "Invalid reused distractor change")
+        before["distractors"] = replacements
+    alternative_changes = [row["typingAlternativesChange"] for row in rows
+                           if "typingAlternativesChange" in row]
+    require(len(alternative_changes) <= 1, "Reused typing alternatives must be recorded once")
+    if alternative_changes:
+        change = alternative_changes[0]
+        required_fields(change, {"before", "after", "reason"}, "Reused typing alternatives")
+        previous = before.get("typing_alternatives", [])
+        replacements = change["after"]
+        require(isinstance(before.get("word"), str)
+                and change["before"] == before.get("typing_alternatives")
+                and isinstance(previous, list) and isinstance(replacements, list)
+                and all(safe_identifier(word) and word != before["word"] for word in replacements)
+                and len(replacements) == len(set(replacements))
+                and len(replacements) > len(previous)
+                and replacements[:len(previous)] == previous
+                and isinstance(change["reason"], str) and change["reason"].strip(),
+                "Invalid additive reused typing alternatives")
+        before["typing_alternatives"] = replacements
+    hint_changes = [row["typingHintChange"] for row in rows if "typingHintChange" in row]
+    require(len(hint_changes) <= 1, "Reused typing hint change must be recorded once")
+    if hint_changes:
+        change = hint_changes[0]
+        required_fields(change, {"before", "after", "reason"}, "Reused typing hint change")
+        previous = [] if change["before"] is None else [("typing_hint", change["before"], False)]
+        require(isinstance(before.get("word"), str)
+                and old_hints == previous
+                and valid_word_typing_hint(change["after"])
+                and new_hints == [("typing_hint", change["after"], False)]
+                and change["after"] != change["before"]
+                and isinstance(change["reason"], str) and change["reason"].strip(),
+                "Invalid reused typing hint change")
+    else:
+        require(old_hints == new_hints, "Reused metadata changed outside recorded safeguards")
+    require(before == after, "Reused metadata changed outside recorded safeguards")
+
+
+def required_fields(value, fields, label):
+    require(isinstance(value, dict), f"{label} must be an object")
+    missing = sorted(set(fields) - value.keys())
+    require(not missing, f"{label} missing required fields: {', '.join(missing)}")
+
+
+def recorded_pairs(value, label):
+    require(isinstance(value, list), f"{label} must be a list")
+    require(all(isinstance(row, list) and len(row) == 2
+                and all(isinstance(item, str) and item for item in row)
+                for row in value), f"Invalid {label}")
+    pairs = [tuple(row) for row in value]
+    require(len(pairs) == len(set(pairs)), f"Duplicate {label}")
+    return pairs
+
+
+def safe_identifier(value):
+    return (isinstance(value, str) and bool(value) and value not in {".", ".."}
+            and not any(char in value for char in "/\\:\0"))
+
+
+def activated_baseline_pairs(before, members, candidates):
+    frozen = {(row["kanji"], row["article"]) for row in candidates if row["kanji"] in members}
+    written = {(c, name) for name in before["files"]
+               if name.startswith("words/") and name.endswith(".md")
+               for c in members if c in name[len("words/"):-len(".md")]}
+    return frozen | written
+
+
+def support_mapping_rows(mappings, supplementary, members, baseline_files):
+    require(isinstance(mappings, list) and isinstance(supplementary, list),
+            "Support mappings must be lists")
+    for row in mappings:
+        require(isinstance(row, dict) and row.get("kanji") in members
+                and isinstance(row.get("article"), str)
+                and row["article"].startswith("words/") and row["article"].endswith(".md"),
+                "Invalid support mapping")
+    for row in supplementary:
+        require(isinstance(row, dict) and safe_identifier(row.get("kanji"))
+                and row["kanji"] not in members
+                and f"kanji/{row['kanji']}.md" in baseline_files
+                and isinstance(row.get("article"), str)
+                and row["article"].startswith("words/") and row["article"].endswith(".md"),
+                "Invalid supplementary support mapping")
+    rows = mappings + supplementary
+    pairs = {(row["kanji"], row["article"]) for row in rows}
+    require(len(rows) == len(pairs), "Duplicate reciprocal mapping")
+    return rows, pairs
+
+
+def source_plan_packets(folder, batch, plan, source_audit, variant):
+    packets = [
+        (f"batch-{batch}-lexical-selection.json", f"batch-{batch}-jmdict.xml"),
+        (f"batch-{batch}-comparison-selection.json", f"batch-{batch}-comparisons.xml"),
+    ]
+    if variant == "current":
+        required_fields(plan["sourceEvidence"],
+                        {"memberFamilies", "initialComparisons", "completionComparisons",
+                         "completeFamilyCounts", "distinctCompleteFamilies"},
+                        "Source evidence")
+        packets.append((f"batch-{batch}-completion-selection.json",
+                        f"batch-{batch}-completion-comparisons.xml"))
+        evidence = plan["sourceEvidence"]
+        require([evidence["memberFamilies"], evidence["initialComparisons"],
+                 evidence["completionComparisons"]] == [name for _, name in packets],
+                "Source plan dictionary packet names differ")
+
+    families, counts = {}, []
+    for selection_name, packet_name in packets:
+        selection = json.loads((folder / selection_name).read_text(encoding="utf-8"))
+        required_fields(selection, {"schemaVersion", "batch", "entryIds"}, "Dictionary selection")
+        require(selection["schemaVersion"] == 1 and selection["batch"] == batch
+                and isinstance(selection["entryIds"], list), "Invalid dictionary selection identity")
+        entries = ET.parse(folder / packet_name).getroot().findall("entry")
+        ids = [entry.findtext("ent_seq") for entry in entries]
+        require(ids == selection["entryIds"] and all(isinstance(i, str) and i.isdigit() for i in ids)
+                and len(ids) == len(set(ids)), f"Dictionary packet membership/order differs: {packet_name}")
+        counts.append(len(ids))
+        for entry_id, entry in zip(ids, entries):
+            if entry_id in families:
+                first, second = copy.deepcopy(families[entry_id]), copy.deepcopy(entry)
+                first.tail = second.tail = None
+                require(ET.tostring(first) == ET.tostring(second),
+                        f"Conflicting duplicate dictionary family: {entry_id}")
+            else:
+                families[entry_id] = entry
+
+    if variant == "current":
+        required_fields(source_audit, {"memberFamilies", "comparisonFamilies",
+                                      "completeDictionaryFamilies"}, "Source-completion audit")
+        require(counts == plan["sourceEvidence"]["completeFamilyCounts"]
+                and len(families) == plan["sourceEvidence"]["distinctCompleteFamilies"]
+                and counts[0] == source_audit["memberFamilies"]
+                and sum(counts[1:]) == source_audit["comparisonFamilies"]
+                and len(families) == source_audit["completeDictionaryFamilies"],
+                "Dictionary family counts differ from source evidence")
+    else:
+        required_fields(source_audit, {"completeMemberFamilies", "completeComparisonFamilies",
+                                      "distinctFamilyUnion"}, "Source-completion audit")
+        require(counts == [source_audit["completeMemberFamilies"],
+                           source_audit["completeComparisonFamilies"]]
+                and len(families) == source_audit["distinctFamilyUnion"],
+                "Dictionary family counts differ from source evidence")
+    return families
+
+
+def teachable_lexical_pair(entry, spelling, reading, sense_number=None):
+    if not lexical_pair(entry, spelling, reading, reject_search_only_readings=True):
+        return False
+    written = [row for row in entry.findall("k_ele") if row.findtext("keb") == spelling]
+    if not any(all("search-only" not in (flag.text or "").lower()
+                   for flag in row.findall("ke_inf")) for row in written):
+        return False
+    senses = entry.findall("sense")
+    if sense_number is not None:
+        if type(sense_number) is not int or not 1 <= sense_number <= len(senses):
+            return False
+        senses = [senses[sense_number - 1]]
+    for sense in senses:
+        written_restrictions = {row.text for row in sense.findall("stagk")}
+        reading_restrictions = {row.text for row in sense.findall("stagr")}
+        if ((not written_restrictions or spelling in written_restrictions)
+                and (not reading_restrictions or reading in reading_restrictions)):
+            return True
+    return False
+
+
+def audit_pinned_strokes(root, folder, batch, c, meta, source_row, snapshot, plan, draft, variant, commit):
+    import generate_strokes
+
+    evidence_name = f"batch-{batch}-stroke-evidence.json"
+    svg_name = f"batch-{batch}-kanjivg.svg"
+    evidence = json.loads((folder / evidence_name).read_text(encoding="utf-8"))
+    required_fields(evidence, {"revision", "gitBlob", "sha256", "bytes",
+                               "dictionaryStrokeCount", "sourceStrokePaths",
+                               "converterNormalizedSha256"}, "Stroke evidence")
+    required_fields(source_row, {"kanjivgInventory"}, "Frozen source row")
+    inventory = source_row["kanjivgInventory"]
+    required_fields(inventory, {"path", "type", "sha", "size"}, "Frozen KanjiVG inventory")
+    required_fields(snapshot, {"kanjivg"}, "Frozen source snapshot")
+    required_fields(snapshot["kanjivg"], {"revision", "converter"}, "Frozen KanjiVG snapshot")
+    required_fields(snapshot["kanjivg"]["converter"], {"normalizedSha256"}, "Frozen converter")
+    if variant == "current":
+        stroke_plan = plan["strokePlan"]
+        required_fields(stroke_plan, {"source", "evidence", "sourceRevision",
+                                     "dictionaryAndSvgCount", "converterNormalizedSha256"},
+                        "Stroke plan")
+        require(stroke_plan["source"] == svg_name and stroke_plan["evidence"] == evidence_name

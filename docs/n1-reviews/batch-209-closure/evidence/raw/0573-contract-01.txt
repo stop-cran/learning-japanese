@@ -1,0 +1,32 @@
+=== docs/n1-authoring-notes.md @ a1aa440db479c2d22fb742971b93ef4ebd2d895d; lines 437-466; full blob SHA256 8026013f8c1e2b06ac9f39e0e7d60cc7f534b69f0da3e0a36f713e4f29f903dd ===
+L437:before/after evidence and review disposition.
+L438:
+L439:Without a separate decision, the raw declarations must still match: `5` and
+L440:`05` are different cues. Standalone front-matter delimiters bound the header,
+L441:and cue text is compared outside YAML so valid punctuation is not reinterpreted
+L442:as YAML syntax. The batch's regular metadata reader uses the same handling for
+L443:valid cues.
+L444:
+L445:B209's meal clues overlap for new 惣菜 and retained おかず. The real Type probe
+L446:confirms that explicit alternatives change acceptance without changing either
+L447:word's identity. A reused word's `changedReusedPassages` row can record one
+L448:`typingAlternativesChange` with `before` (`null` when absent), `after` and an
+L449:evidence-grounded `reason`. The audit permits only appending distinct, non-self
+L450:word IDs, preserves the old list's order, and requires every target in the current
+L451:manifest. Exact passage records and all unrelated metadata checks still apply;
+L452:duplicate decisions, malformed declarations and removal of old alternatives fail.
+L453:Both raw lists must satisfy the validator's shared native-string syntax check
+L454:and agree with its Android-header projection. The projection alone is not the
+L455:reader's strict string-list parser: for example, `['1e3']` and `["A'B"]` are valid
+L456:quoted strings, but `[1e3]` and `[A'B]` are not valid unquoted string lists.
+L457:Shadowed declarations of that field and YAML-equivalent invalid rewrites fail
+L458:even without a separate decision. Commas inside quoted items remain outside the
+L459:repository's format subset, although the current native parser accepts them.
+L460:The content validator separately checks the complete front-matter contract.
+L461:This records an explicit, one-directional Type decision, not automatic reciprocity
+L462:or a finding that every use of the words is interchangeable. Pairwise source and
+L463:native evidence remain required before publication.
+L464:
+L465:## Batch 159: published
+L466:
+

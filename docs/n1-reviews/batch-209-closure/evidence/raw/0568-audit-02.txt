@@ -1,0 +1,30 @@
+L790:            r for r in kanji_exclusions
+L791:            if f"kanji/{r['kanji']}.md" == name
+L792:        ]
+L793:        require(len(exclusion_rows) <= 1, "Duplicate reused exclusion decision")
+L794:        reused_changes(base_file(root, commit, name),
+L795:                       (root / name).read_text(encoding="utf-8"), rows,
+L796:                       exclusion_rows[0]["exclude"] if exclusion_rows else None,
+L797:                       distractor_changes.get(name))
+L798:        if any("typingAlternativesChange" in row for row in rows):
+L799:            require(all(f"words/{word}.md" in current["files"]
+L800:                        for word in metadata(root, name)["typing_alternatives"]),
+L801:                    "Reused typing alternative word missing from manifest")
+L802:        if name in distractor_changes:
+L803:            choices = [name] + [f"kanji/{c}.md" for c in distractor_changes[name]["after"]]
+L804:            require(all(choice in current["files"] for choice in choices),
+L805:                    "Reused distractor card missing from manifest")
+L806:            require(len({metadata(root, choice)["title"] for choice in choices}) == 4,
+L807:                    "Reused distractor titles must be distinct")
+L808:    families = {}
+L809:    for packet in ledger["dictionaryPackets"]:
+L810:        selection = json.loads((folder / packet["selection"]).read_text(encoding="utf-8"))
+L811:        entries = ET.parse(folder / packet["xml"]).getroot().findall("entry")
+L812:        ids = [e.findtext("ent_seq") for e in entries]
+L813:        require(ids == selection["entryIds"] and len(ids) == len(set(ids)),
+L814:                "Dictionary packet membership/order differs")
+L815:        families.update(zip(ids, entries))
+L816:    for row in all_mappings:
+L817:        c, name = row["kanji"], row["article"]
+L818:        meta = metadata(root, name)
+

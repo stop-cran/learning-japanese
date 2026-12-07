@@ -1,0 +1,128 @@
+{
+  "recordedAtUtc": "2026-12-07T11:50:03.839581+00:00",
+  "baseCommit": "48921d4f1b586fd53e14c2e9c91a31f3487a2a3f",
+  "contentVersion": "dd8ea675258e6a6f",
+  "manifestSha256": "744df35dfc726d48c8cb05124b31e3f0004d4de9451a7d8bcae0a95635b9e5c6",
+  "status": "Corrected author evidence complete; original-reviewer confirmation and publication pending.",
+  "render": {
+    "file": "b209-corrected-author-render-inspection.json",
+    "sha256": "6476375eb9cde5646d5d6283765e273412606ed8caac495eeacdaf84aaa4a0a1"
+  },
+  "rubric": {
+    "file": "b209-corrected-document-final.json",
+    "sha256": "a1aaa53bc86eb59e6ba5002d9d1c9c790a01853347fc4032ffcf5048491ef37d"
+  },
+  "currentNativeEvidence": [
+    {
+      "file": "b209-native-kanji-v4/reading-corrected-v1/report.json",
+      "sha256": "aed7df8ffded8189bd26e2021c142b0a24134cf7e035dfdfc8f28b84d50d8e37"
+    },
+    {
+      "file": "b209-native-kanji-v4/meaning-corrected-v1/report.json",
+      "sha256": "0f4df2f4188adbf0062291a5b8194730cb6f66720c12b8e5ac53707cb1f2e001"
+    },
+    {
+      "file": "b209-native-words-v3/reading-corrected-v1/report.json",
+      "sha256": "bc781bf7e2b9653226d4296ac66d562631dd83eea93551ffc790facae6ca5760"
+    },
+    {
+      "file": "b209-native-words-v3/meaning-corrected-v1/report.json",
+      "sha256": "9dc5c5bdd3b875a2b6676721b079ecb4f691048c10c8c2b61fcb7ad0e5e36bab"
+    },
+    {
+      "file": "b209-native-type-review-corrected-v1/report.json",
+      "sha256": "d5cf8dacc48201afbe25d098a4d8a23829f00d9de56d8b00c785ed625e8d3889"
+    }
+  ],
+  "toolsTests": {
+    "count": 523,
+    "exitCode": 0,
+    "file": "b209-tools-correction-green.txt",
+    "sha256": "322e80f50eb35e896470d99aac979e80fd5567a63373fae1a7a2bdf338aa5449"
+  },
+  "acceptedBase": {
+    "file": "b209-live-base-confirmation-v3.json",
+    "sha256": "8099ba1f228d626e1140e562bf405dc97722a5f707748ee88f81b1a194e06e07"
+  },
+  "deferral": {
+    "file": "b209-pre-deferral/deferral.json",
+    "sha256": "4e84abc60ee06b78511e6fb3581819bf4b6c8629471ad058934b85963e284926"
+  },
+  "gates": {
+    "audit": 0,
+    "quiz_safety": 0,
+    "reading_exposure": 0,
+    "reading_options": 0,
+    "lint": 1,
+    "meta_scan": 0,
+    "word_quiz": 0,
+    "budget": 0,
+    "grammar": 0
+  },
+  "nonzeroGateDispositions": [
+    {
+      "gate": "lint",
+      "exitCode": 1,
+      "errors": 10,
+      "warnings": 15,
+      "observed": "Each of five new kanji is flagged for phonetic metadata and the expectation of structure-unclassified.",
+      "evidence": ".github/instructions/content-structure.instructions.md permits source-verified phonetic fields and phonetic-compound classes; the headed publisher accounts are recorded.",
+      "ruling": "Preserve the source-backed metadata and class; do not alter the legacy checker or relabel it green.",
+      "costIfWrong": "Any unsupported particular phonetic claim still requires correction; canonical schema acceptance alone is not historical proof."
+    }
+  ],
+  "whitespace": {
+    "defaultDiffCheck": "Nonzero: CR at the end of added lines in three already-CRLF Git blobs was reported as trailing whitespace. No trailing space/tab found.",
+    "used": "git -c core.whitespace=cr-at-eol diff --check",
+    "result": "exit 0",
+    "ruling": "Use Git's CRLF-aware interpretation for this check, preserving existing file endings. No repository configuration or unrelated files changed; ordinary space/tab checks remain active."
+  },
+  "reverseWordScreen": {
+    "file": "b209-correction-v4-reverse-word-screen.json",
+    "sha256": "bdb72fafe3f44d935341219ce02daa429805b30ef74358a3de80f49d8b9d891c"
+  },
+  "reverseKanjiScreen": {
+    "file": "b209-correction-v4-bound-reverse-kanji.json",
+    "sha256": "44c3c889d7d6ea7a9ec345a34838915f96f4c39a9592ae4a3e5136f405520da0"
+  },
+  "rareHan": [
+    {
+      "article": "kanji/総.md",
+      "codepoints": [
+        "U+2EAF"
+      ],
+      "allPresentInAcceptedBase": true
+    }
+  ],
+  "rulings": [
+    "Defer unpublished 悌 after the full-pin reverse screen and controlled native partial-pool exposure. The five surviving cards are not affected by its removal. No claim of invalid Japanese, production UI reachability, or a repaired selector.",
+    "Use the established mission ledger/SQL and immutable batch artifacts rather than create a new generic plan after compaction. The explicit three-family content-review contract overrides a generic one-reviewer execution default.",
+    "Preserve all original failed author diagnostics, supplemental scanner correction and nonzero legacy outputs. Author scores do not authorize publication."
+  ],
+  "limits": [
+    "Author reconciliation is not original-reviewer acceptance. The C1 frequency inference remains unsupported and has not been adopted.",
+    "Three name-only newly drawable イ cases remain outside the selected teaching scope; no nanori certification.",
+    "Local budget and render observations are not exact GitHub archive delivery, published-package verification, Android UI, font or physical-phone acceptance.",
+    "The initial author record is historical, not evidence that the review-discovered defects were absent."
+  ],
+  "initialSnapshot": "b844f9b66ce9a01855f5dd07a466ca3d22f22e1e",
+  "previousAuthorCompletion": {
+    "file": "b209-author-completion.json",
+    "sha256": "8fff8d5909239a02cd297ce1469aa08464d7694c6bdb7a520254e8f5ecafb4dd"
+  },
+  "correction": {
+    "file": "b209-review-correction-v1.json",
+    "sha256": "74289a1115e4b7c41276ee52eea339d6f07834b67018754121023762496b1258"
+  },
+  "targetedAuditTests": {
+    "count": 118,
+    "exitCode": 0,
+    "file": "b209-audit-regression-green.txt",
+    "sha256": "2437f759886e11a902ac5b40a408ef7ba8a8664455f2b8209cbbc3d19718e009"
+  },
+  "redEvidence": {
+    "file": "b209-audit-regression-red.txt",
+    "sha256": "fda4fb8506f2cb2da20fd0f73f3e46378faff9f7a096a0b9acccce5cb56a65db"
+  },
+  "legacyGateCorrection": "The initial Notes-only quiz_safety dismissal was reconsidered. Moving the existing 恕 contrast to Notes resolves that diagnostic; the corrected quiz_safety gate exits 0. The original nonzero evidence and original author ruling remain preserved."
+}

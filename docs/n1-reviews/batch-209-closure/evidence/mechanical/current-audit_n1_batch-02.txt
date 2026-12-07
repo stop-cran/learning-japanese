@@ -1,0 +1,235 @@
+        required_fields(stroke_plan, {"pinnedSvg", "paths"}, "Stroke plan")
+        require(stroke_plan["pinnedSvg"] == svg_name and stroke_plan["paths"] == meta["strokes"],
+                "Stroke plan differs from pinned evidence")
+    svg = (folder / svg_name).read_bytes()
+    # Git can expand an LF source blob to CRLF in the working tree.
+    if len(svg) != inventory["size"]:
+        svg = svg.replace(b"\r\n", b"\n")
+    blob = hashlib.sha1(b"blob " + str(len(svg)).encode("ascii") + b"\0" + svg).hexdigest()
+    converter = Path(generate_strokes.__file__).read_bytes().replace(b"\r\n", b"\n")
+    require(evidence["revision"] == KVG_REVISION == generate_strokes.KANJIVG_REVISION
+            == snapshot["kanjivg"]["revision"]
+            and len(svg) == evidence["bytes"] and hashlib.sha256(svg).hexdigest() == evidence["sha256"]
+            and blob == evidence["gitBlob"] == inventory["sha"]
+            and inventory["type"] == "blob" and inventory["path"] == f"kanji/{ord(c):05x}.svg"
+            and inventory["size"] == len(svg)
+            and hashlib.sha256(converter).hexdigest() == evidence["converterNormalizedSha256"]
+            == snapshot["kanjivg"]["converter"]["normalizedSha256"]
+            and evidence["dictionaryStrokeCount"] == evidence["sourceStrokePaths"] == meta["strokes"],
+            f"Pinned SVG or converter differs: {c}")
+    converted = generate_strokes.convert(c, svg.decode("utf-8"))
+    variants_name = "tools/order_variants.json"
+    variants_text = (root / variants_name).read_text(encoding="utf-8")
+    require(variants_text == base_file(root, commit, variants_name).replace("\r\n", "\n"),
+            "Frozen stroke variants changed")
+    variants = json.loads(variants_text)
+    require(isinstance(variants, dict), "Invalid stroke variant table")
+    if c in variants:
+        converted["orderVariants"] = variants[c]
+    actual = json.loads((root / f"strokes/{c}.json").read_text(encoding="utf-8"))
+    require(actual == converted and actual["kanji"] == c
+            and actual["sourceRevision"] == KVG_REVISION
+            and actual["strokeCount"] == len(actual["strokes"]) == meta["strokes"]
+            and all(len(stroke["points"]) == generate_strokes.POINTS_PER_STROKE
+                    for stroke in actual["strokes"])
+            and draft["strokePaths"] == meta["strokes"]
+            and draft["pointsPerPath"] == generate_strokes.POINTS_PER_STROKE
+            and draft["exactPinnedConverterOutput"] is True,
+            f"Stroke geometry differs from pinned converter output: {c}")
+
+
+def audit_source_plan(root, batch, ledger, frozen, members, commit, source, before, current, candidates):
+    folder = root / "docs" / "n1-sources"
+    required_fields(frozen, {"sourceRows"}, "Source-plan frozen membership")
+    require(len(members) == 1 and safe_identifier(members[0]) and len(members[0]) == 1,
+            "Source-plan audit currently requires one frozen kanji")
+    c = members[0]
+    require(ledger["sourceCompletionPlan"] == f"batch-{batch}-source-completion-plan.json"
+            and ledger["draftAudit"] == f"batch-{batch}-draft-audit.json"
+            and ledger.get("sourceCompletionAudit") == f"batch-{batch}-source-completion-audit.json",
+            "Unsupported source-plan evidence paths")
+    runtime_audit = ledger.get("runtimeAudit", ledger["draftAudit"])
+    original_audit = runtime_audit == ledger["draftAudit"]
+    require(isinstance(runtime_audit, str) and (original_audit or re.fullmatch(
+        rf"batch-{batch}-[a-z0-9]+(?:-[a-z0-9]+)*-audit\.json", runtime_audit)),
+        "Unsupported runtime-audit evidence path")
+    plan = json.loads((folder / ledger["sourceCompletionPlan"]).read_text(encoding="utf-8"))
+    draft = json.loads((folder / runtime_audit).read_text(encoding="utf-8"))
+    source_audit = json.loads((folder / ledger["sourceCompletionAudit"]).read_text(encoding="utf-8"))
+    required_fields(plan, {"schemaVersion", "batch", "membership", "sourceRows",
+                           "sourcePreparationComplete"}, "Source plan")
+    required_fields(draft, {"schemaVersion", "batch", "runtimeAdditions", "baselineRuntimeEdits",
+                            "contentVersion", "allMappedPairs", "activatedBaselinePairs",
+                            "fullOnyomi", "fullKunyomi", "quizOnyomi", "quizKunyomi",
+                            "directKanjiGuards", "directWordGuards", "curatedWrongChoices",
+                            "strokePaths", "pointsPerPath", "exactPinnedConverterOutput",
+                            "runtimeHashes", "sourcePlan", "frozenInputHashesVerified",
+                            "exactSourceMembershipAndRawMetadataVerified"}, "Draft audit")
+    required_fields(source_audit, {"schemaVersion", "batch"}, "Source-completion audit")
+    if not original_audit:
+        required_fields(ledger, {"runtimeAuditContentVersion"}, "Batch ledger")
+        original_path = folder / ledger["draftAudit"]
+        require(original_path.is_file(), "Original draft audit is missing")
+        original = json.loads(original_path.read_text(encoding="utf-8"))
+        required_fields(original, {"schemaVersion", "batch", "sourcePlan", "contentVersion"},
+                        "Original draft audit")
+        require(draft.get("supersedesDraftAudit") == ledger["draftAudit"]
+                and ledger["runtimeAuditContentVersion"] == draft["contentVersion"]
+                and original["schemaVersion"] == 1 and original["batch"] == batch
+                and original["sourcePlan"] == ledger["sourceCompletionPlan"]
+                and ledger.get("draftContentVersion", original["contentVersion"]) == original["contentVersion"],
+                "Runtime audit does not identify its original draft and content version")
+    require(plan["schemaVersion"] == draft["schemaVersion"] == source_audit["schemaVersion"] == 1
+            and plan["batch"] == draft["batch"] == source_audit["batch"] == batch
+            and plan["membership"] == members and plan["sourceRows"] == frozen["sourceRows"]
+            and frozen["sourceRows"] == [row["sourceRow"] for row in frozen["members"]]
+            and plan["sourcePreparationComplete"] is True
+            and type(draft["frozenInputHashesVerified"]) is int and draft["frozenInputHashesVerified"] > 0
+            and draft["exactSourceMembershipAndRawMetadataVerified"] is True
+            and draft["sourcePlan"] == ledger["sourceCompletionPlan"],
+            "Source-plan evidence identity differs")
+
+    if "kanjiTeachingPlan" in plan and "kanjiPlan" not in plan:
+        variant = "teaching"
+        required_fields(plan, {"publishedBase", "kanjiTeachingPlan", "supportTeachingPlan",
+                               "navigationAndBaselinePlan", "strokeAndFontPlan"}, "Source plan")
+        require(plan["publishedBase"] == commit, "Source plan has a different published base")
+        kanji_plan, support = plan["kanjiTeachingPlan"], plan["supportTeachingPlan"]
+        navigation = plan["navigationAndBaselinePlan"]
+        required_fields(kanji_plan, {"title", "jlpt", "tags", "strokes", "radical", "radicalNumber",
+                                     "fullOnyomi", "fullKunyomi", "quizOnyomi", "quizKunyomi",
+                                     "offeredOnKeys", "offeredKunKeys", "onRow", "kunRow",
+                                     "curatedDistractors", "quizExclusions"}, "Kanji teaching plan")
+        required_fields(support, {"newNecessaryArticles", "reusedSupportArticles", "word", "reading",
+                                  "title", "type", "kanji", "tags", "quizExclusions"}, "Support plan")
+        required_fields(navigation, {"runtimePathsToAddLater", "baselineRuntimePathsToChange",
+                                     "proposedAllMappedPairs", "requiredDirections",
+                                     "activatedBaselinePairs"}, "Navigation plan")
+        require(isinstance(support["newNecessaryArticles"], list)
+                and len(support["newNecessaryArticles"]) == 1 and support["reusedSupportArticles"] == [],
+                "Unsupported source-plan support articles")
+        word_plan = support
+        word_article = support["newNecessaryArticles"][0]
+        plan_pairs = navigation["proposedAllMappedPairs"]
+        directions = navigation["requiredDirections"]
+        planned_activated = navigation["activatedBaselinePairs"]
+        changes = navigation["baselineRuntimePathsToChange"]
+        require(changes == [], "Unsupported teaching-plan baseline edits")
+        require(isinstance(kanji_plan["fullOnyomi"], list) and isinstance(kanji_plan["fullKunyomi"], list)
+                and len(kanji_plan["fullOnyomi"]) == len(kanji_plan["fullKunyomi"]) == 1,
+                "Unsupported teaching-plan reading rows")
+        reading_rows = [("on", kanji_plan["onRow"]), ("kun", kanji_plan["kunRow"])]
+        offered_plan = {"on": kanji_plan["offeredOnKeys"], "kun": kanji_plan["offeredKunKeys"]}
+        full_plan = {"onyomi": kanji_plan["fullOnyomi"], "kunyomi": kanji_plan["fullKunyomi"]}
+    elif "kanjiPlan" in plan and "kanjiTeachingPlan" not in plan:
+        variant = "current"
+        required_fields(plan, {"publishedBaseline", "sourceEvidence", "kanjiPlan", "supportPlan",
+                               "linkPlan", "strokePlan"}, "Source plan")
+        required_fields(draft, {"publishedBaseline", "membership", "sourceRow"}, "Draft audit")
+        require(plan["publishedBaseline"] == draft["publishedBaseline"] == commit
+                and draft["membership"] == members and draft["sourceRow"] == frozen["sourceRows"][0],
+                "Source plan or draft has a different published base or membership")
+        kanji_plan, support, navigation = plan["kanjiPlan"], plan["supportPlan"], plan["linkPlan"]
+        required_fields(kanji_plan, {"article", "title", "jlpt", "tags", "strokes", "radical",
+                                     "radicalNumber", "onyomi", "kunyomi", "quizOnyomi", "quizKunyomi",
+                                     "offeredKeys", "readingRows", "curatedDistractors", "quizExclusions"},
+                        "Kanji plan")
+        required_fields(support, {"reused", "newNecessary"}, "Support plan")
+        required_fields(navigation, {"allMappedPairs", "requiredDirections", "activatedBaselinePairs"},
+                        "Link plan")
+        require(kanji_plan["article"] == f"kanji/{c}.md"
+                and isinstance(support["newNecessary"], list)
+                and len(support["newNecessary"]) == 1 and support["reused"] == [],
+                "Unsupported source-plan support articles")
+        word_plan = support["newNecessary"][0]
+        required_fields(word_plan, {"article", "word", "reading", "title", "type", "kanji", "tags",
+                                    "entryId", "selectedSense", "quizExclusions"}, "Support word plan")
+        word_article = word_plan["article"]
+        plan_pairs = navigation["allMappedPairs"]
+        directions = navigation["requiredDirections"]
+        planned_activated = navigation["activatedBaselinePairs"]
+        changes = draft["baselineRuntimeEdits"]
+        require(isinstance(kanji_plan["readingRows"], list)
+                and all(isinstance(row, dict) for row in kanji_plan["readingRows"]),
+                "Invalid source-plan reading rows")
+        reading_rows = [(row.get("kind"), row) for row in kanji_plan["readingRows"]]
+        offered_plan = kanji_plan["offeredKeys"]
+        full_plan = {"onyomi": kanji_plan["onyomi"], "kunyomi": kanji_plan["kunyomi"]}
+    else:
+        raise ValueError("Unsupported or incomplete source-plan schema")
+
+    require(safe_identifier(word_plan["word"])
+            and word_article == f"words/{word_plan['word']}.md",
+            "Invalid support article identity")
+    new_words = {word_article}
+    additions = {f"kanji/{c}.md", f"strokes/{c}.json"} | new_words
+    if variant == "teaching":
+        require(isinstance(navigation["runtimePathsToAddLater"], list)
+                and all(isinstance(name, str) for name in navigation["runtimePathsToAddLater"])
+                and len(navigation["runtimePathsToAddLater"]) == len(additions)
+                and set(navigation["runtimePathsToAddLater"]) == additions,
+                "Source-plan runtime additions differ")
+    required_fields(draft["runtimeAdditions"], {"files"}, "Draft runtime additions")
+    require(all(isinstance(rows, list) for rows in draft["runtimeAdditions"].values())
+            and all(isinstance(name, str) for name in draft["runtimeAdditions"]["files"])
+            and len(draft["runtimeAdditions"]["files"]) == len(additions)
+            and set(draft["runtimeAdditions"]["files"]) == additions
+            and all(not rows for key, rows in draft["runtimeAdditions"].items() if key != "files")
+            and isinstance(changes, list) and all(isinstance(name, str) for name in changes)
+            and len(changes) == len(set(changes))
+            and draft["baselineRuntimeEdits"] == changes,
+            "Draft runtime changes differ from source plan")
+    runtime_delta(before, current, additions, set(changes))
+    require(isinstance(draft["runtimeHashes"], dict)
+            and current["contentVersion"] == draft["contentVersion"]
+            and (not original_audit
+                 or ledger.get("draftContentVersion", draft["contentVersion"]) == draft["contentVersion"])
+            and set(draft["runtimeHashes"]) == additions | set(changes)
+            and all(current["files"].get(name) == value for name, value in draft["runtimeHashes"].items()),
+            "Draft audit does not describe the current runtime snapshot")
+    if changes:
+        edit = navigation.get("exactReusedChange")
+        required_fields(edit, {"article", "afterExistingLine", "addLine"}, "Reused edit")
+        name = edit["article"]
+        require(isinstance(name, str) and name.startswith("kanji/") and name.endswith(".md")
+                and len(name[len("kanji/"):-len(".md")]) == 1
+                and all(isinstance(edit[key], str) and edit[key] for key in ("afterExistingLine", "addLine"))
+                and name in before["files"] and changes == [name],
+                "Unsupported source-plan baseline edits")
+        rows = [{"before": edit["afterExistingLine"],
+                 "after": edit["afterExistingLine"] + "\n" + edit["addLine"]}]
+        reused_changes(base_file(root, commit, edit["article"]),
+                       (root / edit["article"]).read_text(encoding="utf-8"), rows)
+
+    families = source_plan_packets(folder, batch, plan, source_audit, variant)
+    if variant == "current":
+        require(draft.get("distinctCompleteDictionaryFamiliesReproduced") == len(families),
+                "Draft dictionary family count differs")
+    word_meta = metadata(root, word_article)
+    required_fields(word_meta, {"word", "reading", "title", "type", "kanji", "tags", "quiz_exclusions"},
+                    "Support metadata")
+    require(all(word_meta[key] == word_plan[key]
+                for key in ("word", "reading", "title", "type", "kanji", "tags"))
+            and word_meta["quiz_exclusions"] == word_plan["quizExclusions"] == draft["directWordGuards"]
+            and isinstance(word_meta["kanji"], list)
+            and all(isinstance(item, str) and len(item) == 1 for item in word_meta["kanji"])
+            and len(word_meta["kanji"]) == len(set(word_meta["kanji"]))
+            and all(item in word_meta["word"] for item in word_meta["kanji"])
+            and "jlpt" not in word_meta, "Support word identity or exclusions differ")
+    if variant == "current":
+        selected_ids = [word_plan["entryId"]]
+        sense = word_plan["selectedSense"]
+    else:
+        selected_ids = list(families)
+        sense = None
+    require(selected_ids and all(isinstance(item, str) and item.isdigit() for item in selected_ids)
+            and set(selected_ids) <= families.keys()
+            and any(teachable_lexical_pair(families[i], word_meta["word"], word_meta["reading"], sense)
+                    for i in selected_ids), f"Support identity/restrictions mismatch: {word_article}")
+
+    pairs = recorded_pairs(plan_pairs, "source-plan reciprocal pairs")
+    require(pairs == recorded_pairs(draft["allMappedPairs"], "draft reciprocal pairs"),
+            "Reciprocal mappings differ")
+    written_cards = {component for component in word_meta["word"]
+                     if f"kanji/{component}.md" in current["files"]}
+    require(c in written_cards and written_cards <= set(word_meta["kanji"]),
