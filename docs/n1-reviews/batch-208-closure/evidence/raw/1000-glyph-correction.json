@@ -1,0 +1,129 @@
+{
+  "fromSnapshot": "1c4b43ec20bf4cf672aff57f9086c703fcd7511e",
+  "state": "Author source, canonical, native and rendered correction checks complete; original-reviewer confirmation pending.",
+  "changedArticles": [
+    "kanji/包.md",
+    "kanji/巴.md"
+  ],
+  "confirmationFinding": {
+    "id": "C1-F2",
+    "severity": "minor",
+    "facet": "correctness",
+    "claim": "The first correction describes 包's Japanese interior as a closed 巳 form.",
+    "disposition": "partially resolved",
+    "change": "Restore a qualified usual-modern-Japanese 己-like comparison and correct the tightly coupled retained 包 mnemonic."
+  },
+  "initialFindingReassessment": {
+    "id": "C3-F1",
+    "writerDisposition": "withdrawn",
+    "reason": "The initial open 己 comparison was supported. The claimed closed loop in the supplied Japanese-font screenshot was a mistaken visual reading, not a demonstrated font fallback.",
+    "reviewerReconciliation": "Pending original comprehension reviewer confirmation."
+  },
+  "primaryEvidence": {
+    "sourceUrl": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/pdf/joyokanjihyo_20101130.pdf",
+    "returnedUrl": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/pdf/joyokanjihyo_20101130.pdf",
+    "sha256": "d9f28aeb4ce8250dbde07de20ac66cca71805ba09d94e4942c752dffa84d8d42",
+    "bytes": 3551021,
+    "storedPdfMatchesFreshOfficialDownload": true,
+    "inspectedPdfPage": 140
+  },
+  "primaryObservation": "Actually inspected the official PDF p140 glyph crop: the inner left stroke begins at the middle horizontal, leaving the top-left open, unlike standalone 巳.",
+  "nativeStrokeCrossCheck": "The unchanged KanjiVG-derived strokes/包.json likewise begins stroke5 at y63.5, below the upper inner horizontal around y44. This is corroboration, not another glyph authority.",
+  "actualPreviewEvidence": {
+    "receiptSha256": "6fa3d3b23fb3da7444e6ada9855cd5cc01c7a701de74449312d11b7001c5b9f5",
+    "platformFonts": [
+      {
+        "familyName": "Yu Gothic",
+        "postScriptName": "YuGothic-Regular",
+        "isCustomFont": false,
+        "glyphCount": 7
+      },
+      {
+        "familyName": "Segoe UI",
+        "postScriptName": "SegoeUI",
+        "isCustomFont": false,
+        "glyphCount": 214
+      }
+    ],
+    "observation": "Actually inspected the default paragraph and the same-font 64px enlargement. 包 is open in both. CDP identifies Yu Gothic for the seven Japanese glyphs and Segoe UI for Latin text; no Chinese-font fallback was observed.",
+    "limits": "Local preview only, not Android or physical-device font behavior. Enlarged capture changed viewport/font size, not font family or language."
+  },
+  "otherEvidence": [
+    {
+      "url": "https://www.kanjipedia.jp/kanji/0006336600",
+      "observation": "Fresh headed entry confirms the five-stroke common-use character and warns that displayed shapes depend on the device. The modern heading is text, not an invariant glyph image; its old-form image was not inspected."
+    },
+    {
+      "url": "https://en.wiktionary.org/wiki/%E5%8C%85",
+      "observation": "Fresh secondary text distinguishes the open Japanese and closed Chinese forms. The correction is grounded in the inspected official glyph rather than this secondary claim alone."
+    }
+  ],
+  "sourceIntegrity": "Fresh official PDF bytes equal the stored pin. Earlier reports, scorecards, corrections, screenshots and model receipts remain unchanged.",
+  "scope": "Two small shape passages and source links only. No global glyph-origin rewrite, native-engine change, font repair, new reading, support pair or selected key.",
+  "contentVersion": "0e65ad074e7a7033",
+  "manifestSha256": "5a6d169c3f767266ba06e9ac526ee6b15e4c699d2dad1401945afa704cfafc5b",
+  "changedSinceInitial": [
+    "kanji/包.md",
+    "kanji/巴.md",
+    "kanji/巽.md",
+    "kanji/庄.md",
+    "kanji/弘.md",
+    "kanji/彦.md",
+    "kanji/彬.md",
+    "words/俊彦.md",
+    "words/俊足.md",
+    "words/巽位.md",
+    "words/広報.md",
+    "words/庄屋.md",
+    "words/文質彬彬.md"
+  ],
+  "validation": {
+    "native": {
+      "kanji-reading": {
+        "path": "b208-native-kanji-final/reading-glyph-v1/report.json",
+        "sha256": "0287d2c1104454efd946f1a5874c2c74e622ab26e88c9efa037e7ce4af28dca0",
+        "resultLines": [
+          "result\treading\t2061\t118\t6\t101\t6464\t0"
+        ]
+      },
+      "kanji-meaning": {
+        "path": "b208-native-kanji-final/meaning-glyph-v1/report.json",
+        "sha256": "c4b0aec982f993688a82cbffe2cd2b7e4c5d38235187b9db87476ed5cb9d96fb",
+        "resultLines": [
+          "result\tmeaning\t2061\t65\t24960\t8960\t0"
+        ]
+      },
+      "words-reading": {
+        "path": "b208-native-words-final/reading-glyph-v1/report.json",
+        "sha256": "a287e45dcd8227dd7279b8651942416a12bd67ee16b2ac56fd7eb553bd4e5e2f",
+        "resultLines": [
+          "result\treading\t5824\t6\t24\t1536\t0"
+        ]
+      },
+      "words-meaning": {
+        "path": "b208-native-words-final/meaning-glyph-v1/report.json",
+        "sha256": "b8c459c8ced98f0cea38ef093941ea8928df0680ecd761c1e4f3f05455a6baac",
+        "resultLines": [
+          "result\tmeaning\t5824\t25\t31\t19200\t19200\t7936\t0"
+        ]
+      }
+    },
+    "typeReportSha256": "8656cd33855b3617fa9cf05720076c5b43d868d3caa7bfbeef68920b26cc98ef",
+    "diagnosticExitCodes": {
+      "audit": 0,
+      "quiz_safety": 0,
+      "reading_exposure": 0,
+      "reading_options": 0,
+      "lint": 1,
+      "meta_scan": 0,
+      "word_quiz": 0,
+      "budget": 0,
+      "grammar": 0
+    },
+    "legacyLint": "13 errors/33 warnings; not clean lint.",
+    "renderBindingsSha256": "678a70f9e39b95cd06000df8eb2e58a4d05d5992bb3f5fcb3084fb594b494540",
+    "scorecardSha256": "f2e6225f29a680ac3b0ac2253bc24068f7c33c751ce53f8159d0cfb76a797960",
+    "freshFinalImagesInspected": 6,
+    "carriedFinalImages": 50
+  }
+}

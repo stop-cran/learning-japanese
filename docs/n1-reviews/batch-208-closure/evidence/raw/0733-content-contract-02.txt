@@ -1,0 +1,182 @@
+| `quiz_exclusions` | Optional inline list of other exact `word` IDs that must not appear together as quiz choices. Omission or `[]` means no curated exclusions. Use one top-level unquoted key; reject duplicate declarations, repeated/self IDs and missing targets. |
+| `image`, `image_scene` | Optional legacy fallback, given together. `image` is a flat `images/<name>.webp` path (WebP, at most 100 KiB, owned by one word only); `image_scene` is its English description. This fallback is always quiz-eligible and must contain no answer-bearing text. With a scene catalog, it must match an eligible scene and its description exactly. Omit both fields for an article-only image; see the catalog contract below. |
+
+Body: meaning and usage, how the kanji combine, synonyms and antonyms, and the distinctive nuance.
+For kana-only words (`kanji: []`), the `## How the kanji combine` section is optional: omit it unless there is a spelling or
+word-formation point worth making. The other three sections remain required, in order.
+
+When `word` and `reading` are exactly the same string and the written word contains no ideographic code point,
+omit the redundant parenthetical reading from its H1: `# よく — often; well`, not `# よく (よく) — often; well`.
+Keep the required front-matter `reading`, the heading's spelling and gloss, and useful body examples and spelling notes.
+This is exact string equality, without trimming, kana conversion or Unicode normalization; a distinct reading remains useful.
+The heading validator uses the Unicode 13.0 Ideographic ranges from Java 17 `Character.isIdeographic(int)`, matching
+the app's code-point test rather than relying on the `kanji` list or broad Han blocks.
+
+Vocabulary-aware app versions use an explicit word `jlpt` first. For legacy articles without this field, they retain the previous
+fallback based on the hardest known written kanji; that fallback is not a vocabulary-level source. Earlier app versions ignore
+word `jlpt` and always use the kanji-based calculation. N4 word study includes N5; N3 word study includes N5 and N4.
+Unlike kanji cards, word articles do not require a matching JLPT tag; `tags` remain free study metadata.
+
+The word quiz also uses `title` as the English answer label. The earlier
+[candidate builder](https://github.com/stop-cran/kanji-cards-android/blob/8c9713f77083a1ff8b10b5ccb4438b51f0231fec/app/src/main/java/io/github/stopcran/kanji/core/words/Words.kt)
+deduplicates exact titles and written forms, not semantic equivalents. Related tags, word type and shared kanji influence candidate
+selection. Check glosses against actual meaning and register; different English wording alone does not make two synonyms valid
+opposing choices. Do not distort a word's meaning merely to make its title look unique.
+
+Exclusion-aware app versions additionally honor `quiz_exclusions`, for example `quiz_exclusions: [気分]` on 気.
+That pair is excluded in both directions even if only one article declares it. Exclusions also apply between other choices
+within a question, in both Japanese-to-English and English-to-Japanese quizzes. They are pairwise, not transitive:
+excluding A/B and B/C does not automatically exclude A/C. The app never restores an excluded choice just to fill four slots;
+a small pool can yield fewer options, as with exact-title deduplication.
+
+Curate these pairs from actual overlapping meanings and register, not merely shared tags or similar spelling. This mechanism
+does not discover every synonym or guarantee semantic uniqueness for uncurated pairs. Earlier apps ignore this field.
+The validator checks declaration shape and reference integrity; editorial review establishes which pairs belong in the list.
+
+When to add one: a pair needs an exclusion when a learner could reasonably accept either `title` as the answer for either word
+(for example あげる/くれる, 開く/開ける, 良い/いい). Titles that are exactly equal need none, because the app already keeps them apart.
+Homophones such as 暑い/熱い need none either: the reading quiz asks for the reading of a written word and compares readings, and
+the meaning quizzes show different titles. Work through the pairs in [confusable-words.md](confusable-words.md) when you add or
+reword a `title`; declare the exclusion on one of the two cards.
+
+### Typing-only spelling hints
+
+Use a hint when the meaning and reading do not identify the expected spelling. For example, 搾る uses `typing_hint: 扌`
+and 絞る uses `typing_hint: 糸`. Explain the two components in the articles too; the cue does not make the words
+interchangeable in every expression. Do not put these cues in shared `tags`, which also appear beside multiple-choice questions.
+
+A near-synonym collision, where the shown `title` and tags fit two words and no honest distinction can be put in the title, is not
+a spelling problem: do not hide it behind a cue, and use [typing alternatives](#typing-alternatives) instead. First sharpen a
+meaning title when a real distinction exists, and use the smallest script cue, such as a first kana, a first character or a
+component, only when the spelling really is the distinction. Do not add hints in bulk.
+
+Declare `typing_hint` once, with a top-level unquoted key and a plain, unquoted, single-line value of 1–32 Unicode code points
+after trimming surrounding whitespace. Prefer language-neutral values such as radicals: the app displays the value verbatim
+after a localized "Spelling hint" caption. These characters are forbidden:
+
+```text
+[]{}'"#:&*!|>%@`\
+```
+
+Control characters, the null literals `~`, `null`, `Null`, `NULL`, and prefixes `- ` or `? ` are also forbidden.
+The value is text even when it resembles a number, boolean or date. Other word-header rules still apply.
+
+Authoring validation rejects invalid or duplicate hints. A typing-hint-aware app
+([stop-cran/kanji-cards-android#153](https://github.com/stop-cran/kanji-cards-android/issues/153)) defensively drops only that hint
+from an otherwise valid word. Block or multiline values still reject the whole file under the existing header rules.
+Older apps ignore the new field. Updated apps show it only in Type, not in English→Japanese choices or other directions;
+it changes neither answer grading nor word identity. Keep both existing word IDs and their separate review histories.
+
+### Typing alternatives
+
+`typing_alternatives` names other words whose spelling is also accepted when this card's Words → Type prompt is answered. Use it for
+a confirmed near-synonym collision: the shown English `title` and tags fit both words and no honest distinction can be put in the
+title. ちょっと declares `typing_alternatives: [少し]` and 少し declares `typing_alternatives: [ちょっと]`; each side is declared
+explicitly, not inferred from their similar titles "a little; somewhat" and "a little; a bit". ちょっと also keeps a
+`quiz_exclusions: [少し]` entry, declared on one card and applied in both directions, for the multiple-choice quizzes;
+alternatives do not replace exclusions. First sharpen a meaning title when a real distinction exists.
+
+Field semantics:
+
+- Values are exact `word` IDs (the file stem under `words/`, such as 少し), not readings, titles, variant spellings such as 一寸,
+  or kanji IDs.
+- A declaration applies only to the declaring card's Type prompt. It changes no other quiz direction, title, tag or word identity.
+- It is explicitly authored and one-directional. It is neither reciprocal nor transitive by inference: A listing B does not make
+  A acceptable for B, and A→B with B→C does not make C acceptable for A. Declare each direction you intend.
+- Nothing is inferred from glosses, tags, word type or shared kanji; an undeclared pair stays unaccepted however close the meanings.
+- The alternative is accepted by its exact written form only. Typing just its reading is still the usual partial recall, not a
+  correct answer.
+- An accepted alternative is graded as a correct answer for the asked card only; the alternative's own card is not credited.
+- Explain in both articles why the alternative is accepted, without implying the words are interchangeable in every context.
+
+Declare `typing_alternatives` once, as a top-level unquoted key with an inline list, the same form as `quiz_exclusions`. Omission or
+`[]` means none. Authoring validation rejects duplicate, quoted, indented or otherwise shadowed declarations, repeated entries, the
+word's own ID and IDs with no word article. An alternatives-aware app
+([stop-cran/kanji-cards-android#155](https://github.com/stop-cran/kanji-cards-android/issues/155)) reads it with the same
+front-matter strictness as the other word-ID lists. A malformed declaration rejects only that file. A reference to a word the
+source does not provide removes only the referring word, with a diagnostic naming its path and the missing IDs. If a removal leaves
+other references dangling, the cleanup repeats until nothing changes; the whole source is not rejected. Authoring rejects
+unknown IDs so that no removal ships. Older apps ignore the field, so there the alternative is accepted only when its title and
+type are identical to the asked card's, and the article text above should not be read as a promise for those apps.
+
+Add alternatives only after review, pair by pair, not in bulk. They do not make a pair unique against other synonyms such as 少々
+and 多少.
+
+### Named scene catalogs
+
+`scenes/<word>.json` is an optional schema-v1 catalog. Its `word` must match the filename and an existing word card. A nonempty
+`scenes` array contains objects with these required fields:
+
+| Field | Contract |
+| --- | --- |
+| `id` | Stable within the word; lowercase ASCII letter/digit groups separated by single hyphens. No duplicate IDs. |
+| `sense` | Nonblank English label for the particular taught use, not a claim to cover every dictionary sense. |
+| `image` | Flat `images/<name>.webp` path, at most 100 KiB. Distinct within the catalog and not owned by another word. |
+| `description` | Nonblank English description suitable for accessibility and answer/article captions; no Japanese answer labels. |
+| `quizEligible` | Required JSON `true` or `false`, never a quoted boolean or an omitted default. False means article-only in both picture directions. |
+
+For example, a scene object is
+`{"id":"warm-sunlight","sense":"Pleasant warmth","image":"images/example--warm-sunlight.webp","description":"A person relaxing in warm sunlight.","quizEligible":true}`.
+The containing object has `schemaVersion: 1`, `word: "<exact word ID>"` and `scenes: [ ... ]`. Array order is article display order.
+
+Catalogs are authoritative: only an **absent** catalog permits legacy synthesis (`id: "legacy"`, sense label "Illustrated usage").
+A declared but missing, hash-mismatched or structurally invalid catalog disables picture eligibility for that word; it does not delete
+the lexical article or fall back around an eligibility restriction. A missing or failed individual image drops that variant.
+Legacy fields, when retained for older apps, must reference a catalog scene with `quizEligible: true` and an identical description.
+Making that image article-only requires removing its legacy fields, not deleting its approved bytes.
+
+Quiz scenes must be text-free and must not reveal the Japanese answer through image text, descriptions or filenames shown to the learner.
+Mark explanatory diagrams, answer-bearing illustrations and scenes that cannot be fairly discriminated as `quizEligible: false`.
+Eligibility and semantic distinctness require editorial/visual review; a structural validator cannot establish them.
+Curated word-level `quiz_exclusions` still apply to every eligible scene. Variants do not create per-picture schedules.
+
+The manifest lists catalogs under a separate optional `scenes` map, hashed over LF-normalized text, rather than under `files`.
+Images remain under `images`, hashed byte-for-byte. Both maps contribute to `contentVersion`; omitting `scenes` retains the legacy
+calculation exactly. This lets older clients ignore the new catalogs without missing-file errors. Regenerate the manifest after
+catalog-only edits as well as word/image edits. Older apps understand only the optional legacy image fields, not named variants.
+
+### Generating and reviewing scenes
+
+`tools/onomatopoeia_scene_plan.json` inventories the uses taught by the original 200 cards and recorded later additions. It is authoring input, not a
+runtime payload. Article hashes pin that basis; existing-image hashes protect approved bytes. Planned eligibility is provisional
+until the generated picture is inspected. Do not infer either exhaustive coverage or owner acceptance from a generator succeeding.
+
+Install Pillow alongside the validator's PyYAML dependency. For a scene plan:
+
+```powershell
+python -X utf8 -B tools\generate_images.py --plan tools\onomatopoeia_scene_plan.json --check
+python -X utf8 -B tools\generate_images.py --plan tools\onomatopoeia_scene_plan.json --artifacts C:\path\outside-the-repo --subscription <subscription-id> --only <word>
+python -X utf8 -B tools\generate_images.py --plan tools\onomatopoeia_scene_plan.json --artifacts C:\path\outside-the-repo --apply
+```
+
+The generator uses the existing deployment and shared editorial style, renews expiring authentication, and retries confirmed
+rate-limit responses. Original PNGs and per-image request receipts stay in the supplied artifact directory. A completed image or
+cached original is reused without another paid request. An uncertain response stops rather than blindly spending again;
+`--retry-uncertain` is an explicit decision after investigating that request, not a routine retry flag. Existing outputs are never
+silently overwritten. Retain rejected attempts and use a new image filename for a deliberate revision.
+Run only one generator against a given artifact/output tree at a time. Provider rejection details and request IDs are retained
+when supplied; a rejected request is not a completed image or a visual-review verdict.
+
+The plan's per-scene `advisoryReview` must contain the actual output `imageSha256`, a `verdict` of `ACCEPT` or `ARTICLE_ONLY`, and
+the reviewer's observations. `ARTICLE_ONLY` requires `quizEligible: false`. Keep owner decisions separately; advisory review is not
+owner approval or a measured learning-effectiveness result. Inspect contact sheets, enlarging unclear images, before recording a verdict.
+After inspection, make new descriptions concise accounts of what the output actually shows, not generation instructions.
+Keep the original `prompt` unchanged so a clearer caption does not falsify provenance or trigger a paid regeneration.
+
+With `--plan`, **`--apply` makes no generation requests**: it preflights all selected pictures and hash-pinned reviews, then writes
+the catalogs. It does not rewrite lexical cards or add legacy fallbacks for newly illustrated words. Older clients consequently keep
+their existing legacy pictures while ignoring new catalog-only media without import errors. The original `--set ... --apply`
+workflow remains available for legacy single-image cards.
+
+Wait until generation and catalog review are complete before rebuilding a publication manifest.
+After applying catalogs, run `python -X utf8 -B tools\validate.py` and `python -X utf8 -B tools\build_manifest.py`; measure the final archive as well
+as the image budget. Publish reproducible prompts, output hashes, actual advisory observations and owner decisions in the image
+provenance record. Raw originals and authentication tokens do not belong in the content payload.
+
+The completed #45 collection is recorded in [onomatopoeia-scene-images.json](onomatopoeia-scene-images.json):
+200 word catalogs, 395 illustrations (120 preserved and 275 newly generated), with 273 quiz-eligible and 122 article-only scenes.
+108 words have multiple scenes; 194 have at least one eligible scene. The six wholly article-only words are ぎらぎら, ぐったり,
+すべすべ, とぼとぼ, のんびり and ぺらぺら. Their articles and other word-practice modes remain available.
+Every new output has a hash-pinned advisory observation; prior owner acceptance applies only to the original 120 images.
+These are collection-snapshot counts, not schema limits or proof of learning effectiveness.
+The later ぶかぶか addition and ぷにぷに paw-pad companion brought the collection to 201 catalogs and 397 illustrations.

@@ -1,0 +1,38 @@
+{
+  "snapshot": "fa197b9370bb546a22e550997e9005304c63e038",
+  "supersedesStatusOnly": "b208-review-routing-initial.json",
+  "commonPacket": "b208-packet-v2-fa197b9370bb",
+  "commonInventorySha256": "d41ec87d0bc4c44148f0f8131ea021bd169f605a34253db0bd002eb1499af64e",
+  "mechanicalPacket": "b208-mechanical-v2-fa197b9370bb",
+  "mechanicalInventorySha256": "3d137e9e9eb2ed7433a3166659bd8d89e37b3445f20c900ccdb0819f4c3c37d3",
+  "correctness": {
+    "sessionId": "e2e7f096-62f3-4588-be4f-88029bb241f3",
+    "requestedModel": "claude-opus-5.5",
+    "responseModels": {"claude-opus-5.5": 31},
+    "usageModels": {"claude-opus-5.5": 31},
+    "actualFamily": "Anthropic",
+    "maxCallsPerResponse": 1,
+    "overlaps": 0,
+    "receipt": "b208-review-runs/correctness/initial/receipt.json",
+    "statusAtRecord": "idle; initial report preserved; findings not yet reconciled"
+  },
+  "consistency": {
+    "sessionId": "2834d862-2954-48e6-b8aa-f964a45ea547",
+    "requestedModel": "gpt-6.2-sol",
+    "responseModels": {"gpt-6.2-sol": 56},
+    "usageModels": {"gpt-6.2-sol": 54},
+    "actualFamily": "OpenAI",
+    "maxCallsPerResponse": 1,
+    "overlaps": 0,
+    "receipt": "b208-review-runs/consistency/initial/receipt.json",
+    "statusAtRecord": "idle, confirmed by get_session before C3 launch; initial report preserved; findings not yet reconciled"
+  },
+  "comprehensibility": {
+    "sessionId": "7cd2b49e-4b27-4674-8c2c-47f1d1cd1222",
+    "requestedModel": "gemini-4-neon",
+    "actualFamily": null,
+    "statusAtRecord": "launched after C2 idle and operational audit; result pending",
+    "launchCorrection": "The first create_session request was rejected because a chat cannot override execution_location. The corrected request omitted that field and returned this child ID. This was argument validation, not a permission denial."
+  },
+  "limits": "All initial reviewers received the same two v2 packet inventories and no peer findings or writer scores. Actual family for C3 remains unverified. Original reports and initial routing record remain unchanged."
+}

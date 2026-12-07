@@ -1,0 +1,9 @@
+{
+  "failedShell": "4763",
+  "result": "No custody plan or repository artifacts were written by the failed attempt.",
+  "cause": "The inherited file-type allowlist omitted .diff; the B208 v2 snapshot preserves learner-v1-to-v2.diff.",
+  "investigation": "Read the actual failed path and its unified-diff header/body. It is the intended plain-text learner change record, not an unknown payload.",
+  "correction": "Add only .diff to the supported text artifact suffixes; retain all digest, path-boundary and negative-control checks.",
+  "originalProgram": "b208_initial_custody_attempt1.py",
+  "replacementAdapter": "b208_initial_custody.py"
+}

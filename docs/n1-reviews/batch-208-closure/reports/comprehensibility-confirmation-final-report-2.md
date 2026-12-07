@@ -1,0 +1,10 @@
+Completed the read-only, strictly serial B208 comprehensibility and scoped-coverage confirmation review on snapshot `905d3f665706fcb7c2172ce1d04af9e6022f32f0` (contentVersion `0e65ad074e7a7033`, manifest SHA256 `5a6d169c3f767266ba06e9ac526ee6b15e4c699d2dad1401945afa704cfafc5b`) and sent the full bounded confirmation report to session `6dd1a118-a06c-4937-9d2f-e1a66c7271cb`.
+
+**Summary:**
+- **Exposed model:** Gemini 4 Neon (`gemini-4-neon`).
+- **Inspections completed serially:** All 14 confirmation packet text/JSON files; 3 glyph source/probe images (`joyo-p140-match01.png`, `notes-default.png`, `notes-enlarged-same-font.png`); 13 changed-article mobile full captures; and 7 changed-article mobile table-right-edge captures. Desktop captures (13) and unchanged-article captures (23) were omitted and disclosed.
+- **Finding reconciliation:**
+  - **F1 (`kanji/巴.md:44`, coupled with `kanji/包.md:22`) — WITHDRAWN:** Direct pixel inspection of the 2010 Joyo Kanji Table p. 140 crop and the 16px/64px Yu Gothic probe captures confirms `包` has an open upper-left (`己`-like) interior rather than closed `巳`. Original F1 is withdrawn (preserving the initial report record), and the aligned "usual modern Japanese form ... 己-like" prose in `kanji/巴.md` and `kanji/包.md` is clear and accurate.
+  - **F2 (`kanji/巽.md:46`) — RESOLVED:** Internal jargon replaced with plain overlap guidance and English glosses for `風`, `譲`, `恭`, `敬`.
+  - **F3 (`kanji/彦.md:37`, `words/文質彬彬.md:40`) — RESOLVED:** "Nikkoku" expanded to "the dictionary Nihon Kokugo Daijiten".
+- **Verdicts (21 scopes; Correctness and Consistency/Quiz Safety unassigned):** **COMPREHENSIBILITY = CLEAN** and **SCOPED COVERAGE = CLEAN** across all 13 changed articles (retained passages only for `kanji/包.md` and `words/俊足.md`) and all 8 unchanged articles (carrying prior verdicts). No regressions found.

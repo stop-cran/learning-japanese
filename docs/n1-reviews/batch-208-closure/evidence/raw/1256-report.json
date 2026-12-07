@@ -1,0 +1,46 @@
+{
+  "androidRevision": "fb79ecd86659cbb8f6e458aee1acbe6e85cc4f20",
+  "status": "installed-unpublished-draft",
+  "manifestSha256": "5a6d169c3f767266ba06e9ac526ee6b15e4c699d2dad1401945afa704cfafc5b",
+  "contentVersion": "0e65ad074e7a7033",
+  "parsedWordsPerStage": 5824,
+  "casesPerStage": 31,
+  "coreJarSha256": "bd178c1a06a38d54da3d7babbefe17e67269a2fa5178e9f12c088c91480ce7a0",
+  "toolchainSha256": "b4ab43cf177a87976252bd5ebfc2d936e33f2f4a4cffbf91c267279d2d5797ed",
+  "harnessSha256": "1d80c0a9aae329aadee928ef412ad63dd737fbabe1378d0abcb84cb053f3a20c",
+  "compiledJarSha256": "afd2cf27e5f0f518e6901e10aeadace79b5dc44969798b83e9bf220f163c413f",
+  "runtimeDependencySha256": {
+    "kotlinx-serialization-core-jvm-1.8.1.jar": "3565b6d4d789bf70683c45566944287fc1d8dc75c23d98bd87d01059cc76f2b3",
+    "kotlinx-serialization-json-jvm-1.8.1.jar": "8769e5647557e3700919c32d508f5c5dad53c5d8234cd10846354fbcff14aa24"
+  },
+  "unchangedByFourHints": true,
+  "changesFromInitial": [
+    {
+      "head": "俊彦",
+      "typed": "俊足",
+      "before": "Wrong",
+      "after": "Alternative",
+      "matched": "俊足"
+    },
+    {
+      "head": "俊彦",
+      "typed": "しゅんそく",
+      "before": "Wrong",
+      "after": "KanaOnly",
+      "matched": "俊足"
+    }
+  ],
+  "targetHints": {
+    "巴": "One kanji",
+    "庄屋": "Start with 庄",
+    "広報": "Start with 広",
+    "文質彬彬": "Repeat 彬 without 々"
+  },
+  "limits": [
+    "Real ContentParser and TypedAnswer; the driver constructs actual WordCard fields, including typingAlternatives, but hints remain separate.",
+    "The counterfactual removes only four installed hints from the same current corpus. It is not a published historical baseline.",
+    "Thirty-one supplied inputs, not exhaustive Type-prompt uniqueness or unrestricted semantic substitutability.",
+    "The attested alternate spellings remain distinct from the requested primary spellings. 俊彦/俊足 additionally probes a known secondary-sense overlap; the runner reports the actual grade, not a linguistic verdict.",
+    "No UI/Room/importer/scheduler/device verification. Existing Alternative and hint controls are retained."
+  ]
+}
