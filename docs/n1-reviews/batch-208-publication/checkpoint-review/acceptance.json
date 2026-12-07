@@ -1,0 +1,182 @@
+{
+  "approved": true,
+  "snapshot": "11b6608ff3a9f4323d45205699b7cfc57a3a3184",
+  "contentCommit": "7148334d9b60997e6d32bea79c70f1ac9140b965",
+  "draftSha256": "0daa145001aac7c0a57b8d2f155fd98d718ece822b87572ec465afac03fea617",
+  "reviews": [
+    {
+      "stage": "consistency-confirmation",
+      "facet": "consistency",
+      "receipt": "b208-checkpoint-confirm-reviews/consistency-4849047a1c06-receipt.json",
+      "receiptSha256": "b850ec9219de4c581e33a1d3a98b841d950fe22acb54b718a81640ef56006da3",
+      "boundary": "b208-checkpoint-confirm-launch-consistency.json",
+      "reviewedDraftSha256": "b012860c7e510b1a28b7935aca7fa337ed750c768a38680367d44b72017653d3",
+      "observedResponseModels": {
+        "gpt-6.2-sol": 7
+      },
+      "observedUsageModels": {
+        "gpt-6.2-sol": 7
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted",
+      "correction": "b208-checkpoint-clarity-correction.json",
+      "correctionSha256": "794ce7dbb3927055073aa01a913aa1fb1e193c0860641cba7b10e3fb96421dc1"
+    },
+    {
+      "stage": "comprehensibility-confirmation",
+      "facet": "comprehensibility",
+      "receipt": "b208-checkpoint-clarity-reviews/comprehensibility-4d092e035f19-receipt.json",
+      "receiptSha256": "49aac6900377ffc0109087f1bb7a0ac547c0c5e133b25efc4b11f5b701783db7",
+      "boundary": "b208-checkpoint-clarity-launch-comprehensibility.json",
+      "reviewedDraftSha256": "0daa145001aac7c0a57b8d2f155fd98d718ece822b87572ec465afac03fea617",
+      "observedResponseModels": {
+        "gemini-4-neon": 7
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 7
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewStages": [
+    {
+      "stage": "consistency-initial",
+      "facet": "consistency",
+      "receipt": "b208-checkpoint-reviews/consistency-436d1a61446f-receipt.json",
+      "receiptSha256": "01bfeed2e206d71b9284469c33603038247c20f245669318f68932e5cfc75578",
+      "boundary": "b208-checkpoint-launch-consistency.json",
+      "reviewedDraftSha256": "dd800659190775eb10f3c0e73b73647c38be7f221cfc298ab9238c14031f9d48",
+      "observedResponseModels": {
+        "gpt-6.2-sol": 11
+      },
+      "observedUsageModels": {
+        "gpt-6.2-sol": 11
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted after correction"
+    },
+    {
+      "stage": "consistency-confirmation",
+      "facet": "consistency",
+      "receipt": "b208-checkpoint-confirm-reviews/consistency-4849047a1c06-receipt.json",
+      "receiptSha256": "b850ec9219de4c581e33a1d3a98b841d950fe22acb54b718a81640ef56006da3",
+      "boundary": "b208-checkpoint-confirm-launch-consistency.json",
+      "reviewedDraftSha256": "b012860c7e510b1a28b7935aca7fa337ed750c768a38680367d44b72017653d3",
+      "observedResponseModels": {
+        "gpt-6.2-sol": 7
+      },
+      "observedUsageModels": {
+        "gpt-6.2-sol": 7
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility-initial",
+      "facet": "comprehensibility",
+      "receipt": "b208-checkpoint-reviews/comprehensibility-7807b0286939-receipt.json",
+      "receiptSha256": "ac1fec28d49b9ce738503c5b58e674442e9b4f54200a7bed7dd2610aaee719e4",
+      "boundary": "b208-checkpoint-launch-comprehensibility.json",
+      "reviewedDraftSha256": "b012860c7e510b1a28b7935aca7fa337ed750c768a38680367d44b72017653d3",
+      "observedResponseModels": {
+        "gemini-4-neon": 11
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 11
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted after correction"
+    },
+    {
+      "stage": "comprehensibility-confirmation",
+      "facet": "comprehensibility",
+      "receipt": "b208-checkpoint-clarity-reviews/comprehensibility-4d092e035f19-receipt.json",
+      "receiptSha256": "49aac6900377ffc0109087f1bb7a0ac547c0c5e133b25efc4b11f5b701783db7",
+      "boundary": "b208-checkpoint-clarity-launch-comprehensibility.json",
+      "reviewedDraftSha256": "0daa145001aac7c0a57b8d2f155fd98d718ece822b87572ec465afac03fea617",
+      "observedResponseModels": {
+        "gemini-4-neon": 7
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 7
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    }
+  ],
+  "openFindings": [],
+  "findings": [
+    {
+      "id": "checkpoint-C2-F1",
+      "status": "resolved",
+      "evidence": "Original reviewer confirms separate valid-signature and author/committer facts in the final draft."
+    },
+    {
+      "id": "checkpoint-C2-F2",
+      "status": "resolved",
+      "evidence": "Background accounting aside and next-batch status claim removed; sequencing explicitly presented as a plan."
+    },
+    {
+      "id": "checkpoint-C3-F1",
+      "status": "resolved",
+      "evidence": "The historical1065/163 figures explicitly predate B208's six new kanji. Original clarity reviewer confirmed the one-parenthetical fix."
+    }
+  ],
+  "optional": [
+    {
+      "facet": "consistency",
+      "topic": "Retained-passage and confirmation-round scope",
+      "disposition": "applied and confirmed"
+    },
+    {
+      "facet": "consistency",
+      "topic": "Written Alternative versus matched KanaOnly input",
+      "disposition": "applied and confirmed"
+    },
+    {
+      "facet": "comprehensibility",
+      "topic": "Spell out the five commit roles",
+      "disposition": "optional; unchanged",
+      "reason": "The five identities and two linked publication endpoints are accurate; not an actionable defect."
+    },
+    {
+      "facet": "comprehensibility",
+      "topic": "Repeat俊足 before runner prompt",
+      "disposition": "optional; unchanged",
+      "reason": "The preceding sentence identifies the word and preserves the correct one-way distinction."
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "stage": "consistency-initial",
+      "facet": "consistency",
+      "start": "2026-12-07T07:31:05.798Z",
+      "end": "2026-12-07T07:32:33.084Z"
+    },
+    {
+      "stage": "consistency-confirmation",
+      "facet": "consistency",
+      "start": "2026-12-07T07:37:42.785Z",
+      "end": "2026-12-07T07:38:28.081Z"
+    },
+    {
+      "stage": "comprehensibility-initial",
+      "facet": "comprehensibility",
+      "start": "2026-12-07T07:40:12.670Z",
+      "end": "2026-12-07T07:42:12.155Z"
+    },
+    {
+      "stage": "comprehensibility-confirmation",
+      "facet": "comprehensibility",
+      "start": "2026-12-07T07:46:06.235Z",
+      "end": "2026-12-07T07:47:06.314Z"
+    }
+  ],
+  "correction": {
+    "path": "b208-checkpoint-correction.json",
+    "sha256": "106d2d598113cf30e586d59901d629d93cace52955f1d86cfaffebabcbd47593",
+    "disposition": "resolved by original reviewer; initial implementation record preserved"
+  },
+  "reviewLimits": "Two editorial facets across four serial stages, not new learner-content review. Consistency read all nine v1 packet/inventory files, then all five narrow confirmation files; seven unchanged evidence files carry their original reads. Comprehensibility read the complete v2 packet independently of the other editorial reports, then all five narrow v3 confirmation files. C2 approved v2; the writer verified the sole historical-count parenthetical against its already-read evidence, and C3 confirmed v3. No C2 reread of v3 is claimed. Response and usage labels are checked separately. Original reports and all three drafts remain. Hash/read extents establish delivery, not comprehension, hidden backend identity or physical process exit."
+}

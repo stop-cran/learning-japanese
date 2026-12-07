@@ -1,0 +1,6 @@
+Editorial Clarity Confirmation — B208 Issue #60 Checkpoint Draft (delivered to `6dd1a118-a06c-4937-9d2f-e1a66c7271cb`):
+
+- **Snapshot:** Receipt/main `11b6608ff3a9f4323d45205699b7cfc57a3a3184`; previous draft SHA256 `b012860c7e510b1a28b7935aca7fa337ed750c768a38680367d44b72017653d3`; final draft SHA256 `0daa145001aac7c0a57b8d2f155fd98d718ece822b87572ec465afac03fea617`.
+- **Model:** Gemini 4 Neon (`gemini-4-neon`).
+- **Read coverage:** Complete serial reads of all 5 files in `b208-checkpoint-clarity-correction-11b6608ff3a9` (`snapshot.txt`, `inventory.json`, `01-draft.md`, `02-draft.diff`, `03-original-report.md`); prior evidence from `b208-checkpoint-review-11b6608ff3a9-v2` carried, not reread.
+- **Result:** **RESOLVED / CLEAN.** Line 17's added parenthetical `(before B208's six new kanji were published)` cleanly disambiguates the pre-push 1,065/163 base from line 5's 1,065 N1 placements, with no regressions (`02-draft.diff` confirms no other changes). The two prior optional polish items remain nonblocking and unapplied.
