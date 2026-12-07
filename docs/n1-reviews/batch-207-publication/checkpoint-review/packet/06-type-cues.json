@@ -1,0 +1,132 @@
+{
+  "record": {
+    "schemaVersion": 1,
+    "kind": "retained-word-type-spelling-cues",
+    "status": "published; exact commit CI/archive/packages verified",
+    "baseCommit": "078eff5f436e8b8e4800e48184feef739d624d89",
+    "request": "https://github.com/stop-cran/learning-japanese/issues/60#issuecomment-7463651781",
+    "scope": [
+      "words/ぜひ.md",
+      "words/ぜひとも.md"
+    ],
+    "change": "Add only typing_hint: hiragana to each existing word. No new accepted spellings, identifiers, titles, readings, levels, alternatives or multiple-choice fields.",
+    "rationale": "Both unchanged articles teach kanji spellings that the actual Type grader rejects. The cue requests the existing headword's script without revealing the word.",
+    "changedReusedPassages": [
+      {
+        "path": "words/ぜひ.md",
+        "beforeSha256": "5998ab3d7b5f16fa6a898cc0fb65bb4c51b68ff142c63450aea16bbc9684be95",
+        "afterSha256": "6063879ae39c08fa2b154ee6abc5e9334fad42a68f9a95343decdfa348b32ac9",
+        "changedReusedPassages": [
+          {
+            "before": "type: kango\n",
+            "after": "type: kango\ntyping_hint: hiragana\n",
+            "typingHintChange": {
+              "before": null,
+              "after": "hiragana",
+              "reason": "The article teaches a kanji spelling that the real Type grader rejects. Request the existing kana headword's script without changing grading or exposing the answer."
+            }
+          }
+        ],
+        "declaredHintAccepted": true,
+        "undeclaredHintRejected": "Reused metadata changed outside recorded safeguards"
+      },
+      {
+        "path": "words/ぜひとも.md",
+        "beforeSha256": "05ed5cd0f1bd4d6c299e6ac3b8f00f8ec08b5d2c6506d65f7b7f712b3a6044be",
+        "afterSha256": "2b70d873ff560be23d56b5e848187fcfb684cf91bd0ee4775575e7dcf09a5ccf",
+        "changedReusedPassages": [
+          {
+            "before": "type: kango\n",
+            "after": "type: kango\ntyping_hint: hiragana\n",
+            "typingHintChange": {
+              "before": null,
+              "after": "hiragana",
+              "reason": "The article teaches a kanji spelling that the real Type grader rejects. Request the existing kana headword's script without changing grading or exposing the answer."
+            }
+          }
+        ],
+        "declaredHintAccepted": true,
+        "undeclaredHintRejected": "Reused metadata changed outside recorded safeguards"
+      }
+    ],
+    "runtime": {
+      "beforeManifestSha256": "b382db381a6ca4d4f9488244a20e8820fea78c80b8ccdc73dd7a49c57bd51ca2",
+      "afterManifestSha256": "9e6ebd5bf947eabce36f0df2ef5f683c406a7dba3924a7e4085757f19f5deb34",
+      "beforeContentVersion": "6a780488f52bc7e8",
+      "afterContentVersion": "011b861a14d50832",
+      "additions": [],
+      "changed": [
+        "words/ぜひ.md",
+        "words/ぜひとも.md"
+      ],
+      "removals": [],
+      "allOtherRuntimeHashesUnchanged": true
+    },
+    "verification": {
+      "androidCommit": "fb79ecd86659cbb8f6e458aee1acbe6e85cc4f20",
+      "parsedWords": 5812,
+      "sampledGradingOutcomes": 26,
+      "baseline": "Three taught kanji inputs are Wrong without a hiragana cue; the targeted assertion exits1.",
+      "candidate": "All three rejected taught spellings receive the hiragana cue; every sampled grading outcome remains unchanged.",
+      "metadataControls": "Both declared typingHintChange records pass; both edits without those records are rejected.",
+      "bodyEquality": "Both article bodies are byte-identical to the base after LF normalization.",
+      "workingTreeReplay": "Fresh execution on the edited checkout reproduces the private trial receipt byte-for-byte.",
+      "contentValidationErrors": 0,
+      "pythonUnitTests": 515,
+      "pythonUnitResult": "OK",
+      "localBudget": "Passed on the Windows checkout; raw CRLF-sensitive figures are not shipped ZIP sizes.",
+      "trialBinding": "trial.json is the accepted base manifest plus exactly two overlays; their after-hashes equal the signed candidate manifest entries. The private run and later working-tree replay are not relabelled as executions on the signed commit."
+    },
+    "sourceAccounting": {
+      "delivered": 1060,
+      "remaining": 168,
+      "newAdditions": 0
+    },
+    "precedingCheckpoint": {
+      "url": "https://github.com/stop-cran/learning-japanese/issues/60#issuecomment-7465784208",
+      "evidence": "../batch-206-publication/checkpoint-review/inventory.json"
+    },
+    "review": {
+      "status": "accepted",
+      "acceptance": "review-acceptance.json",
+      "acceptanceSha256": "9f75c012e989df8ef5f9118817e3684077bc4e087c36c94b8136e2f4390af754",
+      "scope": "Only the two existing typing_hint additions, their implications and integration. No new learner file; proportional single-reviewer review."
+    },
+    "runtimePublished": true,
+    "limits": [
+      "The native witness executes the pinned real core parser and grader, not an Android UI, importer, Room, scheduler or phone.",
+      "The 23 pre-B206 alternate-spelling witnesses plus three controls are a bounded sample, not an exhaustive current-mapping or Type-prompt-uniqueness audit.",
+      "This is a script-cue repair, not a general synonym-acceptance fix; no typing_alternatives or grading behavior is changed.",
+      "The 168 remaining name-use additions, final reconciliation and the separate pre-existing Android rare-font issue remain open."
+    ],
+    "reviewedSnapshot": "99ac2eecf46bc3785924a96e3988ee57982fa4a1",
+    "publication": {
+      "commit": "6a6e6647b2c08814ec964887fafc7048a75f0d4a",
+      "runId": "47711308500",
+      "ciUrl": "https://github.com/stop-cran/learning-japanese/actions/runs/47711308500",
+      "provenance": "publication/provenance.json"
+    }
+  },
+  "publication": {
+    "contentCommit": "6a6e6647b2c08814ec964887fafc7048a75f0d4a",
+    "baseCommit": "078eff5f436e8b8e4800e48184feef739d624d89",
+    "reviewedSnapshot": "99ac2eecf46bc3785924a96e3988ee57982fa4a1",
+    "reviewAcceptanceSha256": "9f75c012e989df8ef5f9118817e3684077bc4e087c36c94b8136e2f4390af754",
+    "ciRunId": "47711308500",
+    "ciUrl": "https://github.com/stop-cran/learning-japanese/actions/runs/47711308500",
+    "manifestSha256": "9e6ebd5bf947eabce36f0df2ef5f683c406a7dba3924a7e4085757f19f5deb34",
+    "contentVersion": "011b861a14d50832",
+    "verifiedRuntimeHashes": 11323,
+    "releaseUrl": "https://github.com/stop-cran/learning-japanese/releases/tag/content-6a6e6647b2c08814ec964887fafc7048a75f0d4a",
+    "indexedPackages": 4,
+    "ciReceiptSha256": "91d00cfa1ab17f7c685742429dca5572870b9b340a7425a1ea83187e1a9d0e53",
+    "zipReceiptSha256": "19e445a79d67b55ec73e4bd3ee3342fc069a3567126eb22b64d207ceef779fcd",
+    "sourceAccounting": {
+      "delivered": 1060,
+      "remaining": 168,
+      "newAdditions": 0
+    },
+    "limits": "Exact-commit, point-in-time delivery checks. Runtime/exported-tree equality, not eternal ZIP-container or release-asset immutability. No new device or whole-set acceptance."
+  },
+  "scope": "Separate already-published retained-word cue repair, not B207 additions."
+}

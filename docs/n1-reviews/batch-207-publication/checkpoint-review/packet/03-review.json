@@ -1,0 +1,325 @@
+{
+  "snapshot": "f25e5cbbf4d61761a391f33ba0ed352b0312e817",
+  "findings": [
+    {
+      "id": "C1-F1+C2-F1",
+      "severity": "Minor",
+      "facet": "correctness and scoped coverage",
+      "article": "words/巌壁.md",
+      "lines": [
+        33
+      ],
+      "disposition": "resolved",
+      "claim": "The explicit 岸壁 comparison gave its true harbor sense without the relevant overlapping shoreline/cliff-wall sense.",
+      "change": "State both senses and partial overlap; retain spelling/context guidance without a frequency claim, new card or grading change.",
+      "evidence": "Full pinned JMdict1217050 senses1/2 and1839140; all three original reviewers confirm their assigned facets.",
+      "deduplication": "Claude and GPT independently found the same omission. Different facet labels do not make two defects.",
+      "confidence": "High in the source fact and localized omission."
+    },
+    {
+      "id": "C1-F2+C3-F1",
+      "severity": "Minor",
+      "facet": "correctness and comprehensibility",
+      "article": "kanji/嵩.md",
+      "initialLines": [
+        48
+      ],
+      "disposition": "resolved",
+      "claim": "The note inferred a grow-worse meaning through accumulating debt and referred to an unshown source gloss with an unclear antecedent.",
+      "change": "Remove the note; do not add rare examples, expand frozen readings or claim the KANJIDIC gloss's provenance is known.",
+      "evidence": "1372880's かさむ is neutral accumulation;2016200/2185610 support different こうじる/こうずる verbs. The card no longer teaches the removed gloss. All original reviewers confirm the correction.",
+      "deduplication": "Claude supplied the lexical-evidence concern; Gemini supplied the complementary dangling-reference concern in the same note. One edited defect, not a model ranking or two independent corrections.",
+      "confidence": "High in the dangling reference and neutral primary sense; the original attribution criticism was medium-confidence and the KANJIDIC gloss's origin remains unestablished."
+    }
+  ],
+  "reviewCorrections": [
+    {
+      "id": "C1-source-scope",
+      "disposition": "resolved",
+      "evidence": "The reviewer clarified that plausible meant not independently fetched, not a consequential unresolved claim. Its source-attributed CLEAN judgments used adequate carried observations; its confirmation freshly fetched the Mozi fragment. The other Shinjigen/Daijisen claims remain carried for that reviewer, with a separate fresh writer recheck."
+    },
+    {
+      "id": "C1-comparison-paths",
+      "disposition": "resolved",
+      "evidence": "Uninspected 岩/峰 comparisons meant the kanji articles. The retained words/岩.md and words/峰.md were read in full and assessed only in their changed-passage scope."
+    },
+    {
+      "id": "C2-lint-scope",
+      "disposition": "resolved",
+      "evidence": "The reviewer corrected the initial binding's exit0 interpretation: it was the single-article Ada readability lint for 嶺, not legacy n1_batch_tool lint. Original invocation/output inspected; legacy exit1,10 errors/29 warnings and the unchanged 分わ.け omission remain explicit. No scoped verdict changed."
+    },
+    {
+      "id": "C3-image-arithmetic",
+      "disposition": "resolved",
+      "evidence": "The initial14 inspected images were eight mobile full captures plus six edges. The omitted30 were17 desktop full, nine mobile full and four edges. The original nine-word/eleven-mobile phrases were corrected to six words and13 mobile captures including edges. Original report unchanged; no omitted image was retroactively claimed inspected."
+    }
+  ],
+  "verdictScopes": {
+    "correctness": "All17 initial article bodies, all147 supplied families and five complete comparison articles. Retained scope is changed passages/interactions only. No initial images or fresh publisher fetches; correction confirmation reads both complete corrected articles and five relevant families, and freshly fetches the Mozi fragment. Other publisher claims remain explicitly carried.",
+    "consistency": "All17 initial bodies; retained deltas, allocation, reciprocity, source/manifest integration, actual native mechanisms and bounded quiz evidence. Dictionary/comparison coverage is enumerated in the full report, not a whole147-family/97-comparison claim. Confirmation freshly checks signed bytes and all17 headers, reads both corrected articles, five families, original lint invocation/outputs, supplied native results and18 Type rows; three mobile images inspected.",
+    "comprehensibility": "All17 initial bodies with retained-delta scope, eight primary families and carried publisher observations; no139 other-family or97-comparison full-read claim. Fourteen initial mobile images and all five fresh correction captures were reported inspected. Both complete corrected bodies and actual diff read;15 other article verdicts carry unchanged bytes."
+  },
+  "responseCounts": {
+    "correctness": {
+      "initial": 21,
+      "confirmation": 5
+    },
+    "consistency": {
+      "initial": 122,
+      "confirmation": 16
+    },
+    "comprehensibility": {
+      "initial": 33,
+      "confirmation": 12
+    }
+  },
+  "usageCounts": {
+    "correctness": {
+      "initial": 21,
+      "confirmation": 5
+    },
+    "consistency": {
+      "initial": 122,
+      "confirmation": 16
+    },
+    "comprehensibility": {
+      "initial": 33,
+      "confirmation": 12
+    }
+  },
+  "actualResponseAndUsageModels": {
+    "correctness": "claude-opus-5.5",
+    "consistency": "gpt-6.2-sol",
+    "comprehensibility": "gemini-4-neon"
+  },
+  "articleVerdicts": [
+    {
+      "article": "kanji/分.md",
+      "runtimeSha256": "f19acadccd08e1c662aee54c3f9a85744589901c185015f19efcedf602e9d5d0",
+      "correctness": "CLEAN",
+      "consistencyQuizSafety": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "retained delta and batch interactions",
+      "reviewBasis": "Initial verdicts carried under exact unchanged Git bytes, not fresh rereads."
+    },
+    {
+      "article": "kanji/別.md",
+      "runtimeSha256": "f3f9e147848151b0b410af379b75ce61a125d0bbae32094dad72a289b7d38709",
+      "correctness": "CLEAN",
+      "consistencyQuizSafety": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "retained delta and batch interactions",
+      "reviewBasis": "Initial verdicts carried under exact unchanged Git bytes, not fresh rereads."
+    },
+    {
+      "article": "kanji/壁.md",
+      "runtimeSha256": "22b2299cf06d8bf7529ac3b36c34ad4cffd7b67f39bef61a286dadb9edbed1c7",
+      "correctness": "CLEAN",
+      "consistencyQuizSafety": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "retained delta and batch interactions",
+      "reviewBasis": "Initial verdicts carried under exact unchanged Git bytes, not fresh rereads."
+    },
+    {
+      "article": "kanji/尭.md",
+      "runtimeSha256": "574e8765769cb6c6894447fa61d673c69fec0fe0bf458256165edf205888f5a1",
+      "correctness": "CLEAN",
+      "consistencyQuizSafety": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "complete new article",
+      "reviewBasis": "Initial verdicts carried under exact unchanged Git bytes, not fresh rereads."
+    },
+    {
+      "article": "kanji/峻.md",
+      "runtimeSha256": "2b75ca41bfacfbf22f2dbaa6819b38b39ed1b8e7323e87ced6d8a1b53bde39f0",
+      "correctness": "CLEAN",
+      "consistencyQuizSafety": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "complete new article",
+      "reviewBasis": "Initial verdicts carried under exact unchanged Git bytes, not fresh rereads."
+    },
+    {
+      "article": "kanji/嵩.md",
+      "runtimeSha256": "32cb07160c17f421ad67e133df8b349117ca634f3b0d83e9f51f24ded9e44f0a",
+      "correctness": "CLEAN",
+      "consistencyQuizSafety": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "complete new article",
+      "reviewBasis": "All three original reviewers read both complete corrected articles and the actual diff, each confirming its own facet and scoped coverage."
+    },
+    {
+      "article": "kanji/嶺.md",
+      "runtimeSha256": "55fb1252ad2296f9d943234dab0a66927d571c7278f3d116fb6e2fd0bdd5dc9d",
+      "correctness": "CLEAN",
+      "consistencyQuizSafety": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "complete new article",
+      "reviewBasis": "Initial verdicts carried under exact unchanged Git bytes, not fresh rereads."
+    },
+    {
+      "article": "kanji/巌.md",
+      "runtimeSha256": "c4f4ca6d973d36b1c93e2b11a1eebc2693687a3969817f5cef7aaf2840f1d03d",
+      "correctness": "CLEAN",
+      "consistencyQuizSafety": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "complete new article",
+      "reviewBasis": "Initial verdicts carried under exact unchanged Git bytes, not fresh rereads."
+    },
+    {
+      "article": "kanji/水.md",
+      "runtimeSha256": "605838a23ed42ae6e011e45c3f72d78d550b6cb3f0daa78a29cde32e431d2c11",
+      "correctness": "CLEAN",
+      "consistencyQuizSafety": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "retained delta and batch interactions",
+      "reviewBasis": "Initial verdicts carried under exact unchanged Git bytes, not fresh rereads."
+    },
+    {
+      "article": "words/分水嶺.md",
+      "runtimeSha256": "62b9b5503820a63bc8b1f8f9632bd79d90f540305f1a55b9d3a9b7feff48198b",
+      "correctness": "CLEAN",
+      "consistencyQuizSafety": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "complete new article",
+      "reviewBasis": "Initial verdicts carried under exact unchanged Git bytes, not fresh rereads."
+    },
+    {
+      "article": "words/尭尭.md",
+      "runtimeSha256": "d55046c111dcb091df0a5765f58903998203bce33c806ed55da6b4259ff2377d",
+      "correctness": "CLEAN",
+      "consistencyQuizSafety": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "complete new article",
+      "reviewBasis": "Initial verdicts carried under exact unchanged Git bytes, not fresh rereads."
+    },
+    {
+      "article": "words/岩.md",
+      "runtimeSha256": "2264bbdb9dbc4e72bf18938c624cf3415905aaac17df3bfe8dc695ed8fc979f4",
+      "correctness": "CLEAN",
+      "consistencyQuizSafety": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "retained delta and batch interactions",
+      "reviewBasis": "Initial verdicts carried under exact unchanged Git bytes, not fresh rereads."
+    },
+    {
+      "article": "words/峰.md",
+      "runtimeSha256": "c662952550098e0a5d1f8e9446a325851fc5b68a3e131663ae2498bed23a7af2",
+      "correctness": "CLEAN",
+      "consistencyQuizSafety": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "retained delta and batch interactions",
+      "reviewBasis": "Initial verdicts carried under exact unchanged Git bytes, not fresh rereads."
+    },
+    {
+      "article": "words/峻別.md",
+      "runtimeSha256": "c0f56681b3401e8b299c5a610f1273482cc8d78ede7c30da42eee10c182e93b4",
+      "correctness": "CLEAN",
+      "consistencyQuizSafety": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "complete new article",
+      "reviewBasis": "Initial verdicts carried under exact unchanged Git bytes, not fresh rereads."
+    },
+    {
+      "article": "words/嵩.md",
+      "runtimeSha256": "72ed985e63804046a3fc95f528110aab5c82970a951168f929cd4ccbad163617",
+      "correctness": "CLEAN",
+      "consistencyQuizSafety": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "complete new article",
+      "reviewBasis": "Initial verdicts carried under exact unchanged Git bytes, not fresh rereads."
+    },
+    {
+      "article": "words/嵩む.md",
+      "runtimeSha256": "2b1e90d73b0b86a5a6982401cd0a85067cb1893bcc9d8b52a49e8f2ce2867b63",
+      "correctness": "CLEAN",
+      "consistencyQuizSafety": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "complete new article",
+      "reviewBasis": "Initial verdicts carried under exact unchanged Git bytes, not fresh rereads."
+    },
+    {
+      "article": "words/巌壁.md",
+      "runtimeSha256": "abe0d0464c5c94be0086137cb31b7ec267b66dc257fab267edf9a1790e3c1fe5",
+      "correctness": "CLEAN",
+      "consistencyQuizSafety": "CLEAN",
+      "comprehensibility": "CLEAN",
+      "scopedCoverage": "CLEAN",
+      "scope": "complete new article",
+      "reviewBasis": "All three original reviewers read both complete corrected articles and the actual diff, each confirming its own facet and scoped coverage."
+    }
+  ],
+  "optionalDispositions": [
+    {
+      "source": "C1+C3",
+      "topic": "Explicit 尭 phonetic labeling or a phonetic field",
+      "disposition": "optional",
+      "action": "Unapplied; the sourced older-form account remains, and optional metadata absence is not a denial of a phonetic."
+    },
+    {
+      "source": "C1",
+      "topic": "峰's unrestricted 嶺 spelling note",
+      "disposition": "optional",
+      "action": "The reviewer says the existing hedge is accurate; unchanged."
+    },
+    {
+      "source": "C2",
+      "topic": "Non-queued ね/がけ recognition notes",
+      "disposition": "optional",
+      "action": "Unapplied; source-only extras remain in the safety evidence, without expanding the frozen inventory."
+    },
+    {
+      "source": "C2",
+      "topic": "嵩む amount emphasis or broader meaning guards",
+      "disposition": "optional",
+      "action": "Unapplied; no ambiguous supported draw was established. Do not add guards from shared English substrings alone."
+    },
+    {
+      "source": "C2",
+      "topic": "尭尭 recognition versus Type wording",
+      "disposition": "optional",
+      "action": "Unapplied; literary recognition is a usage qualification, not a claimed exemption from SRS Type."
+    },
+    {
+      "source": "C3",
+      "topic": "Modern 領 reading beside the phonetic account",
+      "disposition": "optional",
+      "action": "Unapplied; avoid implying that a present-day component reading predicts all compound readings."
+    },
+    {
+      "source": "C3",
+      "topic": "Plain-English expansion of search-only",
+      "disposition": "optional",
+      "action": "Unapplied; the following sentence already supplies the practical spelling caution."
+    }
+  ],
+  "limits": [
+    "CLEAN means no actionable defect established in the assigned bounded scope, not exhaustive linguistic certification. Facets differ although the initial sample and source access are identical; no general model benchmark follows.",
+    "Fresh writer publisher checks are not retroactive independent-reviewer fetches. Original carried-source and comparison-coverage limits remain; the unestablished KANJIDIC grow-worse provenance is outside the teaching after removal.",
+    "Recorded14 initial and five confirmation Gemini image requests support the stated scope but are not pixel-exposure or comprehension proof. Its corrected omissions and actual legibility observations are preserved. Browser/GFM evidence is not Android, phone-font or accessibility acceptance.",
+    "Five targeted JVM suites were rerun on exactly the corrected worktree bytes before the signed correction commit. The manifest and all consumed source hashes bind them to the commit; this is not a later whole-app build.",
+    "Actual core drives kanji selectors and Type parsing/grading. Word selectors use exact source fragments, a WordDirection compile stand-in and Python serialization. Finite cases do not prove arbitrary-pool, scheduler, importer/Room/UI/device or semantic completeness.",
+    "Native reading records3008 kanji draws with0 candidate exposures and226 expected unsafe-control exposures; word Reading records2176 draws with0 new-word violations and136 pre-existing 峰/ね exposures. Do not call the latter wholly clean. Meaning covers direct symmetric non-transitive guards and separate counterfactual/guarded counts.",
+    "All5818 words were parsed in each Type stage and18 supplied inputs kept their grades with and without six hints. Hints are display cues, not accepted-alternative or reading-option changes; prompt uniqueness is not exhaustively checked.",
+    "Legacy reading_options and n1_batch_tool lint remain exit1 diagnostics. The former overapproximates fallback after preferred slots; the latter has10 errors/29 warnings including a genuine unchanged 分わ.け omission. Neither is silently relabeled green.",
+    "Original515-unit run and reverse evidence are carried, not rerun for two prose changes. Reverse kanji is a retained port; reverse word is a full pinned-dictionary screen of six unchanged donor keys, not native exhaustive reverse execution.",
+    "Exact corrected local Git archive verifies11339 runtime hashes,16 additions/six modifications/no removals; indexed packages and budgets pass locally. Public exact-SHA CI, GitHub ZIP/signatures and uploaded-package delivery are still separate pending gates.",
+    "Accepted accounting remains1060/1228 additions,168 absent until verified publication. Existing Android issue147/font limits and the retained 峰 issue70 are not claimed fixed; the overall N1 mission remains open.",
+    "Original reports, failures, narrowed scopes and corrections remain archived. Private events, hidden reasoning, credentials, generated binaries and full publisher pages are excluded."
+  ]
+}
