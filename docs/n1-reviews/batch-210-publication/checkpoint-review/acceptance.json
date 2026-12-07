@@ -1,0 +1,128 @@
+{
+  "approved": true,
+  "snapshot": "a2dc6da69bbe697b96c2acf2cc96881e87507607",
+  "contentCommit": "568514ee5241af6baf4a520466a109922f241b2e",
+  "draftSha256": "2ca62072d5cad38673a2324716f2a90f1d96869507f3e92208bfdae1c78caf4e",
+  "reviews": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b210-checkpoint-reviews/consistency-60faab99e227-receipt.json",
+      "receiptSha256": "a45f7f6e50d69272b9542959d26a63d3ed65b453680f0dbb6650a5c5b8f459d0",
+      "boundary": "b210-checkpoint-launch-consistency.json",
+      "reviewedDraftSha256": "2ca62072d5cad38673a2324716f2a90f1d96869507f3e92208bfdae1c78caf4e",
+      "observedResponseModels": {
+        "gpt-6.2-sol": 11
+      },
+      "observedUsageModels": {
+        "gpt-6.2-sol": 11
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b210-checkpoint-reviews/comprehensibility-2be4f288afec-receipt.json",
+      "receiptSha256": "52a3b83bad9c104387d6c25aed173278203e45896cedb2ef3bc0fe02c4a9337b",
+      "boundary": "b210-checkpoint-launch-comprehensibility.json",
+      "reviewedDraftSha256": "2ca62072d5cad38673a2324716f2a90f1d96869507f3e92208bfdae1c78caf4e",
+      "observedResponseModels": {
+        "gemini-4-neon": 16
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 16
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewStages": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b210-checkpoint-reviews/consistency-60faab99e227-receipt.json",
+      "receiptSha256": "a45f7f6e50d69272b9542959d26a63d3ed65b453680f0dbb6650a5c5b8f459d0",
+      "boundary": "b210-checkpoint-launch-consistency.json",
+      "reviewedDraftSha256": "2ca62072d5cad38673a2324716f2a90f1d96869507f3e92208bfdae1c78caf4e",
+      "observedResponseModels": {
+        "gpt-6.2-sol": 11
+      },
+      "observedUsageModels": {
+        "gpt-6.2-sol": 11
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b210-checkpoint-reviews/comprehensibility-2be4f288afec-receipt.json",
+      "receiptSha256": "52a3b83bad9c104387d6c25aed173278203e45896cedb2ef3bc0fe02c4a9337b",
+      "boundary": "b210-checkpoint-launch-comprehensibility.json",
+      "reviewedDraftSha256": "2ca62072d5cad38673a2324716f2a90f1d96869507f3e92208bfdae1c78caf4e",
+      "observedResponseModels": {
+        "gemini-4-neon": 16
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 16
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "start": "2026-12-07T17:29:14.555Z",
+      "end": "2026-12-07T17:30:34.060Z"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "start": "2026-12-07T17:31:38.381Z",
+      "end": "2026-12-07T17:33:56.749Z"
+    }
+  ],
+  "openFindings": [],
+  "findings": [],
+  "optional": [
+    {
+      "facet": "consistency",
+      "topic": "Say 'eight mapped word articles' in the Added paragraph",
+      "disposition": "optional; unchanged",
+      "reason": "The sentence already ties the eight articles to the eighteen reciprocal support pairs, after naming the six new words and ten retained articles. The comprehensibility reviewer found the count distinctions clear."
+    },
+    {
+      "facet": "consistency",
+      "topic": "Name the derived content-version update beside the one-word manifest digest change",
+      "disposition": "optional; unchanged",
+      "reason": "The Delivery paragraph already states the resulting contentVersion 2e8745c882b1be2a; the content version derives from the manifest, so the final-change sentence is accurate without repeating it."
+    },
+    {
+      "facet": "consistency",
+      "topic": "State in the issue text that reverse checks were source-based",
+      "disposition": "optional; unchanged",
+      "reason": "The draft already bounds the finite tests to real Kanji/typing core and extracted Word selectors rather than the whole app; the source-based reverse checks are recorded in the linked closure and receipt."
+    },
+    {
+      "facet": "consistency",
+      "topic": "Separate run status from publication-receipt download verification in the Delivery paragraph",
+      "disposition": "optional; unchanged",
+      "reason": "The reviewer confirmed the sentences match the delivery record. Both are true: the exact-commit runs passed and the recorded verification followed upload and public download."
+    }
+  ],
+  "packets": [
+    {
+      "folder": "b210-checkpoint-review-a2dc6da69bbe",
+      "label": "packet",
+      "inventorySha256": "86d26f9e7b87b6b41d74e1312b45aef643cb7966df828431bc8bb482a51dfddb"
+    }
+  ],
+  "reviewLimits": "Two serial editorial facets, not another learner-content review. Each reviewer read all eight shared packet files in full with complete matched view ranges. C2 cross-checked the draft against the supplied delivery, reconciliation, coverage, gate, ledger and limit records and resolved the three pinned document links against Git blobs in the authorized worktree; it made no live fetches, test executions or pixel review. C3 additionally read the render metadata and visually inspected the desktop image and both overlapping mobile tiles, as its event log confirms; it did not reopen the untiled mobile image or any learner article. The writer separately verified all eight live GitHub targets and inspected both browser widths. Response and usage labels are verified separately, not inferred from launch labels or hidden backend metadata. Full original reports, the final summaries and the unchanged draft remain. Read delivery, comprehension, browser rendering, live GitHub rendering, native-device behavior and physical process exit are distinct claims.",
+  "writerAdjudication": {
+    "source": "b210-checkpoint-adjudication.json",
+    "sha256": "7858d346f42bde7e9f03dba1ea38942da27f6b13ec542a5da247c0047ca08d66"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "closureAudit": {
+    "batch": "210",
+    "baseCommit": "1fe8f3b5f6728febec851b7ea5b4ea8ce3ddd359",
+    "draftKanji": 5,
+    "newWords": 6,
+    "changedReusedArticles": 10,
+    "requiredReciprocalPairs": 18,
+    "activatedBaselinePairs": 0,
+    "readingDispositions": 20,
+    "curatedOfferedKeys": 5,
+    "sourceOnlyOfferedKeys": 0,
+    "dictionaryFamilies": 120,
+    "exactBaseRuntimePreservedOutsideRecordedChanges": true,
+    "manifestFresh": true,
+    "contentVersion": "2e8745c882b1be2a",
+    "limits": "Mechanical draft audit, not lexical-allocation/naturalness verification, independent review, native/phone acceptance or publication."
+  },
+  "closureValidation": "0 error(s)\n",
+  "expandedTests": {
+    "command": "python -B -X utf8 -m unittest discover -s tools -p test_*.py",
+    "count": 526,
+    "seconds": 111.063,
+    "result": "OK",
+    "outputSha256": "9e46ae51f1f9fbe7f7d603b6202eec9165ace9e48fcaa234861e23f96658dbb8",
+    "limits": "Earlier completed run on this same unchanged signed tree, not re-executed by this freeze script."
+  },
+  "finalCopy": {
+    "snapshot": "6069b8c188750c489b7bec8af4f23fe496ca6add",
+    "contentVersion": "2e8745c882b1be2a",
+    "manifestSha256": "507545ebb377cde13a890dd99df193b99f58a937d00ece669915794ca9b11880",
+    "packet": "b210-final-confirmation-6069b8c18875",
+    "packetInventorySha256": "7a2f05832c9fa26941908f8b81eb886f960e44590751dd62c901241179a7ba72",
+    "checks": {
+      "validate": {
+        "path": "b210-final-copy-gates/validate.txt",
+        "sha256": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5",
+        "exitCode": 0
+      },
+      "manifest": {
+        "path": "b210-final-copy-gates/manifest.txt",
+        "sha256": "eeacecee8107e9faec17c17660f18b5d00a2e2fd3c85143a388c7d1687a08b95",
+        "exitCode": 0
+      },
+      "audit": {
+        "path": "b210-final-copy-gates/audit.txt",
+        "sha256": "26a9c495088b8d00e37bfe9d2fc257356010ea5d55bc93b11aa989da15c36de0",
+        "exitCode": 0
+      },
+      "archive": {
+        "path": "b210-final-copy-gates/archive.txt",
+        "sha256": "f260361cf00f00bc8ddf77dc774cc9549aa10def21bbd9a88538c818db304a17",
+        "exitCode": 0
+      },
+      "packages": {
+        "path": "b210-final-copy-gates/packages.txt",
+        "sha256": "d83745357b74f894928f370d9fa0e05a65b4d2e6d9df604fee33d52044c1f40c",
+        "exitCode": 0
+      },
+      "readability": {
+        "path": "b210-final-copy-gates/readability.txt",
+        "sha256": "00e8791bae5f3437a085f5d72703807df80f27ace19d0bbb344511603a568381",
+        "exitCode": 0
+      }
+    },
+    "renderResultsSha256": "928c47203853ae29114d8d08dac67a71a47fb5ac6c2fc257e91ba128bd1fdfee",
+    "authorInspectedImages": [
+      {
+        "path": "b210-author-final-render/desktop-14.png",
+        "sha256": "588ba20505395ea6f083254dd284a2cbbefd85b836971bb9bb8c4baf87ef281e"
+      },
+      {
+        "path": "b210-author-final-render/mobile-14.png",
+        "sha256": "8da1cb3b72695276f71af3b496465463f96824f3fe1b4477f484b6d3fb336e41"
+      }
+    ],
+    "authorObservation": "Both full-page views were visually inspected after capture: final learner wording, kana, examples and links are readable and wrap without clipping. No native-device claim.",
+    "status": "Ready for bounded final confirmations; not accepted or published."
+  },
+  "nativeType": {
+    "androidRevision": "fb79ecd86659cbb8f6e458aee1acbe6e85cc4f20",
+    "manifestSha256": "db4da3b809aa1ac5edeab1a0a8d21e6b1e9bbbb0041f1d4615f3bb7d1946b0d4",
+    "contentVersion": "8a2225bdb5d1b89f",
+    "parsedWordsPerStage": 5835,
+    "casesPerStage": 62,
+    "limits": [
+      "Real ContentParser and TypedAnswer, with actual WordCard fields including typingAlternatives; hints are parsed separately.",
+      "The control removes only these nine targets' Type declarations from the current draft, not from a historical publication.",
+      "Grades are observed, not linguistic judgments. Absent aliases are not fabricated as WordCard IDs.",
+      "Finite selected inputs and four prior controls; not exhaustive prompt uniqueness or semantic substitutability.",
+      "No UI feedback wording, importer/database/scheduler, Android, phone or font verification."
+    ],
+    "wholeRowsChanged": 25,
+    "gradesChanged": 12,
+    "reportSha256": "62355d079604aa2f94d4b53542d27d14adcc402fff04c210fae80c66ed2bf2d8"
+  },
+  "legacyLint": {
+    "exitCode": 1,
+    "errors": 15,
+    "warnings": 35
+  },
+  "timing": "526 tests/native evidence are from8e; final English copy delta changes no code or front matter. Final-copy receipts and later public CI/download receipts are distinct."
+}
