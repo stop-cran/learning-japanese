@@ -693,6 +693,19 @@ class ValidateTests(unittest.TestCase):
                 self.assertEqual([], validate.errors)
                 self.assertEqual("場所" in extra, meta.get("typing_alternatives") == ["場所"])
 
+    def test_word_alternative_items_obey_native_string_syntax(self):
+        for item, quoted in (("1e3", "'1e3'"), ("A'B", '"A\'B"')):
+            for raw, accepted in ((f"[{item}]", False), (f"[{quoted}]", True)):
+                with self.subTest(raw=raw):
+                    validate.errors.clear()
+                    self.write("words/土地.md", WORD_HEADER + f"\ntyping_alternatives: {raw}", WORD_BODY)
+                    meta, _ = validate.parse(self.word_path)
+                    if accepted:
+                        self.assertEqual([item], meta["typing_alternatives"])
+                        self.assertEqual([], validate.errors)
+                    else:
+                        self.assert_error("'typing_alternatives'")
+
     def test_word_typing_alternatives_reject_malformed_declarations(self):
         for extra in ("\ntyping_alternatives: 場所", "\ntyping_alternatives: null", "\ntyping_alternatives: [1]",
                       "\ntyping_alternatives: []\ntyping_alternatives: []",

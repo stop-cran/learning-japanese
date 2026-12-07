@@ -450,9 +450,13 @@ evidence-grounded `reason`. The audit permits only appending distinct, non-self
 word IDs, preserves the old list's order, and requires every target in the current
 manifest. Exact passage records and all unrelated metadata checks still apply;
 duplicate decisions, malformed declarations and removal of old alternatives fail.
-Both raw lists must agree with the validator's Android-header parser. This also
-rejects shadowed declarations of that field and YAML-equivalent invalid rewrites
-without a separate decision, such as changing `[C]` to `[C,]`.
+Both raw lists must satisfy the validator's shared native-string syntax check
+and agree with its Android-header projection. The projection alone is not the
+reader's strict string-list parser: for example, `['1e3']` and `["A'B"]` are valid
+quoted strings, but `[1e3]` and `[A'B]` are not valid unquoted string lists.
+Shadowed declarations of that field and YAML-equivalent invalid rewrites fail
+even without a separate decision. Commas inside quoted items remain outside the
+repository's format subset, although the current native parser accepts them.
 The content validator separately checks the complete front-matter contract.
 This records an explicit, one-directional Type decision, not automatic reciprocity
 or a finding that every use of the words is interchangeable. Pairwise source and

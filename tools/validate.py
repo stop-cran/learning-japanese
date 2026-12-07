@@ -35,6 +35,14 @@ WORD_LISTS = ("kanji", "tags", "quiz_exclusions", "quiz_distractors", "typing_al
 MAX_QUIZ_DISTRACTORS = 3
 MAX_TYPING_HINT_CODE_POINTS = 32
 TYPING_HINT_FORBIDDEN = set("[]{}'\"#:&*!|>%@`\\")
+# FrontMatter.parseStringList rejects these even when PyYAML reads them as strings.
+ANDROID_NON_STRING_SCALAR = re.compile(
+    r"~|null|true|false|yes|no|on|off|"
+    r"[-+]?(?:[0-9][0-9_]*(?:\.[0-9_]*)?|\.[0-9_]+)(?:e[-+]?[0-9]+)?|"
+    r"[-+]?0(?:x[0-9a-f_]+|o[0-7_]+|b[01_]+)|[-+]?\.(?:inf|nan)|"
+    r"[0-9]{4}-[0-9]{1,2}-[0-9]{1,2}(?:[Tt ].*)?",
+    re.IGNORECASE | re.ASCII,
+)
 MAX_IMAGE_BYTES = 100 * 1024
 MAX_IMAGES_TOTAL_BYTES = 25 * 1024 * 1024
 KANJI_INTS = ("jlpt", "strokes", "radicalNumber")
@@ -218,12 +226,31 @@ def check_word_typing_hint_declaration(path: Path, header: str) -> str | None:
     return hint
 
 
+def valid_word_string_list(raw: str) -> bool:
+    """Check native string syntax within the repository's comma-free-item subset."""
+    if not raw.startswith("[") or not raw.endswith("]"):
+        return False
+    inner = raw[1:-1]
+    if not inner.strip(KOTLIN_WHITESPACE):
+        return True
+    for token in inner.split(","):
+        item = token.strip(KOTLIN_WHITESPACE)
+        if len(item) >= 2 and item[0] == item[-1] and item[0] in "'\"":
+            value = item[1:-1]
+            if item[0] in value or "\\" in value:
+                return False
+        elif (not item or any(char in "[]{}'\",:&*!#?|>@`\\" for char in item)
+              or ANDROID_NON_STRING_SCALAR.fullmatch(item)):
+            return False
+    return True
+
+
 def check_word_list_declaration(path: Path, header: str, name: str) -> None:
     declarations = word_declarations(header, name)
     if declarations and (len(declarations) != 1 or declarations[0][0] != name
-                         or declarations[0][2] or not declarations[0][1].startswith("[")
-                         or not declarations[0][1].endswith("]")):
-        err(path, f"'{name}' must be a single top-level unquoted key with an inline list")
+                         or declarations[0][2] or not valid_word_string_list(declarations[0][1])):
+        err(path, f"'{name}' must be a single top-level unquoted key with an inline list "
+            "of native-compatible strings")
 
 
 def check_word_quiz_exclusions_declaration(path: Path, header: str) -> None:

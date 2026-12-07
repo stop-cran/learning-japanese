@@ -266,7 +266,8 @@ class N1BatchReusedChangesTest(unittest.TestCase):
 
     def test_typing_alternative_decision_binds_runtime_list_parsing(self):
         for raw, alternatives in (("[C,]", ["C"]), ("['C,D']", ["C,D"]),
-                                  ('["\\u0043"]', ["C"])):
+                                  ('["\\u0043"]', ["C"]), ("[1e3]", ["1e3"]),
+                                  ("[A'B]", ["A'B"])):
             with self.subTest(raw=raw):
                 old, new, row = self.typing_alternatives_edit(alternatives=alternatives)
                 plain = "typing_alternatives: [" + ", ".join(alternatives) + "]\n"
@@ -289,6 +290,33 @@ class N1BatchReusedChangesTest(unittest.TestCase):
         row["before"] = row["before"].replace("[C]", "[C,]")
         with self.assertRaises(ValueError):
             reused_changes(old.replace("[C]", "[C,]"), new, [row])
+        for item, quoted in (("1e3", "'1e3'"), ("A'B", '"A\'B"')):
+            with self.subTest(item=item):
+                old, new, row = self.typing_alternatives_edit([item], [item, "C"])
+                valid = f"[{quoted}, C]"
+                row["after"] = row["after"].replace(f"[{item}, C]", valid)
+                with self.assertRaises(ValueError):
+                    reused_changes(old, new.replace(f"[{item}, C]", valid), [row])
+
+    def test_equivalent_rewrite_cannot_remove_required_item_quoting(self):
+        for item, quoted in (("1e3", "'1e3'"), ("A'B", '"A\'B"')):
+            with self.subTest(item=item):
+                declaration = f"typing_alternatives: [{quoted}]\n"
+                unquoted = f"typing_alternatives: [{item}]\n"
+                old = self.old.replace("reading: a\n", "reading: a\n" + declaration)
+                with self.assertRaises(ValueError):
+                    reused_changes(old, old.replace(declaration, unquoted),
+                                   [{"before": declaration, "after": unquoted}])
+
+    def test_accepts_native_quoted_strings_in_alternative_lists(self):
+        for item, quoted in (("1e3", "'1e3'"), ("A'B", '"A\'B"')):
+            with self.subTest(item=item):
+                old, new, row = self.typing_alternatives_edit(alternatives=[item])
+                row["after"] = row["after"].replace(f"[{item}]", f"[{quoted}]")
+                new = new.replace(f"[{item}]", f"[{quoted}]")
+                reused_changes(old, new, [row])
+                reused_changes(new, new.replace("A is a noun.", "A is the model word."),
+                               [{"before": "A is a noun.", "after": "A is the model word."}])
 
     def test_rejects_duplicate_or_shadowed_typing_alternative_records(self):
         old, new, row = self.typing_alternatives_edit()

@@ -12,7 +12,9 @@ from pathlib import Path
 from audit_n1_pilot import metadata, metadata_and_hint, offered_keys, quiz_readings
 from build_manifest import build_manifest
 from freeze_n1_sources import KVG_REVISION, require
-from validate import parse_android_header, valid_word_typing_hint, word_declarations
+from validate import (
+    parse_android_header, valid_word_string_list, valid_word_typing_hint, word_declarations,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -96,8 +98,7 @@ def reused_changes(old, new, rows, exclusions=None, distractor_change=None):
         if not declarations and "typing_alternatives" not in meta:
             continue
         require(len(declarations) == 1 and declarations[0][0] == "typing_alternatives"
-                and not declarations[0][2] and declarations[0][1].startswith("[")
-                and declarations[0][1].endswith("]"),
+                and not declarations[0][2] and valid_word_string_list(declarations[0][1]),
                 "Reused typing alternatives require one plain inline declaration")
         fields = parse_android_header(header)
         require(fields is not None and set(fields) - {"typing_hint"} == set(meta)
