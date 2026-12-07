@@ -1,0 +1,34 @@
+{
+  "kind": "author-diagnostic-analysis-withheld-from-blind-review",
+  "contentVersion": "494c5621c64b6a0a",
+  "originalExitCodes": {
+    "audit": 0,
+    "quiz_safety": 0,
+    "reading_exposure": 0,
+    "reading_options": 1,
+    "lint": 1,
+    "meta_scan": 0,
+    "word_quiz": 0,
+    "budget": 0,
+    "grammar": 0
+  },
+  "readingOptions": {
+    "status": "reconciled-as-overapproximation-not-a-clean-legacy-pass",
+    "observation": "The sole legacy HIT is 嶺/みね versus lexical ね.",
+    "mechanism": "reading_options.py:154-175 builds a fallback tier pool with need=3 independently of occupied preferred slots. Lines 240-253 union all those keys with curated_ok before issuing HIT, without proving a vacant slot.",
+    "actualNativeEvidence": "Candidate has zero tested exposures in 3008 draws/47 pools. Changing only 嶺's preferred donors to 根/今/目 yields 226 exposures and exit 1. Original scripts, control and candidate output remain unchanged.",
+    "limit": "Finite tested availability pools, not universal protection for arbitrary user-supplied pools. This does not clear the separate pre-existing words/峰.md reading issue."
+  },
+  "legacyLint": {
+    "status": "reconciled-diagnostic-exit-1-retained",
+    "errors": 10,
+    "warningCount": 29,
+    "sourcedNewMetadata": "Five errors require literal structure-unclassified (n1_batch_tool.py:103-107); two reject phonetic absent from its old KANJI_KEYS allowlist (18-19,87-89). Current format/canonical validation permits the sourced formations and phonetic fields.",
+    "retainedReadings": "The old exact-cell parser flags 分フン because it shares a フン／プン row, and 別わ.ける despite its explicit source qualification outside the table. 分わ.け lacks a separate row in the unchanged baseline; that inherited omission is not silently called a parser false positive or fixed in this batch.",
+    "warnings": "Retained primary identities 岩/峰 are intentionally reused through explicit spelling mappings, not relabelled as 巌/嶺. Other warnings include inherited footer/curation conventions; the complete raw log remains the record.",
+    "limit": "Retained-article review covers the actual B207 deltas and their interactions, not wholesale certification of their unchanged material."
+  },
+  "newDonorScreen": "The fresh complete pinned-dictionary screen found zero retained primary targets for the six new whole-word reading keys. This is a dictionary screen, not a new native reverse-word run.",
+  "canonicalStatus": "Final validate: zero errors; manifest rebuilt; canonical batch audit passes. Five native executions are carried under exact all-word-byte/all-kanji-header equality after the one-token prose cleanup.",
+  "readiness": "Ready for independent review, not accepted or published."
+}

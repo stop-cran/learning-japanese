@@ -1,0 +1,12 @@
+**B207 confirmation — resolved.** Reviewed signed `f25e5cbbf4d61761a391f33ba0ed352b0312e817` (parent/initial `832e38bf973109d7bbac23b803214bafc272ffe8`, content `3a812523c47529f3`, unpublished). Fresh read-only Git checks returned `G` and clean worktree; manifest digest, exact learner diff, both complete corrected bodies, all 17 unchanged front matters, and 15 byte-identical other articles matched the packet. Model exposed: GPT-6.2 Sol (`gpt-6.2-sol`).
+
+| Changed article | Consistency / quiz safety | Scoped coverage |
+|---|---|---|
+| `kanji/嵩.md` | CLEAN | CLEAN |
+| `words/巌壁.md` | CLEAN | CLEAN |
+
+**Disposition:** `words/巌壁.md:33` resolves my coverage finding: the 岸壁 comparison states both the harbor and overlapping cliff/shoreline senses without ranking frequency; JMdict `1217050` sense 2 cross-references 岩壁, and `1839140` groups 岩壁/巌壁. Spelling and context are distinguished without implying a grading change. `kanji/嵩.md` removes the inferred ‘grow worse’ note without losing its taught bulk/increase distinction, reading allocation, or expense example. Supplied full `1372880` supports かさむ as increase/mount up; ‘get worse’ evidence in `2016200`/`2185610` belongs to different lexical readings/verbs. No actionable in-scope regression or open correction finding. Optional expansions stay parked.
+
+**Lint clarification (addendum only):** The initial binding’s exit 0 was solely `ada_readability.py lint --file …\kanji\嶺.md --kind doc` (2/2 readability checks), not a rerun of `n1_batch_tool.py lint`. The original legacy exit 1 stands with 10 errors and 29 warnings, including the unchanged `kanji/分.md` `わ.け` omission. There is no final legacy-lint-0 claim; this corrected scope does not change the article verdicts.
+
+**Evidence boundary:** Read the whole snapshot, learner diff, both corrected articles, five full JMdict entries, original lint invocation/outputs, native summary and 18 Type result rows. Inspected both mobile browser renders and 嵩’s table-right-edge capture, where all five Typical words cells are visible; both desktop capture hashes matched but their pixels were not inspected. The supplied fresh, bound targeted JVM runs were reviewed, not rerun here: 136 retained 峰/ね exposures remain, and 226 exposures are from the expected unsafe control, not the candidate. No arbitrary-pool, importer/Room/UI, physical-device or Android render acceptance. The 15 other verdicts carry forward only within their original scopes; this pass checked their bytes, not their teaching. No edits or publication.

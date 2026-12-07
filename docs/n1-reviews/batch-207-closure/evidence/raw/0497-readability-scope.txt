@@ -1,0 +1,10 @@
+This is the original single-article Ada readability invocation, not n1_batch_tool lint.
+It has not been rerun for this scope clarification. The original narrow result was0; legacy N1 lint remains1.
+Original generator SHA256: a13d6d48fd027b12d9d8f1b2b96af3f74783e01aa4ae7153d562833c3630c263
+
+lint = Path(r"C:\Users\romanko\AppData\Local\agency\plugins\sessions\agency-plugin-dYNBCCzNvCf0qdn8.p29100\root-1\ada-katana\lib\ada_readability.py")
+run = subprocess.run([sys.executable, "-B", "-X", "utf8", str(lint), "lint",
+                      "--file", str(ROOT / "kanji" / "嶺.md"), "--kind", "doc"],
+                     capture_output=True, timeout=60)
+(OUT / "嶺-lint.txt").write_bytes(run.stdout + run.stderr)
+assert run.returncode == 0, (run.stdout + run.stderr).decode()

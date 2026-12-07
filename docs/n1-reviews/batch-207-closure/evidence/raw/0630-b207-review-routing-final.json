@@ -1,0 +1,141 @@
+{
+  "phase": "B207 content-review acceptance only; publication and posting reviews are separate",
+  "initialRouting": "b207-review-routing.json",
+  "initialRoutingSha256": "5f0b398a1644ccfa19ebbd637b78b6369cbecf771d52e5a414e87c9208083156",
+  "initialSnapshot": "832e38bf973109d7bbac23b803214bafc272ffe8",
+  "learnerReviewedSnapshot": "f25e5cbbf4d61761a391f33ba0ed352b0312e817",
+  "integratedSnapshot": "f25e5cbbf4d61761a391f33ba0ed352b0312e817",
+  "contentVersion": "3a812523c47529f3",
+  "acceptanceSha256": "e3ba2c00d688a4640a0d56b726c1d420446ae9347f9b8e51b49c4b06e2b386ff",
+  "reviewers": {
+    "correctness": {
+      "sessionId": "944b33de-64c8-4157-a5b9-61916778e041",
+      "actualResponseAndUsageModel": "claude-opus-5.5",
+      "family": "Anthropic",
+      "responseCounts": {
+        "initial": 21,
+        "confirmation": 5
+      },
+      "usageCounts": {
+        "initial": 21,
+        "confirmation": 5
+      },
+      "receipts": {
+        "initial": {
+          "path": "b207-review-runs/correctness/initial/receipt.json",
+          "sha256": "3bba404ce931b6c3aee4b0431304cfe923093004e15c02cf25af2dbf1e35bcf4",
+          "delivery": "b207-review-runs/correctness/initial/shell-delivery.json",
+          "deliverySha256": "0221bf7ae2584604ff55e5ef21325df5cb89f2b38ff17d90bf3e02054ac16643"
+        },
+        "confirmation": {
+          "path": "b207-review-runs/correctness/confirmation/receipt.json",
+          "sha256": "804b28d7d8b2d89c6b01bb8d41d41a41ed7f19d347a109105c87b1b9527b5ad4",
+          "delivery": "b207-review-runs/correctness/confirmation/shell-delivery.json",
+          "deliverySha256": "ecbe767f422d6f59aba6be3e24d9d85c965ea629fc2aa25633e5512be9badb01"
+        }
+      },
+      "status": "content review complete; App idle observed before closure"
+    },
+    "consistency": {
+      "sessionId": "0b8c80b2-346b-440a-bc97-bb2cee589ae6",
+      "actualResponseAndUsageModel": "gpt-6.2-sol",
+      "family": "OpenAI",
+      "responseCounts": {
+        "initial": 122,
+        "confirmation": 16
+      },
+      "usageCounts": {
+        "initial": 122,
+        "confirmation": 16
+      },
+      "receipts": {
+        "initial": {
+          "path": "b207-review-runs/consistency/initial/receipt.json",
+          "sha256": "e6dc0d4978e9499063406a0494ea640f37b9eb1e1b9d2a4e321bd43cb5bbb0d1"
+        },
+        "confirmation": {
+          "path": "b207-review-runs/consistency/confirmation/receipt.json",
+          "sha256": "590d3b27ffcd3447c3291fe50976079ccb97e3f217eae8832ad20735819b0d54"
+        }
+      },
+      "status": "content review complete; App idle observed before closure"
+    },
+    "comprehensibility": {
+      "sessionId": "af3a9ea5-abf5-49c4-9872-8c9a4ad9ee21",
+      "actualResponseAndUsageModel": "gemini-4-neon",
+      "family": "Google",
+      "responseCounts": {
+        "initial": 33,
+        "confirmation": 12
+      },
+      "usageCounts": {
+        "initial": 33,
+        "confirmation": 12
+      },
+      "receipts": {
+        "initial": {
+          "path": "b207-review-runs/comprehensibility/initial/receipt.json",
+          "sha256": "50a0a4acc3535bcc73864f6ff939b37f833d5bf945c5f1869dfea46aad30e27e"
+        },
+        "confirmation": {
+          "path": "b207-review-runs/comprehensibility/confirmation/receipt.json",
+          "sha256": "631adab5f4ece65da0a9a0d8658d2a57984b380eb4080277353ec1caec0e3d4d"
+        }
+      },
+      "status": "content review complete; App idle observed before closure"
+    }
+  },
+  "execution": {
+    "reviewIntervals": [
+      {
+        "facet": "correctness",
+        "stage": "initial",
+        "sessionId": "944b33de-64c8-4157-a5b9-61916778e041",
+        "start": "2026-12-07T00:58:56.698Z",
+        "end": "2026-12-07T01:02:20.423Z"
+      },
+      {
+        "facet": "consistency",
+        "stage": "initial",
+        "sessionId": "0b8c80b2-346b-440a-bc97-bb2cee589ae6",
+        "start": "2026-12-07T01:06:27.056Z",
+        "end": "2026-12-07T01:20:08.904Z"
+      },
+      {
+        "facet": "comprehensibility",
+        "stage": "initial",
+        "sessionId": "af3a9ea5-abf5-49c4-9872-8c9a4ad9ee21",
+        "start": "2026-12-07T01:23:41.903Z",
+        "end": "2026-12-07T01:29:25.506Z"
+      },
+      {
+        "facet": "correctness",
+        "stage": "confirmation",
+        "sessionId": "944b33de-64c8-4157-a5b9-61916778e041",
+        "start": "2026-12-07T01:45:59.298Z",
+        "end": "2026-12-07T01:46:45.756Z"
+      },
+      {
+        "facet": "consistency",
+        "stage": "confirmation",
+        "sessionId": "0b8c80b2-346b-440a-bc97-bb2cee589ae6",
+        "start": "2026-12-07T01:47:38.922Z",
+        "end": "2026-12-07T01:50:00.099Z"
+      },
+      {
+        "facet": "comprehensibility",
+        "stage": "confirmation",
+        "sessionId": "af3a9ea5-abf5-49c4-9872-8c9a4ad9ee21",
+        "start": "2026-12-07T01:51:10.503Z",
+        "end": "2026-12-07T01:53:19.155Z"
+      }
+    ],
+    "overlappingReviewIntervals": [],
+    "maxDirectCallsPerResponse": 1,
+    "overlappingToolCalls": [],
+    "parallelWrapperCalls": [],
+    "handoffs": "The App reported each original child idle before the next active review turn; this does not assert physical CLI process exit.",
+    "provenanceLimit": "Requested, selected, exposed response and runtime-usage labels agree. No hidden provider dispatch identity is inferred."
+  },
+  "runtimePublished": false
+}

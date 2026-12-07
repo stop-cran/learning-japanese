@@ -1,0 +1,41 @@
+{
+  "snapshot": "832e38bf973109d7bbac23b803214bafc272ffe8",
+  "attempts": [
+    {
+      "facet": "correctness",
+      "customAgent": "kanji-accuracy-reviewer",
+      "requestedModel": "claude-opus-5.5",
+      "result": "Session construction failed: custom agent not found; no reviewer started.",
+      "remedy": "Use an ordinary read-only App chat with the identical repository accuracy rubric. This was a registry capability error, not an access denial."
+    },
+    {
+      "facet": "correctness",
+      "sessionId": "944b33de-64c8-4157-a5b9-61916778e041",
+      "customAgent": null,
+      "roleDefinition": "accuracy-agent-01.txt in the common packet",
+      "requestedModel": "claude-opus-5.5",
+      "result": "Initial review finished and App reports idle. Actual response and usage models are claude-opus-5.5, 21 records each; one tool call per response, no overlaps.",
+      "receipt": "b207-review-runs/correctness/initial/receipt.json",
+      "deliverySupplement": "b207-review-runs/correctness/initial/shell-delivery.json"
+    },
+    {
+      "facet": "consistency",
+      "sessionId": "0b8c80b2-346b-440a-bc97-bb2cee589ae6",
+      "customAgent": null,
+      "roleDefinition": "consistency-agent-01.txt in the common packet",
+      "requestedModel": "gpt-6.2-sol",
+      "result": "Initial review finished and App reports idle. Actual response and usage models are gpt-6.2-sol, 122 records each; one tool call per response, no overlaps.",
+      "receipt": "b207-review-runs/consistency/initial/receipt.json"
+    },
+    {
+      "facet": "comprehensibility",
+      "sessionId": "af3a9ea5-abf5-49c4-9872-8c9a4ad9ee21",
+      "customAgent": null,
+      "roleDefinition": "comprehension-agent-01.txt in the common packet",
+      "requestedModel": "gemini-4-neon",
+      "result": "Initial review finished and App reports idle. Actual response and usage models are gemini-4-neon, 33 records each; one tool call per response, no overlaps. Two report deliveries are preserved.",
+      "receipt": "b207-review-runs/comprehensibility/initial/receipt.json"
+    }
+  ],
+  "limits": "Launch labels do not establish which family performs the review. Normal permissions remain in force."
+}

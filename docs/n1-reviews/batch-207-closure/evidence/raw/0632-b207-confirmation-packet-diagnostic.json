@@ -1,0 +1,12 @@
+{
+  "original": "b207_confirmation_packet.py",
+  "originalSha256": "a2b63f832af23bc96f0b9a173486af4a189f30853481e5231af86f496cd4c46d",
+  "observedShellId": "4677",
+  "originalExitCode": 1,
+  "originalError": "KeyError: '1839140'",
+  "cause": "families-* excludes the eight separately stored primary entries. The first extractor selected only the139 non-primary entries.",
+  "rootEvidence": "b207_packet.py:48-52 explicitly partitions147 entries into eight primary and139 other entries.",
+  "fix": "Read both chunk groups, retain the original failed generator, and assert147 unique entries before selecting the five complete families.",
+  "outputBeforeFailure": "No confirmation directory created: the failing selection precedes OUT.mkdir.",
+  "negativeControl": "The original non-primary group lacks1839140; the separate primary group contains it."
+}
