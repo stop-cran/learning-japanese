@@ -1,0 +1,182 @@
+{
+  "snapshot": "a1aa440db479c2d22fb742971b93ef4ebd2d895d",
+  "learnerReviewedSnapshot": "f58b959706e0b96ab087a58c9a4fdfcde6e56e03",
+  "findings": [
+    {
+      "id": "C1-F1",
+      "severity": "Minor",
+      "facet": "correctness",
+      "article": "kanji/惇.md",
+      "initialLines": [
+        24,
+        43
+      ],
+      "claim": "The coupled 惇/惇厚/厚 wording framed 敦厚 as an alternate without identifying the named dictionary headwords.",
+      "change": "Name the Daijisen/Nikkoku 敦厚 headwords and the deliberate 惇厚 teaching spelling; do not infer relative frequency.",
+      "evidence": "Complete1614860, carried sources and C1's fresh 敦厚 retrieval at confirmation. C1 resolves the defect and withdraws its stronger more-usual-spelling remedy.",
+      "confidence": "High",
+      "disposition": "resolved"
+    },
+    {
+      "id": "C2-F1",
+      "severity": "Medium",
+      "facet": "kanji meaning",
+      "article": "kanji/惇.md",
+      "initialLines": [
+        3,
+        14,
+        15
+      ],
+      "claim": "Retained 衷 and 允 offered actual sincerity senses without direct guards against 惇.",
+      "change": "Append the two direct safeguards and explain the shared sense without substitution claims.",
+      "evidence": "Complete retained articles, source adjudication and controlled real-core before/guard/reverted witnesses; final current rows cover both endpoints and neutral targets.",
+      "confidence": "High on reachability and 惇/衷; medium-high on the register-asymmetric 惇/允 semantic overlap.",
+      "disposition": "resolved"
+    },
+    {
+      "id": "C2-F2",
+      "severity": "Medium",
+      "facet": "Type policy",
+      "article": "words/忠恕.md",
+      "initialLines": [
+        4,
+        8,
+        15,
+        35
+      ],
+      "claim": "Broad overlapping clues cross-graded 忠恕 and 惇厚 despite an honest sourced distinction; 惇厚's hint also contradicted the accepted alternative.",
+      "change": "Narrow 忠恕's practice clue to the Confucian principle, preserve its broader dictionary meaning, and remove both cross-Type declarations and acceptance prose.",
+      "evidence": "Complete1717490/1614860, C1's fresh 忠恕 retrieval, retained direct Meaning safeguards and real-core own/cross spelling/kana probes.",
+      "confidence": "High",
+      "disposition": "resolved"
+    },
+    {
+      "id": "C2-F3",
+      "severity": "Low",
+      "facet": "Type clue consistency",
+      "article": "words/惣菜.md",
+      "initialLines": [
+        8,
+        36
+      ],
+      "claim": "The displayed 惣-only cue contradicted deliberate credit for おかず.",
+      "change": "Cue both 惣 and お, matching the retained partner; keep 総菜 recognition separate from selected spelling acceptance.",
+      "evidence": "Complete1399580/1588930 and the31-input native Type controls; only three final grading changes concern the meal alternatives.",
+      "confidence": "High",
+      "disposition": "resolved"
+    },
+    {
+      "id": "C2-F4",
+      "severity": "Medium",
+      "facet": "code/integration",
+      "article": "tools/audit_n1_batch.py",
+      "initialLines": [
+        113,
+        137,
+        790
+      ],
+      "claim": "Shape/YAML equality could approve raw alternative declarations rejected by the native strict string-list grammar.",
+      "change": "Check both old/new raw declarations with a shared native-string syntax rule inside the repository subset, retain generic field-set/value equality and all recorded-change constraints, and use that rule in the existing validator declaration checks.",
+      "evidence": "First eight red cases and the f58 intermediate fix are preserved. C2 then found unquoted1e3/apostrophe gaps; eight further red subtests cover new/old/equivalent rewrites and canonical parse. Final151 targeted/526 full passes, canonical and actual-batch audit0, and a36-case real-core comparison distinguish quoted strings and the deliberate quoted-comma subset. Final original-C2 confirmation is preserved.",
+      "confidence": "High",
+      "disposition": "resolved"
+    },
+    {
+      "id": "C2-F5",
+      "severity": "Low",
+      "facet": "Notes gate",
+      "article": "kanji/恕.md",
+      "initialLines": [
+        14,
+        26,
+        44
+      ],
+      "claim": "The accurate 如/奴 comparison was outside Notes, violating the retained Notes-placement gate.",
+      "change": "Move the existing contrast into Notes without duplicating it or stripping valid structure metadata.",
+      "evidence": "quiz_safety changed to exit0 with24 retained warnings. Separate legacy lint remains exit1 with10 errors/15 warnings; no semantic ambiguity is inferred merely from those warnings.",
+      "confidence": "High",
+      "disposition": "resolved"
+    },
+    {
+      "id": "C3-F1",
+      "severity": "Minor",
+      "facet": "comprehensibility",
+      "article": "kanji/惣.md",
+      "initialLines": [
+        30,
+        35
+      ],
+      "claim": "Source-only labels appeared without the local definition given on the other new kanji.",
+      "change": "Define reference readings versus selected practice before the table.",
+      "evidence": "Original C3 confirms the revised full text and current desktop/mobile captures; no comprehension regression in the eight changed articles.",
+      "confidence": "High",
+      "disposition": "resolved"
+    }
+  ],
+  "reviewCorrections": [
+    {
+      "id": "C1-spelling-frequency-inference",
+      "disposition": "withdrawn",
+      "evidence": "C1 explicitly withdrew more usual spelling as an unsupported frequency inference. The supported headword/teaching distinction is resolved; author partial wording is historical, not an open correctness defect."
+    },
+    {
+      "id": "C2-initial-coverage",
+      "disposition": "resolved",
+      "evidence": "The original incomplete comparison/allocation verdicts remain preserved. A bounded addendum added58 complete bodies (71 cumulative), checked17 dispositions and selected complete families; f58 confirmation read complete 弁/鋭/鋭い and brought cumulative unique comparison coverage to73, not147."
+    },
+    {
+      "id": "C2-kei-residual",
+      "disposition": "resolved",
+      "evidence": "The addendum left 慧 versus 弁/鋭 UNVERIFIED pending actual retained senses and pair witnesses. Complete retained bodies and1174890 establish discernment/perceptive sharpness; direct guards and current/controlled real-core rows close that specific residual, not every neighboring perception sense."
+    },
+    {
+      "id": "C2-intermediate-parser-claim",
+      "disposition": "resolved",
+      "evidence": "The f58 generic projection was not a strict list grammar. Its green118/523 tests did not close the later1e3/apostrophe counterexamples. The intermediate partially-resolved report is retained, with a separate code-only correction/confirmation and raw red/green/native evidence."
+    }
+  ],
+  "writerDiagnostics": [
+    {
+      "id": "withdrawn-tei-donor",
+      "disposition": "resolved",
+      "evidence": "悌 is absent from the final runtime. Its genuine bareてい donor exposed retained弟's accepted alternative in sparse pools; full-pool absence and Meaning safeguards did not repair it. The source-backed deferral remains; this is not a reading-engine fix."
+    },
+    {
+      "id": "initial-type-row-count",
+      "disposition": "resolved",
+      "evidence": "Historical initial Type output changed24 rows but only seven grades; corrected output changes22 rows but only three grades. Whole-row differences are not reported as grading changes."
+    },
+    {
+      "id": "render-header-binding",
+      "disposition": "resolved",
+      "evidence": "Initial screenshots retained an older displayed version header despite candidate-body binding. All45 current captures show dd8ea675258e6a6f. Writer and C3 each inspected21 changed-scope captures; neither claim a fresh pixel read of the other24."
+    }
+  ],
+  "optionalDispositions": [
+    {
+      "source": "C1",
+      "topic": "惣 miswritten-form history and お惣菜 recognition",
+      "disposition": "optional",
+      "action": "Unapplied; no added rare glyph, new model example or frequency ranking."
+    },
+    {
+      "source": "C1 final",
+      "topic": "Alternate 忠恕 headline and 惇 dictionary-label consistency",
+      "disposition": "optional",
+      "action": "Unapplied; the current clue is deliberately narrower for Type and the body retains broader usage. No defect established."
+    },
+    {
+      "source": "C2",
+      "topic": "A more specific 思惟 clue",
+      "disposition": "optional",
+      "action": "Unapplied; the bounded complete comparison review found no established current Type defect; no exclusion or alternative is invented from generic overlap."
+    },
+    {
+      "source": "C3",
+      "topic": "Frozen/pinned terminology, おかず wrapping and an inline 惟う reading",
+      "disposition": "optional",
+      "action": "Unapplied and nonblocking after the full current sample and21 changed-scope images were confirmed."
+    }
+  ],
+  "codeIntegrationVerdict": "CLEAN"
+}
