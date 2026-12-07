@@ -450,6 +450,9 @@ evidence-grounded `reason`. The audit permits only appending distinct, non-self
 word IDs, preserves the old list's order, and requires every target in the current
 manifest. Exact passage records and all unrelated metadata checks still apply;
 duplicate decisions, malformed declarations and removal of old alternatives fail.
+Both raw lists must agree with the validator's Android-header parser. This also
+rejects shadowed declarations of that field and YAML-equivalent invalid rewrites
+without a separate decision, such as changing `[C]` to `[C,]`.
 The content validator separately checks the complete front-matter contract.
 This records an explicit, one-directional Type decision, not automatic reciprocity
 or a finding that every use of the words is interchangeable. Pairwise source and

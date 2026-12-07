@@ -264,6 +264,32 @@ class N1BatchReusedChangesTest(unittest.TestCase):
             reused_changes(old.replace("word: A\n", "kanji: A\n"),
                            new.replace("word: A\n", "kanji: A\n"), [row])
 
+    def test_typing_alternative_decision_binds_runtime_list_parsing(self):
+        for raw, alternatives in (("[C,]", ["C"]), ("['C,D']", ["C,D"]),
+                                  ('["\\u0043"]', ["C"])):
+            with self.subTest(raw=raw):
+                old, new, row = self.typing_alternatives_edit(alternatives=alternatives)
+                plain = "typing_alternatives: [" + ", ".join(alternatives) + "]\n"
+                invalid = f"typing_alternatives: {raw}\n"
+                row["after"] = row["after"].replace(plain, invalid)
+                with self.assertRaises(ValueError):
+                    reused_changes(old, new.replace(plain, invalid), [row])
+
+    def test_yaml_equivalent_alternative_rewrite_cannot_hide_bad_declarations(self):
+        plain = "typing_alternatives: [C]\n"
+        old = self.old.replace("reading: a\n", "reading: a\n" + plain)
+        for invalid in ("typing_alternatives: [C,]\n", plain * 2,
+                        plain + '"typing_alternative\\u0073": [C]\n'):
+            with self.subTest(declaration=invalid), self.assertRaises(ValueError):
+                reused_changes(old, old.replace(plain, invalid),
+                               [{"before": plain, "after": invalid}])
+
+    def test_typing_alternative_decision_checks_the_old_raw_list(self):
+        old, new, row = self.typing_alternatives_edit(["C"], ["C", "D"])
+        row["before"] = row["before"].replace("[C]", "[C,]")
+        with self.assertRaises(ValueError):
+            reused_changes(old.replace("[C]", "[C,]"), new, [row])
+
     def test_rejects_duplicate_or_shadowed_typing_alternative_records(self):
         old, new, row = self.typing_alternatives_edit()
         duplicate = {"before": "A is a noun.", "after": "A is a noun.",
@@ -272,7 +298,8 @@ class N1BatchReusedChangesTest(unittest.TestCase):
             reused_changes(old, new, [row, duplicate])
         declaration = "typing_alternatives: [C]\n"
         for invalid in (declaration * 2, "'typing_alternatives': [C]\n",
-                        "typing_alternatives:\n  - C\n"):
+                        "typing_alternatives:\n  - C\n",
+                        declaration + '"typing_alternative\\u0073": [C]\n'):
             with self.subTest(declaration=invalid), self.assertRaises(ValueError):
                 reused_changes(old, new.replace(declaration, invalid),
                                [{**row, "after": row["after"].replace(declaration, invalid)}])

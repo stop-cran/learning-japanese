@@ -12,7 +12,7 @@ from pathlib import Path
 from audit_n1_pilot import metadata, metadata_and_hint, offered_keys, quiz_readings
 from build_manifest import build_manifest
 from freeze_n1_sources import KVG_REVISION, require
-from validate import valid_word_typing_hint, word_declarations
+from validate import parse_android_header, valid_word_typing_hint, word_declarations
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -90,6 +90,19 @@ def reused_changes(old, new, rows, exclusions=None, distractor_change=None):
     require(expected == new, "Reused passage exceeds recorded exact edits")
     before, old_hints = metadata_and_hint(old)
     after, new_hints = metadata_and_hint(new)
+    for text, meta in ((old, before), (new, after)):
+        header = text.split("\n---", 1)[0].partition("\n")[2]
+        declarations = word_declarations(header, "typing_alternatives")
+        if not declarations and "typing_alternatives" not in meta:
+            continue
+        require(len(declarations) == 1 and declarations[0][0] == "typing_alternatives"
+                and not declarations[0][2] and declarations[0][1].startswith("[")
+                and declarations[0][1].endswith("]"),
+                "Reused typing alternatives require one plain inline declaration")
+        fields = parse_android_header(header)
+        require(fields is not None and set(fields) - {"typing_hint"} == set(meta)
+                and fields.get("typing_alternatives") == meta.get("typing_alternatives"),
+                "Reused typing alternatives must match Android raw-list parsing")
     if exclusions is not None:
         previous = before.get("quiz_exclusions", [])
         require(len(exclusions) == len(set(exclusions))
@@ -127,13 +140,6 @@ def reused_changes(old, new, rows, exclusions=None, distractor_change=None):
                 and replacements[:len(previous)] == previous
                 and isinstance(change["reason"], str) and change["reason"].strip(),
                 "Invalid additive reused typing alternatives")
-        for text, absent in ((old, change["before"] is None), (new, False)):
-            declarations = word_declarations(text.split("\n---", 1)[0], "typing_alternatives")
-            require(not declarations if absent else
-                    len(declarations) == 1 and declarations[0][0] == "typing_alternatives"
-                    and not declarations[0][2] and declarations[0][1].startswith("[")
-                    and declarations[0][1].endswith("]"),
-                    "Reused typing alternatives require one plain inline declaration")
         before["typing_alternatives"] = replacements
     hint_changes = [row["typingHintChange"] for row in rows if "typingHintChange" in row]
     require(len(hint_changes) <= 1, "Reused typing hint change must be recorded once")
