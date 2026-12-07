@@ -1,0 +1,38 @@
+{
+  "snapshot": "bb68643ca658ebbc8b895b06778a4246c76bdfed",
+  "contentVersion": "ae1dc7be3dcf87fb",
+  "reviewConcurrency": 1,
+  "reviewerToolConcurrency": 1,
+  "attempts": [
+    {
+      "facet": "correctness",
+      "requestedModel": "claude-opus-5.5",
+      "customAgent": "kanji-accuracy-reviewer",
+      "result": "session construction failed",
+      "error": "Custom agent 'kanji-accuracy-reviewer' not found",
+      "sessionIdReturned": null,
+      "reviewEvidence": "None; no reviewer session constructed."
+    },
+    {
+      "facet": "correctness",
+      "requestedModel": "claude-opus-5.5",
+      "customAgent": null,
+      "sessionId": "f0c1d4d5-0698-4a9a-b007-494059886d20",
+      "result": "initial and source-policy follow-up reports received; child idle",
+      "actualModel": "claude-opus-5.5",
+      "executionEvidence": ["b210-review-runs/correctness/initial/receipt.json", "b210-review-runs/correctness/policy-source-followup/receipt.json"],
+      "routing": "Fresh visible read-only App chat, using the same packet accuracy rubric. No denied file access was bypassed."
+    },
+    {
+      "facet": "consistency",
+      "requestedModel": "gpt-6.2-sol",
+      "customAgent": null,
+      "sessionId": "41f6cae2-9723-485f-81ee-b036e2e46899",
+      "result": "created after correctness child was idle; initial review in progress",
+      "actualModel": "pending execution-record verification",
+      "routing": "Fresh visible read-only App chat using the identical frozen sample and the packet consistency rubric. No peer findings or author adjudication supplied."
+    }
+  ],
+  "remainingInitialFacets": ["consistency", "comprehensibility"],
+  "publication": "not authorized by these records; independent reconciliation remains pending"
+}

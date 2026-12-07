@@ -1,0 +1,68 @@
+tools/audit_n1_batch.py:46-58; lexical_pair
+def lexical_pair(entry, spelling, reading, *, reject_search_only_readings=False):
+    spellings = {v.text for v in entry.findall("k_ele/keb")}
+    if spelling not in spellings:
+        return False
+    for row in entry.findall("r_ele"):
+        restrictions = {v.text for v in row.findall("re_restr")}
+        if (row.findtext("reb") == reading and row.find("re_nokanji") is None
+                and (not restrictions or spelling in restrictions)
+                and (not reject_search_only_readings
+                     or all("search-only" not in (flag.text or "").lower()
+                            for flag in row.findall("re_inf")))):
+            return True
+    return False
+
+tools/audit_n1_batch.py:61-76; support_spelling
+def support_spelling(row, meta, text, kanji, entries=()):
+    spelling = row.get("spelling")
+    if spelling is None:
+        return meta["word"]
+    if meta.get("kanji") and spelling != meta["word"]:
+        sense = row.get("senseNumber")
+        require(isinstance(spelling, str) and kanji in spelling and spelling in text
+                and type(sense) is int and any(
+                    all(teachable_lexical_pair(entry, form, meta["reading"], sense)
+                        for form in (spelling, meta["word"])) for entry in entries),
+                f"Alternate spelling lacks a shared reading and sense: {row['article']}")
+        return spelling
+    require(isinstance(spelling, str) and meta["word"] == meta["reading"]
+            and not meta.get("kanji") and kanji in spelling and spelling in text,
+            f"Invalid kana-headed support spelling: {row['article']}")
+    return spelling
+
+tools/audit_n1_batch.py:269-287; teachable_lexical_pair
+def teachable_lexical_pair(entry, spelling, reading, sense_number=None):
+    if not lexical_pair(entry, spelling, reading, reject_search_only_readings=True):
+        return False
+    written = [row for row in entry.findall("k_ele") if row.findtext("keb") == spelling]
+    if not any(all("search-only" not in (flag.text or "").lower()
+                   for flag in row.findall("ke_inf")) for row in written):
+        return False
+    senses = entry.findall("sense")
+    if sense_number is not None:
+        if type(sense_number) is not int or not 1 <= sense_number <= len(senses):
+            return False
+        senses = [senses[sense_number - 1]]
+    for sense in senses:
+        written_restrictions = {row.text for row in sense.findall("stagk")}
+        reading_restrictions = {row.text for row in sense.findall("stagr")}
+        if ((not written_restrictions or spelling in written_restrictions)
+                and (not reading_restrictions or reading in reading_restrictions)):
+            return True
+    return False
+
+tools/audit_n1_batch.py:816-828; current support-mapping caller
+    for row in all_mappings:
+        c, name = row["kanji"], row["article"]
+        meta = metadata(root, name)
+        text = (root / name).read_text(encoding="utf-8")
+        spelling = support_spelling(row, meta, text, c,
+                                    (families[i] for i in row["entryIds"] if i in families))
+        require(meta["reading"] == row["primaryReading"]
+                and bool(row["newArticle"]) == (name in new_words)
+                and row["entryIds"] and set(row["entryIds"]) <= families.keys()
+                and any(lexical_pair(families[i], spelling, meta["reading"])
+                        for i in row["entryIds"]), f"Support identity/restrictions mismatch: {name}")
+        require(f"(../kanji/{c}.md)" in text
+                and f"(../{name})" in (root / f"kanji/{c}.md").read_text(encoding="utf-8"),

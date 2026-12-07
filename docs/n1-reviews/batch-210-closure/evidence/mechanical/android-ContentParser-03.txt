@@ -1,0 +1,129 @@
+            onyomi = f.list("onyomi"),
+            kunyomi = f.list("kunyomi"),
+            distractors = f.list("distractors"),
+            body = fm.body,
+            quizOnyomi = fm.quizReadings("quizOnyomi", f.list("onyomi")),
+            quizKunyomi = fm.quizReadings("quizKunyomi", f.list("kunyomi")),
+            quizExclusions = KanjiMeaningMetadata.parse(fm, kanji),
+        )
+    }
+
+    fun parseWord(path: String, text: String): WordArticle {
+        val fm = FrontMatter.parse(text, requirePlainKeys = true) ?: throw ContentException("missing front matter")
+        val f = fm.fields
+        val word = f.str("word") ?: throw ContentException("missing 'word'")
+        if (word != path.substringAfterLast('/').removeSuffix(".md")) throw ContentException("'word' must match the file name")
+        // A malformed picture reference costs the word its picture only; the validator reports it to the author.
+        val image = f.str("image")?.takeIf { IMAGE_PATH.matches(it) && f.str("image_scene") != null }
+        val scene = f.str("image_scene")
+        return WordArticle(
+            word = word,
+            reading = f.str("reading") ?: throw ContentException("missing 'reading'"),
+            title = f.str("title") ?: throw ContentException("missing 'title'"),
+            type = f.str("type"),
+            kanji = f.list("kanji"),
+            tags = f.list("tags"),
+            body = fm.body,
+            jlpt = fm.wordJlpt(),
+            quizExclusions = fm.wordIdList("quiz_exclusions", word),
+            quizDistractors = fm.wordIdList("quiz_distractors", word).also {
+                if (it.size > MAX_QUIZ_DISTRACTORS) throw ContentException("'quiz_distractors' may list at most $MAX_QUIZ_DISTRACTORS words")
+            },
+            image = image,
+            imageScene = if (image != null) scene else null,
+            typingHint = fm.wordTypingHint(),
+            typingAlternatives = fm.wordIdList("typing_alternatives", word),
+        )
+    }
+
+    fun parseArticle(path: String, text: String): Article {
+        val fm = FrontMatter.parse(text)
+        val body = fm?.body ?: text.removePrefix("\uFEFF").replace("\r\n", "\n")
+        val slug = path.substringAfterLast('/').removeSuffix(".md")
+        val title = fm?.fields?.str("title")
+            ?: body.lineSequence().firstOrNull { it.startsWith("# ") }?.removePrefix("# ")?.trim()
+            ?: slug
+        return Article(slug, title, body)
+    }
+
+    /** Text hashes are computed over LF-normalised bytes, matching tools/build_manifest.py; images use [rawSha256]. */
+    fun sha256(bytes: ByteArray): String {
+        val normalized = String(bytes, Charsets.ISO_8859_1).replace("\r\n", "\n").toByteArray(Charsets.ISO_8859_1)
+        return rawSha256(normalized)
+    }
+
+    fun rawSha256(bytes: ByteArray): String =
+        MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+
+    private fun isSafePath(path: String) =
+        !path.startsWith("/") && !path.contains('\\') && path.split('/').none { it == ".." || it.isEmpty() }
+
+    private fun Map<String, Any>.str(key: String): String? = (this[key] as? String)?.takeIf { it.isNotEmpty() }
+
+    private fun FrontMatter.Parsed.quizReadings(key: String, full: List<String>): List<String>? {
+        val declarations = entries.filter { it.key.trim('\'', '"') == key }
+        if (declarations.isEmpty()) return null
+        val field = declarations.singleOrNull()?.takeIf { it.key == key && !it.indented }
+        val readings = field?.let { FrontMatter.parseStringList(it.rawValue) }
+            ?: throw ContentException("'$key' must be a single top-level unquoted key with an inline list of strings")
+        val valid = readings.all {
+            it in full && it.matches(Regex("[ぁ-ゟァ-ヿー.\\-]+")) &&
+                io.github.stopcran.kanji.core.reading.ReadingKey.key(it).isNotEmpty()
+        }
+        if (!valid || readings.size != readings.toSet().size) {
+            throw ContentException("'$key' must contain distinct nonempty kana readings from the matching full list")
+        }
+        return readings
+    }
+
+    private fun FrontMatter.Parsed.wordJlpt(): Int? {
+        val expected = "a single top-level unquoted integer from 1 to 5"
+        val field = wordDeclaration("jlpt", expected) ?: return null
+        if (!field.rawValue.matches(Regex("[1-5]"))) {
+            throw ContentException("'jlpt' must be $expected")
+        }
+        return field.rawValue.toInt()
+    }
+
+    /**
+     * Optional plain-text spelling hint for typed answers. Like a malformed picture reference, a malformed or duplicated
+     * hint costs the word its hint only, so a bad hint can never remove an otherwise valid card.
+     */
+    private fun FrontMatter.Parsed.wordTypingHint(): String? {
+        val field = entries.filter { it.key == "typing_hint" }.singleOrNull()?.takeIf { !it.indented } ?: return null
+        val hint = field.rawValue
+        val codePoints = hint.codePointCount(0, hint.length)
+        val valid = hint.isNotBlank() && codePoints <= MAX_TYPING_HINT_CODE_POINTS &&
+            hint.none { it.isISOControl() || it in TYPING_HINT_FORBIDDEN } &&
+            hint !in TYPING_HINT_YAML_NULLS && !hint.startsWith("- ") && !hint.startsWith("? ")
+        return hint.takeIf { valid }
+    }
+
+    private fun FrontMatter.Parsed.wordIdList(key: String, word: String): List<String> {
+        val field = wordDeclaration(key, "a single top-level unquoted-key inline list") ?: return emptyList()
+        val ids = FrontMatter.parseStringList(field.rawValue) ?: throw ContentException("'$key' must be an inline list of strings")
+        val problem = when {
+            ids.any { it.isBlank() || it.any { c -> c.isISOControl() || c == '/' || c == '\\' } } -> "contains an empty or invalid word ID"
+            ids.size != ids.toSet().size -> "contains duplicate IDs"
+            word in ids -> "must not contain the word itself"
+            else -> null
+        }
+        if (problem != null) throw ContentException("'$key' $problem")
+        return ids
+    }
+
+    private fun FrontMatter.Parsed.wordDeclaration(key: String, expected: String): FrontMatter.Entry? {
+        // Word-header syntax is already validated; retain every entry so duplicate canonical keys cannot be hidden.
+        val declarations = entries.filter { it.key == key }
+        if (declarations.isEmpty()) return null
+        return declarations.singleOrNull() ?: throw ContentException("'$key' must be $expected")
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun Map<String, Any>.list(key: String): List<String> = when (val v = this[key]) {
+        null -> emptyList()
+        is List<*> -> v as List<String>
+        is String -> if (v.isEmpty()) emptyList() else throw ContentException("'$key' must be an inline list like [a, b]")
+        else -> emptyList()
+    }
+}

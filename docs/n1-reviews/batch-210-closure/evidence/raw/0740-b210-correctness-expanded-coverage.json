@@ -1,0 +1,109 @@
+{
+  "snapshot": "8e681945b0c762b3504be9428eb998f1834bc587",
+  "initialSnapshot": "bb68643ca658ebbc8b895b06778a4246c76bdfed",
+  "reviewReceiptSha256": "617718d08f3fd63311cf89e6ef6f0fb5044d4c9098cfcedc181c1147b17a3428",
+  "completeShellFiles": {
+    "snapshot.txt": {
+      "toolCallId": "toolu_019uDM9z9GvF9wniVjuGFeXV",
+      "normalizedOutputSha256": "c9fbc042119bd3d06e86ef62ab6d4ba7e5ca06c01dbf05e6f899f46b43368168",
+      "returnedChars": 8127,
+      "fileSha256": "bb3f1f2156a891baa5c2260b56313218109dcee48da8463303f48fb882844886",
+      "extent": "complete file",
+      "lines": 14
+    },
+    "scope-supportMappings-01.txt": {
+      "toolCallId": "toolu_01JYQbFy8H87a57K67PqQrN7",
+      "normalizedOutputSha256": "a4e63aa7b01614dcf4952d36620637db31bb3e6c0fccb3a8e0ee7b6d4b6ee931",
+      "returnedChars": 8070,
+      "fileSha256": "ca1b0cf3c3681cc4fbc5cf5a199d4ce308062b61fe700ae3d3fb895239d60b1b",
+      "extent": "complete file",
+      "lines": 168
+    }
+  },
+  "completeSelectedFamilies": {
+    "1180480": {
+      "toolCallId": "toolu_01BHdhkVQarBQQAdjqF7c5Vf",
+      "normalizedOutputSha256": "9cebbd9a563443de80146935be1ef04f30e932fdadeeca03029288df442943cc",
+      "returnedChars": 1462,
+      "extent": "complete selected JMdict entry",
+      "normalizedEntrySha256": "d4f02f940ea2024c1d600f6bc93904c68571139f6c843a01835678da26041375"
+    },
+    "1459700": {
+      "toolCallId": "toolu_01BHdhkVQarBQQAdjqF7c5Vf",
+      "normalizedOutputSha256": "9cebbd9a563443de80146935be1ef04f30e932fdadeeca03029288df442943cc",
+      "returnedChars": 1462,
+      "extent": "complete selected JMdict entry",
+      "normalizedEntrySha256": "fb33164b49b8a646ffd2a205573d436a7271be555b450f3513e9e44c8f4730ea"
+    },
+    "1180530": {
+      "toolCallId": "toolu_01BHdhkVQarBQQAdjqF7c5Vf",
+      "normalizedOutputSha256": "9cebbd9a563443de80146935be1ef04f30e932fdadeeca03029288df442943cc",
+      "returnedChars": 1462,
+      "extent": "complete selected JMdict entry",
+      "normalizedEntrySha256": "d30d160d92178f47f091a208ab4ca6d4964393da328398c5692baf665286a657"
+    }
+  },
+  "serialShellCalls": [
+    {
+      "toolCallId": "toolu_019uDM9z9GvF9wniVjuGFeXV",
+      "normalizedOutputSha256": "c9fbc042119bd3d06e86ef62ab6d4ba7e5ca06c01dbf05e6f899f46b43368168",
+      "returnedChars": 8127,
+      "command": "$p='C:\\Users\\romanko\\.copilot\\session-state\\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\\files\\b210-packet-8e681945b0c7'; Get-Content \"$p\\snapshot.txt\" -Raw; Get-ChildItem $p | ? { $_.Name -notmatch '^(comparison|catalog|families)-' } | Select Name,Length | ft -auto | Out-String -Width 200; (Get-ChildItem $p).Count"
+    },
+    {
+      "toolCallId": "toolu_01BHdhkVQarBQQAdjqF7c5Vf",
+      "normalizedOutputSha256": "9cebbd9a563443de80146935be1ef04f30e932fdadeeca03029288df442943cc",
+      "returnedChars": 1462,
+      "command": "$p='C:\\Users\\romanko\\.copilot\\session-state\\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\\files\\b210-packet-8e681945b0c7'; $t=Get-Content \"$p\\primary-01.txt\" -Raw; [regex]::Matches($t,'(?s)<entry>.*?</entry>') | % { $v=$_.Value; if($v -match '<ent_seq>(1180480|1459700|1180530)</ent_seq>'){ $v } }"
+    },
+    {
+      "toolCallId": "toolu_01JYQbFy8H87a57K67PqQrN7",
+      "normalizedOutputSha256": "a4e63aa7b01614dcf4952d36620637db31bb3e6c0fccb3a8e0ee7b6d4b6ee931",
+      "returnedChars": 8070,
+      "command": "$p='C:\\Users\\romanko\\.copilot\\session-state\\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\\files\\b210-packet-8e681945b0c7'; Select-String -Path \"$p\\source-publisherObservations-01.txt\" -Pattern '押印|捺印' -Context 2,6 | % { $_.LineNumber; $_.Context.PreContext; $_.Line; $_.Context.PostContext; '---' }; '=== support'; Get-Content \"$p\\scope-supportMappings-01.txt\" -Raw; '=== supp'; Select-String -Path \"$p\\scope-supplementaryMappings-01.txt\" -Pattern '押印|捺印' -Context 3,12 | % { $_.Context.PreContext; $_.Line; $_.Context.PostContext }"
+    }
+  ],
+  "freshPublisherFetches": [
+    {
+      "toolCallId": "toolu_01VVpzDQBvxnPhgLMPitteW4",
+      "normalizedOutputSha256": "1385b1fd794baf42e7a4eb2c713339039ec614982121e32032efe4f3056c952f",
+      "returnedChars": 1877,
+      "url": "https://kotobank.jp/word/%E6%8A%BC%E5%8D%B0-448724",
+      "limits": "Current headed-page fetch, not a pinned source or a complete page archive."
+    },
+    {
+      "toolCallId": "toolu_017gUWZWNofmt5JM2pGMeS5i",
+      "normalizedOutputSha256": "247408e798784a6cb4a6c13bb9043e39ff93c20115eba16bd0433b4e2b766e42",
+      "returnedChars": 1762,
+      "url": "https://kotobank.jp/word/%E6%8D%BA%E5%8D%B0-588908",
+      "limits": "Current headed-page fetch, not a pinned source or a complete page archive."
+    }
+  ],
+  "newArticleBodiesThroughDiff": {
+    "words/押印.md": {
+      "rawGitSha256": "fd7e1af3429ce850d024ef0b0ff77f4de4c272f5aa76fc8276925ea89f5246dd",
+      "lines": 39,
+      "exposure": "Complete new body in the fully returned revision diff."
+    },
+    "words/捺印.md": {
+      "rawGitSha256": "fc7a69e89072d843fe22c8137c43b84da7e86ba2f5d3a50bcc2a595aa1b2e594",
+      "lines": 39,
+      "exposure": "Complete new body in the fully returned revision diff."
+    }
+  },
+  "fullDirectViewFiles": [
+    "common/revision-from-initial-01.txt",
+    "common/revision-from-initial-02.txt"
+  ],
+  "carriedEvidence": "The original eighteen scopes were read in the initial review; only the current revision diff and specified source passages were fresh this round.",
+  "scopeClarifications": [
+    "The report's 'ten retained deltas' is not ten freshly re-read retained bodies: the revision has two new word articles and eight modified pre-existing scoped articles; eleven scoped articles are unchanged.",
+    "The listing command displayed filtered non-catalog/non-family names and the total216 packet-file count, not the content or all names of216 files.",
+    "Publisher observations and supplementary mappings were selected contexts, not full-file reads."
+  ],
+  "limits": [
+    "Returned text proves exposure extent, not comprehension. No private events or hidden reasoning are copied.",
+    "No pixels, native execution or complete current comparison-body reread is credited to this reviewer.",
+    "The manifest digest was supplied to the reviewer; its independent recalculation is not claimed."
+  ]
+}

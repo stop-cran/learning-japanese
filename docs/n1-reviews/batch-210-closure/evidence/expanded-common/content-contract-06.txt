@@ -1,0 +1,161 @@
+the fixed letter-writing task does not acquire an invalid second を. Typed spelling variants do not automatically become
+extra correct buttons. Negative-ending formation tasks explicitly distinguish standard versus rough and ordinary versus
+heightened-polite forms. Temporal-interpretation targets and pronunciation targets are
+protected from vocabulary hints. Canonical vocabulary checks and the article-to-exercise matrix are recorded separately.
+
+The [restriction/inclusion record](grammar-restriction-sources.json) separates the original author pass, full initial
+independent review and informed fresh-reviewer reconciliation. Eight groups now contain 50 exercises: 16 formation,
+30 interpretation and four contextual tasks, with six soft recommendations and no hard prerequisites.
+The restriction group has eight members and the others have six; the same 24 facet assignments remain.
+Named formation tasks preserve their visible restrictions; two shared inclusion tasks accept context-supported
+alternatives without pretending to grade every framing separately. Two bounded transfers use existence and cash
+contexts. The conditional interpretation items now contrast sufficiency with an exclusive-route inference;
+their defined metalinguistic labels do not introduce a new construction identity or claim full conditional formation.
+Polarity/ability predicates and minimum-count units are protected when their interpretation is the target.
+All 623 preceding inventory records remain unchanged. The original 48 prompts, vocabulary payloads and accepted
+answers are preserved; changed contexts are rebound and two new reviewed records are added.
+
+The [compound-relation record](grammar-compound-relations-sources.json) separates the original author pass,
+full initial independent review and informed fresh-reviewer reconciliation. Eight groups contain 48 exercises:
+22 formation, 22 interpretation and four contextual tasks,
+with 21 answer classes, 24 group/facet assignments, six soft recommendations and no hard prerequisites.
+Shared topic tasks accept について／に関して／のことを with four substantive extra buttons in total;
+spelling variants do not become separate buttons. Noun-modifying forms, intended benefit versus standpoint,
+Nのこと versus explicitly nominalized Nであること, and nominalizer/relation layers have distinct tasks.
+Case formation practices nouns, な-adjectives and plain verbs; supporting article examples and broader comparative
+attachment remain explicitly outside independently practiced facets. Closely paired contexts share keys across facets.
+Interpretation labels use answer-independent ordering; six noun-relation drills require complete phrase assembly,
+and two nominalization drills require polite-to-plain conversion plus こと. The enlarged answer units preserve every
+previously accepted completed sentence, with ordinary noun/verb spelling variants. Six repeated-context keys are aligned.
+All 124 lexical spans map to 34 checked canonical identities, including 答え to the existing 答 noun card.
+The two grammar-only `____場合` prompts deliberately have empty span arrays and fully protected coverage.
+All 673 preceding inventory records remain unchanged. The reconciler assessed 34 complete objects, including all
+22 interpretation tasks, and carried forward the original review of 14 unchanged objects. All three facets are CLEAN
+within that composite scope; the initial exercise coverage NEEDS FIX verdict remains attached to its original snapshot.
+
+`python tools/grammar_vocabulary.py check` is the maintained repository's publication gate, separate from the app's optional import contract.
+Records bind file/ID, exact prompt, full exercise context (including answers), and annotation payload. Reviewed spans plus explicitly
+classified exclusions must cover the entire prompt. Edits/new exercises invalidate old claims. `--require-complete` additionally rejects
+pending coverage; set inventory `stage` to `complete` only after the frozen corpus is actually reviewed.
+`apply --proposal <file>` converts explicitly reviewed ordered segments to exact offsets and updates the inventory; it does not perform
+linguistic review. Its input includes the expected context hash, reviewer and per-exercise notes. Exclusions use `function`,
+`grammar-target`, `punctuation` or `supplied-reading`. A tokenizer or successful structural check is not coverage evidence on its own.
+
+Malformed hints disable only optional support in the app, with diagnostics; they do not remove valid exercises or block guided intake.
+Missing word articles remove the unsafe article reference but retain authored local glosses. Old clients may ignore this optional field.
+Rebuild `manifest.json` after changing runtime annotations.
+
+Author coherent examples with a clear learning goal. More than one natural completion is acceptable: do not reject an item
+solely because several forms express the tested meaning. The useful distinction is between a coherent accepted answer class
+and genuine distractors, not between every wording inside that class. Keep the evidence and rationale specific to the
+context; an unstated intended nuance or a stylistic preference must not make an otherwise suitable answer wrong.
+
+Test the defining relationship rather than a surface proxy. In the [possible-extent batch](grammar-possible-extent-sources.json),
+reading three stories can satisfy a person's wish or exhaust the available allowance; the number read alone does not decide.
+State the relevant capacity and desire when contrasting them, and consider matched outcomes with different contextual
+explanations. Apply the same check to other contrasts: an outcome alone need not reveal an earlier intention or expectation.
+
+The validator checks structure and references, not Japanese naturalness or grammatical accuracy, so grammar content needs
+editorial review. Check the full inventory in the linked article, including constructions not offered as buttons.
+If a further natural completion fits the sentence and the visible task, include it in the answer class after checking its
+meaning and usage. If competing readings cannot be assessed or grouped coherently, revise the context or learning goal,
+or omit the item; do not silently narrow the answer list.
+
+The tested unit may be a grammatical function with equivalent realizations, not necessarily a single word. For example,
+the foundations `non-necessary-inference` examples accept わけではない, ものではない and とは限らない where the completed
+sentence expresses the same non-guarantee. They do not pretend to measure a distinction between those realizations.
+An accepted form must preserve the tested meaning and fit the entire completed sentence; do not import an equivalence into
+unrelated contexts. Accept contracted and kanji-written forms where appropriate to that sentence. Keep one exercise/SRS
+identity for the shared learning task, not separate identities for equivalent answers.
+
+**Typed answers:** `acceptedAnswers` contains the supported completions, not just the displayed model option.
+Do not cap it at one or two answers for quiz convenience. Check meaningful alternative constructions as well as spelling
+variants; all entries must fit the literal blank and the question-side instructions.
+
+**Fixed-option quiz, schema version 1:** author exactly one correct base option in `options`, representing the accepted answer class,
+plus genuinely unsuitable alternatives. The single `answer` ID equals `target`; the other accepted forms must not appear
+as wrong buttons. The model option's label must itself be in `acceptedAnswers`. The app shuffles option order; it does not
+automatically rotate the model label through the accepted forms. Different examples can use different representative
+forms without claiming independent discrimination between equivalents.
+The validator rejects duplicate option labels and distractors that collide with accepted answers after trim/NFKC normalization.
+
+**Optional choose-any alternatives ([Android #47](https://github.com/stop-cran/kanji-cards-android/issues/47)):**
+`additionalCorrectOptions` is an optional array of `{id, label, rationale}` objects; omission or an empty array keeps single-answer
+presentations. Each field must be a nonblank string. IDs are exercise-local lowercase slugs, distinct from all base/additional IDs;
+they name realizations, not new construction targets or schedules. Every label must be a normalized accepted typed answer, and
+all labels across both lists must be distinct after trim/NFKC normalization. Null, malformed declarations and accepted distractors
+are rejected. Keep the original base options valid: older clients ignore this field and continue safely with one correct button.
+
+Author meaningful alternatives explicitly, with their contextual/register/attachment differences; do not turn spelling variants
+into additional buttons automatically. The app independently samples 20% of eligible Grammar choice appearances, appending one
+random authored alternative to the primary and all genuine distractors. Each such question therefore shows exactly two correct
+options even when more alternatives are authored. Other appearances keep the base options; typed acceptance has no one/two-answer cap.
+The instruction is choose any one correct answer, not select all. One tap creates one answer, not a separate review per alternative.
+After a wrong choice or give-up both displayed correct options are highlighted, with the selected wrong option marked separately.
+The [three-example pilot record](grammar-multi-correct-sources.json) preserves the original のに linguistic-review provenance.
+
+**Learner feedback:** explain why the substantive alternatives work here and any relevant differences in meaning, register
+or attachment. Do not describe the model as the only valid answer when others are accepted. Group spelling variants rather
+than present them as separate grammar distinctions, and explain why the actual distractors fail in this context.
+The app does not automatically display the full `acceptedAnswers` list: put useful alternative explanations in `explanation`
+and the linked article, rather than relying on grading data alone. Aim for completeness for the stated learning goal,
+not an unbounded list of paraphrases or a claim to cover every use of a construction.
+
+A blank may ask for the diagnostic part of a construction whose stem is already printed. For example,
+`写っているわけ____` tests the ending がない against にはいかない without falsely rejecting the whole-sentence alternatives
+写っているはずがない or 写っていることはない. Option labels and accepted answers must contain only the missing span.
+Explain such alternatives in the answer feedback; do not claim that the corresponding whole sentences are invalid.
+Use a visible form restriction when it serves a clear learning goal, not merely to force one wording where several natural
+completions could be taught together. Restrictions must be available before answering in both choose and type presentations.
+
+The eight original exercises in `formal-nouns-pilot.json` retain their IDs and their construction/relationship identities.
+`formal-nouns-foundations.json` adds three examples each for six functions, including the double negative 行かないわけにはいかない.
+The [source record](grammar-foundations-sources.json) identifies the scope and inspected references. Broader article coverage is
+being added in reviewed batches, not claimed by the existence of the schema. Keep source records free of personal progress exports.
+
+`formal-nouns-actions.json` adds 12 exercises on ことができる, ことがある, ことにする and ことになる, with
+[its own source record](grammar-actions-sources.json). The occurrence unit includes both past experience and occasional behavior;
+the exercise ID and verb form distinguish the use. Decision questions explicitly request the act-of-deciding frame, rather than
+pretend that a personal decision cannot also be announced as an arrangement. The printed こと／ことに stays outside the blank.
+
+`formal-nouns-intent.json` adds nine exercises on intended meaning/representation, reasoned inference, and normative
+judgment; see the [source record](grammar-intent-sources.json). The つもり examples here use noun + のつもりで, not every
+future-plan or assumed-state construction. The inference target groups はず／よう in the selected sentences rather than claim
+to measure a distinction between those forms. Normative answers group べき with other forms, including の／ん directives or
+regret, only where the whole sentence supports that function. Accepted forms are not global substitution rules.
+
+`formal-nouns-stages.json` adds nine exercises on the three basic ところ action stages: immediately before, during, and just
+after an activity; see the [source record](grammar-stages-sources.json). Each stage uses the same three verbs in different
+contexts. The question-side English explicitly asks for the given verb's dictionary, ている or た form; ところです is
+already printed. Accept the literal missing form, including kana spellings and conversational てる／でる contractions.
+This is a controlled stage/form contrast, not an unrestricted cloze or a test that たところ must exclude たばかり.
+Do not move the form restriction into answer-only feedback or generalize these activity patterns to every use of ている.
+
+`formal-nouns-states.json` adds six exercises contrasting たまま (retaining an action's result) with ないまま (leaving the
+action undone), three per pattern; see the [source record](grammar-states-sources.json). The question-side instruction limits
+the answer to the supplied verb's た- or ない-form, with まま already printed. Each verb appears on both sides of the contrast.
+In particular, 消したまま keeps the lights off while 消さないまま leaves switching off undone; do not equate grammatical
+polarity with an on/off state or a positive/negative evaluation. Noun/adjective and conformity uses of まま are not covered by
+these exercises. Natural whole-sentence alternatives are not wrong merely because they fall outside this controlled task.
+
+`formal-nouns-before-after.json` adds six まえ／あと examples, three per target; see the
+[source record](grammar-before-after-sources.json). The paired frames include a past report, a future plan and a recurring
+noun-based event. Verb blanks contain the supplied verb's dictionary/た form plus まえ／あと; noun blanks contain only
+まえ／あと after a printed の. Every blank is followed by a printed に. The question-side instruction names the permitted
+forms; feedback does not pretend that other temporal expressions are globally invalid. Preserve the past まえ case and the
+future あと case: the subordinate verb form is not chosen merely from the main sentence's past or future time.
+
+`formal-nouns-time.json` adds 27 exercises on time windows, periods and occasions; see the
+[source record](grammar-time-sources.json). It contains six うち, six あいだ, three dedicated とき, three ころ,
+three たび and six shared occasion-reference exercises. Preserve the different task contracts:
+
+- うち blanks take only the supplied verb's ない or ている form, including kana and conversational contractions.
+  They contrast acting before a change with a change developing during activity. Other natural うち patterns are not
+  invalid merely because they are outside this visible form restriction.
+- あいだ blanks include は or に. The question explicitly requests an interval-as-topic frame or a within-interval frame;
+  it does not claim that an event's duration alone makes the other construction ungrammatical.
+- とき／ころ questions explicitly request either a neutral time reference or approximate framing. Keep the long
+  student-period とき and short arrival-window ころ cases; duration alone does not distinguish the words.
+- たび／occasion questions visibly restrict the noun list and specify whether the missing noun must explicitly quantify
+  every occurrence. All six occasion-reference items accept とき／おり／さい in kana and kanji within one answer class.
+  The correct-option models use おり three times and さい three times; those are shared practice, not six independently

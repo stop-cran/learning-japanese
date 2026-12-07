@@ -1,0 +1,118 @@
+{
+  "reviewReceiptSha256": "92b1085b1fbea25f84a17baa30bc61fe987e4e260637bfdeeb3e6dad25ee9b5e",
+  "sessionId": "f0c1d4d5-0698-4a9a-b007-494059886d20",
+  "coverage": {
+    "00-scope.txt": {
+      "call": "toolu_01DQvSiPWEpiaXUNKpseuaTC",
+      "extent": "complete file",
+      "fileSha256": "db98dd97dbd904227c6d55036f70923cefcbf8202a9e24c7430cf7de60a66112",
+      "lines": 8
+    },
+    "01-original-row-justifications.json": {
+      "call": "toolu_01VWBaJ7ieJsUgdJXG83DyrY",
+      "extent": "complete file",
+      "fileSha256": "675e84169ea71a5602da0712f7299a97232220e44d2495840d131e86a8db97f2",
+      "lines": 164
+    },
+    "inventory.json": {
+      "call": "toolu_01VWBaJ7ieJsUgdJXG83DyrY",
+      "extent": "complete file",
+      "fileSha256": "fc6e6c0af4f9d7017e39a7c025623ff0cd69e288620a94d1b2636cc7edc83f49",
+      "lines": 57
+    },
+    "policy-provenance.json": {
+      "call": "toolu_01VWBaJ7ieJsUgdJXG83DyrY",
+      "extent": "complete file",
+      "fileSha256": "4046714e18031ea8bd944b8476810ababc5abd9c4b7729ad3cf9dc9f26d5b76f",
+      "lines": 13
+    },
+    "policy-b159-contract-excerpt.txt": {
+      "call": "toolu_01XcuXD5kEViXAhfPCg2wM96",
+      "extent": "complete file",
+      "fileSha256": "f6fdbfb718a6e95b37bf98b9ca5132c16605e1d6ca389c02fe20900c2d631e3f",
+      "lines": 19
+    },
+    "policy-comment-6971336084.json": {
+      "call": "toolu_01XcuXD5kEViXAhfPCg2wM96",
+      "extent": "complete file",
+      "fileSha256": "de560a393b0cb71eb5608aa9cb9797ecf38a4a1cdf20e92ba3b1b9bcd4de1b84",
+      "lines": 9
+    },
+    "policy-comment-7112026459.json": {
+      "call": "toolu_01XcuXD5kEViXAhfPCg2wM96",
+      "extent": "complete file",
+      "fileSha256": "e75191aa52451b905fc31ccb8719e73036cd42be65ab40f6a38181b2b2b58174",
+      "lines": 9
+    },
+    "02-current-audit-excerpts.txt": {
+      "call": "toolu_014GMk7FbqxbYFdZV4h95pmt",
+      "extent": "complete file",
+      "fileSha256": "7789a146cfe26c4f67818036ac284246fbbce6ec2735376dfb50d85f75995dba",
+      "lines": 68
+    },
+    "03-b162-existing-variant-example.json": {
+      "call": "toolu_014GMk7FbqxbYFdZV4h95pmt",
+      "extent": "complete file",
+      "fileSha256": "02110a33815bae49027302e18efb441e05327a9f175419f5e0d236c260544e88",
+      "lines": 20
+    },
+    "04-b162-mechanism-introduction.diff": {
+      "call": "toolu_014GMk7FbqxbYFdZV4h95pmt",
+      "extent": "complete file",
+      "fileSha256": "8ea1e204a39c2fa75651109d640bb8bdf84a8208bc6cfcf4e0bd26ad5dcea455",
+      "lines": 42
+    },
+    "05-bindings.json": {
+      "call": "toolu_014GMk7FbqxbYFdZV4h95pmt",
+      "extent": "complete file",
+      "fileSha256": "835456f165656aefbf692433dbf4eb23b2e27dfdf220ef33c59c9ec58d7b3191",
+      "lines": 14
+    },
+    "policy-comment-7058679348.json": {
+      "call": "toolu_01LQi9VgzzZ7ManYagquDiia",
+      "extent": "complete decoded body only",
+      "fileSha256": "100e832acfa12eccab31d3170e118629ca88b382b144b0f56b17b1a788ca6392",
+      "bodyNormalizedSha256": "08d7d6f8be66d2b6f836cd128af607d2c7597dde40158ffdaa826a7b7a55d169",
+      "lines": 32,
+      "notCredited": "This shell call did not return the surrounding capture metadata."
+    }
+  },
+  "calls": [
+    {
+      "id": "toolu_01DQvSiPWEpiaXUNKpseuaTC",
+      "command": "$d='C:\\Users\\romanko\\.copilot\\session-state\\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\\files\\b210-policy-reconciliation-bb68643ca658'; Get-ChildItem $d | Select-Object Name,Length | Format-Table -AutoSize | Out-String -Width 200; Get-Content \"$d\\00-scope.txt\" -Raw",
+      "returnedNormalizedSha256": "fa6970de67bcf81f98338cb031ee79434c09628abd1d28828d7900dc4e1b6fe0",
+      "returnedChars": 2055
+    },
+    {
+      "id": "toolu_01VWBaJ7ieJsUgdJXG83DyrY",
+      "command": "$d='C:\\Users\\romanko\\.copilot\\session-state\\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\\files\\b210-policy-reconciliation-bb68643ca658'; foreach($f in 'inventory.json','policy-provenance.json','01-original-row-justifications.json'){ \"=== $f\"; Get-Content \"$d\\$f\" -Raw }",
+      "returnedNormalizedSha256": "599ae44ae07f72ef800671a1c77f4f8dcabe35ba279df51b6019644c158c2575",
+      "returnedChars": 10806
+    },
+    {
+      "id": "toolu_01XcuXD5kEViXAhfPCg2wM96",
+      "command": "$d='C:\\Users\\romanko\\.copilot\\session-state\\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\\files\\b210-policy-reconciliation-bb68643ca658'; foreach($f in 'policy-comment-6971336084.json','policy-comment-7112026459.json','policy-b159-contract-excerpt.txt'){ \"=== $f\"; Get-Content \"$d\\$f\" -Raw }",
+      "returnedNormalizedSha256": "0d3601226a72d7272feda5d2f89a6cd74e61a9cafd76724f85caf026ff7c0373",
+      "returnedChars": 9967
+    },
+    {
+      "id": "toolu_014GMk7FbqxbYFdZV4h95pmt",
+      "command": "$d='C:\\Users\\romanko\\.copilot\\session-state\\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\\files\\b210-policy-reconciliation-bb68643ca658'; foreach($f in '03-b162-existing-variant-example.json','04-b162-mechanism-introduction.diff','05-bindings.json','02-current-audit-excerpts.txt'){ \"=== $f\"; Get-Content \"$d\\$f\" -Raw }",
+      "returnedNormalizedSha256": "a56d250b22d236d4692f14aa31507e886689d1243b89a9e10c4902312863ba61",
+      "returnedChars": 7916
+    },
+    {
+      "id": "toolu_01LQi9VgzzZ7ManYagquDiia",
+      "command": "$d='C:\\Users\\romanko\\.copilot\\session-state\\6dd1a118-a06c-4937-9d2f-e1a66c7271cb\\files\\b210-policy-reconciliation-bb68643ca658'; (Get-Content \"$d\\policy-comment-7058679348.json\" -Raw | ConvertFrom-Json).body",
+      "returnedNormalizedSha256": "f809a40ea84e9e832306832b1082bf7d76456e740a5efb9466d0329704466991",
+      "returnedChars": 8333
+    }
+  ],
+  "limits": [
+    "Eleven complete files plus one complete decoded policy body, not twelve complete raw files.",
+    "Five serial shell calls; some contain sequential file reads. No parallel file-read claim.",
+    "A returned-text match establishes exposure extent, not comprehension or independent correctness.",
+    "The separate view-only receipt correctly does not credit these shell reads as view calls."
+  ]
+}
