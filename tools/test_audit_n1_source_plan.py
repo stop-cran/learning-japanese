@@ -883,6 +883,34 @@ class N1SourcePlanAuditTest(unittest.TestCase):
         self.make_legacy_fixture()
         self.assertEqual(self.run_audit()["requiredReciprocalPairs"], 1)
 
+    def test_legacy_reused_typing_alternative_requires_a_current_word(self):
+        self.make_legacy_fixture()
+        name = "words/玄.md"
+        old = (self.root / name).read_text(encoding="utf-8")
+        self.base_files[name] = old
+        path = self.file("progress")
+        ledger = json.loads(path.read_text(encoding="utf-8"))
+        for target in (self.word, "未収録"):
+            with self.subTest(target=target):
+                new = old.replace("word: 玄\n", f"word: 玄\ntyping_alternatives: [{target}]\n")
+                (self.root / name).write_text(new, encoding="utf-8", newline="\n")
+                ledger["changedReusedPassages"] = [{
+                    "article": name, "before": old, "after": new,
+                    "typingAlternativesChange": {
+                        "before": None, "after": [target], "reason": "Confirmed clue overlap.",
+                    },
+                }]
+                self.write_json(path, ledger)
+                self.write_json(self.root / "manifest.json", build_manifest(self.root, publish_reading=True))
+                if target == self.word:
+                    try:
+                        self.run_audit()
+                    except ValueError as error:
+                        self.fail(f"A recorded alternative to a current word must pass: {error}")
+                else:
+                    with self.assertRaisesRegex(ValueError, "typing alternative.*missing"):
+                        self.run_audit()
+
     def test_reused_distractor_change_requires_exact_record_and_preserves_other_metadata(self):
         old = "---\nkanji: 候\njlpt: 3\nonyomi: [コウ]\ndistractors: [値, 借, 使]\n---\nBody\n"
         new = old.replace("[値, 借, 使]", "[休, 何, 供]")

@@ -442,6 +442,19 @@ and cue text is compared outside YAML so valid punctuation is not reinterpreted
 as YAML syntax. The batch's regular metadata reader uses the same handling for
 valid cues.
 
+B209's meal clues overlap for new 惣菜 and retained おかず. The real Type probe
+confirms that explicit alternatives change acceptance without changing either
+word's identity. A reused word's `changedReusedPassages` row can record one
+`typingAlternativesChange` with `before` (`null` when absent), `after` and an
+evidence-grounded `reason`. The audit permits only appending distinct, non-self
+word IDs, preserves the old list's order, and requires every target in the current
+manifest. Exact passage records and all unrelated metadata checks still apply;
+duplicate decisions, malformed declarations and removal of old alternatives fail.
+The content validator separately checks the complete front-matter contract.
+This records an explicit, one-directional Type decision, not automatic reciprocity
+or a finding that every use of the words is interchangeable. Pairwise source and
+native evidence remain required before publication.
+
 ## Batch 159: published
 
 Batch 159 adds the cards 厘 又 叔 叙 吉 后 吏 吟 呈 呉 (source rows 135, 137, 139,

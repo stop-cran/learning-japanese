@@ -212,6 +212,71 @@ class N1BatchReusedChangesTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             reused_changes(self.old, new, [row, duplicate])
 
+    def typing_alternatives_edit(self, previous=None, alternatives=None):
+        alternatives = ["C"] if alternatives is None else alternatives
+        old = self.old
+        anchor = "reading: a\n"
+        if previous is not None:
+            anchor = "typing_alternatives: [" + ", ".join(previous) + "]\n"
+            old = old.replace("reading: a\n", "reading: a\n" + anchor)
+        declaration = "typing_alternatives: [" + ", ".join(alternatives) + "]\n"
+        row = {
+            "before": anchor,
+            "after": ("reading: a\n" if previous is None else "") + declaration,
+            "typingAlternativesChange": {
+                "before": previous, "after": alternatives,
+                "reason": "The source-backed Type clues overlap.",
+            },
+        }
+        return old, old.replace(row["before"], row["after"]), row
+
+    def test_accepts_recorded_additive_word_typing_alternatives(self):
+        for previous, alternatives in ((None, ["C"]), ([], ["C"]), (["B"], ["B", "C"])):
+            with self.subTest(previous=previous):
+                old, new, row = self.typing_alternatives_edit(previous, alternatives)
+                try:
+                    reused_changes(old, new, [row])
+                except ValueError as error:
+                    self.fail(f"A separately recorded additive Type alternative must be accepted: {error}")
+
+    def test_typing_alternatives_require_exact_separate_additive_decision(self):
+        old, new, row = self.typing_alternatives_edit()
+        unrecorded = {key: value for key, value in row.items() if key != "typingAlternativesChange"}
+        with self.assertRaisesRegex(ValueError, "metadata changed"):
+            reused_changes(old, new, [unrecorded])
+        for change in ({"before": ["B"]}, {"after": ["B"]}, {"reason": " "}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                reused_changes(old, new, [{**row, "typingAlternativesChange": {
+                    **row["typingAlternativesChange"], **change}}])
+        for previous, alternatives in ((["B"], ["C"]), (["B", "C"], ["C", "B", "D"]),
+                                       (None, []), (None, ["C", "C"]), (None, ["A"]),
+                                       (None, ["../C"]), (["B"], ["B"])):
+            with self.subTest(previous=previous, alternatives=alternatives), self.assertRaises(ValueError):
+                old, new, row = self.typing_alternatives_edit(previous, alternatives)
+                reused_changes(old, new, [row])
+
+    def test_typing_alternatives_do_not_exempt_other_metadata_or_nonwords(self):
+        old, new, row = self.typing_alternatives_edit()
+        other = {"before": "reading: a\n", "after": "reading: b\n"}
+        with self.assertRaisesRegex(ValueError, "metadata changed"):
+            reused_changes(old, new.replace("reading: a\n", "reading: b\n"), [row, other])
+        with self.assertRaises(ValueError):
+            reused_changes(old.replace("word: A\n", "kanji: A\n"),
+                           new.replace("word: A\n", "kanji: A\n"), [row])
+
+    def test_rejects_duplicate_or_shadowed_typing_alternative_records(self):
+        old, new, row = self.typing_alternatives_edit()
+        duplicate = {"before": "A is a noun.", "after": "A is a noun.",
+                     "typingAlternativesChange": dict(row["typingAlternativesChange"])}
+        with self.assertRaises(ValueError):
+            reused_changes(old, new, [row, duplicate])
+        declaration = "typing_alternatives: [C]\n"
+        for invalid in (declaration * 2, "'typing_alternatives': [C]\n",
+                        "typing_alternatives:\n  - C\n"):
+            with self.subTest(declaration=invalid), self.assertRaises(ValueError):
+                reused_changes(old, new.replace(declaration, invalid),
+                               [{**row, "after": row["after"].replace(declaration, invalid)}])
+
 
 class N1BatchLexicalPairTest(unittest.TestCase):
     def setUp(self):

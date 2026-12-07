@@ -12,7 +12,7 @@ from pathlib import Path
 from audit_n1_pilot import metadata, metadata_and_hint, offered_keys, quiz_readings
 from build_manifest import build_manifest
 from freeze_n1_sources import KVG_REVISION, require
-from validate import valid_word_typing_hint
+from validate import valid_word_typing_hint, word_declarations
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -110,6 +110,31 @@ def reused_changes(old, new, rows, exclusions=None, distractor_change=None):
                 and distractor_change["reason"].strip(),
                 "Invalid reused distractor change")
         before["distractors"] = replacements
+    alternative_changes = [row["typingAlternativesChange"] for row in rows
+                           if "typingAlternativesChange" in row]
+    require(len(alternative_changes) <= 1, "Reused typing alternatives must be recorded once")
+    if alternative_changes:
+        change = alternative_changes[0]
+        required_fields(change, {"before", "after", "reason"}, "Reused typing alternatives")
+        previous = before.get("typing_alternatives", [])
+        replacements = change["after"]
+        require(isinstance(before.get("word"), str)
+                and change["before"] == before.get("typing_alternatives")
+                and isinstance(previous, list) and isinstance(replacements, list)
+                and all(safe_identifier(word) and word != before["word"] for word in replacements)
+                and len(replacements) == len(set(replacements))
+                and len(replacements) > len(previous)
+                and replacements[:len(previous)] == previous
+                and isinstance(change["reason"], str) and change["reason"].strip(),
+                "Invalid additive reused typing alternatives")
+        for text, absent in ((old, change["before"] is None), (new, False)):
+            declarations = word_declarations(text.split("\n---", 1)[0], "typing_alternatives")
+            require(not declarations if absent else
+                    len(declarations) == 1 and declarations[0][0] == "typing_alternatives"
+                    and not declarations[0][2] and declarations[0][1].startswith("[")
+                    and declarations[0][1].endswith("]"),
+                    "Reused typing alternatives require one plain inline declaration")
+        before["typing_alternatives"] = replacements
     hint_changes = [row["typingHintChange"] for row in rows if "typingHintChange" in row]
     require(len(hint_changes) <= 1, "Reused typing hint change must be recorded once")
     if hint_changes:
@@ -763,6 +788,10 @@ def audit(root, batch):
                        (root / name).read_text(encoding="utf-8"), rows,
                        exclusion_rows[0]["exclude"] if exclusion_rows else None,
                        distractor_changes.get(name))
+        if any("typingAlternativesChange" in row for row in rows):
+            require(all(f"words/{word}.md" in current["files"]
+                        for word in metadata(root, name)["typing_alternatives"]),
+                    "Reused typing alternative word missing from manifest")
         if name in distractor_changes:
             choices = [name] + [f"kanji/{c}.md" for c in distractor_changes[name]["after"]]
             require(all(choice in current["files"] for choice in choices),
