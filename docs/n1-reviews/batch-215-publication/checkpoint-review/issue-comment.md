@@ -1,0 +1,13 @@
+### B215: 楊・槙・樺・檀
+
+**1,102 of 1,228 frozen additions now have cards; 126 name-use kanji remain.** That includes 1,096 N1 cards and 6 cards kept at N2. The four pre-existing source members and the 妖 exception are counted separately.
+
+The four new kanji have stroke data. The existing 柳 article now teaches 楊 as another spelling of やなぎ, “willow.” Four new words illustrate the other three characters: 犬槙 (いぬまき, yew plum pine), 白樺 (しらかば, Japanese white birch), 白檀 (びゃくだん, Indian sandalwood), and 黒檀 (こくたん, ebony). Notice the different readings of 檀: **だん** in sandalwood, **たん** in ebony. All ten mapped kanji–word pairs link both ways.
+
+The Type cue on 柳 asks for 卯 on the right, so it requests 柳, not 楊. On 白樺 the four-kana cue requests しらかば; しらかんば is also a dictionary reading for the same tree. Neither cue makes the other form incorrect Japanese.
+
+**Still held:** 槻 (source row 574) is not in this release. 槻の木 (つきのき) is an attested old name for the zelkova, but a trial quiz for つき offered another documented reading, つく, as a wrong answer. With only 槻 and 突 in the trial, this happened on all 128 seeds even after replacing the preferred choices. This was a trial, not a defective published card.
+
+**Delivery:** [Content and reviews](https://github.com/stop-cran/learning-japanese/commit/a7cfe2bc4895f3d4bc87dbd33b837a20e56ad5ea) · [Receipt](https://github.com/stop-cran/learning-japanese/commit/4df35809cf09c8839a87fa9b7816dfb632c1b7d7) · [Content CI](https://github.com/stop-cran/learning-japanese/actions/runs/48018089844) · [Receipt CI](https://github.com/stop-cran/learning-japanese/actions/runs/48018829923). GitHub verified both `stop-cran` signatures. Both GitHub commit ZIPs matched all 11,450 runtime hashes at `19d427c36e5256ea`; the published index and four packages for each commit were downloaded without credentials and verified.
+
+**Review limits:** Three independent model families reviewed the eight new articles in full and the changes and direct interactions on four retained articles. The canonical validator passed. A separate historical lint returned eight errors and 23 warnings; all eight errors reject the sourced phonetic metadata on these four kanji. Browser and JVM checks are not phone or font acceptance. [Original reports and reconciliation](https://github.com/stop-cran/learning-japanese/blob/a7cfe2bc4895f3d4bc87dbd33b837a20e56ad5ea/docs/n1-reviews/batch-215-closure/reconciliation.md) · [Publication ledger](https://github.com/stop-cran/learning-japanese/blob/4df35809cf09c8839a87fa9b7816dfb632c1b7d7/docs/n1-sources/batch-215-progress.json). The N1 project remains open.
