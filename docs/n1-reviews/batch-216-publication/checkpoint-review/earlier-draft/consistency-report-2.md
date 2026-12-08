@@ -1,0 +1,3 @@
+**Ready to post after one wording correction.** The exact B216 checkpoint draft matched the supplied SHA-256. Present 欽定 and 潮汐表 as **two examples** of spelling cues, not the batch total: six new word cards and the existing 潮 card gained cues. Optionally rename “Original reports and reconciliation” to “Review reconciliation,” since that link opens the reconciliation file.
+
+I verified both signed commits, both successful CI runs, the pinned document links, and the accounting: **1,107 delivered, 121 remaining**. The ZIP hash and anonymous package verification claims match recorded evidence; I did not repeat the downloads or rerun the JVM trials. The full verdict was sent privately to **N1 kanji completion**. Nothing was edited or posted.

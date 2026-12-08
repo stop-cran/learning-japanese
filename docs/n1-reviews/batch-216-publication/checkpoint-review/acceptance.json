@@ -1,0 +1,127 @@
+{
+  "approved": true,
+  "snapshot": "fefe6eee5adae25717c7be45e54417272f0b3c37",
+  "contentCommit": "2ac2f7ce62db701989f5ed1dc1570c5bf3dc5308",
+  "draftSha256": "d918fe6671d88173630f7355c3811d136cae5d966e95f32e78da017f8a814f74",
+  "reviews": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b216-checkpoint-v2-reviews/consistency-c721d92cd2a2-receipt.json",
+      "receiptSha256": "51782f3f19de3c6de9ede005d5d67852c8ac42a771b99f55ceef921daa138327",
+      "boundary": "b216-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "d918fe6671d88173630f7355c3811d136cae5d966e95f32e78da017f8a814f74",
+      "observedResponseModels": {
+        "gpt-6.2-sol": 11
+      },
+      "observedUsageModels": {
+        "gpt-6.2-sol": 11
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b216-checkpoint-v2-reviews/comprehensibility-8bd5b863c7f9-receipt.json",
+      "receiptSha256": "e2c3e36e062e27ca45a5af8f8569ce294599414948705729dca0a73bcbfd395b",
+      "boundary": "b216-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "d918fe6671d88173630f7355c3811d136cae5d966e95f32e78da017f8a814f74",
+      "observedResponseModels": {
+        "gemini-4-neon": 10
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 10
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewStages": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b216-checkpoint-v2-reviews/consistency-c721d92cd2a2-receipt.json",
+      "receiptSha256": "51782f3f19de3c6de9ede005d5d67852c8ac42a771b99f55ceef921daa138327",
+      "boundary": "b216-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "d918fe6671d88173630f7355c3811d136cae5d966e95f32e78da017f8a814f74",
+      "observedResponseModels": {
+        "gpt-6.2-sol": 11
+      },
+      "observedUsageModels": {
+        "gpt-6.2-sol": 11
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b216-checkpoint-v2-reviews/comprehensibility-8bd5b863c7f9-receipt.json",
+      "receiptSha256": "e2c3e36e062e27ca45a5af8f8569ce294599414948705729dca0a73bcbfd395b",
+      "boundary": "b216-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "d918fe6671d88173630f7355c3811d136cae5d966e95f32e78da017f8a814f74",
+      "observedResponseModels": {
+        "gemini-4-neon": 10
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 10
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "start": "2026-12-08T10:28:26.909Z",
+      "end": "2026-12-08T10:29:47.762Z"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "start": "2026-12-08T10:31:02.066Z",
+      "end": "2026-12-08T10:33:12.850Z"
+    }
+  ],
+  "openFindings": [],
+  "findings": [
+    {
+      "facet": "consistency",
+      "status": "resolved",
+      "originalDraftSha256": "f5c49e2d19db59d17876109a301f75729a824dfbd110344358a3c84401e7072e",
+      "issue": "The original wording made two illustrated spelling cues sound like the batch total.",
+      "decision": "The reviewed revision counts all six new word cards and the existing 潮 card, then explicitly introduces the two examples. It also labels the unchanged link Review reconciliation."
+    }
+  ],
+  "optional": [
+    {
+      "facet": "comprehensibility",
+      "issue": "Use ‘include’ for new cards rather than ‘gained’.",
+      "disposition": "optional",
+      "decision": "The distinction between six new cards and one existing card is explicit and both reviews approved the exact wording. Retain the reviewed draft."
+    },
+    {
+      "facet": "consistency and comprehensibility",
+      "issue": "Add direct release links or further qualify the paired comparison.",
+      "disposition": "optional",
+      "decision": "The linked receipts identify the releases and both arms are already described as corresponding two-card trials, not native-device outcomes. Neither reviewer found a remaining misleading claim."
+    }
+  ],
+  "packets": [
+    {
+      "folder": "b216-checkpoint-v2-review-fefe6eee5ada",
+      "label": "packet",
+      "inventorySha256": "1380bee2de6aa0711376c974dad8535fe31713337cccf9f0c8a07836b0837602"
+    }
+  ],
+  "reviewLimits": [
+    "Both reviewers directly read all four corrected packet files. The factual reviewer verified both draft hashes, the exact two substitutions and the unchanged evidence bytes; earlier public commit, CI and link checks carry forward. The readability reviewer compared the supplied files, without independently hashing the draft or fetching public links.",
+    "The served ZIPs, anonymous packages, and bounded JVM trials are recorded delivery and quiz evidence, not fresh checkpoint-review reruns. This is approval to post the issue update, not new linguistic, native phone, keyboard, font or project-wide acceptance."
+  ],
+  "writerAdjudication": {
+    "source": "b216-checkpoint-adjudication.json",
+    "sha256": "d1eaa646ad6c9cd611e64231fdf88a97dd151fed5e9252c449be42e31c030e88"
+  }
+}
