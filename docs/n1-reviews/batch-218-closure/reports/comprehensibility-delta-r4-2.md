@@ -1,0 +1,5 @@
+Completed the R4 learner-comprehensibility and scoped coverage confirmation review on candidate `29b709eb3d963b8cdbfceff762a376fea68a0a6b` (`contentVersion a896e020cb4eb1df`) and sent the final report to coordinator session `[local coordinator session]`.
+
+- **Verdict:** **CLEAN** across all 13 paths (comprehensibility and scoped coverage), with 0 actionable defects.
+- **Dispositions:** Both R3 findings (`kanji/渚.md` Medium practice/recognition contradiction; `kanji/熙.md` Low internal snapshot jargon) are resolved; R4 revisions in `words/優渥.md` and `words/澪つくし.md` are clear and accurate in context.
+- **Direct reads (serial):** `shared-read-list.json`, all 9 common files in `b218-29b709eb3d96-blind` (including `04-declarations.json` in ranges 1–250, 251–500, 501–735 and `17-since-initial-review.diff`), and 6 R4 rendered screenshots (`desktop-04.png`, `mobile-04.png`, `desktop-07.png`, `mobile-07-table-00.png`, `mobile-09.png`, `mobile-12.png`).

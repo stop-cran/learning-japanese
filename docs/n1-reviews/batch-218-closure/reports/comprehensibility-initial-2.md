@@ -1,0 +1,5 @@
+Completed the blind, read-only learner-readability review of B218 candidate `dd2edee8e82a00f501643b0902b3d55e0474e0a4` (`contentVersion 959323af2eeaec96`) and sent the full report to coordinator session `[local coordinator session]`.
+
+- **Direct reads completed (serial):** `shared-read-list.json`, all 8 common packet files (`00-readme.txt` through `05-selected-families.xml`, including `04-declarations.json` in bounded ranges 1–250, 251–500, 501–735), `b218-dd2edee8e82a-render/results.json`, and 7 representative desktop/mobile/far-edge screenshots.
+- **Verdict:** NEEDS FIX overall — 2 actionable defects (`kanji/渚.md` Medium: practiced vs. reference contradiction around `なぎさ` / `渚畔` and overloaded "recognition" wording; `kanji/熙.md` Low: internal jargon `"in the frozen inventory"` in the `かわ.く` row). All other 11 paths are CLEAN for both comprehension and scoped coverage.
+- **Note:** `ada-katana` setup has new steps (channel); `/ada-katana-setup` runs only those.
