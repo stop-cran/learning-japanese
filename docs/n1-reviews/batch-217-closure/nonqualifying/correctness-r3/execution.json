@@ -1,0 +1,66 @@
+{
+  "qualifying": false,
+  "facet": "correctness",
+  "snapshot": "e90c017fb2a18a4e30302bfc5f6ccf76024952da",
+  "originalReceiptSha256": "b88f346935b5123d3a54d614c6a71814d3123a0d421b6a53abf1598092182cf8",
+  "observedResponseModels": {
+    "claude-opus-5.5": 23
+  },
+  "observedUsageModels": {
+    "claude-opus-5.5": 23
+  },
+  "stage": "nonserial-r3",
+  "maxCallsPerResponse": 2,
+  "overlapEvents": 1,
+  "batchWrapperCalls": 0,
+  "firstTurnStart": "2026-12-08T11:53:22.206Z",
+  "lastTurnEnd": "2026-12-08T11:55:33.403Z",
+  "eventSha256": "8ee82edbbcf42f196c847c3b7e2ce6fdf1370e2b3ea690453d812860a4d07c61",
+  "priorEventPrefixBytes": 716074,
+  "cumulativeEventPrefixBytes": 1404870,
+  "cumulativeEventPrefixSha256": "d0a28c5f9c94249f926c18cb0cd7ca84f7f0876c4d0cf77f6d9654908ff5a63f",
+  "overlappingReads": [
+    {
+      "source": "common/05-selected-families.xml",
+      "start": "2026-12-08T11:54:15.288Z",
+      "end": "2026-12-08T11:54:16.058Z",
+      "matched": 94
+    },
+    {
+      "source": "common/17-since-initial-review.diff",
+      "start": "2026-12-08T11:54:15.288Z",
+      "end": "2026-12-08T11:54:16.431Z",
+      "matched": 23
+    }
+  ],
+  "completeTextFiles": [
+    "common/00-readme.txt",
+    "common/01-snapshot.json",
+    "common/02-articles-01.txt",
+    "common/02-articles-02.txt",
+    "common/02-articles-03.txt",
+    "common/03-retained.diff",
+    "common/04-declarations.json",
+    "common/05-selected-families.xml",
+    "common/17-repair-sources.json",
+    "common/17-since-initial-review.diff",
+    "common/18-preselection-controls.json",
+    "common/shared-read-list.json",
+    "supplement/00-binding.json",
+    "supplement/01-extra-jmdict.xml"
+  ],
+  "commonMissing": {},
+  "reports": [
+    {
+      "file": "report-1.md",
+      "originalSha256": "39f29bc82741eaca8e0eec886dbdcd817efd1eda87b15326c7705a7b3f18a327",
+      "distributedSha256": "39f29bc82741eaca8e0eec886dbdcd817efd1eda87b15326c7705a7b3f18a327"
+    },
+    {
+      "file": "report-2.md",
+      "originalSha256": "67a96043fea05dab69e2d514db7fe8dddf07463e8d5bdeb60931e778038e0d50",
+      "distributedSha256": "67a96043fea05dab69e2d514db7fe8dddf07463e8d5bdeb60931e778038e0d50"
+    }
+  ],
+  "explanation": "Two direct reads overlapped in one response. This turn is retained as a nonqualifying attempt, separate from the independent final confirmation; it cannot satisfy the serial review gate."
+}

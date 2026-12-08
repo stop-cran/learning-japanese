@@ -1,0 +1,6 @@
+Completed the final Batch 217 (R3, `e90c017fb2a18a4e30302bfc5f6ccf76024952da`, contentVersion `b9457d5ea90bf8a2`) learner-comprehensibility and scoped-coverage recheck and delivered the standalone report to the coordinator (`[local coordinator session]`).
+
+- **All 16 paths:** CLEAN for both comprehensibility and scoped coverage, with 0 remaining actionable findings.
+- **R2→R3 edits verified in text and R3 desktop/mobile/table renders:** `kanji/洲.md` (split Digital Daijisen character-readings `洲-526146` and noun-spellings `州-526126` links) and `words/浩然.md` (revised second example translation to *"...a sense of ease and inner freedom?"*).
+- **Reconciled earlier optional notes:** `浩然の気` link (`浩然-62538`, HTTP 200), `洸洋` critical/incoherent sense (appropriately omitted for beginners), and *Shin Jigen* inline prose attribution (non-blocking).
+- **Verified `醇良` vs. `純良`:** `醇良` is an alternate spelling under the same Digital Daijisen entry (`530192`) as `淳良`, whereas `純良` (`1615510` / `530191`) is a separate word with an additional product-quality sense.
