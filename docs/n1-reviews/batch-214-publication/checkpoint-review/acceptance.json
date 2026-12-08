@@ -1,0 +1,131 @@
+{
+  "approved": true,
+  "snapshot": "b845d0c1adddc2c5b040317d5686d600c53b3512",
+  "contentCommit": "ef9cdddde5644fc360584a19de9948be5ef31216",
+  "draftSha256": "3f8ba278690fabb018cd52f41d49dd61cc4284152cd10cf3a832ed18e72d6f9f",
+  "reviews": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b214-checkpoint-reviews/consistency-770c49b34a15-receipt.json",
+      "receiptSha256": "ee4efea7d093dfc587aef33d815a89408b2a5c5c0ce4a13aefafcd39d0e88607",
+      "boundary": "b214-checkpoint-launch-consistency.json",
+      "reviewedDraftSha256": "3f8ba278690fabb018cd52f41d49dd61cc4284152cd10cf3a832ed18e72d6f9f",
+      "observedResponseModels": {
+        "gpt-6.2-sol": 33
+      },
+      "observedUsageModels": {
+        "gpt-6.2-sol": 33
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b214-checkpoint-reviews/comprehensibility-570c94bb7250-receipt.json",
+      "receiptSha256": "58a49099c1c730eb4eaec2986e9bd9741591cd464fe0e4810c702cc0ca9692dd",
+      "boundary": "b214-checkpoint-launch-comprehensibility.json",
+      "reviewedDraftSha256": "3f8ba278690fabb018cd52f41d49dd61cc4284152cd10cf3a832ed18e72d6f9f",
+      "observedResponseModels": {
+        "gemini-4-neon": 9
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 9
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewStages": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b214-checkpoint-reviews/consistency-770c49b34a15-receipt.json",
+      "receiptSha256": "ee4efea7d093dfc587aef33d815a89408b2a5c5c0ce4a13aefafcd39d0e88607",
+      "boundary": "b214-checkpoint-launch-consistency.json",
+      "reviewedDraftSha256": "3f8ba278690fabb018cd52f41d49dd61cc4284152cd10cf3a832ed18e72d6f9f",
+      "observedResponseModels": {
+        "gpt-6.2-sol": 33
+      },
+      "observedUsageModels": {
+        "gpt-6.2-sol": 33
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b214-checkpoint-reviews/comprehensibility-570c94bb7250-receipt.json",
+      "receiptSha256": "58a49099c1c730eb4eaec2986e9bd9741591cd464fe0e4810c702cc0ca9692dd",
+      "boundary": "b214-checkpoint-launch-comprehensibility.json",
+      "reviewedDraftSha256": "3f8ba278690fabb018cd52f41d49dd61cc4284152cd10cf3a832ed18e72d6f9f",
+      "observedResponseModels": {
+        "gemini-4-neon": 9
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 9
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "start": "2026-12-08T06:47:27.099Z",
+      "end": "2026-12-08T06:51:24.121Z"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "start": "2026-12-08T06:52:16.907Z",
+      "end": "2026-12-08T06:54:24.838Z"
+    }
+  ],
+  "openFindings": [],
+  "findings": [],
+  "optional": [
+    {
+      "facet": "consistency",
+      "issue": "Consider “three written answers” instead of “three modern spellings.”",
+      "disposition": "optional",
+      "decision": "The preceding sentence explicitly names three distinct heads and refers to their overlapping meanings, not three readings or orthographies of a single lexical entry. The existing description of how the reverse prompt treats those strings is accurate."
+    },
+    {
+      "facet": "consistency",
+      "issue": "Specify “GitHub commit ZIPs” rather than “served ZIPs.”",
+      "disposition": "optional",
+      "decision": "The sentence already separates the two served archives from each commit's index and four packages. Both readers understood the distinction."
+    },
+    {
+      "facet": "comprehensibility",
+      "issue": "Repeat 杜仲 where “that spelling” occurs in the small-pool explanation.",
+      "disposition": "optional",
+      "decision": "杜仲 is named immediately before the subordinate clause; the following sentence explicitly distinguishes 杜仲茶. No misleading reading was established."
+    },
+    {
+      "facet": "comprehensibility",
+      "issue": "Consider listing the names of all four retained component kanji.",
+      "disposition": "optional",
+      "decision": "Keep the compact summary. It gives the eight retained scopes' extent, states the reciprocal relationships, and links the full per-path record; it does not claim that the named examples are a complete retained-card list."
+    }
+  ],
+  "packets": [
+    {
+      "folder": "b214-checkpoint-review-b845d0c1addd",
+      "label": "packet",
+      "inventorySha256": "d94f5ce4336829039a020dda9c976e03dae37b74e8c390063fd9c4ff62a81178"
+    }
+  ],
+  "reviewLimits": [
+    "Both reviewers directly read all four files; this is checkpoint review, not another linguistic review of the deck. The factual reviewer also verified the public SHA relationships, signatures, CI links/results, report links and advertised release assets. The clarity reviewer relied on the packet and did not calculate its own draft hash.",
+    "The writer verified the ZIP and package payloads independently. The checkpoint reviewers did not repeat those full downloads, rerun the selectors or test an Android device. Their verified report hashes and serial intervals are separate from the learner-review receipts."
+  ],
+  "writerAdjudication": {
+    "source": "b214-checkpoint-adjudication.json",
+    "sha256": "51a81fe6c09553ca3e0b4b95b5bf9c3f370dc04233730eb8959d648eb6a5ff2e"
+  }
+}
