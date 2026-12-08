@@ -177,5 +177,28 @@ class ListeningTests(unittest.TestCase):
                 check(root, names + ["extra.txt"], strict_legacy=True)
 
 
+class ListeningVoiceTests(unittest.TestCase):
+    def test_unknown_voice_is_warned_and_usage_counts_all_runtime_speakers(self):
+        import listening_voices
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "listening").mkdir()
+            (root / "listening-tasks").mkdir()
+            (root / "listening" / "a.json").write_text(json.dumps({"speakers": [
+                {"id": "x", "voice": "ja-JP-NaokiNeural"}, {"id": "y", "voice": "ja-JP-ZedNeural"}]}), encoding="utf-8")
+            (root / "listening-tasks" / "b.json").write_text(json.dumps({"speakers": [
+                {"id": "z", "voice": "ja-JP-NaokiNeural"}]}), encoding="utf-8")
+            catalog = {"ja-JP-NaokiNeural": {}, "ja-JP-ShioriNeural": {}}
+            warnings = listening_voices.voice_warnings(root, catalog)
+            self.assertEqual(1, len(warnings))
+            self.assertIn("ja-JP-ZedNeural", warnings[0])
+            counts = listening_voices.usage(root, catalog)
+            self.assertEqual((2, 0), (counts["ja-JP-NaokiNeural"], counts["ja-JP-ShioriNeural"]))
+
+    def test_current_runtime_voices_are_catalogued(self):
+        import listening_voices
+        self.assertEqual([], listening_voices.voice_warnings())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -20,6 +20,17 @@ and the shared [language/task review rules](../copilot-instructions.md).
 - Define the tested operation, independent story identity, speaker roles, register,
   evidence and what must be heard versus seen before writing distractors. A different
   noun, title, rendering or ID does not create a new transfer context.
+- Cast each voice to the speaker's apparent age, gender and social role from the whole
+  script: work, a job, driving, teaching, parenting or serving customers make an adult.
+  Use the [voice catalog](../../tools/listening_voices.json): `ja-JP-AoiNeural` sounds like
+  a girl, so reserve it for children or young pupils (no child-boy voice exists).
+  Among voices that fit, prefer the least-used (`python tools/listening_voices.py`) and
+  keep a dialogue's speakers clearly distinguishable, e.g. two different male voices.
+  `speakers[].voice` already records the casting; add no duplicate annotation. Do not
+  re-record approved audio only for variety: vary new exercises and those already being
+  re-recorded. A recast needs a new plan, render and actual listening approval. Voices differ in
+  speed at the same `ratePercent`; keep the approved rate, then compare the measured speed
+  with the collection's approved range and record the comparison.
 - Review every option as an actual utterance in that situation. A plausible polite
   refusal or contraction is not wrong simply because it differs from the model answer.
 - After shortening or revising a dialogue, reread the entire exchange, translations,
@@ -77,5 +88,6 @@ do not exist in the legacy English-question schema):
 
 These checks consolidate observed lessons from content #38: dialogue-shortening,
 role-dependent choices, translation/feedback corrections, the owner-selected illustration
-revision, and image-service throttling. They add no mandatory reviewer count or new
-linguistic certification.
+revision, and image-service throttling. The casting rule follows the 2026-12-08 recast of a
+working library borrower and eleven other roles voiced by the child-like Aoi. They add no
+mandatory reviewer count or new linguistic certification.
