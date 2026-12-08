@@ -1,0 +1,8 @@
+I sent the B212 confirmation report on candidate 75705351 to the coordinator. All five articles are now CLEAN for both correctness and scoped coverage, and I found no regressions.
+
+- **Lint blocker withdrawn:** I had wrongly treated the old historical lint script as the official check. In the fetched parent-commit format doc and validator (unchanged in the candidate), `phonetic-compound` is a valid tag and `phonetic` is an optional field. The old script forces `structure-unclassified` on every pending kanji and doesn't know the `phonetic` key, so its nonzero exit is not a content problem. I didn't run the validator myself.
+- **智 coverage resolved:** 叡知.md now cites a real Sophia University use of the spelling 叡智; I checked the live page myself. The packet's source notes now keep 英知's frequency tags off 叡智, and one word card for 叡知 with a "use 叡知" typing cue keeps them as a single word. One caveat remains: learners only see 智 in 叡智 in the explanation text, with no example sentence or quiz item.
+- **Suggestions:** all three were adopted (智's note on writing 知 in place of 智, removing 西晋 from 西's common words, citing JMdict 2246360 for 晋).
+- **Older 西 errors:** both are fixed. 西日本 is now under the にし reading, and the "Both on readings" note was rewritten.
+
+I fetched the Sophia page and the parent-commit files myself. The JMdict, Kanjipedia and Kotobank evidence was carried from the packets or my first review. I didn't read packet files 04 and 06, and didn't check gates, rendering or a device.

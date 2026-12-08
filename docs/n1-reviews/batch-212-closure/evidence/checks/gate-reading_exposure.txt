@@ -1,0 +1,33 @@
+Reading-exposure audit: pools as built by the app (content.inStack): N1 stack = 2078 cards; All stack = 2078 cards.
+N1 stack = every card tagged jlpt-n1 .. jlpt-n5 (Stacks.includes); All = every card in kanji/. The pool is the whole shipped content of the stack.
+Starter practice session = the 118 cards tagged starter plus the borrowed target (the Starter stack borrows started cards of other stacks to pad a short "Practice more" session; the All and JLPT stacks borrow nothing).
+
+== 晋 (advance; Jin (historical China))   curated option cards: 普 並 曹   tags: jlpt-n1 grade-9 phonetic-compound
+   curated 普: tags jlpt-n2 grade-8 structure-unclassified; in pools: N1 stack, All stack; on フ | kun あまね.く あまねし
+   curated 並: tags jlpt-n2 grade-6 structure-unclassified; in pools: N1 stack, All stack; on ヘイ ホウ | kun な.み なみ なら.べる なら.ぶ なら.びに
+   curated 曹: tags jlpt-n1 grade-8 structure-unclassified; in pools: N1 stack, All stack; on ソウ ゾウ | kun -
+   JMdict single-kanji entries: 2246360: [historical term] Jin dynasty (of China; 265-420 CE), Chin dynasty -> しん・すすむしん
+   unlisted readings attested for 晋: ゆき (KANJIDIC2 name reading)  くに (KANJIDIC2 name reading)  すすみ (KANJIDIC2 name reading)  のぶ (KANJIDIC2 name reading)  すすむしん (JMdict 2246360)
+   on prompt シン (key しん)
+       N1 stack: curated 普 並 曹 -> 4 outcomes; the curated options fill all three wrong slots in every outcome, the fallback is never consulted; 5 drawable wrong options (5 curated, 0 fallback)
+       All stack: curated 普 並 曹 -> 4 outcomes; the curated options fill all three wrong slots in every outcome, the fallback is never consulted; 5 drawable wrong options (5 curated, 0 fallback)
+       Starter practice session: curated none -> 1 outcomes; deficit 3: the fallback fills the open slots; 30 drawable wrong options (0 curated, 30 fallback)
+   kun: no reading prompts
+
+== 智 (wisdom; intellect)   curated option cards: 短 矢 医   tags: jlpt-n1 grade-9 phonetic-compound
+   curated 短: tags jlpt-n2 grade-3 phonetic-compound starter; in pools: N1 stack, All stack, Starter practice session; on タン | kun みじか.い
+   curated 矢: tags jlpt-n1 grade-2 structure-unclassified; in pools: N1 stack, All stack; on - | kun や
+   curated 医: tags jlpt-n4 grade-3 structure-unclassified; in pools: N1 stack, All stack; on イ | kun い.やす い.する くすし
+   JMdict single-kanji entries: 2081550: wisdom -> ち
+   unlisted readings attested for 智: さと (KANJIDIC2 name reading)  さとし (KANJIDIC2 name reading)  さとる (KANJIDIC2 name reading)  さとい (KANJIDIC2 name reading, --extra list)  とも (KANJIDIC2 name reading)  のり (KANJIDIC2 name reading)  とし (KANJIDIC2 name reading)  あきら (KANJIDIC2 name reading)  じ (KANJIDIC2 name reading)  とみ (KANJIDIC2 name reading)  ひと (KANJIDIC2 name reading)  もと (KANJIDIC2 name reading)  よも (KANJIDIC2 name reading)  ちえ (--extra list)
+   on prompt チ (key ち)
+       N1 stack: curated 短 医 -> 1 outcomes; deficit 1: the fallback fills the open slots; 13 drawable wrong options (2 curated, 11 fallback)
+       All stack: curated 短 医 -> 1 outcomes; deficit 1: the fallback fills the open slots; 13 drawable wrong options (2 curated, 11 fallback)
+       Starter practice session: curated 短 -> 1 outcomes; deficit 2: the fallback fills the open slots; 5 drawable wrong options (1 curated, 4 fallback)
+       attested reading じ (KANJIDIC2 name reading) is offered by 事 二 仕 似 児 地 字 寺 (+12 more); it cannot be drawn in the N1 stack, All stack or Starter practice session pool
+       risk class (a smaller pool without the curated cards, e.g. unit-test sized or hypothetical content; not a pool the app builds from the shipped stacks): [智 事] -> じ ず; [智 二] -> じ に
+       Starter practice session that also borrows one holder card (the pool grows by that card): not drawable with any single holder (20 holders tried)
+   kun: no reading prompts
+
+0 production hit(s) (N1 / All stack pools); 0 padded-session hit(s) (Starter practice session only); 1 latent collision(s) (attested reading offered by another card, not drawable in any of these pools)
+0 one-holder padded hit(s) (a Starter practice session that also borrows one holder card can offer an attested reading that is not a KANJIDIC2 name-only reading); 0 more for KANJIDIC2 name-only readings
