@@ -1,0 +1,3 @@
+B216 R4 is **CLEAN on all 18 articles** for consistency, quiz safety, and scoped coverage. Both R2 findings are resolved: 欽定 now gives a spelling cue before Type entry, and 欣求 teaches two distinct Buddhist aspirations. The installed four-card trials suppressed all seven newly guarded distractors in both directions while retaining 開眼 as an unrelated control.
+
+The full report was sent privately to **N1 kanji completion**. It corrects the R2 account of 欽＋銀: the exact two-card arm generated no question in 128 trials. The JVM evidence does not establish phone behavior. Nothing was edited or published.

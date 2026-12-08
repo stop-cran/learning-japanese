@@ -1,0 +1,6 @@
+Completed the blind, read-only R4 learner-comprehensibility and scoped-coverage recheck of B216 (`662575376b650df1c9635dc4b012f9eaf12918ab`, `contentVersion: ed0a10e2640805c5`) against my R2 baseline and sent the full report to coordinator session `[local coordinator session]`.
+
+- **Verdict:** All 18 articles (11 new, 7 retained) are **CLEAN | CLEAN**; no new defects.
+- **R4 changes verified:** Broadened Buddhist scope and revised Example 1/exclusions in `words/欣求.md` (and aligned `kanji/欣.md`, `kanji/求.md`), new `typing_hint` (`First kanji has 金 left of 欠.`), `編纂した` verb, and `勅定` contrast in `words/欽定.md`, expanded `うしお` note in `kanji/汐.md`, and clearer `欣然と` phrasing in `words/欣然.md`.
+- **Prior R2 optional observations:** All 5 remain unchanged and optional/non-blocking.
+- **Evidence:** Read `shared-read-list.json`, all 13 named files, and recorded gate/test/link/type/reciprocity checks; freshly inspected 6 PNGs in `b216-662575376b65-render` (`desktop-02.png`, `mobile-06-table-00.png`, `mobile-07-table-00.png`, `desktop-11.png`, `desktop-12.png`, `mobile-13.png`) covering all 6 changed articles (out of 51 PNGs total), all legible with zero clipping.
