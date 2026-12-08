@@ -1,0 +1,7 @@
+Completed the blind, read-only, serial R5 comprehensibility and scoped-coverage recheck of B213 (`35939670e542be09ef1f70ef953f29a36ad849b2`, `contentVersion: 0261da39861537f1`) and delivered the full report to coordinator `[local coordinator session]`.
+
+- **Verdict:** CLEAN for both Comprehensibility and Scoped Coverage across all 17 article scopes (10 new full scopes + 7 retained edit/interaction scopes), with zero actionable findings.
+- **R4 → R5 changes verified (`23-since-r4.diff`):**
+  - `words/夕暉.md`: Both `## Meaning` bullets now teach `夕暉` (`せっき`) with original literary examples, while the everyday `夕日` comparison moved cleanly to `## Synonyms and antonyms`; `## Distinctive meaning` separates `せっき` from historical `せきき` (*Taiheiki*) and marks both examples as original sentences.
+  - `words/朔望.md`: Both `## Meaning` bullets now use the compound headword `朔望` (`さくぼう`) directly (Edo Castle calendar audience on the 1st/15th + ~29.5-day lunar phase cycle), with exact kana readings and the Tokyo Metropolitan Library historical link.
+- **Files & pixels inspected:** `shared-read-list.json` and all 11 files it names (`00`, `01`, `02-articles-01/02/03`, `03`, `04`, `05`, `17`, `22`, `23`), plus `11-render-index.json`, `15-links.json`, and the 4 R5 screenshots (`mobile-11.png`, `mobile-15.png`, `desktop-11.png`, `desktop-15.png`). Unchanged articles carry forward verified R4/R2 evidence.
