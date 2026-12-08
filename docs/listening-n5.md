@@ -18,7 +18,8 @@ legacy schema's `audio` or `listening` maps; preserve this collection's existing
   All answers must follow from the audio, not cultural knowledge, a revealing title/picture or another answer's feedback.
 - Essential spoken vocabulary, grammar, reductions, speed, length and inference all contribute to an N5-oriented estimate.
   Written kanji lists do not determine listening difficulty. Do not silently reuse grammar-only classification.
-- Keep each character's voice consistent. Use a varied set of Japanese stock voices across the collection.
+- Keep each character's voice consistent. Cast by apparent age, gender and role, then vary voices across the collection;
+  see the [casting rule](../.github/instructions/listening-authoring.instructions.md) and `tools/listening_voices.json`.
   Audition perceived age and delivery against the role, especially a parent, teacher or worker. Different voice IDs do not
   establish perceptually distinct speakers; do not reject a young-sounding voice merely because a child shops or helps at home.
   Start by auditioning approximately 10% slower speech; preserve phrasing, mora lengths and natural pauses.
@@ -147,3 +148,10 @@ approved all remaining 18 after listening, including the replacement and the req
 The [audio record](listening-n5-expansion/audio-generation.json) binds all 24 approvals to exact outputs and retains the
 rejected bakery rendition as superseded, not approved. This records listener declarations, not independent/native certification.
 Physical-device import, offline playback and scoring/resume integration of this expanded collection remain unverified.
+
+A later owner review (2026-12-08) found the child-like Aoi voice still cast in adult roles, including the teacher and the
+borrower coming after work, which the earlier review had accepted. Twelve passages (eight expansion and four original) were
+recast by voice only. Scripts, questions and every speaker's `ratePercent` were unchanged, and the owner approved each new
+recording after listening. Aoi remains only for the daughter, the student and Mika. The
+[recast record](listening-n5-expansion/voice-recast-2026-12-08.json) keeps the previous outputs as superseded. It also
+records a speed check: the new voices measure 3.61-4.40 spoken characters per second, within the approved collection's range.

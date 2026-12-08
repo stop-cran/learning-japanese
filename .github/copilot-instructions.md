@@ -318,6 +318,12 @@ These checks concern the local clone and the push, not learner content; they car
 
 For each revision of the review rules, add a rule grounded in an observed failure, retire one that has not proved useful, or resolve a demonstrated conflict. Record the evidence and add/remove/regroup decision in the commit or PR and a short entry below. Do not add speculative process.
 
+- **2026-12-08 - Listening voice casting (add):** The owner heard the child-like `ja-JP-AoiNeural` voice cast as a
+  borrower who comes after work, a teacher and other adults. The 2026-10-24 review had accepted two of these roles, and only
+  four stock voices had been used. The listening instructions now require casting by apparent age, gender and role, then the
+  least-used fitting voice. `tools/listening_voices.json` catalogs the voices, and `validate.py` warns about uncatalogued voices.
+  Twelve N5 passages were recast and re-approved after owner listening, with rates unchanged
+  ([record](../docs/listening-n5-expansion/voice-recast-2026-12-08.json)).
 - **2026-12-06 - Stale state pointers (clarify):** A review of the instructions and tools at `03ab49d34`, with each finding
   rechecked by blind judges, found that the N1 subsection still pointed at the B170 state although later ledgers exist, and that
   the manifest rule sat under "Editing cards" although `build_manifest.py` also hashes `grammar/`, `counters/` and `curriculum/`.

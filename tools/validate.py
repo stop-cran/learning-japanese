@@ -753,6 +753,13 @@ def main() -> int:
     check_counters(err, ROOT)
     from validate_grammar import check_grammar
     check_grammar(err, ROOT)
+    from listening_voices import voice_warnings
+    try:
+        voice_messages = list(voice_warnings(ROOT))
+    except (OSError, ValueError, KeyError, TypeError, RecursionError) as exc:
+        voice_messages = [f"warning: listening voice report unavailable: {type(exc).__name__}"]
+    for message in voice_messages:
+        print(message)
     for message in errors:
         print(message)
     print(f"{len(errors)} error(s)")
