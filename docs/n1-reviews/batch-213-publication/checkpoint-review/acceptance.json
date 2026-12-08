@@ -1,0 +1,131 @@
+{
+  "approved": true,
+  "snapshot": "1f45b6bd521001ccfbb61a1528de50e4b8ea3f03",
+  "contentCommit": "ca166bb99c14590dc3054f21698a20f7d6aaaa64",
+  "draftSha256": "6afb7b6b37ff5091df610e4010265117664806b2b0041a8a34abee29077726fc",
+  "reviews": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b213-checkpoint-reviews/consistency-9b3181194daa-receipt.json",
+      "receiptSha256": "ffeac1960e839a3cbb61d69bf7d8632f425ea11afbdb0d83f7ecb52487031569",
+      "boundary": "b213-checkpoint-launch-consistency.json",
+      "reviewedDraftSha256": "6afb7b6b37ff5091df610e4010265117664806b2b0041a8a34abee29077726fc",
+      "observedResponseModels": {
+        "gpt-6.2-sol": 11
+      },
+      "observedUsageModels": {
+        "gpt-6.2-sol": 11
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b213-checkpoint-reviews/comprehensibility-6ba2cad92e16-receipt.json",
+      "receiptSha256": "b1c3dd6be6f8c775e4e659e9faf05cfb9dc4f9fa64a21d3a7e5fc111e19f9850",
+      "boundary": "b213-checkpoint-launch-comprehensibility.json",
+      "reviewedDraftSha256": "6afb7b6b37ff5091df610e4010265117664806b2b0041a8a34abee29077726fc",
+      "observedResponseModels": {
+        "gemini-4-neon": 8
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 8
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewStages": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b213-checkpoint-reviews/consistency-9b3181194daa-receipt.json",
+      "receiptSha256": "ffeac1960e839a3cbb61d69bf7d8632f425ea11afbdb0d83f7ecb52487031569",
+      "boundary": "b213-checkpoint-launch-consistency.json",
+      "reviewedDraftSha256": "6afb7b6b37ff5091df610e4010265117664806b2b0041a8a34abee29077726fc",
+      "observedResponseModels": {
+        "gpt-6.2-sol": 11
+      },
+      "observedUsageModels": {
+        "gpt-6.2-sol": 11
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b213-checkpoint-reviews/comprehensibility-6ba2cad92e16-receipt.json",
+      "receiptSha256": "b1c3dd6be6f8c775e4e659e9faf05cfb9dc4f9fa64a21d3a7e5fc111e19f9850",
+      "boundary": "b213-checkpoint-launch-comprehensibility.json",
+      "reviewedDraftSha256": "6afb7b6b37ff5091df610e4010265117664806b2b0041a8a34abee29077726fc",
+      "observedResponseModels": {
+        "gemini-4-neon": 8
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 8
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "start": "2026-12-08T05:00:18.157Z",
+      "end": "2026-12-08T05:01:44.385Z"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "start": "2026-12-08T05:02:29.954Z",
+      "end": "2026-12-08T05:03:59.308Z"
+    }
+  ],
+  "openFindings": [],
+  "findings": [],
+  "optional": [
+    {
+      "facet": "consistency",
+      "issue": "Consider “also-attested” instead of “equally valid” for なかま.",
+      "disposition": "optional",
+      "decision": "Retain the reviewed draft. Its claim is about the answer to a kanji reading question; it does not rank readings by frequency, register or prevalence."
+    },
+    {
+      "facet": "consistency",
+      "issue": "Consider “hypothetical quiz trials” rather than “isolated tests.”",
+      "disposition": "optional",
+      "decision": "Retain the reviewed draft. It explicitly says 朋友 and 同朋 were not added; the linked reconciliation distinguishes the hypothetical inputs from installed examples."
+    },
+    {
+      "facet": "comprehensibility",
+      "issue": "Broaden the 朋 paragraph heading or separate its final sentence about 夕暉.",
+      "disposition": "optional",
+      "decision": "The final sentence names the other word directly. No source, antecedent or learner-action ambiguity was established."
+    },
+    {
+      "facet": "comprehensibility",
+      "issue": "Also mention the 27 historical warnings alongside the 15 errors.",
+      "disposition": "optional",
+      "decision": "The checkpoint discloses the nonzero historical result and the linked reconciliation gives both counts. It does not characterize all the errors as false positives."
+    }
+  ],
+  "packets": [
+    {
+      "folder": "b213-checkpoint-review-1f45b6bd5210",
+      "label": "packet",
+      "inventorySha256": "6c24db52d3fe618592b694372478f753c55ae397bba2da9e47b6c56e6a4ca0a2"
+    }
+  ],
+  "reviewLimits": [
+    "Both reviewers read the four-file checkpoint packet as a separate task, not a fresh review of the entire deck. The factual reviewer checked the immutable GitHub commits, signatures, runs, file links and release inventories; the clarity reviewer checked the packet, not live sources.",
+    "The writer verified the payload bytes and unauthenticated package downloads. Neither checkpoint reviewer repeated those downloads or tested a device, the scheduler, the importer or font coverage."
+  ],
+  "writerAdjudication": {
+    "source": "b213-checkpoint-adjudication.json",
+    "sha256": "ec5a52f52d8ffe2e99c5c57e8967283dcc45f9cccf01ba20adc32ce1623feb05"
+  }
+}
