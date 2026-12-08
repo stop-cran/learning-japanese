@@ -1,0 +1,64 @@
+{
+  "qualifying": false,
+  "facet": "correctness",
+  "snapshot": "4705540a243de734e8d9d0314383179717321a09",
+  "originalReceiptSha256": "4c5955a2629c11cf3c0530b02307c274e900936e0375cb6db3b451c92e7c73d9",
+  "observedResponseModels": {
+    "claude-opus-5.5": 17
+  },
+  "observedUsageModels": {
+    "claude-opus-5.5": 17
+  },
+  "stage": "nonserial-r3i",
+  "maxCallsPerResponse": 2,
+  "overlapEvents": 1,
+  "batchWrapperCalls": 0,
+  "firstTurnStart": "2026-12-08T19:20:01.618Z",
+  "lastTurnEnd": "2026-12-08T19:21:14.532Z",
+  "eventSha256": "e14e1bbfb63047569fa16d5a9c308f5094acdef96aa54185274d4593961b79fd",
+  "priorEventPrefixBytes": 934855,
+  "cumulativeEventPrefixBytes": 1452334,
+  "cumulativeEventPrefixSha256": "ed5a036cb49c8b791b7184a85ed74aef15809d4173b308ceb509397f77521d5b",
+  "overlappingReads": [
+    {
+      "source": "common/05-selected-families.xml",
+      "start": "2026-12-08T19:20:41.263Z",
+      "end": "2026-12-08T19:20:42.084Z",
+      "matched": 103
+    },
+    {
+      "source": "common/23-meaning-and-sense-regression.json",
+      "start": "2026-12-08T19:20:41.263Z",
+      "end": "2026-12-08T19:20:42.466Z",
+      "matched": 31
+    }
+  ],
+  "completeTextFiles": [
+    "common/00-readme.txt",
+    "common/01-snapshot.json",
+    "common/02-articles-01.txt",
+    "common/02-articles-02.txt",
+    "common/02-articles-03.txt",
+    "common/03-retained.diff",
+    "common/04-declarations.json",
+    "common/05-selected-families.xml",
+    "common/17-since-initial-review.diff",
+    "common/23-meaning-and-sense-regression.json",
+    "common/24-upstream-integration.diff",
+    "common/shared-read-list.json"
+  ],
+  "commonMissing": {},
+  "reports": [
+    {
+      "file": "report-1.md",
+      "originalSha256": "dfae5d7c1c1bb75f63324caa745920cdb3d1bc6c29baa148cb4a991a4bb5d81d",
+      "distributedSha256": "dfae5d7c1c1bb75f63324caa745920cdb3d1bc6c29baa148cb4a991a4bb5d81d"
+    },
+    {
+      "file": "report-2.md",
+      "originalSha256": "62c750ddb9f9eaaa818260562ad0bf2954625a5d3f5bfe914d1abf81451fc6a4",
+      "distributedSha256": "62c750ddb9f9eaaa818260562ad0bf2954625a5d3f5bfe914d1abf81451fc6a4"
+    }
+  ],
+  "explanation": "Two direct reads overlapped in one response. This turn is retained as a nonqualifying attempt, separate from the independent delta-r3i and delta-r4 confirmations; it cannot satisfy the serial review gate. A first local capture of the same event slice was mislabeled delta-r3i; it is byte-identical and is not a separate attempt."
+}

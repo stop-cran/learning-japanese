@@ -1,0 +1,154 @@
+diff --git a/docs/n1-sources/batch-219-progress.json b/docs/n1-sources/batch-219-progress.json
+index cd2ec0b71..d7df210d8 100644
+--- a/docs/n1-sources/batch-219-progress.json
++++ b/docs/n1-sources/batch-219-progress.json
+@@ -52,7 +52,7 @@
+     "newKanji": 4,
+     "newWords": 3,
+     "reusedPrimaryWords": 1,
+-    "changedRetainedWordArticles": 1,
++    "changedRetainedWordArticles": 3,
+     "changedRetainedKanjiCards": 5,
+     "newStrokeFiles": 4,
+     "notYetDelivered": [
+@@ -394,6 +394,44 @@
+       "before": "Dictionary: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), entry 1578150, sense 1.\n",
+       "after": "Dictionary: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), entry 1578150, sense 1; [Digital Daijisen, 九 and く【九／玖】](https://kotobank.jp/word/九-476520).\n",
+       "reason": "Teach 玖 as a documentary spelling without changing 九's identity, original examples or level. Specify the requested written and kana forms before typing."
++    },
++    {
++      "article": "words/以後.md",
++      "before": "quiz_exclusions: [以降, 今後, これから, 後, それから, 以来, 来]\n",
++      "after": "quiz_exclusions: [以降, 今後, これから, 後, それから, 以来, 来]\ntyping_alternatives: [爾来]\n",
++      "reason": "B219 consistency confirmation F2: the shown Type prompt “after; from then on” (noun, adverb, time) admits formal adverbial 爾来 (JMdict 1316910 adverb “since then; after that”; Digital Daijisen 副 それからのち。それ以来), and Type graded it Wrong. Accept 爾来 for this prompt only and explain the direction; 爾来's own cued prompt is unchanged.",
++      "typingAlternativesChange": {
++        "before": null,
++        "after": [
++          "爾来"
++        ],
++        "reason": "B219 consistency confirmation F2: the shown Type prompt “after; from then on” (noun, adverb, time) admits formal adverbial 爾来 (JMdict 1316910 adverb “since then; after that”; Digital Daijisen 副 それからのち。それ以来), and Type graded it Wrong. Accept 爾来 for this prompt only and explain the direction; 爾来's own cued prompt is unchanged."
++      }
++    },
++    {
++      "article": "words/以後.md",
++      "before": "[以前](以前.md) (いぜん), \"before; previously,\" supplies the opposite temporal direction.\n",
++      "after": "[以前](以前.md) (いぜん), \"before; previously,\" supplies the opposite temporal direction.\n\nThe Type prompt “after; from then on” also accepts [爾来](爾来.md) (じらい), a\nformal adverb for “since then” after an event already mentioned. The reverse\ndoes not apply: 爾来's own prompt asks for that spelling. 以後 can also look\nforward from now, as in 以後、気をつけます; 爾来 counts from an earlier event.\n",
++      "reason": "B219 consistency confirmation F2: the shown Type prompt “after; from then on” (noun, adverb, time) admits formal adverbial 爾来 (JMdict 1316910 adverb “since then; after that”; Digital Daijisen 副 それからのち。それ以来), and Type graded it Wrong. Accept 爾来 for this prompt only and explain the direction; 爾来's own cued prompt is unchanged."
++    },
++    {
++      "article": "words/以降.md",
++      "before": "quiz_exclusions: [今後, これから, 後, それから, 以来, 来]\n",
++      "after": "quiz_exclusions: [今後, これから, 後, それから, 以来, 来]\ntyping_alternatives: [爾来]\n",
++      "reason": "B219 consistency confirmation F2: the shown Type prompt “from a point onward; since” (noun, adverb, time) admits formal adverbial 爾来 after an event already mentioned (JMdict 1316910 adverb “since then; after that”; Digital Daijisen 副 それからのち。それ以来), and Type graded it Wrong. Accept 爾来 for this prompt only and explain the direction; 爾来's own cued prompt is unchanged.",
++      "typingAlternativesChange": {
++        "before": null,
++        "after": [
++          "爾来"
++        ],
++        "reason": "B219 consistency confirmation F2: the shown Type prompt “from a point onward; since” (noun, adverb, time) admits formal adverbial 爾来 after an event already mentioned (JMdict 1316910 adverb “since then; after that”; Digital Daijisen 副 それからのち。それ以来), and Type graded it Wrong. Accept 爾来 for this prompt only and explain the direction; 爾来's own cued prompt is unchanged."
++      }
++    },
++    {
++      "article": "words/以降.md",
++      "before": "since an earlier event. [以前](以前.md) (いぜん) points in the opposite direction.\n",
++      "after": "since an earlier event. [以前](以前.md) (いぜん) points in the opposite direction.\n\nThe Type prompt “from a point onward; since” also accepts [爾来](爾来.md)\n(じらい), a formal adverb for “since then” after an event already mentioned,\nclose to それ以降. The reverse does not apply: 爾来's own prompt asks for that\nspelling. 以降 also attaches directly to a time point, including a future one,\nas in 来週以降の予定; 爾来 stands on its own as an adverb.\n",
++      "reason": "B219 consistency confirmation F2: the shown Type prompt “from a point onward; since” (noun, adverb, time) admits formal adverbial 爾来 after an event already mentioned (JMdict 1316910 adverb “since then; after that”; Digital Daijisen 副 それからのち。それ以来), and Type graded it Wrong. Accept 爾来 for this prompt only and explain the direction; 爾来's own cued prompt is unchanged."
+     }
+   ],
+   "dictionaryPackets": [
+diff --git a/manifest.json b/manifest.json
+index 14c074dfe..74dc83377 100644
+--- a/manifest.json
++++ b/manifest.json
+@@ -38,7 +38,7 @@
+   "audio/n5-weekend-plans.ogg": "782a7bbb6cf7439f1453bb1c139d14b2b07527bd7cc01bf6af91ade4abfdbb4f"
+  },
+  "baseLanguage": "en",
+- "contentVersion": "af29f6276e1ec85d",
++ "contentVersion": "7b711a15b095b92c",
+  "curriculum": {
+   "curriculum/grammar.json": "8c105df3ddd62785cf462bf1aae61130e3e3b0c72a6a5455b8dc7e24d687d8b3"
+  },
+@@ -6026,9 +6026,9 @@
+   "words/以内.md": "0a36fdb58e5d275f17e3ea69c7c7c28bd39fc211f29285259b995e72c6693c00",
+   "words/以前.md": "55a753e0b8a46d9f83031a98b5d7f703cbc846fca2dace7b62a5e69f4227aad4",
+   "words/以外.md": "5e191d7b9b327c6c07f486cc1e67d6ae32e5fbc13e94473ac15392cbc57db5ce",
+-  "words/以後.md": "6e0a12f48bf0893b9073d488b405490f0696c5f2e764b972d4dada4f7ee7b077",
++  "words/以後.md": "28335fb13db6396839a2ec06d2da456d9e65851225b1db384b6193e924205716",
+   "words/以来.md": "b24f3c9ca1e34e1fa9fde570cdffe3cce0a48b35c2a828c8ae244f76804f38d7",
+-  "words/以降.md": "7c539437d35d03a83920525b63712bdb35d87386458b3eef964198dab615131b",
++  "words/以降.md": "b1a29bb3a412a1be1df5b3b7c9097538c13d9761ae9c832ae3bef77f90fa771b",
+   "words/仮名.md": "6a7ef220b52cc6e6a46bad6ae46b34d5542502f4a61225f09bc81f9d7d7c8e1f",
+   "words/仮名遣い.md": "cc936a10193aea2e09698f7b4ab2165e16df663b2238c7d80e95f7c494c29141",
+   "words/仮定.md": "1d7021ff0ceced008c3eeec11ebfd1a18a3592208ba78e996c99a273417b735b",
+@@ -8663,7 +8663,7 @@
+   "words/父母.md": "62f4af5bbf6c4d7394cc1cb397fcec3ad84254b9ecd89603b26a29ffacf92066",
+   "words/父親.md": "e4f80f6b432db93a2dc72817b528e45233a17ec5e8f80853e7a004678bbf53e3",
+   "words/爽快.md": "fd3b57394be00499264389be5eef5fe931a6c7656cfeb42619c691967004eeac",
+-  "words/爾来.md": "4e34487969d091c79b9d4120f356df5ce20230cbbd04d86e211a912fee5b9123",
++  "words/爾来.md": "3e1a513689bf727a0afb875d19d4043578d47873c90eea918b54278fffd79677",
+   "words/片付く.md": "c6a55797edf21cbf689abce3d55d99b598431a766ba2f187875c2249789e0db8",
+   "words/片付ける.md": "1409b1b6ba60c660dccbe837578dd8615f8fb216afa5d06bfddd7658deae750c",
+   "words/片仮名.md": "c42f343ddb42cf02ec4fb1c8ed1fb3d02c72f46cf960d134a5ba1944c3fb3e74",
+diff --git a/words/以後.md b/words/以後.md
+index 079f5885c..7ee639b9d 100644
+--- a/words/以後.md
++++ b/words/以後.md
+@@ -7,6 +7,7 @@ type: kango
+ kanji: [以, 後]
+ tags: [kango, noun, adverb, time]
+ quiz_exclusions: [以降, 今後, これから, 後, それから, 以来, 来]
++typing_alternatives: [爾来]
+ ---
+ 
+ # 以後 (いご) - after; from then on
+@@ -36,6 +37,11 @@ event, a stated date or time, or the present. Used on its own, it can mean
+ [以来](以来.md) (いらい) is useful for what has held or happened since an earlier event.
+ [以前](以前.md) (いぜん), "before; previously," supplies the opposite temporal direction.
+ 
++The Type prompt “after; from then on” also accepts [爾来](爾来.md) (じらい), a
++formal adverb for “since then” after an event already mentioned. The reverse
++does not apply: 爾来's own prompt asks for that spelling. 以後 can also look
++forward from now, as in 以後、気をつけます; 爾来 counts from an earlier event.
++
+ ## Distinctive meaning
+ 
+ For a date or clock time, 以後 normally includes the stated boundary:
+diff --git a/words/以降.md b/words/以降.md
+index e30269bbb..8da5c7874 100644
+--- a/words/以降.md
++++ b/words/以降.md
+@@ -7,6 +7,7 @@ type: kango
+ kanji: [以, 降]
+ tags: [kango, noun, adverb, time]
+ quiz_exclusions: [今後, これから, 後, それから, 以来, 来]
++typing_alternatives: [爾来]
+ ---
+ 
+ # 以降 (いこう) - from a point onward; since
+@@ -36,6 +37,12 @@ point; do not invent a strict past-versus-future split.
+ [以来](以来.md) (いらい) particularly suits continuing or repeated situations
+ since an earlier event. [以前](以前.md) (いぜん) points in the opposite direction.
+ 
++The Type prompt “from a point onward; since” also accepts [爾来](爾来.md)
++(じらい), a formal adverb for “since then” after an event already mentioned,
++close to それ以降. The reverse does not apply: 爾来's own prompt asks for that
++spelling. 以降 also attaches directly to a time point, including a future one,
++as in 来週以降の予定; 爾来 stands on its own as an adverb.
++
+ ## Distinctive meaning
+ 
+ A stated date is normally included: 四月以降 includes April, not only May and later.
+diff --git a/words/爾来.md b/words/爾来.md
+index 5826b3026..8fe106d03 100644
+--- a/words/爾来.md
++++ b/words/爾来.md
+@@ -26,6 +26,8 @@ First give an event or date. **爾来** points back to it: “since then,” or
+ 
+ それ以来 (それいらい) also means “ever since then” and is a more conversational choice. [それから](それから.md) can simply introduce the next event: “and then.” 爾後 (じご, thereafter) overlaps with 爾来; don't choose between them by a blanket rule that one must refer to the future.
+ 
++The Type prompts for [以後](以後.md) (いご, “after; from then on”) and [以降](以降.md) (いこう, “from a point onward; since”) also accept 爾来 for their “since then” sense. The reverse does not apply: this card's cue asks for the spelling 爾来, and neither word is accepted for it. This does not make the three words interchangeable.
++
+ ## Distinctive meaning
+ 
+ In 創立以来 (そうりついらい, since the founding), 以来 attaches directly to the name of the starting event. In the first example above, the founding has **already been stated** when 爾来 opens the next sentence. 以来 can stand alone there too; “since then” is not exclusive to 爾来. 而来 is another spelling of じらい in this sense; the typing cue specifies 爾来.

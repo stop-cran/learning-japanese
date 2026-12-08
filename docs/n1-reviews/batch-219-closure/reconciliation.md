@@ -1,0 +1,33 @@
+# B219 review reconciliation
+
+B219 adds the kanji 燎, 燦, 爾 and 玖 and the words 燎原の火, 燦然 and 爾来. 玖 is taught through the existing article 九 rather than a duplicate word. 燿 stays held: its only complete pinned family marks 黒燿石 as a search-only spelling. The first independent review was of `9d5a622feca1ac3ec2280be2358ba9219556a033` (R2); its corrections are in `c8bfc67e1c7880a9bced0938fca9b50332574f53` (R3). Pull request #79 then reached `main`. The signed merge `4705540a243de734e8d9d0314383179717321a09` joins R3 with that public head, `fb885c1ec36d13ae2655dcaf86e75862e503a9b5`. The merge touched none of the 15 reviewed articles. The last correction is `f744f8514800e43615198a60ba6d4e2976a204ba` (R4). R1 was a local draft and was not reviewed.
+
+## What changed for learners
+
+- **爾:** Older writing also uses 伊 for “that one” and 之 for “this.” A meaning quiz could therefore set one of them beside 爾 as a wrong option that a learner might defend. Both are now excluded, and a note explains that in 爾来 the “that” points back to a **time**. Neither 伊 nor 之 replaces 爾 in that word.
+- **Dictionary lines:** The lines on 燎原の火, 燦然 and 爾来 now name the entry and sense the card teaches, then list the entries to compare. Each primary entry has a single sense in the pinned dictionary.
+- **以後, 以降 and 爾来:** All three can mean “since then.” The Type prompts for 以後 (“after; from then on”) and 以降 (“from a point onward; since”) now accept 爾来, and each article says so. The reverse does not hold: 爾来's own prompt still asks for 爾来. 以後 can look forward from now (以後、気をつけます), and 以降 attaches directly to a time point (来週以降の予定). 爾来 counts from an event already mentioned. The 以来 prompt is tagged as a suffix, so it still rejects 爾来, which does not attach to a preceding point.
+
+After the initial reviews, only learner text changed on 爾, the three dictionary lines and the three Type notes. No word received a JLPT assignment. Three suggestions were kept as optional: teaching テイリョウ as a second reading of 庭燎, and two polish notes on 燦然 and 爾来. The reviewers called the existing text accurate.
+
+All three reviewers confirmed R4. Correctness, consistency/quiz safety and comprehensibility were each CLEAN on their assigned scopes. Scoped coverage was CLEAN on all 15 files. The comprehensibility reviewer viewed eight R4 captures covering 爾, 以後, 以降 and 爾来 on desktop and mobile widths. Nobody claimed to inspect every screenshot or run the app on a phone. The comprehensibility confirmation quoted the wrong comparison IDs on two dictionary lines. The cards cite the IDs in the pinned excerpts; this was an error in the report, not in the cards.
+
+## Integration with pull request #80
+
+After the confirmations, pull request #80 reached `main` as `24f05e57472fc56482fd29acbe3e1a83246a1d94`. It adds N5 listening audio and task files, voice tools and tests, a validator change and documentation, and changes no kanji, word or stroke file. The signed merge `b8467c946c5b89e9d348c0164412bbe48b64d574` joins R4 with that head. Its `kanji/`, `words/` and `strokes/` trees are identical to R4's, so the reviews were not repeated on it. The merge regenerates the manifest and moves the two batch records' base to the new head; no other path differs from R4 except the 35 paths of #80.
+
+On the merge the validator again reported zero errors, and the suite passed 528 tests, two more from #80. The authoring pair check and the four selector trials gave the same results as on R4. The content gate outputs matched R4 byte for byte, except that the batch audit records the new base and content version and the budget report records the new archive sizes. Historical lint still exits 1 with the same errors. The rebuilt packages hold 11,505 files and 39,323,580 compressed bytes. The stock Android package import was not repeated on the merge.
+
+## Scope and evidence
+
+The shared sample was all seven new articles plus the edited passages and direct interactions on 九, 原, 来, 火 and 然, the existing word 九, and the existing words 以後 and 以降. The last two entered the scope at R4. The 76 complete dictionary families support three new word identities, the 九 support for 玖, 17 frozen reading dispositions and four practiced keys. All nine mapped kanji–word pairs link both ways. A reviewer's link to evidence does not imply the reviewer personally read every external source.
+
+**Quiz safety.** The installed quiz checks covered 31 kanji meaning-exclusion pairs and 26 word meaning-exclusion pairs. The selector trials ran against Android core `fb79ecd8` on 2,110 kanji and 5,873 words. Each stage of the Type check ran 42 inputs.
+
+*Jitsū* gives デイ as a historical reading of 爾, and the card mentions it. デイ is not in 爾's frozen reading list. As a result, an artificial two-card pool of 爾 and 泥 offers でい as a wrong ジ option in 128 of 128 trials. Stocked pools are different: the pinned selector ranks at least seven safe wrong options ahead of でい, a question needs only three, and every stocked trial had zero such offers. The consistency reviewer accepted this as a nonblocking residual within the stocked-pool boundary set by closed issue #72. Adding デイ to the frozen list would break the audited source contract. Protecting attested readings in arbitrary custom pools needs a separately agreed mechanism and is outside this batch. No repair is claimed.
+
+A two-card 九＋句 pool offers く as a wrong option in 128 of 128 trials. The public parent does the same. 玖 neither introduced nor fixed it. In 燎's on question, the kun reading やく is a wrong-kind option, not a correct answer marked wrong.
+
+**Validation and delivery limits.** On R4 the canonical validator reported zero errors, and the suite passed 526 tests. Historical lint reported 11 errors and 29 warnings. Seven errors are structure and phonetic declarations on the new kanji that the older schema rejects. Four are literal reading rows already missing on 然. The separate historical quiz-safety check reported zero errors and 27 warnings. The six examples of the new words are tied to cited publisher contexts; not every passage was freshly rechecked in context. None of the 15 articles uses a rare glyph.
+
+Stock Android imported four **locally built** R4 packages, 11,505 files, with zero problems. The authoring ledger verified 2,294 pairs including all 810 frozen pairs. The separate Android parser inventory had 2,348 pairs; 25 directions on 13 documents were reparsed. The 30 browser captures are not handset, font or scheduling checks. Public signatures, CI, the served ZIP and downloads belong to the subsequent publication receipts.

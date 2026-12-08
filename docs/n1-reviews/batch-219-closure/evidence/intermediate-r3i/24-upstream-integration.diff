@@ -1,0 +1,183 @@
+diff --git a/docs/n1-sources/batch-219-membership.json b/docs/n1-sources/batch-219-membership.json
+index 6dd19cf84..03643a467 100644
+--- a/docs/n1-sources/batch-219-membership.json
++++ b/docs/n1-sources/batch-219-membership.json
+@@ -2,7 +2,7 @@
+   "schemaVersion": 1,
+   "batch": "219",
+   "selectionBase": "6c241ca3f26d8437ba0cc3a05ddf5d81383bc1c1",
+-  "baseCommit": "6c241ca3f26d8437ba0cc3a05ddf5d81383bc1c1",
++  "baseCommit": "fb885c1ec36d13ae2655dcaf86e75862e503a9b5",
+   "membership": [
+     "燎",
+     "燦",
+diff --git a/docs/n1-sources/batch-219-progress.json b/docs/n1-sources/batch-219-progress.json
+index 081d70f46..cd2ec0b71 100644
+--- a/docs/n1-sources/batch-219-progress.json
++++ b/docs/n1-sources/batch-219-progress.json
+@@ -2,9 +2,18 @@
+   "schemaVersion": 1,
+   "batch": "219",
+   "governingIssue": 60,
+-  "base": "6c241ca3f26d8437ba0cc3a05ddf5d81383bc1c1",
+-  "baseCommit": "6c241ca3f26d8437ba0cc3a05ddf5d81383bc1c1",
++  "base": "fb885c1ec36d13ae2655dcaf86e75862e503a9b5",
++  "baseCommit": "fb885c1ec36d13ae2655dcaf86e75862e503a9b5",
+   "selectionBase": "6c241ca3f26d8437ba0cc3a05ddf5d81383bc1c1",
++  "integration": {
++    "merged": true,
++    "upstream": "fb885c1ec36d13ae2655dcaf86e75862e503a9b5",
++    "previousBase": "6c241ca3f26d8437ba0cc3a05ddf5d81383bc1c1",
++    "preMergeHead": "c8bfc67e1c7880a9bced0938fca9b50332574f53",
++    "originalReviewedCandidate": "9d5a622feca1ac3ec2280be2358ba9219556a033",
++    "upstreamPullRequest": 79,
++    "intent": "Preserve the signed R3 correction candidate, retain upstream こちら/こっち/そちら/そっち edits from #79 exactly, regenerate the combined manifest, and rebind base-sensitive evidence before confirmation reviews. Historical source and preliminary-trial records keep their original base."
++  },
+   "members": [
+     "燎",
+     "燦",
+diff --git a/manifest.json b/manifest.json
+index 09ccba8fb..14c074dfe 100644
+--- a/manifest.json
++++ b/manifest.json
+@@ -38,7 +38,7 @@
+   "audio/n5-weekend-plans.ogg": "782a7bbb6cf7439f1453bb1c139d14b2b07527bd7cc01bf6af91ade4abfdbb4f"
+  },
+  "baseLanguage": "en",
+- "contentVersion": "d3fdd9fd26d81865",
++ "contentVersion": "af29f6276e1ec85d",
+  "curriculum": {
+   "curriculum/grammar.json": "8c105df3ddd62785cf462bf1aae61130e3e3b0c72a6a5455b8dc7e24d687d8b3"
+  },
+@@ -4860,10 +4860,10 @@
+   "words/ここ.md": "c1cda6af4d5989d5b2f10e1eba018f451de5bc77613a834b63ce5a277852be55",
+   "words/こしらえる.md": "1c14ebf706c21641392a3923fe895cfee293129b71f13d065796b635d1abe9e6",
+   "words/こそこそ.md": "29a70ef55c7f2554e7136f9275981ec3faf7cc134be551e3e4466ad68a25c238",
+-  "words/こちら.md": "fe8ffb993400e9697f5f010c504ffbd3550b0e9d2aeaa68db6ef969b307bb45b",
++  "words/こちら.md": "c3b54db758268e9c5b0245c25206b5bc68b55204a509a8f60c74ba57c70a826c",
+   "words/こちらこそ.md": "dbf6f1265e52a61f74559a4340cd3316592a2fb64d275f8855c3aafce41e788d",
+   "words/こっそり.md": "fc96af90233fea252be1717d418710feed535c0003e089505df3168648e5ba30",
+-  "words/こっち.md": "16a7d3a948ba834c1a1c0b39f4308bcb45ca60da473df71c23598ae46666fc71",
++  "words/こっち.md": "0a6b87a0663b9557e7b665bb24be9e7646c11e50d6e66248fa8010e069a58cfc",
+   "words/こってり.md": "add3bc50e80cabe5a3b75939bdd4191c95523d6d162374545934739d722216b1",
+   "words/こつこつ.md": "253bd70d74843c630fe4e8bd486b001ccba5fb038c4e491dea8f133bb43c5b14",
+   "words/こと.md": "1a96b7b9a467acfe9a7d9bc9f0588429c29d7aa48aba450087bd0fda545cafcc",
+@@ -5016,9 +5016,9 @@
+   "words/そこで.md": "33a0790f6f65d0760e29afbd1f5a214217e00f91a3c6bef8d01e6652c22c0cb9",
+   "words/そして.md": "bac4651d7a4e9ed98ae465ab83d4ffa819cfabe078739ceb6000d080160db5bf",
+   "words/そそっかしい.md": "b7d38170f739fefa496603c4deacd6b5791726c907a355614aa052f594daed52",
+-  "words/そちら.md": "1e5e42acd719515977adcb653f61614d41585c04dad6b7af6511dcdc3599906d",
++  "words/そちら.md": "46d9b2ef72edd60b75f6c3faf697513dfb08b45b302a4eaeb38901cbbbbab938",
+   "words/そっくり.md": "61a2fa58c5d7abb81a4f146a666988344013df1e2c77300abf3dad6ed98753ec",
+-  "words/そっち.md": "9f7cc9b3f1fc54091e88fd37e98f167872e8ab260395982a9cda778cb0aed5e9",
++  "words/そっち.md": "8e77ef454071d3272d38581059b85d400e82eaec9896d6892b7eb1bf0e3080c3",
+   "words/そっと.md": "713e2048737dc08274d8a8a68e479d82ba831fe272f209174e81a6d196a1e078",
+   "words/その.md": "caabbd0cce23fea35dc5cd28877f687da98a3157bba66b78099076b40d695cdc",
+   "words/そのうえ.md": "cf82163fe2949bed10c6e6bbc737a2687b0d3ba87ec8d96fa90a1ea5f2d5bda0",
+diff --git a/words/こちら.md b/words/こちら.md
+index 958d426c0..8e14d9605 100644
+--- a/words/こちら.md
++++ b/words/こちら.md
+@@ -20,14 +20,19 @@ tags: [wago, pronoun, direction]
+ 
+ ## How the kanji combine
+ 
+-こちら is normally written in kana. 此方 is a rare dictionary spelling, not a spelling needed for everyday use. こっち is the casual counterpart for direction and side.
++こちら is normally written in kana. 此方 is a rare dictionary spelling, not a spelling needed for everyday use. [こっち](こっち.md) is the casual counterpart for direction and side.
+ 
+ ## Synonyms and antonyms
+ 
+-ここ primarily identifies a place; これ identifies a thing. そちら indicates the listener's side, while あちら points away from both participants.
++ここ primarily identifies a place; これ identifies a thing. [そちら](そちら.md) can indicate the listener's side, while あちら points away from both participants.
+ 
+ ## Distinctive meaning
+ 
+-こちら is useful for introductions because it can refer politely to a person; これ normally cannot do that. It can also mean "our side" or "we" in a conversation between two parties. Its interpretation depends on what the participants are pointing to or contrasting, not just physical distance.
++こちら is useful for introductions because it can refer politely to a person; これ normally cannot do that. When two parties are in contact, こちら can also mean "I" or "we," and こちらの can mean "my" or "our."
++
++こちらの担当者からご連絡します。 (こちらの たんとうしゃから ごれんらくします。) — Someone from our team will contact you.
++
++[こちらこそ](こちらこそ.md) emphasizes the same speaker-side meaning when returning thanks or a greeting.
+ 
+ Source: [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html), entry 1004500, senses 1–5.
++Usage: [Tofugu, こちら・そちら・あちら for people](https://www.tofugu.com/japanese-grammar/kochira-sochira-achira-dochira/#for-people).
+diff --git a/words/こっち.md b/words/こっち.md
+index 4cdf562e0..fd1a4c295 100644
+--- a/words/こっち.md
++++ b/words/こっち.md
+@@ -12,22 +12,27 @@ tags: [pronoun, direction, conversational]
+ 
+ ## Meaning
+ 
+-こっち is a casual form of こちら. It can mean this way, here, this one, or our side, depending on what the speaker points to or contrasts.
++こっち is the casual counterpart of [こちら](こちら.md). It can mean "this way," "here," or "this one." When it refers to the speaker's side, it can mean "I" or "we," and こっちの can mean "my" or "our."
+ 
+ こっちに来て。（こっちにきて。） — Come over here.
+ 
++それはこっちのセリフだ。 — That's my line! (I'm the one who should be saying that.)
++
+ こっちのかばんが好きです。（こっちのかばんがすきです。） — I like this bag.
+ 
++In the comeback, こっちの identifies the remark as one the speaker should be making. In the bag example, it just points out which bag; it doesn't tell you who owns it.
++
+ ## How the kanji combine
+ 
+ Write this word in kana; the dictionary spelling 此方 is rare. It belongs to the こ・そ・あ・ど demonstrative family; the small っ marks a brief consonant closure.
+ 
+ ## Synonyms and antonyms
+ 
+-そっち is "that way; your side," あっち is "over there," and どっち asks "which way; which of two." こちら is the more polite alternative.
++[そっち](そっち.md) is "that way; your side," あっち is "over there," and どっち asks "which way; which of two."
+ 
+ ## Distinctive meaning
+ 
+ For politely introducing a person, use こちら, as in こちらは田中さんです（こちらはたなかさんです）, "This is Mr./Ms. Tanaka." Do not treat こっち as an equally respectful substitute for that person-introducing use.
+ 
+ Dictionary: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), entry 1004500, senses 1–4; sense 5 is restricted to こちら.
++Expression: [Digital Daijisen, こっちのせりふ](https://kotobank.jp/word/%E6%AD%A4%E6%96%B9%E3%81%AE%E5%8F%B0%E8%A9%9E-3241591).
+diff --git a/words/そちら.md b/words/そちら.md
+index 361dd3258..c2751f66d 100644
+--- a/words/そちら.md
++++ b/words/そちら.md
+@@ -25,7 +25,7 @@ Kana is usual; 其方 is a recognized but uncommon spelling. The そ- beginning
+ 
+ ## Synonyms and antonyms
+ 
+-そっち is more casual. こちら refers to this side; あちら to a side away from both participants; どちら asks which side or direction.
++[そっち](そっち.md) is the casual counterpart. [こちら](こちら.md) refers to this side; あちら to a side away from both participants; どちら asks which side or direction.
+ 
+ ## Distinctive meaning
+ 
+diff --git a/words/そっち.md b/words/そっち.md
+index 7f26dd2ef..4e9b625a6 100644
+--- a/words/そっち.md
++++ b/words/そっち.md
+@@ -12,23 +12,24 @@ tags: [wago, pronoun, direction]
+ 
+ ## Meaning
+ 
+-そっち is a casual word for that direction, that place, or that side, often associated with the listener.
++そっち is the casual, contracted form of [そちら](そちら.md). It can refer to that direction, that place, or the listener's side. When it stands for the listener or their group, そっちの can mean "your."
+ 
+ - そっちに行ってもいい？ (そっちにいってもいい？) — Can I come over to your side?
+ - そっちは寒いですか。 (そっちはさむいですか。) — Is it cold where you are?
++- そっちの都合はどう？ (そっちのつごうはどう？) — What works for you? (when making plans)
+ 
+ It can also select one of the things being discussed: そっちがいい, "That one is better." Context supplies what "that" refers to.
+ 
+ ## How the kanji combine
+ 
+-そっち is the contracted, conversational form corresponding to そちら. It is normally written in kana; the small っ belongs to the contraction.
++そっち is normally written in kana; the small っ belongs to the contraction.
+ 
+ ## Synonyms and antonyms
+ 
+-こっち refers to this side, while あっち refers to a more distant side. そちら is the less casual alternative. These form a reference system, not ordinary antonym pairs.
++[こっち](こっち.md) refers to this side, while あっち refers to a more distant side. These form a reference system, not ordinary antonym pairs.
+ 
+ ## Distinctive meaning
+ 
+-The gloss "over there" is incomplete without context: そっち often points toward the listener or the listener's location. Its casual tone also makes it unsuitable as an automatic replacement for polite そちら when addressing a customer.
++The casual word そっち can appear with a polite ending, as in そっちは寒いですか. The ending ですか is polite, but そっち still sounds casual. When addressing a customer, そちら is generally the better choice.
+ 
+ Dictionary: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), entry 1006780.
