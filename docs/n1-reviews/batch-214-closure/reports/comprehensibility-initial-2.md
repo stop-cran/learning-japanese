@@ -1,0 +1,7 @@
+Completed the independent B214 English-speaking learner comprehensibility and scoped coverage review (read-only, serial single-tool-call process) for frozen candidate `05b54b300b61b80bfe1e8259706261d1b288e16d` (parent `73b48cf3d57f01e5ac11acf8a65ef6be7a439ac4`, `contentVersion 9043e0eba5a68911`) and sent the full report to the coordinating writer (`[local coordinator session]`).
+
+**Verdicts (15 scopes):**
+- **14/15 scopes CLEAN** on both comprehensibility and scoped coverage (`kanji/杜.md`, `kanji/柊.md`, `kanji/柾.md`, `kanji/梧.md`, `kanji/椰.md`, `words/杜仲茶.md`, `words/柊.md`, `words/柾.md`, `words/抵梧.md`, `words/椰子.md`, and edited passages/interactions of `kanji/仲.md`, `kanji/子.md`, `kanji/抵.md`, `kanji/茶.md`).
+- **1/15 scope NEEDS FIX on comprehensibility (`words/森.md`; scoped coverage CLEAN):** `## Meaning` defines only `森` ("forest") before immediately introducing an example using `鎮守の杜` ("shrine grove") without introducing either the second sense or the alternate kanji `杜` until `## How the kanji combine`.
+
+**Evidence:** Direct serial reads of `shared-read-list.json`, all 8 named packet files, gates/render/quiz artifacts, `stop-cran/learning-japanese#60` comment `7058679348`, and direct pixel inspection of 21 render PNGs (`mobile-03..07` + table right-edges, `mobile-09..14`, `mobile-00/01/02/08-table-00`, and `desktop-03`). Model: Gemini 4 Neon (`gemini-4-neon`).

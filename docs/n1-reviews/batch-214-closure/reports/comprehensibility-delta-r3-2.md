@@ -1,0 +1,6 @@
+Completed the read-only B214 R3 English-speaking learner comprehensibility and scoped coverage review for candidate `e50f7302f24b61d49603df70199fb5cee45bbdd3` (`contentVersion` `312738cfbb8e419c`) and sent the full 18-scope report to the coordinating session (`[local coordinator session]`).
+
+- **Verdict:** **18/18 CLEAN** for both comprehensibility and scoped coverage; zero actionable defects.
+- **R1 reconciliation:** R1 Defect #1 (`words/森.md`) and R1 optional points #1 (`kanji/杜.md`) and #2 (`kanji/柾.md`) are cleanly resolved; R1 optional #3 (`kanji/椰.md` cosmetic local HTML table spacing) remains unchanged and non-blocking.
+- **R3 focus checks:** Verified the four-kana `柊` cue, natural `杜仲茶` English translations, and clear, non-misleading explanations on both sides of the three one-way Type allowances (`words/抵梧.md`, `words/相違.md`, `words/矛盾.md`, `words/違い.md`).
+- **Evidence:** All 15 named files in `shared-read-list.json`, `11-render-index.json`, and fresh 390px local browser preview PNGs for all 9 edited pages (`mobile-03`, `05`, `09`, `10`, `11`, `13`, `15`, `16`, `17`), inspected serially one call per turn.
