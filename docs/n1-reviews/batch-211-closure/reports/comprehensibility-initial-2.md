@@ -1,0 +1,6 @@
+Completed the blind, read-only Comprehensibility and Scoped Coverage review of the N1 B211 candidate (`6d680c5aa3b09bfaa8cc68d3f0d6c60819a0be74`, `contentVersion d6f862867af45156`, `manifestSha256 1ced7fedf90cfcc3b4ccc2ab0c1309d80f724e53e326075257cab81b25bdadab`), inspected all 43 individual desktop, mobile, and mobile table-right-edge captures at full pixel resolution, and sent the complete report to the coordinating writer (`6dd1a118-a06c-4937-9d2f-e1a66c7271cb`).
+
+Key outcomes:
+- **Scoped Coverage:** CLEAN across all 16 article scopes.
+- **Comprehensibility:** CLEAN on 10 scopes (`words/旭日.md`, `words/隆昌.md`, `words/昴宿.md`, `words/晃晃.md`, and all 6 retained kanji cards); 3 Minor findings on the remaining 6 scopes (`kanji/旭.md`, `kanji/昂.md`, `kanji/昌.md`, `kanji/昴.md`, `kanji/晃.md`, and `words/意気軒昂.md`): missing learner-facing name-use (Jinmeiyō) orientation on all five new kanji cards, internal pipeline jargon (`pinned JMdict snapshot`, `priority tags`, `frozen inventory`) in reading notes, and a full-sentence English `typing_hint` on `words/意気軒昂.md`.
+- **Visual pixel inspection:** All 43 captures clean with no layout, overflow, alignment, or glyph-legibility defects observed (subject to headless Edge GFM/CSS vs. Android limits).

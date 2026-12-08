@@ -1,0 +1,6 @@
+Completed the read-only B211 confirmation review for Comprehensibility and Scoped Coverage at signed commit `2f40c704631423066b4ed5b8a856cd13b3fddc3a` (`contentVersion 1d31985c73541652`, `manifestSha256 ea80605fd648d388aaf683bdcd478ec1a5ef5f6057f742ecabd01e4050d6f997`) and sent the full report to the coordinating writer (`6dd1a118-a06c-4937-9d2f-e1a66c7271cb`).
+
+Key outcomes:
+- **Original Findings (F1–F3):** All three resolved (name-use/jinmeiyō orientation added to all 5 new kanji cards; pipeline jargon removed from `旭 昂 昌 晃`; `words/意気軒昂.md` `typing_hint` shortened to `昂`).
+- **Verdicts (all 18 scopes — 10 new + 8 retained, including `words/繁栄.md` and `words/隆盛.md`):** Comprehensibility **CLEAN**, Scoped Coverage **CLEAN**, no remaining defects.
+- **Browser pixel inspection:** Directly inspected 8 individual `b211-r4-render` captures (`desktop-00`, `mobile-00-table-00`, `mobile-04-table-00`, `desktop-11`, `desktop-15`, `mobile-15`, `desktop-17`, `mobile-17` — all clean at `1d31985c73541652`), carried the 5 unchanged retained kanji cards from the prior full 43-capture inspection, and explicitly disclosed the 10-image tool-context cap and GFM/Edge vs. Android limits.
