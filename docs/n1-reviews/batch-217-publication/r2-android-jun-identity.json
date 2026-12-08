@@ -1,0 +1,32 @@
+{
+  "tested": "d3cf673ae41850635f48687b1e1e2a22f104ef97",
+  "android": "329e0ef06d188362accb1de43e7e5740af1ae573",
+  "inputManifestSha256": "ad36f60b41ec88fa37fc991fe9573b8ef8b88bf4f6089610744a48ff137a81a1",
+  "sourceReceiptSha256": "a20997182d5047d33564cdb0b746f1c33d118776e8fb0d6bf4acc69a2ec59e7d",
+  "cardSha256": {
+    "kanji/洵.md": "f893f6a72b96bdac4acd75eb6d9955bbe001c85d12dbc45a2d00c775d11eacaf",
+    "kanji/淳.md": "f87fd8ce71230b20b5ab43c454d1eaf060d0ac2f5408e4c3cdedb56f0b69c7f5"
+  },
+  "rawCardBlobsAlsoIdenticalAt": "e90c017fb2a18a4e30302bfc5f6ccf76024952da",
+  "sourceType": "stock ContentSync legacy ZIP fallback, from a local Git archive not indexed release or anonymous network",
+  "seeded": "Review, reps=4, due two days ago",
+  "recordedGrades": [
+    {
+      "kanji": "洵",
+      "grade": 3,
+      "reading": "じゅん",
+      "mode": "KanjiOn"
+    },
+    {
+      "kanji": "淳",
+      "grade": 1,
+      "reading": "じゅん",
+      "mode": "KanjiOn"
+    }
+  ],
+  "outcome": "The two answers changed separate kanji-reading records in Room; fresh ViewModels read both states back.",
+  "relaunch": "fresh ViewModels on the same Room database",
+  "negative": "Forced cross-write produced one expected assertion failure, with reversed first card. No reverse-answer green trial.",
+  "limits": "JVM Robolectric SDK28, no device. No indexed package use or actual process restart. The two later offline 503 requests were not proven to end UpToDate or preserve the cache. R2-only result; R3 shares these two raw cards, which is not an R3 UI run.",
+  "evidence": "Coordinator-verified Robolectric test records; the writer verified the receipt digest and both immutable kanji inputs. The writer did not rerun this test."
+}
