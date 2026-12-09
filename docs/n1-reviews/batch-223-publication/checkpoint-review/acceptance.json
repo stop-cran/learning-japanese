@@ -1,0 +1,158 @@
+{
+  "approved": true,
+  "snapshot": "f6f8d4df353199c43cdcadfda576661ea45a6266",
+  "contentCommit": "1f42c39da85196fd18ed34aff277ada0e60b788f",
+  "draftSha256": "7c04498fe3074e56452c74725ed1a3301fdf38444b6d0986f542c4431707c74f",
+  "reviews": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b223-checkpoint-v2-reviews/consistency-ef74ab856c9a-receipt.json",
+      "receiptSha256": "5b6748a94f6b32832377e7f629199cb521294822abb3415462be15efaf4d3f90",
+      "boundary": "b223-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "7c04498fe3074e56452c74725ed1a3301fdf38444b6d0986f542c4431707c74f",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 14
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 14
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b223-checkpoint-v2-reviews/comprehensibility-37a7d454fcf5-receipt.json",
+      "receiptSha256": "cedb120495c32325862c12f84bfc6d9f9c0df93d2231470f31960b6c40080898",
+      "boundary": "b223-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "7c04498fe3074e56452c74725ed1a3301fdf38444b6d0986f542c4431707c74f",
+      "observedResponseModels": {
+        "gemini-4-neon": 13
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 13
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewStages": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b223-checkpoint-v2-reviews/consistency-ef74ab856c9a-receipt.json",
+      "receiptSha256": "5b6748a94f6b32832377e7f629199cb521294822abb3415462be15efaf4d3f90",
+      "boundary": "b223-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "7c04498fe3074e56452c74725ed1a3301fdf38444b6d0986f542c4431707c74f",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 14
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 14
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b223-checkpoint-v2-reviews/comprehensibility-37a7d454fcf5-receipt.json",
+      "receiptSha256": "cedb120495c32325862c12f84bfc6d9f9c0df93d2231470f31960b6c40080898",
+      "boundary": "b223-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "7c04498fe3074e56452c74725ed1a3301fdf38444b6d0986f542c4431707c74f",
+      "observedResponseModels": {
+        "gemini-4-neon": 13
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 13
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "start": "2026-12-09T21:01:55.670Z",
+      "end": "2026-12-09T21:03:43.557Z"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "start": "2026-12-09T21:07:10.678Z",
+      "end": "2026-12-09T21:09:25.356Z"
+    }
+  ],
+  "openFindings": [],
+  "findings": [
+    {
+      "facet": "comprehensibility",
+      "id": "F1",
+      "status": "resolved",
+      "originalDraftSha256": "7fda01dbb63263373c6a57bd83f4eaed51352cb9e42ba0029ebb32b940d57a65",
+      "issue": "The Review paragraph combined about 20 sentences on the review process, content caveats, lint and quiz-safety counts, Android quiz trials and limits, with the reconciliation link at its end.",
+      "decision": "Split into three labeled paragraphs: Review (process, scoped verdicts, the しん fix, optional suggestions, the 天佑 and 始皇帝 notes, then the reconciliation link), Checks (validator, tests, older lint and quiz-safety counts) and Quiz trials and limits. The factual sentences are unchanged. The comprehensibility confirmation found it resolved, and the consistency confirmation found the moved sentences supported without widened scope."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F2",
+      "status": "resolved",
+      "originalDraftSha256": "7fda01dbb63263373c6a57bd83f4eaed51352cb9e42ba0029ebb32b940d57a65",
+      "issue": "'six optional suggestions, left unchanged' attached 'left unchanged' to the suggestions rather than to the articles.",
+      "decision": "Now: 'six optional suggestions (two of them about the セン row on 先), which were not applied; the reconciliation gives the reasons.' Both confirmations found it resolved."
+    },
+    {
+      "facet": "consistency",
+      "status": "resolved",
+      "originalDraftSha256": "7fda01dbb63263373c6a57bd83f4eaed51352cb9e42ba0029ebb32b940d57a65",
+      "issue": "Optional: qualify 'all ten articles CLEAN' by the review scopes, since three retained cards were reviewed for changes and direct interactions only.",
+      "decision": "Now: 'All three final reports mark all ten articles CLEAN within those scopes.' The consistency confirmation found it resolved."
+    },
+    {
+      "facet": "consistency",
+      "status": "resolved",
+      "originalDraftSha256": "7fda01dbb63263373c6a57bd83f4eaed51352cb9e42ba0029ebb32b940d57a65",
+      "issue": "Optional: explain why six optional suggestions correspond to five reconciliation bullets.",
+      "decision": "The parenthesis '(two of them about the セン row on 先)' identifies the two suggestions grouped in one bullet. The consistency confirmation found it resolved."
+    },
+    {
+      "facet": "consistency and comprehensibility",
+      "status": "resolved",
+      "originalDraftSha256": "7fda01dbb63263373c6a57bd83f4eaed51352cb9e42ba0029ebb32b940d57a65",
+      "issue": "Optional (consistency 3 and comprehensibility optional 1): describe the two inherited word-reading mechanisms precisely and gloss 句 and 九.",
+      "decision": "Now: 'Two older problems remain, both from words published before this batch. In two-card trials, 句 (く, phrase) made the app offer く as a wrong choice for 九 (nine), although 九 can also be read く, and 芯 (しん) did the same with しん for 心, 神 and 親, each in 128 of 128 trials.' Both confirmations found it resolved."
+    },
+    {
+      "facet": "comprehensibility",
+      "status": "resolved",
+      "originalDraftSha256": "7fda01dbb63263373c6a57bd83f4eaed51352cb9e42ba0029ebb32b940d57a65",
+      "issue": "Optional: 'at its prompt' did not say which quiz mode marks 天祐 wrong.",
+      "decision": "Now: 'so in the typing quiz an answer of 天祐 is marked wrong'. Both confirmations found it resolved."
+    }
+  ],
+  "optional": [
+    {
+      "facet": "consistency",
+      "issue": "Add reviewer-custody detail (nonqualifying correctness attempts replaced by qualifying serial repeats; carried-forward supporting checks) to the checkpoint itself.",
+      "disposition": "optional",
+      "decision": "No edit. The linked immutable reconciliation already discloses the custody details and the draft makes no contrary claim; the consistency confirmation accepted leaving them in the linked record."
+    }
+  ],
+  "packets": [
+    {
+      "folder": "b223-checkpoint-v2-review-f6f8d4df3531",
+      "label": "packet",
+      "inventorySha256": "938cd4aefa7b702093c4252dff2d8b99049e2217801ccb2e6525163c7702a354"
+    }
+  ],
+  "reviewLimits": [
+    "The consistency reviewer (gpt-6.1-sol) reviewed the first draft and returned CLEAN with four optional suggestions; that report and its sealed receipt are retained as earlier-draft evidence. On the revised draft it re-read all packet files in full with the view tool, read the v1-to-v2 diff and its first report, verified the inventory and diff hashes and re-fetched the public reconciliation at the content commit to check the changed passages. Its first-draft commit, signature and CI checks carry forward; commits, CI, release downloads, ZIP hashes, tests and native trials were not rerun, and the 句, 九 and 芯 glosses had no fresh dictionary lookup.",
+    "The comprehensibility reviewer (gemini-4-neon) reviewed the first draft and returned NEEDS FIX with F1 and F2 and two optional suggestions; that report and receipt are also retained. On the revised draft it saw its own first report and the diff but not the consistency findings, read the packet in full, verified the hashes and judged readability only; it fetched no external URLs. These reviews approve posting the issue update, not fresh linguistic, handset, font, importer or project-wide acceptance."
+  ],
+  "writerAdjudication": {
+    "source": "b223-checkpoint-adjudication.json",
+    "sha256": "3acc9e65522800d303eda9939cc796f2c4dd0d8a712493bbd6b7a9478605a49e"
+  }
+}

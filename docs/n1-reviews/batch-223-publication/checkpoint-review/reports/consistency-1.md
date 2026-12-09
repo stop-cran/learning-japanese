@@ -1,0 +1,35 @@
+B223 checkpoint v2 confirmation — final verdict: CLEAN.
+Actual model: GPT-6.1 Sol (gpt-6.1-sol). Reviewed draft SHA256: 7c04498fe3074e56452c74725ed1a3301fdf38444b6d0986f542c4431707c74f. No new actionable finding and no regression or inflated evidence claim identified.
+
+| Changed passage in 01-draft.md | Verdict | Basis |
+|---|---|---|
+| L13: “all ten articles CLEAN within those scopes” | SUPPORTED | The freshly reread scope packet and published reconciliation distinguish seven complete new articles from changes/direct interactions on three retained articles. The added qualifier preserves that distinction and does not broaden CLEAN into exhaustive correctness. |
+| L13: six optional suggestions, two concerning 先's セン row, not applied | SUPPORTED | Six optional-disposition entries remain in 04-scope; sen-n5-row and sen-row-gloss are separate suggestions concerning the same row. The public reconciliation expressly groups those two in one bullet. Resolved shin-options and withdrawn legacy-lint are not silently included in this count. |
+| L13: “in the typing quiz an answer of 天祐 is marked wrong,” with 佑 hint and no accepted alternative | SUPPORTED | Public reconciliation O3 and Quiz safety state that the identity is 天佑, the list contains 天/佑, the hint requests 佑, and 天祐 grades Wrong in both Type stages. Explicitly naming the typing quiz reduces ambiguity; it does not deny the alternate spelling's linguistic validity. |
+| L13: reconciliation link moved immediately after the review/source discussion | SUPPORTED | Same immutable link and same source boundary for 始皇帝. Placement introduces no additional verification claim and still provides access to custody/recorded-evidence limits. |
+| L15: Checks paragraph split out, including validator, 528 tests, lint 8 errors/7 warnings and quiz-safety 51 warnings | SUPPORTED | The diff shows unchanged factual sentences, now under their own label. Fresh public reconciliation repeats the exact counts and attribution. Keeping “older” on both legacy scripts and retaining their errors/warnings avoids implying a universally clean tool run. |
+| L17: Android-core, finite trials; 52 kanji/30 word pairs; no new-target reading failures | SUPPORTED | These sentences were moved without expanding their scope. The first sentence still says a limited number of trials, not phone execution or proof over arbitrary pools. Public reconciliation reports exactly these pair/check results. |
+| L17: two older problems originate in previously published words | SUPPORTED | Public reconciliation identifies two donor mechanisms and four affected target arms, all inherited and reproduced in a parent-identical-manifest control. “Two older problems” is read in the immediately specified word-reading context, not as an exhaustive inventory of all historical app defects. |
+| L17: 句 (く, phrase) donates く as a wrong option for 九 (nine), although 九 can read く | SUPPORTED | Fresh public reconciliation's small-pool paragraph explicitly names the 句→九 result; the reading/gloss clarification is accurate ordinary lexical description and does not change the measured claim. It does not imply く is 九's selected primary reading. No new external dictionary lookup of these glosses was performed in this confirmation. |
+| L17: 芯 (しん) produces the corresponding result for 心, 神 and 親, “each in 128 of 128 trials” | SUPPORTED | Public reconciliation explicitly states four inherited word arms and the 128/128 result for each. The figure applies per affected target/pair, not once aggregated across 心/神/親, and also supports the 句/九 arm. The earlier L9 gloss “core; wick” on 芯 is unchanged and remains compatible with its stated role. |
+| L17: no recorded batch-package importer check, no handset/font coverage | SUPPORTED | Retained verbatim after the split and expressly supported by the public reconciliation. Neither a passing core trial nor the new Checks paragraph is represented as an importer or handset test. |
+
+Reconciliation of my four original optional suggestions:
+1. Scope-qualify the ten CLEAN verdicts — RESOLVED. “Within those scopes” implements the substantive qualifier; changing “articles” to “paths” is unnecessary once that qualifier is present.
+2. Explain six suggestions versus five reconciliation bullets — RESOLVED. The new parenthesis identifies the two セン-row suggestions.
+3. Clarify two residual mechanisms rather than two target cases — RESOLVED in substance. The draft now explicitly describes the 句/九 mechanism and the 芯/three-target mechanism and gives the per-target 128/128 result. It need not use my exact proposed wording.
+4. Add reviewer-custody detail to the checkpoint itself — OPTIONAL, not applied. The linked immutable reconciliation already discloses nonqualifying correctness attempts, qualifying repeats and carried-forward checks. The draft makes no contrary claim that every reviewer independently reran every supporting check, so leaving this detail in the linked record is acceptable.
+
+Actionable findings: none. Therefore there is no new severity/location/remedy finding to report. Confidence: high for consistency of the changed passages with the packet and published reconciliation. No further optional wording change is needed for this facet.
+
+Sources read, in the requested order, all via direct view calls:
+• v2 inventory.json, complete; 01-draft.md:1–19; 02-delivery.json:1–42; 03-accounting.json:1–11.
+• 04-scope.json:1–200,201–400,401–600,601–734, including its final closing brace.
+• b223-checkpoint-v2-draft.diff, complete.
+• b223-checkpoint-reviews/consistency-report-1.md, complete (requested 1–180; returned through its ending CLEAN verdict).
+Then one shell call verified all four inventory-listed file hashes plus the separately supplied diff hash, all matching. The inventory contains four entries, not five; including the separately pinned diff gives five checked hashes. No hash for inventory.json itself was supplied, so none was invented.
+Fresh public re-fetch: complete docs/n1-reviews/batch-223-closure/reconciliation.md at immutable content commit 1f42c39da85196fd18ed34aff277ada0e60b788f. Its small-pool, Type, optional-suggestion, scope, validation and evidence-limit sections were directly compared with the changed claims.
+
+Limits: This was a confirmation of the v1→v2 editorial delta, not another learner-article review. Unchanged delivery/accounting/scope evidence was fully reread locally and retained the same inventory hashes; public commit signatures/CI, release downloads, ZIP hashes, tests and native trials were not rerun or re-fetched in this confirmation. Their previously reviewed status is not promoted into fresh execution. No new handset/importer/font acceptance, live issue-state check or fresh dictionary verification of 句/九/芯 glosses is claimed. Exactly one direct tool call per response; no agents, wrappers, concurrency or background work. No edits, commits, pushes, external posts or publication occurred. No posting permission is implied.
+
+Final verdict: CLEAN.
