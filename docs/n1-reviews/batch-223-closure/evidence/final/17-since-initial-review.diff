@@ -1,0 +1,341 @@
+diff --git a/docs/n1-sources/batch-223-progress.json b/docs/n1-sources/batch-223-progress.json
+index 9c7d1e2bb..4198b760b 100644
+--- a/docs/n1-sources/batch-223-progress.json
++++ b/docs/n1-sources/batch-223-progress.json
+@@ -44,7 +44,7 @@
+     "newWords": 3,
+     "reusedPrimaryWords": 1,
+     "changedRetainedWordArticles": 1,
+-    "changedRetainedKanjiCards": 1,
++    "changedRetainedKanjiCards": 2,
+     "newStrokeFiles": 4,
+     "notYetDelivered": [
+       "磯",
+@@ -128,11 +128,11 @@
+     },
+     {
+       "kanji": "秦",
+-      "article": "words/秦.md",
++      "article": "words/先秦.md",
+       "newArticle": true,
+-      "primaryReading": "しん",
++      "primaryReading": "せんしん",
+       "entryIds": [
+-        "2100140"
++        "2249220"
+       ],
+       "senseNumber": 1,
+       "senseNumbers": [
+@@ -147,8 +147,8 @@
+           "historical term"
+         ]
+       },
+-      "reason": "None of the four pinned 秦 families has a priority tag. 秦 (しん), the Qin dynasty, is marked as a historical term; Digital Daijisen and the Seisenban Nihon Kokugo Daijiten head しん【秦】 (Kotobank 81291), so it is taught as history vocabulary. 先秦 is also a historical term, and 秦皮 (とねりこ) and 秦皮葉の楓 are usually written in kana.",
+-      "untaggedJustification": "None of the four pinned 秦 families has a priority tag. 秦 (しん), the Qin dynasty, is marked as a historical term; Digital Daijisen and the Seisenban Nihon Kokugo Daijiten head しん【秦】 (Kotobank 81291), so it is taught as history vocabulary. 先秦 is also a historical term, and 秦皮 (とねりこ) and 秦皮葉の楓 are usually written in kana."
++      "reason": "None of the four pinned 秦 families has a priority tag. 秦 alone (しん, 2100140), the Qin dynasty, is a historical term whose reading しん is also a JMdict reading of the retained 心, 神 and 親 (1595125, 2433050, 2256340), so a word card for it could be offered as a wrong reading for those words. シン is therefore taught through 先秦 (せんしん), the pre-Qin period, also marked as a historical term and headed by Digital Daijisen, the Seisenban Nihon Kokugo Daijiten and Jitsū (Kotobank 550267). 秦皮 (とねりこ) and 秦皮葉の楓 are usually written in kana.",
++      "untaggedJustification": "None of the four pinned 秦 families has a priority tag. 秦 alone (しん, 2100140), the Qin dynasty, is a historical term whose reading しん is also a JMdict reading of the retained 心, 神 and 親 (1595125, 2433050, 2256340), so a word card for it could be offered as a wrong reading for those words. シン is therefore taught through 先秦 (せんしん), the pre-Qin period, also marked as a historical term and headed by Digital Daijisen, the Seisenban Nihon Kokugo Daijiten and Jitsū (Kotobank 550267). 秦皮 (とねりこ) and 秦皮葉の楓 are usually written in kana."
+     }
+   ],
+   "supplementaryMappings": [
+@@ -214,6 +214,29 @@
+         "1": []
+       },
+       "reason": "Retained kanji in the word's primary spelling."
++    },
++    {
++      "kanji": "先",
++      "article": "words/先秦.md",
++      "newArticle": true,
++      "primaryReading": "せんしん",
++      "entryIds": [
++        "2249220"
++      ],
++      "senseNumber": 1,
++      "senseNumbers": [
++        1
++      ],
++      "priorityTags": [],
++      "readingPriorityTags": [],
++      "spellingFlags": [],
++      "readingFlags": [],
++      "senseFlags": {
++        "1": [
++          "historical term"
++        ]
++      },
++      "reason": "Retained kanji in the word's primary spelling."
+     }
+   ],
+   "requiredReciprocalPairs": [
+@@ -243,11 +266,27 @@
+     ],
+     [
+       "秦",
+-      "words/秦.md"
++      "words/先秦.md"
++    ],
++    [
++      "先",
++      "words/先秦.md"
+     ]
+   ],
+   "activatedBaselinePairs": [],
+   "changedReusedPassages": [
++    {
++      "article": "kanji/先.md",
++      "before": "| セン | on | [先生](../words/先生.md) せんせい, [先月](../words/先月.md) せんげつ, 先週 せんしゅう, 先日 せんじつ, 先輩 せんぱい |\n",
++      "after": "| セン | on | [先生](../words/先生.md) せんせい, [先月](../words/先月.md) せんげつ, 先週 せんしゅう, 先日 せんじつ, 先輩 せんぱい, [先秦](../words/先秦.md) せんしん |\n",
++      "reason": "Link 先秦 with セン and preserve all existing examples, stable level, and declarations; add Metadata entry 2249220."
++    },
++    {
++      "article": "kanji/先.md",
++      "before": "- Look-alike: 失 (lose) has a similar top but the horizontal and slanting strokes cross differently and has no 儿 base; 洗 (wash) contains 先 as its right-hand part.\n",
++      "after": "- Look-alike: 失 (lose) has a similar top but the horizontal and slanting strokes cross differently and has no 儿 base; 洗 (wash) contains 先 as its right-hand part.\n\nMetadata: Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entry 2249220.\n",
++      "reason": "Link 先秦 with セン and preserve all existing examples, stable level, and declarations; add Metadata entry 2249220."
++    },
+     {
+       "article": "kanji/貫.md",
+       "before": "| カン | on | [貫通](../words/貫通.md) かんつう — going right through; penetration |\n",
+@@ -374,10 +413,10 @@
+       "reading": "シン",
+       "selected": true,
+       "entryIds": [
+-        "2100140"
++        "2249220"
+       ],
+-      "reason": "None of the four pinned 秦 families has a priority tag. 秦 (しん), the Qin dynasty, is marked as a historical term; Digital Daijisen and the Seisenban Nihon Kokugo Daijiten head しん【秦】 (Kotobank 81291), so it is taught as history vocabulary. 先秦 is also a historical term, and 秦皮 (とねりこ) and 秦皮葉の楓 are usually written in kana.",
+-      "article": "words/秦.md"
++      "reason": "None of the four pinned 秦 families has a priority tag. 秦 alone (しん, 2100140), the Qin dynasty, is a historical term whose reading しん is also a JMdict reading of the retained 心, 神 and 親 (1595125, 2433050, 2256340), so a word card for it could be offered as a wrong reading for those words. シン is therefore taught through 先秦 (せんしん), the pre-Qin period, also marked as a historical term and headed by Digital Daijisen, the Seisenban Nihon Kokugo Daijiten and Jitsū (Kotobank 550267). 秦皮 (とねりこ) and 秦皮葉の楓 are usually written in kana.",
++      "article": "words/先秦.md"
+     },
+     {
+       "kanji": "秦",
+@@ -528,15 +567,16 @@
+         ]
+       },
+       {
+-        "word": "秦",
++        "word": "先秦",
+         "exclude": [
+           "西晋",
+           "皇帝",
+-          "丞相"
++          "丞相",
++          "時代"
+         ]
+       }
+     ],
+-    "uniquePairCount": 29
++    "uniquePairCount": 30
+   },
+   "kanjiQuizAudit": {
+     "directExclusions": [
+@@ -857,6 +897,42 @@
+         ],
+         "rawResponseSha256": "9b57897f64ee4536a1b8df86f5d85e4a2e0d11f57611f2f7518e42c1537920f2"
+       },
++      {
++        "word": "先秦",
++        "url": "https://kotobank.jp/word/%E5%85%88%E7%A7%A6-550267",
++        "section": "デジタル大辞泉",
++        "heading": "せん‐しん【先秦】",
++        "matchedSourceTerms": [
++          "中国史の時代区分",
++          "前221年",
++          "周初から春秋戦国時代まで"
++        ],
++        "rawResponseSha256": "c992b7cb865f91026fc42822bb1903617c0e05ee4d4718a72e6480284c3d26e2"
++      },
++      {
++        "word": "先秦",
++        "url": "https://kotobank.jp/word/%E5%85%88%E7%A7%A6-550267",
++        "section": "精選版 日本国語大辞典",
++        "heading": "せん‐しん【先秦】",
++        "matchedSourceTerms": [
++          "始皇帝",
++          "統一帝国",
++          "春秋・戦国時代",
++          "上限に定説はない"
++        ],
++        "rawResponseSha256": "c992b7cb865f91026fc42822bb1903617c0e05ee4d4718a72e6480284c3d26e2"
++      },
++      {
++        "word": "先秦",
++        "url": "https://kotobank.jp/word/%E5%85%88%E7%A7%A6-550267",
++        "section": "普及版 字通",
++        "heading": "【先秦】せんしん",
++        "matchedSourceTerms": [
++          "せんしん",
++          "秦の始皇帝以前"
++        ],
++        "rawResponseSha256": "c992b7cb865f91026fc42822bb1903617c0e05ee4d4718a72e6480284c3d26e2"
++      },
+       {
+         "word": "天祐",
+         "url": "https://kotobank.jp/word/%E5%A4%A9%E7%A5%90-2850533",
+@@ -921,9 +997,6 @@
+       ],
+       "親": [
+         "しん"
+-      ],
+-      "秦": [
+-        "はたしん"
+       ]
+     },
+     "additionalSourceContexts": {
+@@ -933,7 +1006,8 @@
+       "貫禄": [
+         "https://kotobank.jp/word/貫禄-471797"
+       ],
+-      "秦": [
++      "先秦": [
++        "https://kotobank.jp/word/先秦-550267",
+         "https://kotobank.jp/word/秦-81291"
+       ],
+       "天佑": [
+@@ -1723,13 +1797,14 @@
+   "strokeEvidence": "batch-223-stroke-evidence.json",
+   "limits": [
+     "Private draft; no delivered credit. Source-only readings are explained on the cards but are not practice items.",
+-    "Kotobank raw responses differ between fetches, so dictionary pages are verified by heading and source terms, not by byte identity. All 19 heading declarations hash page captures saved on 2026-12-09.",
++    "Kotobank raw responses differ between fetches, so dictionary pages are verified by heading and source terms, not by byte identity. All 22 heading declarations hash page captures saved on 2026-12-09.",
+     "B221 cites six Kotobank sections on kanji pages (瑞, 瑳, 瑶 and 瑶台) without a heading declaration in its record. They remain for the final reconciliation and are not reverified here.",
+-    "貫禄, the 天祐 spelling and 秦 have no JMdict frequency tags; they are taught on their dictionary headings, not on a frequency claim. 秦 is history vocabulary: JMdict marks its only sense as a historical term.",
++    "貫禄, the 天祐 spelling and 先秦 have no JMdict frequency tags; they are taught on their dictionary headings, not on a frequency claim. 先秦 is history vocabulary: JMdict marks its only sense as a historical term.",
+     "祐 is taught in the existing 天佑 article through the documented spelling 天祐. That article's identity, examples, kanji list, quiz exclusions and typing hint, which still asks for 佑, are unchanged.",
+     "荒磯 is a comparison only: JMdict gives あらいそ, while Kanjipedia and the Digital Daijisen 磯 kanji entry give ありそ.",
+-    "始皇帝 has no entry in the pinned JMdict; its use in the 秦 article rests on the 始皇帝 term in the Digital Daijisen and Seisenban Nihon Kokugo Daijiten 秦 headings.",
+-    "秦's reading しん is also a JMdict reading of the retained 心, 神 and 親 (1595125, 2433050, 2256340). Android's word reading options deduplicate by reading and ignore quiz_exclusions, so a pool holding only 心, 神 or 親 and 秦 can offer しん as a wrong choice although it is also a reading of the target. The baseline 芯 already gives the same result in such two-card pools. In the 128-seed trials the full, reversed, short and isolated pools offered no such option. Content cannot remove this; it is recorded for the app.",
++    "始皇帝 has no entry in the pinned JMdict; its use in the 先秦 article rests on the 始皇帝 term in the Seisenban Nihon Kokugo Daijiten and Jitsū 先秦 headings and the Digital Daijisen and Seisenban Nihon Kokugo Daijiten 秦 headings.",
++    "Review r1 taught シン through a word card for 秦 alone (しん). Its reading しん is also a JMdict reading of the retained 心, 神 and 親 (1595125, 2433050, 2256340). Android's word reading options protect only the target's own reading and ignore quiz_exclusions, so the r1 trials offered しん as a wrong choice for 心, 神 and 親 in two-card pools with 秦. r2 removes that card: シン is taught through 先秦 (せんしん), and 秦 alone (しん) is explained on the kanji card for recognition only. The baseline 芯 still gives the same result in such two-card pools; that app behaviour is unchanged and recorded for the app.",
++    "The preselection proposal screen and reading trials recorded under sources ran on the public parent with the r1 proposal, which included 秦 alone (しん); that screen flagged the 心, 神 and 親 alternates. They were not rerun for 先秦; the r2 candidate trials test the installed 先秦 card.",
+     "The inherited 九 plus 句 and 爾 plus 泥 trial residuals are unchanged; these trials are not stock or phone claims."
+   ]
+ }
+diff --git a/kanji/先.md b/kanji/先.md
+index 386b55738..634b2d12a 100644
+--- a/kanji/先.md
++++ b/kanji/先.md
+@@ -24,7 +24,7 @@ Because the one who goes first is also the one who came earlier, it covers "tip,
+ 
+ | Reading | Type | Typical words |
+ | --- | --- | --- |
+-| セン | on | [先生](../words/先生.md) せんせい, [先月](../words/先月.md) せんげつ, 先週 せんしゅう, 先日 せんじつ, 先輩 せんぱい |
++| セン | on | [先生](../words/先生.md) せんせい, [先月](../words/先月.md) せんげつ, 先週 せんしゅう, 先日 せんじつ, 先輩 せんぱい, [先秦](../words/先秦.md) せんしん |
+ | さき | kun | 先 さき (tip, ahead, future), 先に さきに (before, first), お先に おさきに |
+ | ま.ず | kun | 先ず まず (first of all; usually written まず) |
+ 
+@@ -38,3 +38,5 @@ Because the one who goes first is also the one who came earlier, it covers "tip,
+ 
+ - **先 vs 前:** [先](先.md) stresses "ahead of / earlier than something in a sequence" (先月 last month, 先生 one who came first); [前](前.md) means "front" and "before" in place or time (午前, 名前, 前に). 先 can point to the future (この先 from here on, the road ahead) as well as the past.
+ - Look-alike: 失 (lose) has a similar top but the horizontal and slanting strokes cross differently and has no 儿 base; 洗 (wash) contains 先 as its right-hand part.
++
++Metadata: Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entry 2249220.
+diff --git a/kanji/秦.md b/kanji/秦.md
+index 89672eca4..f60e771e3 100644
+--- a/kanji/秦.md
++++ b/kanji/秦.md
+@@ -22,7 +22,7 @@ quiz_exclusions: [晋, 漢, 呉]
+ 
+ Kanjipedia gives two senses for 秦: Qin, the name of an ancient Chinese state and dynasty; and はた, a clan name in Japan. In *Shin Jigen*'s analysis, cited there, the character combines 禾, grain, with 舂, pounding grain; it was later borrowed as the name of the state.
+ 
+-[秦](../words/秦.md) (しん) is the state that unified China in 221 BCE.
++秦 alone, read しん, is the state that unified China in 221 BCE. [先秦](../words/先秦.md) (せんしん) is the period before it.
+ 
+ ## Readings
+ 
+@@ -30,15 +30,15 @@ Kanjipedia gives two senses for 秦: Qin, the name of an ancient Chinese state a
+ 
+ | Reading | Type | Typical words |
+ | --- | --- | --- |
+-| シン | on | [秦](../words/秦.md) しん — the Qin dynasty of China. Also 先秦 せんしん, the period before Qin. |
++| シン | on | [先秦](../words/先秦.md) せんしん — the pre-Qin period of China. 秦 alone, read しん, is the Qin dynasty itself; it is for recognition here, not a practice word. |
+ | はた | kun, source-only | KANJIDIC2 and Kanjipedia also list はた. It is the name of an ancient clan of immigrant origin, which *Digital Daijisen* says led the producers of woven cloth, and it is still a surname. |
+ 
+ The quiz on 秦 practices **シン**.
+ 
+ ## Common words
+ 
+-- [秦](../words/秦.md) (しん) — the Qin dynasty of China
+-- 先秦 (せんしん) — the pre-Qin period
++- [先秦](../words/先秦.md) (せんしん) — the pre-Qin period of China
++- 秦 (しん) — the Qin dynasty of China
+ 
+ ## Notes
+ 
+diff --git a/words/先秦.md b/words/先秦.md
+new file mode 100644
+index 000000000..cd66ce4cf
+--- /dev/null
++++ b/words/先秦.md
+@@ -0,0 +1,32 @@
++---
++word: 先秦
++reading: せんしん
++title: pre-Qin period of China
++type: kango
++kanji: [先, 秦]
++tags: [kango, noun, history]
++quiz_exclusions: [西晋, 皇帝, 丞相, 時代]
++---
++
++# 先秦 (せんしん) — pre-Qin period of China
++
++## Meaning
++
++先秦 is the **pre-Qin period**: Chinese history before 221 BCE, when the state of Qin unified China. *Digital Daijisen* defines it as one of the periods into which Chinese history is divided, running from the beginning of the Zhou dynasty (周, しゅう) through the Spring and Autumn (春秋, しゅんじゅう) and Warring States (戦国, せんごく) periods. *Seisenban Nihon Kokugo Daijiten* says it mainly means the Spring and Autumn and Warring States periods, and that there is no settled view of where it begins.
++
++- 先秦の思想家には、孔子や孟子がいる。 (せんしんのしそうかには、こうしやもうしがいる。) — Thinkers of the pre-Qin period include Confucius and Mencius.
++- この本は、先秦から漢までの中国の歴史を扱っている。 (このほんは、せんしんからかんまでのちゅうごくのれきしをあつかっている。) — This book covers Chinese history from the pre-Qin period to the Han dynasty.
++
++## How the kanji combine
++
++[先](../kanji/先.md) (セン) means "before" or "earlier", and [秦](../kanji/秦.md) (シン) is Qin, so せん + しん means "before Qin". 秦 alone, read しん, is Qin itself: the state whose king became 始皇帝 (しこうてい), the First Emperor, when it unified China in 221 BCE. 始皇帝 combines 始, first, with [皇帝](皇帝.md) (こうてい), emperor.
++
++## Synonyms and antonyms
++
++There is no synonym or antonym. In Chinese history, the pre-Qin period is followed by the Qin dynasty itself and then by the Han dynasty, 漢 (かん). [西晋](西晋.md) (せいしん), Western Jin, came much later; its name is also read with しん.
++
++## Distinctive meaning
++
++先秦 names a span of time, not a state or a dynasty: there was no country called 先秦. JMdict marks it as a historical term. Its end is fixed by Qin's unification in 221 BCE, but the dictionaries above differ on its start, as the Meaning section shows.
++
++Dictionary: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation 2026-12-01, entry 2249220, sense 1 (先秦; marked historical, no frequency tags); compare entries 2100140 (秦), 2246370 (西晋) and 1280490 (皇帝); [Digital Daijisen, *Seisenban Nihon Kokugo Daijiten* and *Jitsū*, 先秦](https://kotobank.jp/word/先秦-550267); [Digital Daijisen and *Seisenban Nihon Kokugo Daijiten*, 秦](https://kotobank.jp/word/秦-81291). The examples above are not quotations.
+diff --git a/words/秦.md b/words/秦.md
+deleted file mode 100644
+index aa49dbda6..000000000
+--- a/words/秦.md
++++ /dev/null
+@@ -1,32 +0,0 @@
+----
+-word: 秦
+-reading: しん
+-title: Qin dynasty of China
+-type: kango
+-kanji: [秦]
+-tags: [kango, noun, history]
+-quiz_exclusions: [西晋, 皇帝, 丞相]
+----
+-
+-# 秦 (しん) — Qin dynasty of China
+-
+-## Meaning
+-
+-秦 is **Qin**, the ancient Chinese state that first unified China. *Digital Daijisen* summarizes its history: in 221 BCE, under its king 政 (せい), known as 始皇帝 (しこうてい), the First Emperor, it destroyed the six rival states and unified the country. Its capital was 咸陽 (かんよう), Xianyang. In 207 BCE, after three rulers and fifteen years, it was destroyed by 劉邦 (りゅうほう), Liu Bang, the founder of Han.
+-
+-- 秦は紀元前221年に中国を統一した。 (しんはきげんぜんにひゃくにじゅういちねんにちゅうごくをとういつした。) — Qin unified China in 221 BCE.
+-- 歴史の授業で、秦の始皇帝について学んだ。 (れきしのじゅぎょうで、しんのしこうていについてまなんだ。) — In history class, we learned about the First Emperor of Qin.
+-
+-## How the kanji combine
+-
+-[秦](../kanji/秦.md) writes the whole word with its on reading シン. [晋](../kanji/晋.md), Jin, is also read しん, so Japanese has the names はたしん for 秦 and すすむしん for 晋, after each kanji's kun reading. *Digital Daijisen* and *Seisenban Nihon Kokugo Daijiten* record this use, and JMdict lists はたしん as a reading of 秦.
+-
+-## Synonyms and antonyms
+-
+-There is no synonym. [西晋](西晋.md) (せいしん), Western Jin, is a later dynasty whose name is also read with しん. 先秦 (せんしん) is the period before Qin. 始皇帝 combines 始, first, with [皇帝](皇帝.md) (こうてい), emperor.
+-
+-## Distinctive meaning
+-
+-JMdict glosses 秦 only as the Qin dynasty. *Seisenban Nihon Kokugo Daijiten* also records older uses: as a name for China as a whole, and for three later, short-lived states of the fourth and fifth centuries. As the surname はた, 秦 is a different word; that name reading is not practiced here.
+-
+-Dictionary: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation 2026-12-01, entry 2100140, sense 1 (秦; marked historical, no frequency tags); compare entries 2249220 (先秦) and 2246370 (西晋); [Digital Daijisen, *Seisenban Nihon Kokugo Daijiten* and *Jitsū*, 秦](https://kotobank.jp/word/秦-81291). The examples above are not quotations.

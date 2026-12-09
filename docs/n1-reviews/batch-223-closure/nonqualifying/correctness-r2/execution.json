@@ -1,0 +1,64 @@
+{
+  "qualifying": false,
+  "facet": "correctness",
+  "snapshot": "d2421c059cdd446b60b10824903adb032975384c",
+  "originalReceiptSha256": "72f6d64a81111938385a6bf1e6447dea2879deae4316cb585974efff9aba99dd",
+  "observedResponseModels": {
+    "claude-opus-5.5": 28
+  },
+  "observedUsageModels": {
+    "claude-opus-5.5": 28
+  },
+  "stage": "nonserial-r2",
+  "followingCountedStage": "delta-r2",
+  "maxCallsPerResponse": 2,
+  "overlapEvents": 1,
+  "batchWrapperCalls": 0,
+  "firstTurnStart": "2026-12-09T19:53:16.831Z",
+  "lastTurnEnd": "2026-12-09T19:55:46.668Z",
+  "eventSha256": "dd8234c87a5522e431a7a9ae3b517dcbe3d41ca107acddbd389dc73e59b1c4ae",
+  "priorEventPrefixBytes": 1421121,
+  "cumulativeEventPrefixBytes": 2299853,
+  "cumulativeEventPrefixSha256": "abd56b1a2257c4f2272751e3771acd100aca72e16af5255b9e89d54b4e66722b",
+  "overlappingReads": [
+    {
+      "source": "common/23-citation-declarations.json",
+      "requested": null,
+      "start": "2026-12-09T19:53:56.327Z",
+      "end": "2026-12-09T19:53:57.073Z",
+      "matched": 7
+    },
+    {
+      "source": "common/24-ledger-limits.json",
+      "requested": null,
+      "start": "2026-12-09T19:53:56.327Z",
+      "end": "2026-12-09T19:53:57.437Z",
+      "matched": 36
+    }
+  ],
+  "completeTextFiles": [
+    "common/00-readme.txt",
+    "common/01-snapshot.json",
+    "common/02-articles-01.txt",
+    "common/02-articles-02.txt",
+    "common/03-retained.diff",
+    "common/04-declarations.json",
+    "common/05-selected-families.xml",
+    "common/10-gates.json",
+    "common/15-links.json",
+    "common/16-canonical-validator.txt",
+    "common/17-since-initial-review.diff",
+    "common/23-citation-declarations.json",
+    "common/24-ledger-limits.json",
+    "common/shared-read-list.json"
+  ],
+  "commonMissing": {},
+  "reports": [
+    {
+      "file": "report-1.md",
+      "originalSha256": "70c079e6c61aae8bd3b18505d7235f3d8abbe95fe2d65bf88267d3a757632bbb",
+      "distributedSha256": "70c079e6c61aae8bd3b18505d7235f3d8abbe95fe2d65bf88267d3a757632bbb"
+    }
+  ],
+  "explanation": "In one response the reviewer issued direct reads of 23-citation-declarations.json and 24-ledger-limits.json together, and disclosed this in its report. The turn is retained as a nonqualifying attempt and cannot satisfy the serial review gate. The same reviewer was then asked to repeat the r2 delta review serially; that later turn is the counted delta-r2 correctness stage."
+}
