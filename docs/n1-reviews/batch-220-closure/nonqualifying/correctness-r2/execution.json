@@ -1,0 +1,64 @@
+{
+  "qualifying": false,
+  "facet": "correctness",
+  "snapshot": "917b2683e8e3d40f7eab352d2355cd5214b8abcf",
+  "originalReceiptSha256": "47aad0121a0fc50599ea87fdb30d6d1d7786390f3fd76e73379a78ad5e8fac28",
+  "observedResponseModels": {
+    "claude-opus-5.5": 33
+  },
+  "observedUsageModels": {
+    "claude-opus-5.5": 33
+  },
+  "stage": "nonserial-r2",
+  "maxCallsPerResponse": 2,
+  "overlapEvents": 1,
+  "batchWrapperCalls": 0,
+  "firstTurnStart": "2026-12-09T00:54:28.239Z",
+  "lastTurnEnd": "2026-12-09T00:58:42.513Z",
+  "eventSha256": "defdd5cea161f20e4e20941036bbe0d53763275bb32f4e65d1f85f5bae37b211",
+  "priorEventPrefixBytes": 0,
+  "cumulativeEventPrefixBytes": 839758,
+  "cumulativeEventPrefixSha256": "defdd5cea161f20e4e20941036bbe0d53763275bb32f4e65d1f85f5bae37b211",
+  "overlappingReads": [
+    {
+      "source": "common/04-declarations.json",
+      "requested": [
+        201,
+        400
+      ],
+      "start": "2026-12-09T00:55:06.302Z",
+      "end": "2026-12-09T00:55:07.110Z",
+      "matched": 200
+    },
+    {
+      "source": "common/04-declarations.json",
+      "requested": [
+        401,
+        604
+      ],
+      "start": "2026-12-09T00:55:06.302Z",
+      "end": "2026-12-09T00:55:07.482Z",
+      "matched": 204
+    }
+  ],
+  "completeTextFiles": [
+    "common/00-readme.txt",
+    "common/01-snapshot.json",
+    "common/02-articles-01.txt",
+    "common/02-articles-02.txt",
+    "common/02-articles-03.txt",
+    "common/03-retained.diff",
+    "common/04-declarations.json",
+    "common/05-selected-families.xml",
+    "common/shared-read-list.json"
+  ],
+  "commonMissing": {},
+  "reports": [
+    {
+      "file": "report-1.md",
+      "originalSha256": "a321cef90707a3624598ad052cf7882c58388ea84c541b48083db5ade0d5d362",
+      "distributedSha256": "c6aa1def988be1982a8b4793cf56b44196a1d5e66dc8d48d1543f237d66b8afc"
+    }
+  ],
+  "explanation": "In one response the reviewer issued two direct reads of 04-declarations.json (lines 201-400 and 401-604) together. The turn is retained as a nonqualifying attempt and cannot satisfy the serial review gate. Its report also described its reads as serial, which this record corrects. The same reviewer then repeated the complete review serially; that later turn is the counted initial correctness stage."
+}
