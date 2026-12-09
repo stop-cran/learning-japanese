@@ -1,0 +1,165 @@
+{
+  "approved": true,
+  "snapshot": "fe507a8fb585bc8afdd06f5a5e6f429cf8e08de3",
+  "contentCommit": "aebbea18401491e8cf41f12e2db1eb440c18f9d5",
+  "draftSha256": "6adb3c55c4db15effa48547ff4d71f56ed1f5d25e40629264a174e364fa7a760",
+  "reviews": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b220-checkpoint-v2-reviews/consistency-0cfc768ebda7-receipt.json",
+      "receiptSha256": "f937347c4fa3ee3c42e4e476c47a6bfb66db8c0fc7478c86a48c43bee2fc9f5d",
+      "boundary": "b220-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "6adb3c55c4db15effa48547ff4d71f56ed1f5d25e40629264a174e364fa7a760",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 13
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 13
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b220-checkpoint-v2-reviews/comprehensibility-c627f72e0cea-receipt.json",
+      "receiptSha256": "20479bd8853fa4cc8729518482aa4c8cfe6b5ec9a2b7c1f5a1d284e3e05c189e",
+      "boundary": "b220-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "6adb3c55c4db15effa48547ff4d71f56ed1f5d25e40629264a174e364fa7a760",
+      "observedResponseModels": {
+        "gemini-4-neon": 10
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 10
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewStages": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b220-checkpoint-v2-reviews/consistency-0cfc768ebda7-receipt.json",
+      "receiptSha256": "f937347c4fa3ee3c42e4e476c47a6bfb66db8c0fc7478c86a48c43bee2fc9f5d",
+      "boundary": "b220-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "6adb3c55c4db15effa48547ff4d71f56ed1f5d25e40629264a174e364fa7a760",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 13
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 13
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b220-checkpoint-v2-reviews/comprehensibility-c627f72e0cea-receipt.json",
+      "receiptSha256": "20479bd8853fa4cc8729518482aa4c8cfe6b5ec9a2b7c1f5a1d284e3e05c189e",
+      "boundary": "b220-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "6adb3c55c4db15effa48547ff4d71f56ed1f5d25e40629264a174e364fa7a760",
+      "observedResponseModels": {
+        "gemini-4-neon": 10
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 10
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "start": "2026-12-09T02:14:04.070Z",
+      "end": "2026-12-09T02:20:47.321Z"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "start": "2026-12-09T02:25:16.062Z",
+      "end": "2026-12-09T02:26:48.539Z"
+    }
+  ],
+  "openFindings": [],
+  "findings": [
+    {
+      "facet": "comprehensibility",
+      "id": "C1",
+      "status": "resolved",
+      "originalDraftSha256": "cb17f2774d15aa7ab82ac66297231d0fed8bcf20b06aaf6a1cc6d6cbaaae786d",
+      "issue": "The accounting note said the receipt was 'therefore' recorded from the B219 receipt's counts without saying why.",
+      "decision": "The note now says the receipt recorder adds the batch size (4) to the totals it starts from, gives the pre-stated totals (1,124 delivered, 104 remaining) and the B219 starting totals (1,120, 108), and says the B219 start avoids counting the batch twice. Both confirmation reviews accepted it; the consistency review matched every figure to 03-accounting.json."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "C2",
+      "status": "resolved",
+      "originalDraftSha256": "cb17f2774d15aa7ab82ac66297231d0fed8bcf20b06aaf6a1cc6d6cbaaae786d",
+      "issue": "The accounting note was buried in a dense review paragraph.",
+      "decision": "The accounting note is its own paragraph with the publication ledger link beside it; the reconciliation link ends the review paragraph and 'The N1 project remains open.' is its own line."
+    },
+    {
+      "facet": "consistency",
+      "status": "resolved",
+      "originalDraftSha256": "cb17f2774d15aa7ab82ac66297231d0fed8bcf20b06aaf6a1cc6d6cbaaae786d",
+      "issue": "Optional: bound the reading-quiz result by its trial count.",
+      "decision": "Applied as 'In every deck tested (128 trials each)'; 'deck' is kept instead of 'pool', which an earlier comprehensibility review called test jargon. The consistency confirmation withdrew its preference for 'pool'."
+    },
+    {
+      "facet": "consistency and comprehensibility",
+      "status": "resolved",
+      "originalDraftSha256": "cb17f2774d15aa7ab82ac66297231d0fed8bcf20b06aaf6a1cc6d6cbaaae786d",
+      "issue": "Optional: separate the finite Android-core quiz trials from device or importer acceptance, in plainer words than 'Android import receipt'.",
+      "decision": "The sentence now says a limited number of quiz trials ran on the Android core code, not on a phone, and that no Android importer check of this batch's packages was recorded. It does not claim that no import was run, and 'JVM' was not added."
+    },
+    {
+      "facet": "consistency",
+      "status": "resolved",
+      "originalDraftSha256": "cb17f2774d15aa7ab82ac66297231d0fed8bcf20b06aaf6a1cc6d6cbaaae786d",
+      "issue": "Optional: keep both pinned evidence links.",
+      "decision": "Both links are kept with their pinned revisions."
+    },
+    {
+      "facet": "comprehensibility",
+      "status": "resolved",
+      "originalDraftSha256": "cb17f2774d15aa7ab82ac66297231d0fed8bcf20b06aaf6a1cc6d6cbaaae786d",
+      "issue": "Optional: name the pinned dictionary at first mention.",
+      "decision": "The first mention now reads 'the pinned dictionary (JMdict)'; the 瑚 hold claim is otherwise unchanged."
+    },
+    {
+      "facet": "comprehensibility",
+      "status": "resolved",
+      "originalDraftSha256": "cb17f2774d15aa7ab82ac66297231d0fed8bcf20b06aaf6a1cc6d6cbaaae786d",
+      "issue": "Optional: 'explains why the cards were left unchanged' misdescribed one of the six optional suggestions, which was an evidence-labelling note.",
+      "decision": "Now 'the reconciliation records how each was handled'."
+    }
+  ],
+  "optional": [
+    {
+      "facet": "consistency",
+      "issue": "Say 'adds four to delivered and subtracts four from remaining' in the accounting note.",
+      "disposition": "optional",
+      "decision": "No edit. The reviewer called this optional precision, not a defect: the paired totals (1,120 and 108 before, 1,124 and 104 after) already show both directions, and the comprehensibility confirmation found the note clear."
+    }
+  ],
+  "packets": [
+    {
+      "folder": "b220-checkpoint-v2-review-fe507a8fb585",
+      "label": "packet",
+      "inventorySha256": "a0bc0d934b991933ea0b97647c67f550e5e6d44cebd89ab69fcdcd32b29b9839"
+    }
+  ],
+  "reviewLimits": [
+    "Both original reviewers confirmed the revised draft against the same frozen packet and fully read all five packet files and the draft diff with the view tool. The consistency reviewer first relied on its round-one reads of the byte-identical evidence files; because the seal gate requires fresh full reads, it was asked to re-read them and confirmed CLEAN without change. Its first re-review request was resent after the chat shut down before delivery.",
+    "The consistency reviewer recomputed every packet hash and regenerated the diff; its round-one source-object checks carry forward. Neither confirmation repeated remote signature, CI, download, full-dictionary or importer checks, and the readability reviewer checked the packet only. These reviews approve posting the revised issue update, not fresh linguistic, handset, font or project-wide acceptance."
+  ],
+  "writerAdjudication": {
+    "source": "b220-checkpoint-adjudication.json",
+    "sha256": "daf04b9b9f355ec051229719f0fd61c19f5f051ca650ff80e5cea2828d795d9d"
+  }
+}

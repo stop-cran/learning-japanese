@@ -1,0 +1,7 @@
+Completed the read-only B220 issue-#60 checkpoint v2 comprehensibility re-review (`01-draft.md`, SHA-256 `6adb3c55c4db15effa48547ff4d71f56ed1f5d25e40629264a174e364fa7a760`) and sent the full report to the coordinating session (`[local review session]`).
+
+- **Overall verdict:** **CLEAN**
+- **First-round findings & suggestions:** All **resolved** — Finding 1 (causal link in accounting note), Finding 2 (standalone `**Accounting note:**` paragraph and final status line), and optional suggestions (a) `(JMdict)` at first mention, (b) `the reconciliation records how each was handled`, and (c) plainer Android core/importer wording (`No Android importer check of this batch's packages was recorded`).
+- **Changed & unchanged text:** Every changed passage is clear and self-contained for issue #60 readers without internal files; no regressions or new clarity problems in unchanged text.
+- **Sources read (serially in full via `view`):** `inventory.json`, `01-draft.md`, `02-delivery.json`, `03-accounting.json`, `04-scope.json` (1–150, 151–300, 301–450), and `b220-checkpoint-v2-draft.diff`.
+- **Limits:** Read-only comprehensibility re-review of the frozen v2 packet and diff; no live URL checks or worktree git-object inspection; not a factual audit or permission to post.
