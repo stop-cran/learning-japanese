@@ -23,9 +23,14 @@
     "琢",
     "琳"
   ],
-  "status": "review closed; publication pending",
-  "runtimePublished": false,
-  "published": [],
+  "status": "published-verified-with-disclosed-review-limits",
+  "runtimePublished": true,
+  "published": [
+    "玲",
+    "琉",
+    "琢",
+    "琳"
+  ],
   "reviewClosed": [
     "玲",
     "琉",
@@ -1423,7 +1428,10 @@
     "Historical lint reports 7 errors and 12 warnings. The errors are its rejection of the phonetic key on 玲, 琢 and 琳 and of the phonetic-compound tag on all four new kanji, where it expects structure-unclassified; the current authoring rules support both declarations. The warnings concern retained cards outside the N1 source index and older word cards. The canonical validator returned zero errors and all 528 tests passed.",
     "Finite native selector and Type trials ran on Android core fb79ecd8. They do not establish all decks or keyboard, Room, scheduling or handset behaviour. No coordinator Android receipt was produced for B220; headless renders are not handset or font acceptance.",
     "Dictionary headings and publisher pages support the readings, senses and register discussed, not corpus frequency. No auxiliary example matches a whole Japanese sentence on its publisher page. The 12 articles use no rare glyph.",
-    "Local review closure is not public delivery or Android or font approval."
+    "Local review closure is not public delivery or Android or font approval.",
+    "The B220 content commit's ledger already stated post-publication accounting (1124 delivered, 104 remaining) while its status was publication pending; earlier batches stated pre-publication counts. The publication recorder adds the batch size, so it was given the accounting of the published B219 receipt ledger (1120 delivered, 108 remaining) as its base. The recorded result matches the count taken from the published card bytes.",
+    "This exact published runtime and ZIP are verified, not the remaining N1 set.",
+    "A later contributor-only receipt commit needs its own CI and exported-tree equality check."
   ],
   "initialSnapshot": "917b2683e8e3d40f7eab352d2355cd5214b8abcf",
   "reviewedSnapshot": "917b2683e8e3d40f7eab352d2355cd5214b8abcf",
@@ -1444,5 +1452,10 @@
     "n2Placements": 6,
     "undelivered": 104,
     "overallN1TaskComplete": false
+  },
+  "publication": {
+    "commit": "aebbea18401491e8cf41f12e2db1eb440c18f9d5",
+    "url": "https://github.com/stop-cran/learning-japanese/commit/aebbea18401491e8cf41f12e2db1eb440c18f9d5",
+    "receipt": "../n1-reviews/batch-220-publication/provenance.json"
   }
 }

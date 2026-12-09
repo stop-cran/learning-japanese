@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "batch": 220,
+  "status": "published-verified-with-disclosed-review-limits",
+  "publishedCommit": "aebbea18401491e8cf41f12e2db1eb440c18f9d5",
+  "publishedCommitUrl": "https://github.com/stop-cran/learning-japanese/commit/aebbea18401491e8cf41f12e2db1eb440c18f9d5",
+  "base": "e198cf6f6601d66f92a2116a839fca03f93248ff",
+  "initialSnapshot": "917b2683e8e3d40f7eab352d2355cd5214b8abcf",
+  "reviewedSnapshot": "917b2683e8e3d40f7eab352d2355cd5214b8abcf",
+  "method": "Owner-signed fast-forward main, matching Validate content CI, exact ZIP/runtime equality.",
+  "ci": {
+    "url": "https://github.com/stop-cran/learning-japanese/actions/runs/48206625096",
+    "runId": 48206625096,
+    "receiptSha256": "b0db214605addb85302834755a14d2bfb78bff3ed5ce459fef90e24c8951118d"
+  },
+  "archive": {
+    "zipSha256": "fdc2109279912f6f6f82e5586effe0571fa438890cab77c9895cd973d9075af2",
+    "receiptSha256": "57012f69bdee0027db089a41fde9af7d688d24ba83001d7b779e49ab36c922fe",
+    "verifiedRuntimeHashes": 11516,
+    "contentVersion": "db97b4e28ed9e3dc",
+    "manifestSha256": "1e285f6964fcedb91a61faa9b486aa8118c279688686f4bf25ddedbfc53aac3d",
+    "packages": {
+      "tag": "content-aebbea18401491e8cf41f12e2db1eb440c18f9d5",
+      "releaseId": 474564449,
+      "releaseUrl": "https://github.com/stop-cran/learning-japanese/releases/tag/content-aebbea18401491e8cf41f12e2db1eb440c18f9d5",
+      "status": "published-verified",
+      "indexAsset": "index.json",
+      "indexSha256": "c642f5a8a52eebe482a6b9ccbce9abe6d315b44beebc47402789fc3b960d3794",
+      "assets": [
+        {
+          "name": "audio-01-a4ff9e1a072c4d90.zip",
+          "sha256": "a4ff9e1a072c4d900f7f2591b2e8d4ec266c89adf4d2f85ff42aac766dcee697",
+          "bytes": 9610932,
+          "assetId": 853190136
+        },
+        {
+          "name": "core-01-d333760ab21a362e.zip",
+          "sha256": "d333760ab21a362ee4bd62bb0456456f8e2d50f9ee345a224f54252384bdea22",
+          "bytes": 12105230,
+          "assetId": 853190168
+        },
+        {
+          "name": "core-02-56b8b6110b85afb8.zip",
+          "sha256": "56b8b6110b85afb8daa89cfef71619fad670974e41199a0e2285ceffd7fe7367",
+          "bytes": 3218834,
+          "assetId": 853190214
+        },
+        {
+          "name": "images-01-dc0083f8c7a1656a.zip",
+          "sha256": "dc0083f8c7a1656af8deeb8034e86c47f6f13522cab1a24d0ecf28ce983d65fc",
+          "bytes": 14406296,
+          "assetId": 853190268
+        },
+        {
+          "name": "index.json",
+          "sha256": "c642f5a8a52eebe482a6b9ccbce9abe6d315b44beebc47402789fc3b960d3794",
+          "bytes": 1730053,
+          "assetId": 853190316
+        }
+      ]
+    }
+  },
+  "reviewIdentity": "B220-917b2683e8e3-three-serial-facets",
+  "sourceAccounting": {
+    "delivered": 1124,
+    "n1Additions": 1118,
+    "n2Placements": 6,
+    "remaining": 104,
+    "overallN1TaskComplete": false
+  },
+  "limits": [
+    "Eight new articles (kanji 玲, 琉, 琢 and 琳; words 白玲, 琉球, 琢磨 and 琳派) were reviewed in full. Four retained kanji (白, 球, 磨 and 派) were reviewed only for their changed reading rows, Metadata lines and direct interactions. CLEAN within those assignments does not establish exhaustive linguistic correctness or native-speaker acceptance.",
+    "R1 was a local author draft and was not reviewed: the auxiliary metadata scan found five newly added word links (琳派 on 派, 琉球 on 球, 料理 on 琉, 白玲 on 白 and 琢磨 on 磨) whose JMdict ids were not on the first Metadata line, and R2 moved them there before review. R2 is the first and only reviewed snapshot. The correctness reviewer's first R2 turn issued two overlapping tool calls in one response and is kept as a nonqualifying attempt; its serial rerun is the qualifying initial report.",
+    "The correctness reviewer carried forward from its nonqualifying turn its read-only git checks of link targets (run against commit objects in the primary clone, whose working tree is stale; it made no checkout) and some source checks. It did not fetch the Kanjipedia pages and did not reach the Daijisen and Nikkoku sections of the 琉球 page; those headings are accepted as recorded. The consistency reviewer also did not isolate those sections afresh.",
+    "The comprehensibility reviewer fetched no external page; it took reachability and publisher headings from the packet's declarations and link results, and read docs/content-format.md lines 1 to 200 and issue comment 7058679348. Image views are recorded as requests, not as confirmed pixel exposure: the comprehensibility reviewer requested 12 screenshots (four contact sheets and all eight far-edge table captures), the consistency reviewer four and the correctness reviewer none.",
+    "Retained 派 and 白 are stored with CRLF line endings; their bindings and manifest hashes match after the documented LF normalization in tools/build_manifest.py.",
+    "The word reading selector offers りんは as a wrong option for 琳派 in 128 of 128 trials in every tested pool, including all 5,877 words. JMdict entry 2736060 and the Daijisen heading give りんぱ for 琳派; こうりんは belongs to the different word 光琳派, a contrast the 琳派 article explains, so りんは is a wrong reading rather than an accepted one marked wrong. A two-card 九+句 pool offers く as a wrong option in 128 of 128 trials, as on the public parent; B220 neither introduced nor fixed it.",
+    "Historical lint reports 7 errors and 12 warnings. The errors are its rejection of the phonetic key on 玲, 琢 and 琳 and of the phonetic-compound tag on all four new kanji, where it expects structure-unclassified; the current authoring rules support both declarations. The warnings concern retained cards outside the N1 source index and older word cards. The canonical validator returned zero errors and all 528 tests passed.",
+    "Finite native selector and Type trials ran on Android core fb79ecd8. They do not establish all decks or keyboard, Room, scheduling or handset behaviour. No coordinator Android receipt was produced for B220; headless renders are not handset or font acceptance.",
+    "Dictionary headings and publisher pages support the readings, senses and register discussed, not corpus frequency. No auxiliary example matches a whole Japanese sentence on its publisher page. The 12 articles use no rare glyph.",
+    "Local review closure is not public delivery or Android or font approval.",
+    "The B220 content commit's ledger already stated post-publication accounting (1124 delivered, 104 remaining) while its status was publication pending; earlier batches stated pre-publication counts. The publication recorder adds the batch size, so it was given the accounting of the published B219 receipt ledger (1120 delivered, 108 remaining) as its base. The recorded result matches the count taken from the published card bytes.",
+    "This exact published runtime and ZIP are verified, not the remaining N1 set.",
+    "A later contributor-only receipt commit needs its own CI and exported-tree equality check."
+  ]
+}
