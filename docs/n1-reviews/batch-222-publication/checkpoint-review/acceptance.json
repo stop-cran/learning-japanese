@@ -1,0 +1,156 @@
+{
+  "approved": true,
+  "snapshot": "5bbe65301a7598f6c8b836e6e99df7167c000cb7",
+  "contentCommit": "78209eaa2ba59bfdc2cb9e80a8de2b7c5aa26516",
+  "draftSha256": "e385eab67f22ce1b6ec90ef2a74d0c45d4c0e7aa1fce60f88c803fc97e8113c4",
+  "reviews": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b222-checkpoint-v2-reviews/consistency-b86546edfe09-receipt.json",
+      "receiptSha256": "4ee888c72b76d41378b3d91ad59c56dba039a62c6657908a84442cae504861a3",
+      "boundary": "b222-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "e385eab67f22ce1b6ec90ef2a74d0c45d4c0e7aa1fce60f88c803fc97e8113c4",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 17
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 17
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b222-checkpoint-v2-reviews/comprehensibility-55eae07a39b6-receipt.json",
+      "receiptSha256": "8096c97d437e43d01e4231dac0a7bac43d52238ca8577686f941aced1aac665d",
+      "boundary": "b222-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "e385eab67f22ce1b6ec90ef2a74d0c45d4c0e7aa1fce60f88c803fc97e8113c4",
+      "observedResponseModels": {
+        "gemini-4-neon": 14
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 14
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewStages": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b222-checkpoint-v2-reviews/consistency-b86546edfe09-receipt.json",
+      "receiptSha256": "4ee888c72b76d41378b3d91ad59c56dba039a62c6657908a84442cae504861a3",
+      "boundary": "b222-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "e385eab67f22ce1b6ec90ef2a74d0c45d4c0e7aa1fce60f88c803fc97e8113c4",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 17
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 17
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b222-checkpoint-v2-reviews/comprehensibility-55eae07a39b6-receipt.json",
+      "receiptSha256": "8096c97d437e43d01e4231dac0a7bac43d52238ca8577686f941aced1aac665d",
+      "boundary": "b222-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "e385eab67f22ce1b6ec90ef2a74d0c45d4c0e7aa1fce60f88c803fc97e8113c4",
+      "observedResponseModels": {
+        "gemini-4-neon": 14
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 14
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "start": "2026-12-09T14:48:15.404Z",
+      "end": "2026-12-09T14:50:20.269Z"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "start": "2026-12-09T14:56:37.643Z",
+      "end": "2026-12-09T14:59:32.239Z"
+    }
+  ],
+  "openFindings": [],
+  "findings": [
+    {
+      "facet": "consistency",
+      "id": "C1",
+      "status": "resolved",
+      "originalDraftSha256": "13dffaa4961c524d4b25ac4f009f89004400944a7cda6e761e3e5dd5cef655d2",
+      "issue": "The readings paragraph said some readings 'come only from kanji dictionaries', but pinned JMdict entry 1453900 lists 眸 as a rarely used spelling of ひとみ, so 'source-only' was wrongly equated with 'absent from JMdict'.",
+      "decision": "The sentence now says the other readings are explained for recognition but not quizzed, and that KANJIDIC2 lists all of them and Kanjipedia all except ヒャク; the JMdict rare-spelling explanation for ひとみ is kept. The consistency confirmation checked the attribution against the frozen source-index metadata, live Kanjipedia pages and JMdict 1453900 and found it resolved."
+    },
+    {
+      "facet": "consistency",
+      "id": "C2",
+      "status": "resolved",
+      "originalDraftSha256": "13dffaa4961c524d4b25ac4f009f89004400944a7cda6e761e3e5dd5cef655d2",
+      "issue": "The Type paragraph did not say that typing_alternatives needs an alternatives-aware client; docs/content-format.md says older apps ignore it.",
+      "decision": "The paragraph now ends: 'The typing alternatives need an app version that supports them; older versions ignore them and still mark each word wrong for the other.' No release version is named. The consistency confirmation found it resolved."
+    },
+    {
+      "facet": "consistency",
+      "status": "resolved",
+      "originalDraftSha256": "13dffaa4961c524d4b25ac4f009f89004400944a7cda6e761e3e5dd5cef655d2",
+      "issue": "Optional: name the exact spelling that carries さつきばれ's frequency tag.",
+      "decision": "Now: 'its tag (news2) belongs to the spelling 五月晴れ, not 皐月晴れ', with the gloss 'fine weather during the rainy season'. The confirmation matched this to pinned JMdict 1268220."
+    },
+    {
+      "facet": "consistency",
+      "status": "resolved",
+      "originalDraftSha256": "13dffaa4961c524d4b25ac4f009f89004400944a7cda6e761e3e5dd5cef655d2",
+      "issue": "Optional: bound the quiz-trial result as finite trials rather than a universal guarantee.",
+      "decision": "Now: 'A limited number of quiz trials ran on the Android core code, not on a phone. In them, none of ...'. The confirmation found it resolved."
+    }
+  ],
+  "optional": [
+    {
+      "facet": "comprehensibility",
+      "issue": "Split the long Review paragraph so the validation limits start their own paragraph.",
+      "disposition": "optional",
+      "decision": "No edit. The reviewer judged the paragraph and its limits clear and CLEAN; splitting it now would post text that neither final review read."
+    },
+    {
+      "facet": "comprehensibility",
+      "issue": "Lighten two dense sentences: semicolons between the four kanji in the recognition-readings list, a separate sentence or paragraph for the 皐 deferral, and two sentences for the lint-error explanation.",
+      "disposition": "optional",
+      "decision": "No edit, for the same reason; both passages were judged clear. Shorter sentences will be preferred when drafting later checkpoints."
+    },
+    {
+      "facet": "comprehensibility",
+      "issue": "Label the hex token in the Delivery paragraph as 'content version f40427f1aed817b1'.",
+      "disposition": "optional",
+      "decision": "No edit to this reviewed draft. The label is adopted for later checkpoint templates."
+    }
+  ],
+  "packets": [
+    {
+      "folder": "b222-checkpoint-v2-review-5bbe65301a75",
+      "label": "packet",
+      "inventorySha256": "42b1a2af04ca163048aba89fc7c7c2aceb5e8d64ca73dfa54ddacfe7a8dfa08a"
+    }
+  ],
+  "reviewLimits": [
+    "The consistency reviewer (gpt-6.1-sol) reviewed the first draft and returned NEEDS FIX with two findings and two optional suggestions; that report and its sealed receipt are retained as earlier-draft evidence. On the revised draft it re-read all packet files in full with the view tool, recomputed every inventory hash, regenerated the v1-to-v2 diff and found only draft lines 7, 9 and 13 changed. It freshly checked the changed claims against the frozen source-index metadata, pinned JMdict entries 1268220 and 1453900, the content-format contract and live Kanjipedia pages; its first-draft public commit, signature, CI and release-asset checks carry forward unchanged and were not repeated.",
+    "The comprehensibility reviewer (gemini-4-neon) never saw the first draft or the consistency findings. It read the revised packet in full, verified the inventory hashes and judged readability only; it did not fetch external URLs or re-verify commits, CI or Android records. Neither review repeated archive or package downloads, native harnesses or tests. These reviews approve posting the issue update, not fresh linguistic, handset, font, importer or project-wide acceptance."
+  ],
+  "writerAdjudication": {
+    "source": "b222-checkpoint-adjudication.json",
+    "sha256": "54f94a89528a7a69ea922f5ca8b474aed5a6ff1732e141fd38c3bbdcd3c884a0"
+  }
+}
