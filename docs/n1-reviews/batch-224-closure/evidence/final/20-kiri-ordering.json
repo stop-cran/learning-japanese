@@ -1,0 +1,96 @@
+{
+  "candidate": "0d7cd4a40c5fa86d458028351cac489d23d5cb52",
+  "scriptSha256": "3ee3d62af08de26b7d8a7c3593f5c7ddfc49e54c4098488edb2756f75a921cab",
+  "input": "kanji/ and words/ blobs of the candidate tree, extracted through git archive",
+  "method": "Mirrors the reading-option ordering of Android fb79ecd8 (KanjiReadings.kt lines 80-116, Words.kt ReadingOptions.mutations) for the 稀 Kun prompt, keyed まれ; counts distinct non-excluded keys that rank ahead of 薄's うすい in each pool.",
+  "limits": "Writer-computed static ordering, not a JVM run or a guarantee for other pools.",
+  "result": {
+    "target": "稀",
+    "correctKey": "まれ",
+    "donor": "薄",
+    "donorBestReading": "うす.い",
+    "donorCloseness": 2,
+    "excluded": [
+      "き",
+      "け",
+      "まはら",
+      "まばら",
+      "まれ"
+    ],
+    "pools": {
+      "N1": {
+        "size": 2129,
+        "distractorKeySets": [
+          [
+            "ほど"
+          ],
+          [
+            "いな",
+            "いね"
+          ]
+        ],
+        "distinctSafeKeysAheadOfUsui": 55,
+        "examplesAhead": [
+          "あわれ",
+          "うれ",
+          "おそれ",
+          "かれ",
+          "きれ",
+          "それ",
+          "だおれ",
+          "だれ",
+          "づかれ",
+          "づれ",
+          "ながれ",
+          "はれ"
+        ]
+      },
+      "All": {
+        "size": 2129,
+        "distractorKeySets": [
+          [
+            "ほど"
+          ],
+          [
+            "いな",
+            "いね"
+          ]
+        ],
+        "distinctSafeKeysAheadOfUsui": 55,
+        "examplesAhead": [
+          "あわれ",
+          "うれ",
+          "おそれ",
+          "かれ",
+          "きれ",
+          "それ",
+          "だおれ",
+          "だれ",
+          "づかれ",
+          "づれ",
+          "ながれ",
+          "はれ"
+        ]
+      },
+      "Starter+稀+薄": {
+        "size": 120,
+        "distractorKeySets": [],
+        "distinctSafeKeysAheadOfUsui": 6,
+        "examplesAhead": [
+          "ま",
+          "まえ",
+          "まさに",
+          "まず",
+          "まなぶ",
+          "まるい"
+        ]
+      },
+      "稀+薄": {
+        "size": 2,
+        "distractorKeySets": [],
+        "distinctSafeKeysAheadOfUsui": 0,
+        "examplesAhead": []
+      }
+    }
+  }
+}
