@@ -1,0 +1,18 @@
+**B222 r3 delta confirmation: CLEAN within the requested changed-passage scope. F1-R is RESOLVED; no remaining actionable severity.** Actual model performing this review: **GPT-6.1 Sol (`gpt-6.1-sol`)**.
+
+Reviewed immutable candidate `a123edea489cca5eab052c24509e7952289e4a9b`, sole parent `6b216f6467b5a6922f0a040dabd8bd0c36be4ef2`, tree `3c4348049c74c68dc32ae7169329e674d71c79a6`, content version `f40427f1aed817b1`.
+
+| Repository-relative path | Assigned consistency/quiz-safety facet | Scoped coverage |
+|---|---|---|
+| `kanji/碧.md` | CLEAN | CLEAN |
+| `docs/n1-sources/batch-222-progress.json` | CLEAN | CLEAN |
+
+**F1-R resolution evidence:** `kanji/碧.md:34` now links only 碧玉 as the exact ヘキ supplier; the remaining 碧空 example also uses unchanged ヘキ. 紺碧 is absent from the entire Readings section. Its existing Meaning/Common words links remain, and line 24 now explains ヘキ→ペキ immediately after the 紺碧 mention. The explanation is expressly about this word, not a new independent dictionary reading. This implements the requested placement under [issue 60 comment 7058679348, point 3](https://github.com/stop-cran/learning-japanese/issues/60#issuecomment-7058679348). The ledger’s changed support reason and added r3 limit accurately describe this move; its selected-reading disposition still assigns ヘキ to 碧玉 / entry 1509390. No new regression found in either changed passage. No remedy remains and no optional suggestion is necessary. Confidence: high for this narrow delta.
+
+**Fresh verification:** Read `00-readme.txt` and `17b-since-prior-candidate.diff` completely, then the complete revised 碧 article extracted from `02-articles-01.txt`. Compared it with immutable Git. Independently verified inventory SHA-256 `7c4d3b46bfbf49bf6414872d8660b4eec9df29d4107a1dce096777a68e699218`; all 72 listed files match their byte counts, line counts and hashes. Verified actual revision/parent/tree, actual three-path delta versus `cba46d0a…`, full ledger delta, and regenerated manifest delta. Manifest SHA-256 is `f9f9add9c50ac7c2fcb31e60b20fef84c4a807500a21cb12402be9778f517785`; its 碧 article binding matches. All 13 local article links resolve in that manifest. Confirmed `words/碧玉.md` and `words/紺碧.md` are byte-unchanged from r2; the actual Git delta contains no other teaching-content changes. Thus no reading selection, exclusions, Type alternatives or supporting-word identity changed in this revision.
+
+**Visual check:** Viewed actual `mobile-06.png` and `mobile-06-table-00.png`. The moved explanation is visible in Meaning, and the far-edge table view contains 碧玉/碧空 without 紺碧. Verified the full mobile image hash against the render index. These are local Python-Markdown layouts, not Android/handset/font acceptance.
+
+**Accepted as recorded, not rerun:** Read the candidate packet’s gate-status summary and canonical-validator record (`0 error(s)`); legacy lint still has nonzero status, so this is not a claim that every gate passes. The stated selector, Type, test and render reruns remain writer-run evidence, not independent execution by me. Earlier semantic/source conclusions are carried forward only where the immutable delta proves content unchanged. I did not reopen all r2 evidence or freshly fetch publisher pages for this sentence relocation. No independent Android receipt, importer/database/scheduler/device testing, or whole-N1 completion claim is made.
+
+Read-only throughout: no edits, commits, external posts, publication, subagents or concurrent operations. No permission denial occurred.
