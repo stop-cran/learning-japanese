@@ -196,6 +196,11 @@ and gates; each rule below comes from a batch that hit it.
   (its 2026-11-25 entry below). Fetch first, push fast-forward only, and never rewrite pushed history.
 - **Word tags and levels.** JMdict `news2` and `spec2` count as qualifying tags (owner decision, issue 60 comment
   7112026459, applied since B160); name them in the ledger note, as B170 did for 慶弔. New words carry no JLPT level.
+- **Dictionary fallback.** Word cards cite JMdict and Digital Daijisen (issue 60 comment 7058679348, point 4). When
+  Digital Daijisen has no heading for a word, cite another named dictionary that has one, add a dated note on the card
+  saying where Daijisen was checked, and never label the other dictionary as Daijisen (owner decision of 2026-12-09,
+  the `yochi-daijisen-absence` exception in `docs/n1-reviews/batch-221-closure/acceptance.json`). Name the sites
+  checked; a bounded check does not show that no entry exists. B221's 瑶池 cites the Seisenban Nihon Kokugo Daijiten.
 - **Budget.** Indexed content packages (`docs/content-packages.md`, Android `7b547e9` and later) are the supported delivery
   path; their limits (40 MiB per package, 512 MiB per set) are hard gates in `content_packages.py check`. The legacy
   single-archive guards in `check_content_budget.py` (62 MiB retained, 80 MiB inflated, 42 MiB compressed, 18,000 entries)
@@ -318,6 +323,10 @@ These checks concern the local clone and the push, not learner content; they car
 
 For each revision of the review rules, add a rule grounded in an observed failure, retire one that has not proved useful, or resolve a demonstrated conflict. Record the evidence and add/remove/regroup decision in the commit or PR and a short entry below. Do not add speculative process.
 
+- **2026-12-09 - Dictionary fallback (add):** B221's 瑶池 had no Digital Daijisen heading in either spelling on
+  Kotobank or Weblio, so its Dictionary line could not meet issue 60 comment 7058679348, point 4, and the consistency
+  reviewer kept its coverage UNVERIFIED. The owner accepted the Seisenban Nihon Kokugo Daijiten citation with a dated
+  note and asked later batches to do the same. The N1 subsection now states that rule; no published card changes.
 - **2026-12-08 - Listening voice casting (add):** The owner heard the child-like `ja-JP-AoiNeural` voice cast as a
   borrower who comes after work, a teacher and other adults. The 2026-10-24 review had accepted two of these roles, and only
   four stock voices had been used. The listening instructions now require casting by apparent age, gender and role, then the
