@@ -75,7 +75,14 @@ Evidence includes a `passage`, `situation` or `utterance` turn, not instructions
 Only task-based/key-point allow `text` or `visual`, with four choices. Visual choices use one
 required numbered map/grid and number-only buttons; labels are feedback/described-study text.
 Expression requires a scene with the target role indicated and three audio choices. Quick response
-requires three audio choices and **no picture**. No task option shuffling in version 1.
+requires three audio choices and **no picture**.
+
+`number` is the option's authored number, not its current screen position. Write just the
+answer in `label` (e.g. `月に六万円`, not `1. 月に六万円`); key answers by `id` and explain them
+by what they say. In [standalone graded practice](https://github.com/stop-cran/kanji-cards-android/blob/7bbbc0200d306fa8c9b52892c8e8cbf457ee2f92/app/src/main/java/io/github/stopcran/kanji/data/ListeningTaskData.kt#L56-L57),
+Android can [shuffle text choices without a picture](https://github.com/stop-cran/kanji-cards-android/blob/7bbbc0200d306fa8c9b52892c8e8cbf457ee2f92/core/src/main/kotlin/io/github/stopcran/kanji/core/listening/ListeningTaskPolicy.kt#L43-L50).
+Study, worked examples and assessments keep authored order, as do spoken and picture-bound
+choices. Keep a number that refers to the picture itself, such as `1の並べ方` (“arrangement 1”).
 
 | Type | Required stage roles, in order |
 | --- | --- |

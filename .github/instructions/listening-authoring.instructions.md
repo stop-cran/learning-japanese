@@ -33,6 +33,11 @@ and the shared [language/task review rules](../copilot-instructions.md).
   with the collection's approved range and record the comparison.
 - Review every option as an actual utterance in that situation. A plausible polite
   refusal or contraction is not wrong simply because it differs from the model answer.
+- Write the answer itself in `options[].label`, not a list prefix such as `1.` or `A)`.
+  For shuffleable choices, read the options and feedback in a different order: they should still make sense.
+  Keep numbers that identify the answer (`2:30 p.m.`, `1の並べ方` on a numbered picture).
+  In Japanese task packages, keep the separate `number` field and the number in each
+  recorded choice turn; those connect the buttons to the audio or picture.
 - After shortening or revising a dialogue, reread the entire exchange, translations,
   options, evidence references and feedback. Remove replies to deleted questions;
   do not invent facts to justify a distractor or strengthen a conclusion.
@@ -89,5 +94,7 @@ do not exist in the legacy English-question schema):
 These checks consolidate observed lessons from content #38: dialogue-shortening,
 role-dependent choices, translation/feedback corrections, the owner-selected illustration
 revision, and image-service throttling. The casting rule follows the 2026-12-08 recast of a
-working library borrower and eleven other roles voiced by the child-like Aoi. They add no
-mandatory reviewer count or new linguistic certification.
+working library borrower and eleven other roles voiced by the child-like Aoi. The 2026-12-09
+option-label review found that on [the rent task](../../listening-tasks/n5-task-apartment-room.json)
+the reader, not the label, supplied the out-of-order number. They add no mandatory reviewer
+count or new linguistic certification.
