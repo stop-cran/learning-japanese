@@ -1,0 +1,143 @@
+{
+  "approved": true,
+  "snapshot": "2529b6d60101157bd527e7b47309758c182fb45f",
+  "contentCommit": "81720f391a2dd1b0b3ec471f7acc58b70d5c3470",
+  "draftSha256": "5a637131f1c66c44f24ee27cd247d365811f9f96717d45a782b1120fe603c7d4",
+  "reviews": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b221-checkpoint-reviews/consistency-673eb85b05d2-receipt.json",
+      "receiptSha256": "ccfd8299a9cf7e241251a6ba48f916f796af48b9525c71a775df551dd798d005",
+      "boundary": "b221-checkpoint-launch-consistency.json",
+      "reviewedDraftSha256": "5a637131f1c66c44f24ee27cd247d365811f9f96717d45a782b1120fe603c7d4",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 25
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 25
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b221-checkpoint-reviews/comprehensibility-fb963ba6d228-receipt.json",
+      "receiptSha256": "44e6ffc3b780de4fad9f4fcd6c2c0729560429fa62bb508d905e45f5ca56501a",
+      "boundary": "b221-checkpoint-launch-comprehensibility.json",
+      "reviewedDraftSha256": "5a637131f1c66c44f24ee27cd247d365811f9f96717d45a782b1120fe603c7d4",
+      "observedResponseModels": {
+        "gemini-4-neon": 11
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 11
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewStages": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b221-checkpoint-reviews/consistency-673eb85b05d2-receipt.json",
+      "receiptSha256": "ccfd8299a9cf7e241251a6ba48f916f796af48b9525c71a775df551dd798d005",
+      "boundary": "b221-checkpoint-launch-consistency.json",
+      "reviewedDraftSha256": "5a637131f1c66c44f24ee27cd247d365811f9f96717d45a782b1120fe603c7d4",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 25
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 25
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b221-checkpoint-reviews/comprehensibility-fb963ba6d228-receipt.json",
+      "receiptSha256": "44e6ffc3b780de4fad9f4fcd6c2c0729560429fa62bb508d905e45f5ca56501a",
+      "boundary": "b221-checkpoint-launch-comprehensibility.json",
+      "reviewedDraftSha256": "5a637131f1c66c44f24ee27cd247d365811f9f96717d45a782b1120fe603c7d4",
+      "observedResponseModels": {
+        "gemini-4-neon": 11
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 11
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "start": "2026-12-09T08:27:12.039Z",
+      "end": "2026-12-09T08:31:13.111Z"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "start": "2026-12-09T08:34:41.587Z",
+      "end": "2026-12-09T08:37:27.353Z"
+    }
+  ],
+  "openFindings": [],
+  "findings": [],
+  "optional": [
+    {
+      "facet": "consistency",
+      "issue": "Line 13: qualify the よう sentence as the bounded reverse screen of the starter, target and 瑶 decks.",
+      "disposition": "optional",
+      "decision": "No edit. The reviewer said the sentence asserts reachability, not universality, and is already true; the comprehensibility review found line 13 accurate with no overclaim. Both reviews returned CLEAN with no actionable finding. Applying this would need a new packet and two confirmation rounds for wording polish alone, so the reviewed bytes are posted unchanged."
+    },
+    {
+      "facet": "consistency",
+      "issue": "Line 7: say the three source-only readings 'are listed by' the kanji dictionaries rather than 'come only from' them.",
+      "disposition": "optional",
+      "decision": "No edit. The reviewer found the attribution correct; the sentence names KANJIDIC2 and Kanjipedia and says the cards explain but do not quiz the readings, which the comprehensibility review read as a plain rendering of 'source-only'. Both reviews returned CLEAN with no actionable finding. Applying this would need a new packet and two confirmation rounds for wording polish alone, so the reviewed bytes are posted unchanged."
+    },
+    {
+      "facet": "comprehensibility",
+      "issue": "Line 7: prefix each dictionary-only reading with its kanji and explain 'untagged' for 甫.",
+      "disposition": "optional",
+      "decision": "No edit. Each reading is given with its meaning and the ordinary kanji to learn instead, in member order, and the linked cards show the mapping. Both reviews returned CLEAN with no actionable finding. Applying this would need a new packet and two confirmation rounds for wording polish alone, so the reviewed bytes are posted unchanged."
+    },
+    {
+      "facet": "comprehensibility",
+      "issue": "Line 11: label 48cd8020b3cb5579 as the content version.",
+      "disposition": "optional",
+      "decision": "No edit. The value follows 'runtime hashes at' and is checkable in the linked receipt commit. Both reviews returned CLEAN with no actionable finding. Applying this would need a new packet and two confirmation rounds for wording polish alone, so the reviewed bytes are posted unchanged."
+    },
+    {
+      "facet": "comprehensibility",
+      "issue": "Line 13: split the Review paragraph into review and checks-and-limits paragraphs.",
+      "disposition": "optional",
+      "decision": "No edit; the reviewer found the paragraph accurate and clear and suggested the split only for scannability. Both reviews returned CLEAN with no actionable finding. Applying this would need a new packet and two confirmation rounds for wording polish alone, so the reviewed bytes are posted unchanged."
+    },
+    {
+      "facet": "comprehensibility",
+      "issue": "Line 15: say 'the published review reconciliation' instead of 'the published closure'.",
+      "disposition": "optional",
+      "decision": "No edit. The misstated sentence appears in both the closure acceptance limits and the reconciliation, so 'closure' names the folder that holds both; the consistency review confirmed both occurrences. Both reviews returned CLEAN with no actionable finding. Applying this would need a new packet and two confirmation rounds for wording polish alone, so the reviewed bytes are posted unchanged."
+    }
+  ],
+  "packets": [
+    {
+      "folder": "b221-checkpoint-review-2529b6d60101",
+      "label": "packet",
+      "inventorySha256": "c4632c5a6fad2620e246390d6d950d9d7b4c3b2902227e7d47002d3b5930076e"
+    }
+  ],
+  "reviewLimits": [
+    "Both reviewers read every file of the same frozen packet in full with the view tool, one call per response, and their seal receipts record no missed range and no overlapping call. The consistency reviewer (gpt-6.1-sol) also checked the draft against the published acceptance, reconciliation, review-execution, ledger, source-accounting and delivery receipts, the seven new articles, both manifests, the full lint record and live GitHub commit, CI, release and issue metadata. The comprehensibility reviewer (gemini-4-neon) checked packet hashes and live commit, CI and file links but not the bodies of the published reconciliation or ledger.",
+    "Neither review reran tests, selectors, importers, builds, ZIP verification or package downloads, fetched dictionary, NDL or Cabinet Office pages afresh, or inspected renders. These reviews approve posting this issue update, not fresh linguistic, handset, font or project-wide acceptance."
+  ],
+  "writerAdjudication": {
+    "source": "b221-checkpoint-adjudication.json",
+    "sha256": "10e6619e0182d227e275cb3b901ee55f2b4c33cdce950f5c184ee66188221d61"
+  }
+}
