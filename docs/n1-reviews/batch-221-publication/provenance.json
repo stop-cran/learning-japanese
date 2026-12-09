@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "batch": 221,
+  "status": "published-verified-with-disclosed-review-limits",
+  "publishedCommit": "81720f391a2dd1b0b3ec471f7acc58b70d5c3470",
+  "publishedCommitUrl": "https://github.com/stop-cran/learning-japanese/commit/81720f391a2dd1b0b3ec471f7acc58b70d5c3470",
+  "base": "69ee4e1e514ab7d26cf12b79098e50eb833f67d4",
+  "initialSnapshot": "b597f7f7725ba70e52a0017ee3b45dc48ec77392",
+  "reviewedSnapshot": "57917d87b9f66f9daca8555d5c309eb2fed81c4f",
+  "method": "Owner-signed fast-forward main, matching Validate content CI, exact ZIP/runtime equality.",
+  "ci": {
+    "url": "https://github.com/stop-cran/learning-japanese/actions/runs/48257583020",
+    "runId": 48257583020,
+    "receiptSha256": "592d06e646c97488718f7b73a1a747c2640b8c0948ae9533deef322470f21cea"
+  },
+  "archive": {
+    "zipSha256": "23461c4166272433a75670582a6a604c55a3c7fa1e91f184448fefd2cf95c3ce",
+    "receiptSha256": "e99f521f97f22f6a1eb26123cfc6d82e18508488ba8c809ebf201dfe5f7499bf",
+    "verifiedRuntimeHashes": 11526,
+    "contentVersion": "48cd8020b3cb5579",
+    "manifestSha256": "42e31bb46da31f393564a3d4ea4048915fcd5b7b1b8078182dba638b4544125c",
+    "packages": {
+      "tag": "content-81720f391a2dd1b0b3ec471f7acc58b70d5c3470",
+      "releaseId": 474855035,
+      "releaseUrl": "https://github.com/stop-cran/learning-japanese/releases/tag/content-81720f391a2dd1b0b3ec471f7acc58b70d5c3470",
+      "status": "published-verified",
+      "indexAsset": "index.json",
+      "indexSha256": "bc0e1d55ea4127069fdfd4471a85251db85de7bdc6b9ab15e443bc34a6329c75",
+      "assets": [
+        {
+          "name": "audio-01-a4ff9e1a072c4d90.zip",
+          "sha256": "a4ff9e1a072c4d900f7f2591b2e8d4ec266c89adf4d2f85ff42aac766dcee697",
+          "bytes": 9610932,
+          "assetId": 854391459
+        },
+        {
+          "name": "core-01-f37e26104c19afdc.zip",
+          "sha256": "f37e26104c19afdcbe2ae48cad855d5fb0f84b598ec7e66584e61497d55f2b22",
+          "bytes": 12108072,
+          "assetId": 854391521
+        },
+        {
+          "name": "core-02-6882991a10f3d90a.zip",
+          "sha256": "6882991a10f3d90a902df6f9a404607107f46e785a9811057486154e417f562c",
+          "bytes": 3231146,
+          "assetId": 854391620
+        },
+        {
+          "name": "images-01-dc0083f8c7a1656a.zip",
+          "sha256": "dc0083f8c7a1656af8deeb8034e86c47f6f13522cab1a24d0ecf28ce983d65fc",
+          "bytes": 14406296,
+          "assetId": 854391681
+        },
+        {
+          "name": "index.json",
+          "sha256": "bc0e1d55ea4127069fdfd4471a85251db85de7bdc6b9ab15e443bc34a6329c75",
+          "bytes": 1731526,
+          "assetId": 854391830
+        }
+      ]
+    }
+  },
+  "reviewIdentity": "B221-57917d87b9f6-three-serial-facets",
+  "sourceAccounting": {
+    "delivered": 1127,
+    "n1Additions": 1121,
+    "n2Placements": 6,
+    "remaining": 101,
+    "overallN1TaskComplete": false
+  },
+  "limits": [
+    "Seven new articles (kanji 瑞, 瑳 and 瑶; words 瑞宝章, 瑞々しい, 切瑳 and 瑶池) were reviewed in full. Four retained kanji (切, 宝, 池 and 章) were reviewed only for their changed reading rows, Metadata lines and direct interactions. CLEAN within those assignments does not establish exhaustive linguistic correctness or native-speaker acceptance.",
+    "Three candidates were reviewed. R1 (b597f7f7) received the correctness and consistency initial reports. R2 (1b8fde7d) added the six 切瑳 exclusions and received a consistency delta report. R3 (57917d87) added the 瑶池 absence sentence and received correctness and consistency delta reports and the comprehensibility initial report. The delta reviewers carried their earlier conclusions on byte-identical files.",
+    "Some direct reads delivered only part of a file: in the consistency initial review, common/09-reverse-kanji.json (522 of 1,131 lines) and common/words-meaning-04.txt (19 of 108); in the consistency delta-r2 review, common/gate-word_quiz.txt (452 of 915) and common/words-meaning-03.txt (72 of 118). The reviewers report covering the rest by other reads, which the view counter does not credit.",
+    "Image views are recorded as requests, not confirmed pixel exposure: the comprehensibility reviewer requested 15 screenshots, the consistency reviewer three in the initial review and one (mobile-10) in delta-r3, and the correctness reviewer none. The comprehensibility reviewer fetched no external page; it took publisher headings, link results and reciprocity from the packet and fetched issue comment 7058679348 afresh.",
+    "The 瑶池 Digital Daijisen absence is a bounded lookup, not proof of absence: Kotobank 瑶池 returned 404 and its 瑤池 page (2090990) has only the Seisenban section, Weblio's pages for both spellings show only Wikipedia, and no reviewer could execute a Kotobank search. The owner exception yochi-daijisen-absence accepts the citation; the consistency reviewer's UNVERIFIED coverage verdict on 瑶池 stands.",
+    "Historical lint reports 12 errors and 18 warnings. Five errors object to the phonetic key on 瑞 and 瑳 and to the phonetic-compound tag on 瑞, 瑳 and 瑶, where it expects structure-unclassified; the current authoring rules support both declarations. Seven are retained 切 metadata readings without a Readings row; the table is declared selective and the parent already had these gaps. The metadata scan lists seven whole-run gaps, all on lines of 章 and 切 that this batch did not change. Legacy quiz safety reports 38 warnings and no errors. The canonical validator returned zero errors.",
+    "Finite native selector and Type trials ran on Android core fb79ecd8. They do not establish all decks or keyboard, Room, scheduling or handset behaviour. 瑶池 is drawn from a three-option isolated pool in the recorded trials. A two-card 九+句 pool offers く as a wrong reading, as on the public parent; B221 neither introduced nor fixed it. Headless renders are Python-Markdown browser layouts, not handset or font acceptance.",
+    "Dictionary headings and publisher pages support the readings, senses and register discussed, not corpus frequency. The examples are not quotations. The eleven articles use no rare glyph.",
+    "After publication 1,127 of 1,232 frozen source members have cards and 101 remain; this batch does not complete issue 60.",
+    "Kotobank raw responses differ between fetches, so dictionary pages are verified by heading and source terms, not by byte identity.",
+    "瑞々しい is usually written in kana; the card teaches the kanji spelling and gives one kana example.",
+    "The inherited 九 plus 句 and 爾 plus 泥 trial residuals are unchanged; these trials are not stock or phone claims.",
+    "A bounded reverse screen (Starter plus target plus one new holder) newly lets 瑶 supply よう as a wrong option when 暢 is asked for チョウ or 雄 for ユウ. The screen lists よう for both only as a KANJIDIC2 name reading, which neither card teaches; it found no new ordinary-reading collision.",
+    "Local review closure is not public delivery or Android or font approval.",
+    "This exact published runtime and ZIP are verified, not the remaining N1 set.",
+    "A later contributor-only receipt commit needs its own CI and exported-tree equality check."
+  ]
+}
