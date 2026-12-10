@@ -1586,31 +1586,37 @@ Contract (format version 1; content data, never hard-coded in the app):
 - **Mapping:** `kana:` is a single top-level, unquoted key with a nonempty inline list. Each entry is the exact glyph
   string of a practice card in either script (`は`, `ハ`, `きゃ`, `ピョ`; the code points identify the script), or a
   declared info-only kana (`KANA_INFO_ONLY` in `tools/validate_kana_notes.py`, currently empty). At most 80 entries.
-  Only `title` and `kana` are allowed in a note's front matter.
+  Only `title` and `kana` are allowed in a note's front matter, which must end with a standalone `---` line (the
+  first app reader ended the header at any `---` prefix; the current one skips a `---` line followed by text).
 - **One note per kana:** a kana appears in at most one note across the tree, and at most once in a list. One note may
   cover several kana and both scripts. When a kana has two topics (sound and shape), its single note covers both or
   links the other note.
-- **Body:** nonempty Markdown of at most 2,000 code points; no raw HTML (no `<` tag at all) and no images.
-  Relative links stay within `kanji/`, `words/` and `articles/`, as for every article. Notes are linkable like any
+- **Body:** nonempty Markdown of at most 2,000 code points; no images and no tag-like `<` anywhere (stricter than
+  other articles: this also rejects `<https://...>` autolinks and tag-like text inside code). Links use only the
+  inline form `[text](target)` with an `https://` URL or a literal existing page (`name.md` or
+  `../kanji|words|articles/name.md`), without a title, percent-encoding or reference-style definitions. Notes are linkable like any
   article (`[ん](kana-n.md)`), and may link the grammar and writing-system articles for detail.
 
 Lookup (for the app's kana study view, stop-cran/kanji-cards-android#193):
 
-1. On import, for each article that parsed, read `kana` with the flat front-matter reader's strict string-list rule;
-   an invalid list is ignored for mapping (the article still imports) and reported as a content problem.
+1. On import, for each article that parsed, read `kana` from the raw `FrontMatter.entries` (one unindented key, a
+   strict `parseStringList` list, nonempty, at most 80 items; repeated items count once). An invalid declaration is
+   ignored for mapping, reported once per article, and the article still imports.
 2. Keep entries that are kana in the built-in catalog for either script; ignore others (forward compatibility with
    info-only kana or a future catalog). The app does not require the `kana-` prefix.
 3. If two notes claim the same kana, use the note whose slug sorts first and report a problem. The validator forbids it.
-4. Store the mapping with the articles of the same source, replaced in the same transaction. Readers that already
-   imported a revision without retaining `kana` need a parser-epoch bump so unchanged content is re-parsed.
+4. Store the mapping with the articles of the same source, replaced in the same transaction, and expose it only from
+   the accepted branch and revision. Add an article parser epoch to the refresh gate so a revision imported before the
+   app retained `kana` is re-parsed.
 5. For a card (script, glyph), the note is the stored article for that glyph in the selected source. No source, a
    source without notes, older content, or a kana without an entry: no note section and no error. A mapping can never
    point to a missing note because it is declared inside the note; a note that fails to import maps nothing.
 6. Show the article body (front matter removed) with the existing Markdown renderer and link handling; the full
    article opens as `articles/<slug>.md`.
 
-Compatibility: every released reader parses article front matter with the flat reader and keeps only `title`, so a
-note imports as an ordinary article and the `kana` field is ignored. The tree, manifest schema and sections do not
+Compatibility: every app source revision since the first commit parses article front matter with the flat reader and
+keeps only `title`, so a note imports as an ordinary article and the `kana` field is ignored (source evidence; the app
+has no tagged releases). The tree, manifest schema and sections do not
 change. Evidence is recorded in [kana-notes.md](kana-notes.md#format-and-mapping-decision).
 
 ## Links and safety

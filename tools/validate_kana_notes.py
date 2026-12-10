@@ -29,8 +29,14 @@ NOTE_SLUG = re.compile(r"kana-[a-z0-9]+(?:-[a-z0-9]+)*")
 NOTE_KEYS = {"title", "kana"}
 MAX_NOTE_CODE_POINTS = 2000
 MAX_NOTE_KANA = 80
+# Stricter than other articles: any tag-like '<' is rejected, including inside code and in <https://...> autolinks.
 ANY_HTML = re.compile(r"<\s*[/!?A-Za-z]")
-IMAGE = re.compile(r"!\[[^\]]*\]\(")
+IMAGE = re.compile(r"!\[")
+REFERENCE = re.compile(r"(?m)^ {0,3}\[[^\]]+\]:|\]\[")
+TARGET = re.compile(r"\]\(([^)]*)\)")
+# Only the app's simple inline form: an HTTPS URL, a sibling article or a kanji/words/articles page, without a title,
+# percent-encoding or whitespace (the app looks the path up literally).
+RELATIVE_TARGET = re.compile(r"(?:\.\./(kanji|words|articles)/)?([^/\s%\"'#?]+\.md)(#\S*)?")
 
 
 def check_kana_notes(err, notes: list[tuple[Path, dict | None, str]]) -> dict[str, str]:
@@ -40,13 +46,16 @@ def check_kana_notes(err, notes: list[tuple[Path, dict | None, str]]) -> dict[st
     """
     owners: dict[str, str] = {}
     for path, meta, body in notes:
+        if meta is None and body.startswith("---\n") and re.search(r"(?m)^\s*[\"']?kana[\"']?\s*:", body):
+            err(path, "'kana' is declared outside parseable front matter (missing a standalone closing '---')")
+            continue
         if not isinstance(meta, dict) or "kana" not in meta:
             continue
         slug = path.stem
         if not NOTE_SLUG.fullmatch(slug):
             err(path, "'kana' mappings are only allowed in articles/kana-<id>.md (lowercase kebab-case)")
             continue
-        unknown = sorted(set(meta) - NOTE_KEYS)
+        unknown = sorted(str(key) for key in set(meta) - NOTE_KEYS)
         if unknown:
             err(path, f"kana note front matter allows only 'title' and 'kana', not: {', '.join(unknown)}")
         kana = meta["kana"]
@@ -76,4 +85,14 @@ def check_kana_notes(err, notes: list[tuple[Path, dict | None, str]]) -> dict[st
             err(path, "raw HTML is not allowed in kana notes")
         if IMAGE.search(body):
             err(path, "images are not allowed in kana notes")
+        if REFERENCE.search(body):
+            err(path, "reference-style links are not allowed in kana notes; use inline [text](target) links")
+        for target in TARGET.findall(body):
+            if re.fullmatch(r"https://\S+", target):
+                continue
+            match = RELATIVE_TARGET.fullmatch(target)
+            folder = match and (match.group(1) or "articles")
+            if not match or not (path.parent.parent / folder / match.group(2)).is_file():
+                err(path, "kana note link target must be an existing kanji/, words/ or articles/ page written "
+                    f"literally, or an https:// URL without a title: {target}")
     return owners

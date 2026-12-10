@@ -118,8 +118,9 @@ def parse(path: Path):
                 if line.partition(":")[0].rstrip(KOTLIN_WHITESPACE) == "typing_hint" else line
                 for line in header.split("\n"))
     article = path.parent.name == "articles"
-    if article and fields is not None and word_declarations(header, "kana"):
-        check_word_list_declaration(path, header, "kana")
+    if article and fields is not None:
+        suffix = text[end + 4:after_marker] if after_marker >= 0 else text[end + 4:]
+        check_article_kana_declaration(path, header, suffix)
     try:
         if article and fields is None and not has_yaml_mapping_root(header):
             return None, text
@@ -274,6 +275,25 @@ def check_kanji_quiz_exclusions_declaration(path: Path, header: str) -> None:
     raw = word_declarations(header, "quiz_exclusions")
     if len(decoded) != len(raw):
         err(path, "'quiz_exclusions' must be a single top-level unquoted key with an inline list")
+
+
+def check_article_kana_declaration(path: Path, header: str, suffix: str) -> None:
+    """A kana-note mapping must read identically in YAML, the first app reader and the current one."""
+    declared = word_declarations(header, "kana")
+    try:
+        root = yaml.compose(header)
+    except (yaml.YAMLError, ValueError, RecursionError):
+        root = None  # The normal front-matter parse reports malformed YAML.
+    decoded = ([key for key, _ in root.value if isinstance(key, yaml.ScalarNode) and key.value == "kana"]
+               if isinstance(root, yaml.MappingNode) else [])
+    if not declared and not decoded:
+        return
+    # Current FrontMatter.kt skips a '---' line with trailing text and keeps searching; the first reader stopped there.
+    if suffix.strip(KOTLIN_WHITESPACE):
+        err(path, "kana note front matter must end with a standalone '---' line")
+    check_word_list_declaration(path, header, "kana")
+    if isinstance(root, yaml.MappingNode) and len(decoded) != len(declared):
+        err(path, "'kana' must be a single top-level unquoted key with an inline list")
 
 
 def check_android_front_matter(path: Path, fields: dict | None, meta: dict) -> None:

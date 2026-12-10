@@ -447,6 +447,16 @@ class ValidateTests(unittest.TestCase):
                 ([("kana-x", "kana: [は]", "x" * 2001)], "the limit is 2000"),
                 ([("kana-x", "kana: [は]", "[Format](../docs/content-format.md)\n")],
                  "relative link targets non-imported content"),
+                ([("kana-x", "\"ka\\u006ea\": [ほ]\nkana: [は]", "Text.\n")],
+                 "'kana' must be a single top-level unquoted key"),
+                ([("kana-x", "\"ka\\u006ea\": [ほ]", "Text.\n")], "'kana' is interpreted differently"),
+                ([("kana-x", "kana: [は]\n1: x\nz: y", "Text.\n")], "not: 1, z"),
+                ([("kana-x", "kana: [は]", "[a [b]](../docs/content-format.md)\n")], "link target must be"),
+                ([("kana-x", "kana: [は]", "[x](../words/%E5%9C%9F%E5%9C%B0.md)\n")], "link target must be"),
+                ([("kana-x", "kana: [は]", "[x](../words/土地.md \"Land\")\n")], "link target must be"),
+                ([("kana-x", "kana: [は]", "[x](../kanji/月.md) [y](missing.md)\n")], "link target must be"),
+                ([("kana-x", "kana: [は]", "[x][land]\n\n[land]: ../words/土地.md\n")], "reference-style links"),
+                ([("kana-x", "kana: [は]", "See <https://example.org>.\n")], "raw HTML is not allowed in kana notes"),
                 ([("kana-x", "kana: [" + ", ".join(sorted(validate_kana_notes.KANA_CATALOG)[:81]) + "]", "Text.\n")],
                  "a note may map at most 80")):
             with self.subTest(notes=notes):
@@ -455,6 +465,24 @@ class ValidateTests(unittest.TestCase):
                     leftover.unlink()
                 self.check_kana_notes(*notes)
                 self.assert_error(error)
+
+    def test_kana_note_needs_a_standalone_closing_delimiter(self):
+        path = self.root / "articles" / "kana-x.md"
+        for text, error in (
+                ("---\nkana: [は]\n---junk\n# Note\n", "must end with a standalone '---' line"),
+                ("---\nkana: [は]\n--- # end\n# Note\n", "must end with a standalone '---' line"),
+                ("---\nkana: [は]\n# Note\n", "declared outside parseable front matter")):
+            with self.subTest(text=text):
+                validate.errors.clear()
+                path.write_text(text, encoding="utf-8")
+                meta, body = validate.parse(path)
+                validate_kana_notes.check_kana_notes(validate.err, [(path, meta, body)])
+                self.assert_error(error)
+        validate.errors.clear()
+        path.write_text("---\nkana: [は]\n--- \t\n# Note\n\nText with [a link](../kanji/日.md).\n", encoding="utf-8")
+        meta, body = validate.parse(path)
+        self.assertEqual({"は": "kana-x"}, validate_kana_notes.check_kana_notes(validate.err, [(path, meta, body)]))
+        self.assertEqual([], validate.errors)
 
     def test_non_mapping_or_invalid_yaml_is_an_error(self):
         for header in ("", "false", "null", "42", "a scalar", "[one, two]", "- one\n- two",
