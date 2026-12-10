@@ -4,7 +4,7 @@ kana: [ふ, フ]
 ---
 # ふ and フ use the lips, not the teeth
 
-ふ (katakana フ) is not the English "f". Bring both **lips** close together, as if gently blowing out a candle, and let the air pass between them. The upper teeth stay away from the lower lip. Some speakers make it so lightly that it is little more than a breath.
+ふ (katakana フ) is not the English "f". Bring both **lips** close together, as if gently blowing out a candle, and let the air pass between them. The upper teeth stay away from the lower lip.
 
 **Practice:** blow out an imaginary candle, then add the vowel: fu. Try it in [船](../words/船.md)（ふね, fune, "ship; boat"）and [不安](../words/不安.md)（ふあん, fuan, "anxiety"）.
 

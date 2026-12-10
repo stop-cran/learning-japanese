@@ -15,6 +15,6 @@ Its sound depends on the sound that follows, even across a word boundary. These 
 
 **Practice:** say しんぶん and feel your lips close for the first ん, then ぎんこう and feel the back of your tongue lift. Keep the full beat each time.
 
-Before a vowel, ん does not join the next kana: [禁煙](../words/禁煙.md)（きんえん, "no smoking"）is four beats, き・ん・え・ん, and [記念](../words/記念.md)（きねん, "commemoration"）is three, き・ね・ん. In romaji an apostrophe separates ん from a following vowel or y: kin'en, kinen. The app labels ん **n**, so that is what you type in its practice. With a Japanese romaji input method on a computer, nn enters ん (see [Romaji and typing Japanese](romaji-and-japanese-input.md)).
+Before a vowel, ん does not join the next kana: [禁煙](../words/禁煙.md)（きんえん, "no smoking"）is four beats, き・ん・え・ん, and [記念](../words/記念.md)（きねん, "commemoration"）is three, き・ね・ん. In romaji an apostrophe separates ん from a following vowel or y: kin'en, kinen. The app labels ん **n**; when it asks for the romaji, answer n. With a Japanese romaji input method on a computer, nn enters ん (see [Romaji and typing Japanese](romaji-and-japanese-input.md)).
 
 More about beats: [Hiragana and katakana: sounds and rhythm](kana-sounds-and-mora.md).

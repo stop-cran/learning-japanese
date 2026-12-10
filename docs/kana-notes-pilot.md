@@ -44,7 +44,7 @@ the pilot's own `kana-n.md`. There are no links to unshipped notes (`kana-shi-ch
 | Wikipedia [Ra](https://en.wikipedia.org/wiki/Ra_%28kana%29) rev 1375753024, [Fu](https://en.wikipedia.org/wiki/Fu_%28kana%29) rev 1379399027, [Tsu](https://en.wikipedia.org/wiki/Tsu_%28kana%29) rev 1376076380, [Voiceless bilabial fricative](https://en.wikipedia.org/wiki/Voiceless_bilabial_fricative) rev 1385538043 | Read 2026-12-10 for ふ, ら and ツ background; the revisions were not pinned when read (the IDs are the then-current ones). Only conservative claims depend on them. |
 | 国立国会図書館 レファレンス協働データベース, id 1000237298 (Sakai City Library) | There is no official standard for hiragana shapes; the さ/き joined or separate forms are typeface differences, not errors; 国語 and 書写 textbooks show the separate form. |
 | [Unicode confusables.txt 18.0.0](https://www.unicode.org/Public/security/18.0.0/confusables.txt) | U+30ED ロ is listed as a visual confusable of U+53E3 口 (not evidence of origin). |
-| App: [kanji-cards-android `0f1ddcd`](https://github.com/stop-cran/kanji-cards-android/tree/0f1ddcd3d932e485c597e5da98aca938e920aa5e), `KanaCatalog.kt`, `KanaStudyViewModel.kt`, `kana-strokes.json` (KanjiVG `70a0b7ae`) | The app labels を and ヲ `wo` with no alternate, ん `n`, ふ and フ `fu`. A typed answer is accepted if it equals the label (ignoring case) or an alternate, so for ん it is exactly `n`. Stroke counts and directions below. |
+| App: [kanji-cards-android `0f1ddcd`](https://github.com/stop-cran/kanji-cards-android/tree/0f1ddcd3d932e485c597e5da98aca938e920aa5e), `KanaCatalog.kt`, `KanaStudyViewModel.kt`, `kana-strokes.json` (KanjiVG `70a0b7ae`) | The app labels を and ヲ `wo` with no alternate, ん `n`, ふ and フ `fu`. In kana-to-romaji mode a typed answer (trimmed) is accepted if it equals the label (ignoring case) or an alternate, so for ん it is `n`; in romaji-to-kana mode the expected answer is the kana itself (`KanaStudyViewModel.submit`). Stroke counts and directions below. |
 | Word and kanji cards in this repository | Readings and glosses for 花, 部屋, 本, 日本, 新聞, 銀行, 今度, 電話, 禁煙, 記念, 空, 来る, 船, 不安, こんにちは, こんばんは and the kanji 口. |
 
 ## Claim-by-claim reconciliation
@@ -66,16 +66,16 @@ the pilot's own `kana-n.md`. There are no links to unshipped notes (`kana-shi-ch
 | Claim in the note | Evidence |
 | --- | --- |
 | ん is the one basic kana with no vowel in it; a full beat, about as long as the kana beside it; ほん is two beats, にほん three | N (kana); Japanese phonology (mora); Japan Foundation (Toda) via article 2; TUFS 02-03-01 (roughly equal length as a practice instruction); counted on the word cards 本 and 日本. "A consonant without a vowel" was dropped as a phonetic over-statement. |
-| Common patterns: m-like before p, b, m (the first ん of 新聞); ng-like before k, g (銀行); n-like before t, d, n (今度); nasal vowel, with air through the nose, before a vowel, y, w (電話); varies before a pause (ほん said alone) | Japanese phonology rev 1390302499; TUFS 02-03-01 and 02-04-01; the correctness review also read Youngberg (Glossa 2024) on ほん alone versus before a particle. Word readings from the cards. |
+| Common patterns: m-like before p, b, m (the first ん of 新聞); ng-like before k, g (銀行); n-like before t, d, n (今度); nasal vowel, with air through the nose, before a vowel, y, w (電話); varies before a pause (ほん said alone) | Japanese phonology rev 1390302499; TUFS 02-03-01 and 02-04-01; the correctness review also read Youngberg (Glossa 2021) on ほん alone versus before a particle. Word readings from the cards. |
 | Practice: しんぶん (lips close for the first ん), ぎんこう (back of the tongue lifts) | Same sources; a listening/speaking action, not a source claim. |
 | 禁煙 is four beats (き・ん・え・ん) and 記念 three (き・ね・ん); in romaji an apostrophe separates ん from a following vowel or y: kin'en, kinen | Beat count of きんえん and きねん; apostrophe from 2025 notice note 4. |
-| The app labels ん n, so that is what you type in its practice; with a Japanese romaji input method on a computer, nn enters ん | `KanaCatalog.kt`; typed ん must be exactly `n` (nn is rejected). Keyboard typing: `articles/romaji-and-japanese-input.md` (ん is `nn`; one `n` suffices before most consonants); Microsoft IME tested, phone keyboards not verified. |
+| The app labels ん n; when it asks for the romaji, answer n; with a Japanese romaji input method on a computer, nn enters ん | `KanaCatalog.kt`; in kana-to-romaji mode the answer is `n` (case-insensitive, trimmed; `nn` is rejected); in romaji-to-kana mode the app expects ん itself, which a romaji input method produces from `nn`. Keyboard typing: `articles/romaji-and-japanese-input.md` (ん is `nn`; one `n` suffices before most consonants); Microsoft IME tested, phone keyboards not verified. "That is what you type in its practice" was narrowed in the confirmation round: it was true only when the app asks for romaji. |
 
 ### kana-r-row
 
 | Claim in the note | Evidence |
 | --- | --- |
-| A quick tap: the tongue tip touches the ridge behind the upper front teeth very briefly and lightly, then flicks away; not the English r; not a d or n held against the ridge | TUFS 01-02-01; Japanese phonology (apical tap); Help:IPA/Japanese (American "atom"). Changed in the correctness review: a tap also makes a brief closure, so the earlier "not a d or n, where the tongue first closes" taught the wrong distinction; the note now contrasts a brief tap with a held d or n (Arai, Interspeech 2013, on brief closure and variants). |
+| A quick tap to aim for: the tongue tip touches the ridge behind the upper front teeth very briefly and lightly, then flicks away; not the English r; not a d or n held against the ridge | TUFS 01-02-01; Japanese phonology (apical tap); Help:IPA/Japanese (American "atom"). Changed in the correctness review: a tap also makes a brief closure, so the earlier "not a d or n, where the tongue first closes" taught the wrong distinction; the note now contrasts a brief tap with a held d or n (Arai, Interspeech 2013, on brief closure and variants). Changed again in the confirmation round: the title and lead said the row "is" / "begins with" a tap, which presented one realization as categorical before the variation sentence qualified it; both now say "aim for" / "say with" a tap. |
 | Practice with American English "better", where the tt is often a tap | Flap consonant rev 1386820727 (intervocalic /t, d/ tap); Ooigawa (2016) found the North American flap the closest English consonant for Japanese listeners. The note says American English and "often". |
 | The sound varies with the speaker and its place in the word; to an English ear it can come across as r, l or d; a light tap is a good target, not one exact sound | Japanese phonology ([l] a common variant); Arai (2013) on stop, tap and approximant variants. The earlier claim that it sounds "more like l at the start of a phrase and in り" was dropped: Arai describes phrase-initial /r/ as often stop-like and lateral or stop-like outputs before /i/ only as observations, so the specific environments exceeded the evidence the reviewers could confirm. |
 | る ends in a small loop, ろ has none; れ ends with a flick up and to the right; ね ends in a loop and わ curves inward | App stroke data (re-checked at `9420e4c`): る 1 stroke with an end loop, ろ 1 stroke without, れ 2 strokes whose second ends up and to the right; ね's second stroke crosses itself (a loop, total turn about 404°), わ's second stroke curves (about 168°) without crossing; rendering below. |
@@ -85,7 +85,7 @@ the pilot's own `kana-n.md`. There are no links to unshipped notes (`kana-shi-ch
 
 | Claim in the note | Evidence |
 | --- | --- |
-| Lips, not teeth; gently blowing out a candle; the upper teeth stay away from the lower lip; some speakers make it so lightly that it is little more than a breath | TUFS 03-06-01 (candle image is the source's; the note presents it as a practice image); Japanese phonology and Voiceless bilabial fricative (weak or no lip friction; hedged as "some speakers"). The earlier "close to the f of phew" and "h of who" comparisons were dropped in the review: three reviewers found "phew" points back at the teeth-on-lip f the note says to avoid, and the "who" comparison was not verified. |
+| Lips, not teeth; gently blowing out a candle; the upper teeth stay away from the lower lip | TUFS 03-06-01 (candle image is the source's; the note presents it as a practice image). The earlier "close to the f of phew" and "h of who" comparisons were dropped in the review: three reviewers found "phew" points back at the teeth-on-lip f the note says to avoid, and the "who" comparison was not verified. A later sentence that some speakers make it "little more than a breath" (from Japanese phonology and Voiceless bilabial fricative, which describe weak or no lip friction) was also dropped in the confirmation round: the correctness reviewer could not verify it in an accessible phonetics study, and it adds little for a beginner. |
 | ふ has four strokes (top, central curve, small left, small right); fonts draw the small strokes differently; フ is one stroke | App stroke data (ふ 4, フ 1, KanjiVG); font renders (below). |
 | The app labels both fu | `KanaCatalog.kt`; consistent with the 2025 notice (フ = fu). |
 | ファ フィ フェ フォ are taught in the loanwords article | Real link to `katakana-for-loanwords.md` (published). |
@@ -133,8 +133,8 @@ faces are described as "some fonts". A claim that り is joined in some fonts co
   `0f1ddcd` data used above). #193 ran an exact-shape fixture through the old JVM importer and the new
   archive-to-Room path, which is compatibility evidence, not a visual test of these notes. Real-note device acceptance
   is separate and is not claimed here.
-- Quiz safety: the notes state the app's romaji labels. They are meant to be shown at introduction or after an answer,
-  not before a recall prompt. The consistency review read the app at `9420e4c`: the note is expanded on the Study
+- Quiz safety: the notes state the app's romaji labels. They are meant to be shown at introduction or after a wrong
+  answer, not before a recall prompt. The consistency review read the app at `9420e4c`: the note is expanded on the Study
   (introduction) screen, which already shows the kana, its "romaji" label and stroke count, and collapsed after a wrong
   multiple-choice answer, a wrong typed answer or an unrecognized drawing; it is never shown on an unanswered
   question screen, and only when the UI language equals the source `baseLanguage`. The #193 coordinator's summary of
@@ -142,3 +142,90 @@ faces are described as "some fonts". A claim that り is joined in some fonts co
   not lasting exposure) is stated here as reported and was not re-derived. No note reveals an answer on its own
   beyond its stated label.
 - A typed `o` answer for を and ヲ (kanji-cards-android#195) has not shipped; the particle note does not depend on it.
+
+## Review and reconciliation
+
+### What was and was not reviewed
+
+The first author session stopped with a prompt-budget overflow after committing the draft (`46988134`), and the three
+original review sessions (correctness, consistency, comprehensibility) failed workspace initialization before reading any
+file. No report from them exists, and the draft was **not** reviewed on the basis of those launches. A replacement
+author/reconciliation session worked in a separate clone (`kana-pilot-recovery`), rebased the unpublished draft onto
+`main` (`d0578da5`, which already holds the series integration `39180418`), and arranged fresh blind reviews. Nothing in
+this section refers to the failed launches as reviews. No note has been published; this section does not claim device
+acceptance.
+
+| Snapshot | Commit | Role |
+| --- | --- | --- |
+| Original draft | `46988134` | Unpublished; not reviewed |
+| Draft rebased on `main` | `4443d0aa` | Same six notes, regenerated manifest |
+| Review snapshot 1 | `02a95a0989359a85d57c7399096a26d9b7775603` | All three blind initial reviews read this commit (one author-pass edit on top of the rebased draft: an unsupported frequency claim in `kana-r-row`) |
+| Revision 2 | `3a47aae9c8130e366d6e7c129f6f029d024a34ce` | Reconciled fixes; read by the same three reviewers in the first confirmation round |
+| Revision 3 | named in the hand-off | Fixes from the first confirmation round and this section; read by the same reviewers in the final confirmation round |
+
+### Reviewers and the models actually used
+
+Three visible nested sessions (read-only, blind to one another and to the author's rationale, same snapshot, all six
+notes as the shared sample), each with a facet plus scoped coverage. The model was checked in each session's event log:
+the launch selection (`session.start` `selectedModel`) and the model on every assistant message and usage record are
+identical (19, 43 and 14 messages). The reviewers could not see their own launch label and said so.
+
+| Facet | Model family and ID | Messages and usage records |
+| --- | --- | --- |
+| Correctness and scoped coverage | GPT-6.2 Sol (`gpt-6.2-sol`) | all `gpt-6.2-sol` |
+| Consistency, quiz safety and scoped coverage (mappings, counts, links, README, source records, manifest) | Claude Opus 5.5 (`claude-opus-5.5`) | all `claude-opus-5.5` |
+| Comprehensibility and scoped coverage | Gemini 4 Neon (`gemini-4-neon`) | all `gemini-4-neon` |
+
+### Initial verdicts at `02a95a09`
+
+Correctness / scoped coverage (GPT): particles NEEDS FIX / CLEAN; ん NEEDS FIX / NEEDS FIX; r-row NEEDS FIX / CLEAN;
+ふ NEEDS FIX / CLEAN; シツソン CLEAN / NEEDS FIX; さき NEEDS FIX / CLEAN. Consistency / coverage (Opus): all six notes
+CLEAN apart from one minor particles finding; the shared records NEEDS FIX (minor wording). Comprehensibility /
+coverage (Gemini): particles CLEAN, ん, r-row and ふ NEEDS FIX (minor), シツソン NEEDS FIX (moderate, also coverage),
+さき CLEAN.
+
+### Findings, by underlying defect, and how each was resolved
+
+Severities are the reviewers'. Evidence for each change is in the claim tables above.
+
+| Finding (reviewers) | Status | Change |
+| --- | --- | --- |
+| シ ツ ソ ン: stroke direction alone cannot tell a printed ソ from ン (GPT minor coverage, Gemini moderate) | Resolved | Added the "In print" steepness cue; the author measured the app's stroke data and both reviewers reproduced the ordering; "usually" because only a few fonts were checked. Gemini's extra alignment cue was not added and was judged unnecessary in the confirmation |
+| ふ: "close to the f of phew" contradicts the teeth-away instruction (GPT, Gemini, and Opus as a question for correctness) | Resolved | Comparison removed, along with "h of who" (unverified) and, in the confirmation round, "little more than a breath" (unverified; GPT) |
+| ん: "consonant without a vowel", exact-length and "end of a word" overstated (GPT) | Resolved | "no vowel in it", "about as long", "common patterns", "before a pause" |
+| ん: both ん of しんぶん, "nasal vowel" unexplained (Gemini; first also GPT) | Resolved | "first ん"; "with air through the nose" |
+| ん: apostrophe and typing wording (GPT; Opus optional) | Resolved | Apostrophe stated as a romaji rule; "nn" scoped to a Japanese romaji input method on a computer; the app instruction narrowed to "when it asks for the romaji, answer n" after the GPT confirmation found that romaji-to-kana mode expects ん itself |
+| r-row: "not a d or n where the tongue first closes" teaches the wrong distinction, and the l-environment claim exceeds the evidence (GPT moderate) | Resolved | "held d or n"; "better" qualified; environment claim removed; the confirmation round found the title and lead still categorical, so both now say "aim for" / "say with" a tap |
+| r-row: れ cue uncontrasted; no romaji in the practice words (Gemini) | Resolved | ね/わ contrast added; romaji added (also in ふ) |
+| Particles: "read differently", "almost all modern speakers", typing mode, は default (GPT); は/へ labels never stated (Opus, quiz safety) | Resolved | Reworded to standard Japanese; input-method wording; label paragraph added (ha, he). Not adopted: "phone keyboards" (phone input was not verified) |
+| さ/き: "school textbooks" too broad (GPT) | Resolved | "School handwriting textbooks" |
+| Records: "articles 1–4 and 6", README glob, status and #193 lines, quiz-safety description, Youngberg year, "exactly n" (Opus, GPT) | Resolved | Corrected here, in `README.md` and in `kana-notes.md`; this section is the review record the claim tables cite |
+
+Not adopted, with reasons: following ふ with う (no verified rounding claim to add); Kunrei `hu` for ふ (the app rejects
+it and series article 2 does not teach it); the シツソン sibling-label preview is accepted as it is, since the notes
+appear only at introduction or after a wrong answer. The author's pre-review pass had already removed "Learners often
+hear the sound as r, l or d" from the r-row note because the record disclaimed any frequency claim.
+
+Comparison across the three reports (evidence about this sample, not a benchmark): the シ ツ ソ ン static-shape gap
+(GPT, Gemini), the ふ "phew" tension (all three) and the first-ん ambiguity (GPT, Gemini) were found independently.
+Contributions that appear only in one report: GPT's articulatory point about the r-row closure, the particle scope
+and input-mode qualifications, the NDL narrowing for さ/き and the romaji-to-kana typed-mode point; Opus's は/へ label gap,
+README glob, record contradictions and the manifest and quiz-safety code-path checks; Gemini's れ/ね/わ contrast, romaji
+for the practice words and the observation that ふ is introduced before ん.
+
+### Confirmation at `3a47aae9`
+
+GPT (correctness / coverage): all seven original findings resolved except the r-row lead (partially resolved);
+new minor findings on the typed-answer wording, the ふ weak-onset sentence (UNVERIFIED) and the Youngberg year, all fixed
+afterwards. Coverage CLEAN for all six. Opus: all six notes CLEAN for consistency, quiz safety and coverage; manifest
+hashes and `contentVersion` recomputed and equal; the shared records NEEDS FIX until this section existed. Gemini: all
+six findings resolved; all six notes CLEAN for comprehensibility and coverage.
+
+### Limits
+
+No device or emulator run exists for these real notes. The reviewers read the app source at `9420e4c` (labels, typed-answer
+rule, when a note is shown) but did not run it. Font checks used a few Windows Japanese fonts and the app's stroke data
+and are illustrative. Sources that appear only in the reviewer reports (Arai 2013, Ooigawa 2016, Youngberg 2021, the
+Mozc romaji table, the Sakai City Library comparison as read by GPT) were not re-opened by the author. Phone keyboards,
+accepted spellings after kanji-cards-android#195, and the "usually" in the シ ツ ソ ン cue beyond the fonts checked remain
+unverified. The final confirmation round on revision 3 is recorded below once it is complete.

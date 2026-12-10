@@ -1,10 +1,10 @@
 ---
-title: The r-row is a tap, not an English r
+title: Say the r-row with a tap, not an English r
 kana: [ら, り, る, れ, ろ, ラ, リ, ル, レ, ロ]
 ---
-# The r-row is a tap, not an English r
+# Say the r-row with a tap, not an English r
 
-ら り る れ ろ (and ラ リ ル レ ロ) begin with a quick **tap**: the tip of your tongue touches the ridge behind your upper front teeth very briefly and lightly, then flicks away. It is not the English r, and it is not a d or n held against the ridge.
+For ら り る れ ろ (and ラ リ ル レ ロ), aim for a quick **tap**: the tip of your tongue touches the ridge behind your upper front teeth very briefly and lightly, then flicks away. It is not the English r, and it is not a d or n held against the ridge.
 
 **Practice:** say "better" quickly in American English, where the tt is often a tap, and notice the single light touch in the middle. Make that same touch before each Japanese vowel: ra, ri, ru, re, ro. Try it in [空](../words/空.md)（そら, sora, "sky"）and [来る](../words/来る.md)（くる, kuru, "to come"）.
 
