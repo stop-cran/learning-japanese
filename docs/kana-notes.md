@@ -152,8 +152,8 @@ tracing data and include no claim about frequency of confusion.
   difference only.
 - ~~That the app's typed answer for ん is exactly `n` in every context~~ Checked at `0f1ddcd`: `KanaCatalog` labels ん
   `n` with no alternate and the typed answer matches the label (ignoring case) or an alternate, so it is exactly `n`
-  whatever follows. The kana study screen (#193) and a typed `o` for を/ヲ (kanji-cards-android#195) have not
-  shipped; notes state labels and do not depend on accepted spellings.
+  whatever follows. The kana study view (#193) is delivered (kanji-cards-android PR #196, `main` `9420e4c`); a typed
+  `o` for を/ヲ (kanji-cards-android#195) has not shipped; notes state labels and do not depend on accepted spellings.
 
 ## Writing and review rules for the notes
 

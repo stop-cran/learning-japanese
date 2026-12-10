@@ -8,7 +8,7 @@ kana: [ら, り, る, れ, ろ, ラ, リ, ル, レ, ロ]
 
 **Practice:** say American English "better" quickly and notice the single touch in the middle. Make that same touch before each Japanese vowel: ra, ri, ru, re, ro. Try it in [空](../words/空.md)（そら, "sky"）and [来る](../words/来る.md)（くる, "to come"）.
 
-Learners often hear the sound as r, l or d. It is normal for it to sound more like an English l at the start of a phrase and in り.
+To an English ear the sound can come across as r, l or d. It is normal for it to sound more like an English l at the start of a phrase and in り.
 
 **Hiragana shapes:**
 

@@ -126,10 +126,16 @@ faces are described as "some fonts". A claim that り is joined in some fonts co
 - No frequency claim ("learners often confuse…") beyond the observation that these shapes look alike.
 - The Japanese government romanization applies to written romanization; the notes use it only for labels and
   spelling, never as a description of sound.
-- Not tested on a device: the study UI that shows notes ([#193](https://github.com/stop-cran/learning-japanese/issues/193))
-  has not shipped. #193 has run an exact-shape fixture through the old JVM importer and the new archive-to-Room path,
-  which is compatibility evidence, not a visual test of the study UI.
+- Not tested on a device with these real notes. The study UI that shows notes
+  ([kanji-cards-android#193](https://github.com/stop-cran/kanji-cards-android/issues/193)) was delivered by
+  [PR #196](https://github.com/stop-cran/kanji-cards-android/pull/196) (merged; `main` at
+  `9420e4c2bdd37f1be6595faabf6efd9bb95c0c3a`; the app's `KanaCatalog.kt` and `kana-strokes.json` are identical to the
+  `0f1ddcd` data used above). #193 ran an exact-shape fixture through the old JVM importer and the new
+  archive-to-Room path, which is compatibility evidence, not a visual test of these notes. Real-note device acceptance
+  is separate and is not claimed here.
 - Quiz safety: the notes state the app's romaji labels. They are meant to be shown at introduction or after an answer,
-  not before a recall prompt. Where they appear in the study flow is a #193 decision; no note reveals an answer on
-  its own beyond its stated label.
+  not before a recall prompt. When a note is shown is the delivered app's behavior (#196). The #193 report gives the
+  rule as: shown until the first scored review across modes of the same script, and an unanswered Study view is not
+  lasting exposure. No note reveals an answer on its own beyond its stated label. The consistency review inspects
+  the app code at `9420e4c`; this record does not re-derive the rule.
 - A typed `o` answer for を and ヲ (kanji-cards-android#195) has not shipped; the particle note does not depend on it.
