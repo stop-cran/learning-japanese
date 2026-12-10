@@ -8,7 +8,7 @@ particles are written in them, and how typing Roman letters on a keyboard or pho
 **Assumes:** the basic kana table and the readings of the **particles** は, へ and を (short words after a word or
 phrase that show its role in the sentence), from
 [Hiragana and katakana: sounds and rhythm](kana-sounds-and-mora.md), and small kana and long vowels, from
-"Dakuten, handakuten, small kana and long vowels" (`dakuten-handakuten-and-small-kana`).
+[Dakuten, handakuten, small kana and long vowels](dakuten-handakuten-and-small-kana.md).
 
 ## Romaji names kana; it is not the sound
 
@@ -143,7 +143,7 @@ names on signs, but you no longer need it to read Japanese or to learn how a wor
 ## Next
 
 This is the last article in the writing-system series. To see how romaji fits with kanji, hiragana and katakana,
-return to the overview, "Four ways to write Japanese" (`japanese-writing-system-overview`). To practise reading
+return to the overview, [Four ways to write Japanese](japanese-writing-system-overview.md). To practise reading
 kana, use the app's Kana section. It labels kana in Hepburn, except を as wo and ぢ, づ as di, du: older spellings that keep them apart from お, じ and ず (it also accepts ji and zu). There, ん is labelled n; nn is only a typing habit.
 
 ## Sources
