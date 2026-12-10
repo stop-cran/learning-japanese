@@ -26,7 +26,8 @@ Hepburn as the current official basis and Kunrei as the former main table that l
 | [Android (Google), Gboard keyboard layouts, article 466](https://www.android.com/intl/ja_jp/articles/466/) and [article 243](https://www.android.com/intl/ja_jp/articles/243/) | Gboard's Japanese keyboard offers 12-key (flick or toggle) and QWERTY layouts, plus GODAN and handwriting; QWERTY is used for romaji input. |
 | Direct test of Microsoft IME, this machine: Windows 11 build 26300.10248, `IMJPTIP.DLL` 10.0.26100.10248, romaji style `MS-IME` (default), hiragana mode, each string committed with Enter in a test window | `konnichiwa` → こんいちわ; `konnnichiha` → こんにちは; `kinnenn` → きんえん; `kin'en` and `kinnen` → きんえ + letter n; `hon` → ほ + letter n, `honn` → ほん; `kanji` → かんじ; `kitte` → きって; `gakkou` → がっこう; `maccha` → まっちゃ; `matcha` → ま + letter t + ちゃ; `ko-hi-` → こーひー, then F7 → コーヒー; `toukyou` → とうきょう; `ookii` → おおきい; `oosaka` → おおさか; `watashiha` → わたしは; `wo` → を; `o` → お; `xtu`, `ltu` → っ; `axtu` → あっ; `la` → ぁ; `xya` → ゃ; `di` → ぢ; `du` → づ; `shi`/`si` → し; `tsu`/`tu` → つ; `fu`/`hu` → ふ; `ji`/`zi` → じ; `ha` → は; `he` → へ; `shimbun` → し + letter m + ぶ + letter n; `tempura` → て + letter m + ぷら. |
 | [kanji-cards-android 0f1ddcd](https://github.com/stop-cran/kanji-cards-android/tree/0f1ddcd3d932e485c597e5da98aca938e920aa5e): `core/.../kana/KanaCatalog.kt`, `core/.../content/Romaji.kt`, `core/.../markdown/Markdown.kt` | The Kana practice labels を wo, ぢ di (also accepts ji), づ du (also zu), shi, chi, tsu, fu, ji; inline code spans render; reading search maps ō to おう. |
-| Word cards in this repository: 東京, 春, ローマ字, 抹茶, ビール, ビル, 大阪, 学校, 時計, コーヒー, 禁煙 | Readings and glosses for linked words. |
+| [Wikipedia, Japanese phonology](https://en.wikipedia.org/wiki/Japanese_phonology), revision 1390302499 (as in the pilot's record) | /r/ prototypically an apical tap. |
+| Word cards in this repository: 東京, 春, ローマ字, 抹茶, ビール, ビル, 大阪, 学校, 時計, コーヒー, 禁煙, 大きい, 切手, 漢字, こんにちは | Readings and glosses for linked words. |
 
 ## Approximations and editorial choices
 
@@ -62,4 +63,36 @@ Hepburn as the current official basis and Kunrei as the former main table that l
 
 ## Review and reconciliation
 
-Pending.
+Blind facet-split review of snapshot `e8f94f90b` (temporary branch `review/romaji-input`, deleted after publication).
+Models as reported by each reviewer session (launched with the same model IDs; no discrepancy reported):
+
+| Facet | Model | Verdicts (correctness / scoped coverage / comprehensibility) |
+| --- | --- | --- |
+| Correctness | Gemini 4 Neon (`gemini-4-neon`) | NEEDS FIX / CLEAN / UNVERIFIED (not examined) |
+| Consistency and quiz safety | Claude Opus 5.5 (`claude-opus-5.5`) | CLEAN (light) / CLEAN / CLEAN (light); consistency and app rendering NEEDS FIX (minor); quiz safety CLEAN |
+| Comprehensibility | GPT-6.2 Sol (`gpt-6.2-sol`) | UNVERIFIED (not examined) / NEEDS FIX / NEEDS FIX |
+
+Findings and resolutions in the revised snapshot:
+
+- koohii "matches what you type" contradicts `ko-hi-` (correctness, comprehensibility; shared): **resolved**. The series label
+  is qualified as matching typing only for hiragana long vowels; the typing table shows `ko-hi-` → こーひー → F7 → コーヒー.
+- maccha presented as a Hepburn variant (correctness, Gemini only): **resolved**. Pairs now say Hepburn writes Shimbashi and
+  matcha, the 2025 rules Shinbashi and maccha.
+- "Passports leave length out" overgeneralizes (final long お is kept, TAKATOO) (correctness, Gemini only): **resolved**:
+  "drop most long vowels".
+- Setup step assumed romaji input; phone QWERTY "works the same way" after desktop keys; konnichiwa result not tied to the
+  tested IME (comprehensibility, GPT only; Gemini raised the phone point as optional): **resolved**. Romaji versus kana
+  input explained; phones pick kanji from suggestions (hedged); konnichiwa attributed to Microsoft IME; a note that the
+  examples were checked on a computer.
+- "Tokyo has two vowels" mixes units; "romaji matters only when you type" contradicts signs (comprehensibility GPT;
+  Claude optional on the first): **resolved** with と・う・きょ・う and a revised closing.
+- Missing first-use aids and glosses: particle, circumflex, QWERTY, kanji, kitte, こんにちは (GPT); 大阪 gloss and
+  こんにちは link (Gemini optional, Claude finding; shared); particle definition (Claude): **resolved**.
+- App labels wo, di, du called "Hepburn" (consistency, Claude only): **resolved**: "Hepburn, except を wo and ぢ, づ di, du,
+  older spellings…; it also accepts ji and zu", plus a note that ん is labelled n in the app (Claude optional, adopted).
+- "(Romaji: …)" instead of the style sheet's "(Read …)" (consistency, Claude only): **resolved**.
+- "Macrons do not work" unsupported; r-tap without a phonology source (consistency, Claude only): **resolved**: reworded
+  as advice and recorded above; Japanese phonology added to Sources.
+- Optional items adopted: a one-line answer to the opening question (GPT); quoted ローマ字 gloss (Claude).
+- Branch behind main (Claude limit): rebased before publication; manifest regenerated. Articles 1 and 3 reached main during
+  review, so their plain-text references became links.

@@ -1,24 +1,26 @@
 # Romaji and typing Japanese
 
 Why is [東京](../words/東京.md)（とうきょう, "Tokyo"）written Tokyo on a road sign and Tōkyō in a textbook,
-and why do you type it as `toukyou`? This article shows the romaji spellings
-a learner meets, how long vowels and particles are written in them, and how typing Roman letters on a keyboard
-or phone turns into kana.
+and why do you type it as `toukyou`? In short: romaji has several spelling styles, signs often leave out vowel
+length, and typing follows the kana. This article shows the romaji spellings a learner meets, how long vowels and
+particles are written in them, and how typing Roman letters on a keyboard or phone turns into kana.
 
-**Assumes:** the basic kana table and the readings of particles は, へ and を, from
+**Assumes:** the basic kana table and the readings of the **particles** は, へ and を (short words after a word or
+phrase that show its role in the sentence), from
 [Hiragana and katakana: sounds and rhythm](kana-sounds-and-mora.md), and small kana and long vowels, from
 "Dakuten, handakuten, small kana and long vowels" (`dakuten-handakuten-and-small-kana`).
 
 ## Romaji names kana; it is not the sound
 
-[ローマ字](../words/ローマ字.md)（ローマじ, romaji）means writing Japanese in Roman letters. It has two everyday
+[ローマ字](../words/ローマ字.md)（ローマじ, romaji, "Roman letters"）means writing Japanese in Roman letters. It has two everyday
 jobs: it lets you **type** Japanese on an ordinary keyboard, and it lets people who cannot read kana find their way
 on **signs**, maps and passports.
 
 It is not a pronunciation guide. Romaji spellings use English-looking letters for sounds that are not English:
-the r in [春](../words/春.md)（はる, haru, "spring"）is a tap, not English "r", and common spellings can leave out
-whole beats: Tokyo has two vowels, while とうきょう has four beats. The sound lives in the kana. Learn pronunciation from kana and from listening, and treat romaji
-as a label.
+the r in [春](../words/春.md)（はる, haru, "spring"）is a tap, not English "r". Common spellings can also hide
+beats: とうきょう is と・う・きょ・う, four beats with two long o sounds, but the sign spelling Tokyo drops the
+length marks. The spoken length is still there. The sound lives in the kana: learn pronunciation from kana and
+from listening, and treat romaji as a label.
 
 ## Two systems: Hepburn and Kunrei
 
@@ -43,10 +45,13 @@ Two ways of spelling kana in Roman letters are common. They agree on most kana a
 In December 2025 the Japanese government replaced the 1954 rules with a single Hepburn-based table. Older books,
 some school materials and some names still use Kunrei, so it is worth recognizing. For typing, both work (see below).
 
-Hepburn itself has variants. You will meet both spellings in each pair below; the new government rules prefer the second:
+Hepburn-based spellings also vary. You will meet both spellings in each pair below; the new government rules
+prefer the second:
 
-- ん before b, m or p: Shimbashi or Shinbashi (しんばし, a Tokyo district); passports write m here (NAMBA).
-- small っ before ch: matcha or maccha for [抹茶](../words/抹茶.md)（まっちゃ, "matcha"）.
+- ん before b, m or p: older Hepburn and passports write m, as in Shimbashi (しんばし, a Tokyo district);
+  the new rules write n, Shinbashi.
+- small っ before ch: Hepburn writes tch, as in matcha for [抹茶](../words/抹茶.md)（まっちゃ, "matcha"）;
+  the new rules double the c, maccha.
 
 ## Long vowels in romaji
 
@@ -59,18 +64,19 @@ look different on a sign and in a dictionary:
 | Tōkyō | Dictionaries, many textbooks, the official rules: a line (macron) over the vowel |
 | Toukyou | The official rules without marks; typing; this series |
 | Tokyo | Road signs and most English text: length not shown |
-| Tôkyô | The older official style: a circumflex |
+| Tôkyô | The older official style: a circumflex (a small hat ^) |
 
 The official rules allow two ways of showing length. With marks, a long vowel gets a macron:
-[大阪](../words/大阪.md)（おおさか）is Ōsaka and [学校](../words/学校.md)（がっこう, "school"）is gakkō.
+[大阪](../words/大阪.md)（おおさか, "Osaka"）is Ōsaka and [学校](../words/学校.md)（がっこう, "school"）is gakkō.
 Without marks, the vowels are spelled as in kana: Oosaka, gakkou. Long い and the えい spelling are usually
 written ii and ei, as in [時計](../words/時計.md)（とけい, tokei, "clock"）.
 
-Passports leave length out by default: a family name 大野（おおの）is ONO, though the holder can ask for OONO or OHNO.
+Passports drop most long vowels by default: a family name 大野（おおの）is ONO, though the holder can ask for
+OONO or OHNO.
 
 This series spells long vowels kana by kana, without macrons: おう is ou, えい is ei, and katakana ー repeats the
-vowel, so [コーヒー](../words/コーヒー.md)（"coffee"）is koohii. That keeps the beat count visible and matches
-what you type.
+vowel, so [コーヒー](../words/コーヒー.md)（"coffee"）is written koohii. That keeps the beat count visible. For
+hiragana long vowels it also matches what you type; ー itself is typed with the hyphen key (see below).
 
 Spellings that drop length, such as Tokyo, are convenient on signs but lose information. A 2025 Japanese government
 advisory report gives the name ONO YUKI, which could be おの ゆき or おおの ゆうき. When you can, check the kana.
@@ -83,7 +89,7 @@ In Hepburn, and in the official rules, particles are spelled by sound: は is wa
 >
 > わたしは がくせいです。
 >
-> I am a student. (Romaji: Watashi wa gakusei desu.)
+> I am a student. (Read watashi wa gakusei desu.)
 
 Some older styles, and the app's Kana practice, label を as wo, to keep it apart from お. It is still said o.
 When you type, you type the kana, not the sound: this sentence starts `watashiha`, and を is `wo`.
@@ -92,49 +98,53 @@ For what the particles do in a sentence, see [Japanese nouns and basic particles
 ## Typing Japanese: romaji in, kana out
 
 Computers and phones type Japanese through an **input method** (often called an **IME**), such as Microsoft IME on
-Windows, Google Japanese Input, or a phone keyboard such as Gboard. With the Japanese keyboard switched on and set to
-hiragana, you type romaji and the input method shows kana as you go:
+Windows, Google Japanese Input, or a phone keyboard such as Gboard. On a computer, add the Japanese keyboard,
+switch it on, and choose hiragana mode with romaji input (usually the default; the other option, kana input, uses keys
+marked with kana). Then you type romaji and the input method shows kana as you go:
 
 1. Type `haru`. It appears as はる, underlined because it is not finished yet.
 2. Press Space to see kanji choices, such as 春, and Space again to move through them.
 3. Press Enter to accept. If you press Enter without Space, the word stays in hiragana. In Microsoft IME,
-   F7 turns the underlined kana into katakana.
+   F7 before Enter turns the underlined kana into katakana.
 
-On a phone, a Japanese **QWERTY** layout works the same way. Phones also offer a 12-key layout where you
-tap or slide (flick) on kana keys directly, with no romaji at all.
+On a phone, choose the Japanese **QWERTY** layout (the familiar letter keyboard). It also turns romaji into kana,
+but you usually pick kanji from suggestions shown above the keyboard instead of pressing Space. Phones also offer a 12-key
+layout where you tap or slide (flick) on kana keys directly, with no romaji at all. The examples below were
+checked on a computer; phone keyboards may differ in details.
 
 The key rule for typing: **type the kana, not the sound.** Keys to press are shown like `this`:
 
 | To get | Type |
 | --- | --- |
-| ん | `nn` (one `n` is enough before most consonants: `kanji`) |
-| small っ | the next consonant twice: `kitte` (きって) |
-| ー | the hyphen key: `ko-hi-` (こーひー) |
+| ん | `nn` (one `n` is enough before most consonants: `kanji` gives かんじ, "kanji") |
+| small っ | the next consonant twice: `kitte` (きって, "stamp") |
+| ー | the hyphen key: `ko-hi-` gives こーひー; F7 makes it コーヒー |
 | particle は, へ | `ha`, `he` |
 | を | `wo` (`o` gives お) |
 | ぢ, づ | `di`, `du` (`ji`, `zu` give じ, ず) |
 | small kana alone | `x` or `l` first: `xtu` (っ), `xya` (ゃ) |
-| long vowels | the kana: `toukyou` (とうきょう), `ookii` (おおきい) |
+| long vowels | the kana: `toukyou` (とうきょう), `ookii` (おおきい, "big") |
 
-So こんにちは is typed `konnnichiha`, with three n's: `nn` for ん, then `ni`. If you type `konnichiwa`, the `nn`
-becomes ん and the next `i` becomes い, giving こんいちわ. Likewise [禁煙](../words/禁煙.md)（きんえん, "no smoking"）is
+So [こんにちは](../words/こんにちは.md) ("hello") is typed `konnnichiha`, with three n's: `nn` for ん, then `ni`.
+In Microsoft IME, typing `konnichiwa` turns the `nn` into ん and the next `i` into い, giving こんいちわ. Likewise [禁煙](../words/禁煙.md)（きんえん, "no smoking"）is
 `kinnenn`; with a single final `n`, Microsoft IME leaves the letter n instead of ん when you press Enter.
 
 Both Hepburn and Kunrei spellings work: `shi` and `si` both give し, `tsu` and `tu` both give つ.
-Macrons do not work: type the kana instead. One difference between input methods: for small っ before ch,
+Do not try to type macrons: type the kana instead. One difference between input methods: for small っ before ch,
 Microsoft IME needs `maccha`, while Google Japanese Input also accepts `matcha`. When in doubt, double the first letter.
 Input methods can be customized, so a keyboard set up differently may behave differently.
 
 ## Romaji is a tool
 
 Use romaji to type, to read signs and maps, and to write your name for a form. Learn words and their sounds from
-kana: the app's Kana section drills them, and once you read kana, romaji matters only when you type.
+kana: the app's Kana section drills them. Once you read kana, romaji stays useful for typing and for recognizing
+names on signs, but you no longer need it to read Japanese or to learn how a word sounds.
 
 ## Next
 
 This is the last article in the writing-system series. To see how romaji fits with kanji, hiragana and katakana,
 return to the overview, "Four ways to write Japanese" (`japanese-writing-system-overview`). To practise reading
-kana, use the app's Kana section; it labels each kana in Hepburn, with を as wo and ぢ, づ as di, du.
+kana, use the app's Kana section. It labels kana in Hepburn, except を as wo and ぢ, づ as di, du: older spellings that keep them apart from お, じ and ず (it also accepts ji and zu). There, ん is labelled n; nn is only a typing habit.
 
 ## Sources
 
@@ -156,6 +166,7 @@ kana, use the app's Kana section; it labels each kana in Hepburn, with を as wo
   students; macrons in modified Hepburn; road signs without macrons; long-vowel variants (Tōkyō, Tôkyô, Tokyo, Toukyou).
 - [Wikipedia: Nihon-shiki](https://en.wikipedia.org/wiki/Nihon-shiki): Kunrei followed Nihon-shiki and is nearly
   identical to it; Nihon-shiki keeps di, du and wo.
+- [Wikipedia: Japanese phonology](https://en.wikipedia.org/wiki/Japanese_phonology): the r-row as a tap.
 - [Microsoft Learn: Japanese IME](https://learn.microsoft.com/en-us/globalization/input/japanese-ime): typing haru,
   Space to convert to 春, Enter to keep hiragana, F7 for katakana.
 - [Google Japanese Input (Mozc) romaji table](https://github.com/google/mozc/blob/60af02ff797275f2ba1b7fddccdec916798d112e/src/data/preedit/romanji-hiragana.tsv):
