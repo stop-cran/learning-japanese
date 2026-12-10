@@ -6,6 +6,8 @@ in a sentence than in a list of characters.
 
 **Assumes:** no knowledge of Japanese. Start here even if you cannot yet read a single
 character. The Japanese examples come with a reading in Roman letters and an English meaning.
+This is the first of six articles on how Japanese is written; the end of this one lists all six
+in reading order.
 
 ## One sentence in a notebook
 
@@ -116,15 +118,20 @@ Continue with [Hiragana and katakana: sounds and rhythm](kana-sounds-and-mora.md
 learn the basic kana and how their sounds fit together. The app's Kana section is
 the place to practice recognizing them.
 
-If you're coming back with a particular question, pick up the series where you need it:
+If you're coming back with a particular question, pick up the series where you need it.
+Each article says what it assumes. All six, in reading order:
 
-- For the line in ノート, marks on kana, and characters written smaller than their neighbors:
-  "Dakuten, handakuten, small kana and long vowels" (`dakuten-handakuten-and-small-kana`).
-- For how a borrowed word gets a Japanese spelling: "Katakana for loanwords" (`katakana-for-loanwords`).
-- For kana that finish a word such as 書く, or tiny kana printed above kanji to show the
-  reading: "Kanji in the whole system: readings, okurigana and furigana" (`kanji-furigana-and-okurigana`).
-- For why a name on a sign might be spelled differently from the letters you type:
-  "Romaji and typing Japanese" (`romaji-and-japanese-input`).
+1. **Four ways to write Japanese** (this article): how kanji, hiragana, katakana and romaji
+   share a sentence.
+2. [Hiragana and katakana: sounds and rhythm](kana-sounds-and-mora.md): the basic kana and how
+   their sounds and beats fit together.
+3. [Dakuten, handakuten, small kana and long vowels](dakuten-handakuten-and-small-kana.md): the
+   line in ノート, marks on kana, and characters written smaller than their neighbors.
+4. [Katakana for loanwords](katakana-for-loanwords.md): how a borrowed word gets a Japanese spelling.
+5. [Kanji in the whole system: readings, okurigana and furigana](kanji-furigana-and-okurigana.md):
+   kana that finish a word such as 書く, and tiny kana printed above kanji to show the reading.
+6. [Romaji and typing Japanese](romaji-and-japanese-input.md): why a name on a sign might be
+   spelled differently from the letters you type.
 
 ## Sources
 

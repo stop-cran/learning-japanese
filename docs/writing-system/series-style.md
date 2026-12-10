@@ -7,8 +7,8 @@ choices on top of [the article checks](../../.github/copilot-instructions.md#art
 
 ## The six articles
 
-Read in this order. Each article's **Next** section points to the following one and back to the overview;
-article 1 points only forward, and article 6 points back to the overview and to the app's Kana section.
+Read in this order. Article 1's **Next** section lists all six in reading order. Articles 2 to 5 point to the following
+article and back to the overview; article 6 points back to the overview and to the app's Kana section.
 
 | # | Slug (`articles/<slug>.md`) | Title |
 | --- | --- | --- |
@@ -19,11 +19,14 @@ article 1 points only forward, and article 6 points back to the overview and to 
 | 5 | `kanji-furigana-and-okurigana` | Kanji in the whole system: readings, okurigana and furigana |
 | 6 | `romaji-and-japanese-input` | Romaji and typing Japanese |
 
-**Linking rule.** `tools/validate.py` rejects links to missing files. Until an article exists on `main`, refer to it as
-plain text: its title in quotation marks, then the slug in backticks, for example
-"Katakana for loanwords" (`katakana-for-loanwords`). A later linking pass turns these into relative links.
+**Linking rule.** All six articles are on `main`: link to them with relative links and the article title as the link text,
+for example `[Katakana for loanwords](katakana-for-loanwords.md)` (`../articles/katakana-for-loanwords.md` from a word card).
+Link the whole article, without a `#fragment`: the app opens an article, not a heading. `tools/validate.py` rejects links to
+missing files. Back-links from an existing word card or lesson go only where its passage is about what the article teaches:
+one sentence, no mass linking. [series-integration.md](series-integration.md) lists the ones added.
 Docs under `docs/` are not shipped to the app, so learner articles never link here.
-Each published article also gets a row in the README article table, area **Writing**.
+Each published article also gets a row in the README article table, area **Writing**; the README section
+*Writing-system series* is the repository entry to the ordered series.
 
 ## Audience and depth
 
@@ -66,10 +69,12 @@ These follow the dominant convention of the existing articles (for example
 ## Romaji in explanations
 
 - Romaji appears as lowercase plain text (`shi`, `kin'en`), never as the only reading of a Japanese example.
-- Use **Hepburn spellings**, matching the app's Kana practice (`KanaCatalog.kt`): shi, chi, tsu, fu, ji, and sha, cha, ja.
-  Articles may name the system ("the widely used Hepburn romanization"); comparing systems is article 6's job.
-  The app labels を as `wo` and ぢ, づ as `di`, `du` (alternatives `ji`, `zu`). Articles say what learners will see there,
-  but explanations give the **sound**: particle を is "o", は "wa", へ "e".
+- Use **Hepburn spellings**, matching the app's Kana practice (`KanaCatalog.kt`): shi, chi, tsu, fu, ji, and
+  sha, cha, ja. The app's labels are Hepburn-based, not pure Hepburn: it labels を as `wo` and ぢ, づ as `di`, `du` (it also
+  accepts `ji`, `zu`), older spellings that keep those kana apart from お, じ and ず. Articles may say the labels "mostly"
+  follow Hepburn, never that `wo`, `di` or `du` are modern Hepburn spellings. Comparing Hepburn, Kunrei, the 2025 Cabinet rules,
+  the app's labels and IME input is article 6's job. Articles say what learners will see in the app, but explanations give the
+  **sound**: particle を is "o", は "wa", へ "e".
 - ん before a vowel or y is written `n'` (`kin'en`), as in modified Hepburn.
 - **Long vowels are spelled kana by kana** in explanations: おう → `ou`, えい → `ei`, いい → `ii`; katakana ー doubles the
   vowel (コーヒー → `koohii`). Reason: these articles teach counting beats, and one letter group per kana keeps the beat
@@ -103,7 +108,7 @@ term names keep their macrons (gojūon, yōon); that is separate from the kana-b
 | furigana, okurigana | article 5; link the 振り仮名 and 送り仮名 word cards |
 | on'yomi, kun'yomi | article 5 only, at overview level |
 | particle | short word after a word or phrase; define on first use, scoped to the particles the article uses (not all particles mark a role) |
-| Hepburn, Kunrei | Hepburn may be named as the label style; comparing systems is article 6 |
+| Hepburn, Kunrei | The app's labels are Hepburn-based, with を `wo` and ぢ, づ `di`, `du` as older spellings; comparing systems is article 6 |
 
 ## Claims and sources
 

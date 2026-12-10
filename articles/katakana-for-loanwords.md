@@ -4,7 +4,7 @@ How do you read ファイル（fairu, "file"）when the basic kana table has no 
 the English word “fastener” in [ファスナー](../words/ファスナー.md)（fasunaa）, what would you look for on a jacket?
 
 **Assumes:** you know the basic katakana from [Hiragana and katakana: sounds and rhythm](kana-sounds-and-mora.md).
-The preceding article, "Dakuten, handakuten, small kana and long vowels" (`dakuten-handakuten-and-small-kana`),
+The preceding article, [Dakuten, handakuten, small kana and long vowels](dakuten-handakuten-and-small-kana.md),
 introduces the voicing marks, small kana and ー. If you're coming straight from the basic table, two reminders
 will help: the mark ゛ changes テ (te) to デ (de), and a pair such as キュ (kyu) or シュ (shu) is one beat.
 The [katakana reference at Tofugu](https://www.tofugu.com/japanese/learn-katakana/) has the other combinations.
@@ -108,9 +108,10 @@ correctly, then look up the **Japanese word** and choose the sense that fits the
 
 ## Next
 
-Continue with "Kanji in the whole system: readings, okurigana and furigana" (`kanji-furigana-and-okurigana`):
+Continue with [Kanji in the whole system: readings, okurigana and furigana](kanji-furigana-and-okurigana.md):
 how to tell which part of a word is in kanji and where to find help with its reading. For the roles of the
-scripts side by side, return to "Four ways to write Japanese" (`japanese-writing-system-overview`).
+scripts side by side, return to the overview, [Four ways to write Japanese](japanese-writing-system-overview.md),
+which lists the whole series in order.
 
 ## Sources
 

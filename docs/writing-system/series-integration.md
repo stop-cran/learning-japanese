@@ -1,0 +1,185 @@
+# Writing-system series: integration record
+
+Record of the linking pass for [issue #82](https://github.com/stop-cran/learning-japanese/issues/82): the six published
+articles joined into one reading sequence, and the independent review of that pass. Conventions stay in
+[series-style.md](series-style.md); each article's sources and its own review are in `<slug>-sources.md`. Those six
+records still say "linking pass pending" and quote pre-integration hashes; this record supersedes both statements.
+
+## Revisions
+
+| Revision | Commit | Status |
+| --- | --- | --- |
+| Base | `67a8a318719dac60d1c389885eb8d84f6dfaac41` | `main` with all six articles |
+| Review snapshot 1 | `5aebcd9527ee5784f413116bb91022cc5b524087` | local commit on the base; all three reviewers read it |
+| Confirmation snapshot 2 | `1c34315b26d8d93152782f7921da7a10b233ba6b` | snapshot 1 plus the fixes below and a draft of this record |
+
+The published commit differs from snapshot 2 only in this record's text, which `git diff --stat` between them confirms. Its id
+is in the #82 hand-off, because a commit cannot name itself. Snapshots 1 and 2 are local commits that were never published
+(published history holds signed commits only); the *Delivered article hashes* below identify the shipped content.
+
+## What changed
+
+19 pages. Out of scope by design: a seventh article, app-entry metadata and manifest sections
+([kanji-cards-android#194](https://github.com/stop-cran/kanji-cards-android/issues/194) owns the entry), the register wording
+at `kanji/食.md` line 43 (separate triage), and the six pilot kana notes (`articles/kana-fu.md`, `kana-n.md`,
+`kana-particles-ha-he-wo.md`, `kana-r-row.md`, `kana-sa-ki-handwriting.md`, `kana-shi-tsu-so-n-katakana.md`, with the
+README paragraph and `docs/kana-notes*.md` that belong to them). `articles/kana-sounds-and-mora.md` matches the `kana-*`
+file pattern but is series article 2, not a pilot note.
+
+| Page | Change |
+| --- | --- |
+| `articles/japanese-writing-system-overview.md` | Assumes says it is the first of six; Next gives a forward link and a numbered, linked list of all six in reading order |
+| `articles/kana-sounds-and-mora.md` | Title and slug signposts became links (Assumes, katakana mentions, "next article" mentions, small-kana pointer); Next links article 3 and the overview; romaji-label wording (see Consistency) |
+| `articles/dakuten-handakuten-and-small-kana.md` | Next links article 4 and the overview |
+| `articles/katakana-for-loanwords.md` | Assumes (article 3) and Next (article 5, overview) became links |
+| `articles/kanji-furigana-and-okurigana.md` | Assumes (article 3), one body mention (article 4) and Next (article 6, overview) became links |
+| `articles/romaji-and-japanese-input.md` | Next says the overview lists the whole series; the Kanagawa source note no longer says "long vowels dropped" |
+| `articles/compound-sound-changes.md`, `articles/japanese-nouns-and-basic-particles.md` | One backlink sentence each (below) |
+| `words/平仮名.md`, `片仮名.md`, `五十音.md`, `ローマ字.md`, `漢字.md`, `あ.md`, `仮名遣い.md` | One backlink sentence each (below) |
+| `README.md` | New section *Writing-system series* after *N4 grammar series*; the Writing rows are unchanged |
+| `docs/writing-system/series-style.md` | Linking rule (targets exist, backlink rule); romaji-label bullets and the Hepburn/Kunrei terminology row |
+| `manifest.json` | Regenerated: 15 content hashes and `contentVersion` `7d8253acfd99cbab` |
+| `docs/writing-system/series-integration.md` | This record |
+
+Front matter, titles, slugs and examples of every article and card are unchanged, and the only source-list edit is the
+Kanagawa note in article 6, so quiz metadata (`quiz_exclusions` on `平仮名`, `五十音`, `ローマ字`) is byte-identical.
+
+## Reading sequence
+
+1 overview, 2 kana sounds, 3 dakuten and small kana, 4 loanwords, 5 kanji readings, 6 romaji and typing. Articles 2 to 5
+end with "Continue with" the next article and the way back to the overview, "which lists the whole series in order"; article 1
+ends with the forward link and the numbered list; article 6 says it is the last, links to the overview and points to the app's
+Kana section. Prerequisite links in Assumes: 2 to the overview; 3 to 2; 4 to 2 and 3; 5 to 2 and 3; 6 to 2 and 3. Every
+article keeps its Assumes paragraph and first-use explanations, so it can still be read alone.
+
+## Backlinks
+
+Each is one sentence: a "See ..." paragraph at the end of *Distinctive meaning* on a card, a plain sentence in a lesson.
+The new links use the article's exact title as link text.
+
+| Page | Passage it supports | Links to |
+| --- | --- | --- |
+| `平仮名` | the script card | article 2: basic table and sounds |
+| `片仮名` | loanwords as a main use | article 4: borrowed spellings; article 2: basic table |
+| `五十音` | grid, gaps and ん | article 2 |
+| `ローマ字` | conventions differ; the card prescribes none | article 6 |
+| `漢字` | a character does not decide the reading | article 5 |
+| `あ` | あっ and the small っ | article 3: cut-off あっ and drawn-out あー |
+| `仮名遣い` | particles は, へ, を kept; づ in the headword | article 2: particle readings; article 3: ぢ, づ, long vowels |
+| `compound-sound-changes` | dakuten and small っ in compounds | article 3 |
+| `japanese-nouns-and-basic-particles` | は wa, へ e, を o | article 2: examples of the three readings |
+
+`振り仮名` and `送り仮名` already linked article 5. Considered and not linked: `仮名` and `文字` (definitions already
+routed through the neighbouring script cards), `句読点` and `括弧` (definitions of marks; no passage the series teaches),
+loanword cards such as `パーティー`, `アイディア` and `ソファー` (vocabulary cards that explain their small vowels inline and are
+linked from article 4), the は, が and も lesson (grammar; no reading passage), verb and adjective lessons (article 5 already
+links them; no okurigana passage), the onomatopoeia lessons (self-contained) and `kanji/食.md` (left alone). No other article
+or card links to the overview; the README does, and the app entry owns the in-app route.
+
+## Consistency check
+
+Checked across the six, the style sheet and article 6's comparison:
+
+- Terminology (kana, mora and beat, dakuten, sokuon, particle, furigana, okurigana) and first-use explanations agree; no
+  duplicate explanation contradicts another. Long vowels are spelled kana by kana (ou, ei, koohii) in all six; macrons and
+  signage spellings appear only in article 6, as a comparison. Particles は, へ, を are read wa, e, o everywhere; the sentence
+  私は学生です is reused on purpose in articles 2 and 6.
+- **wo, di, du.** The one demonstrated conflict: article 2 said the chart labels "follow the widely used Hepburn
+  romanization" while the app labels を as `wo`, and article 6 says the app uses Hepburn except を `wo` and ぢ, づ `di`, `du`,
+  older spellings. Article 2 now says the labels "mostly follow" Hepburn and calls `wo` "an older spelling"; the style sheet
+  says the labels are Hepburn-based and never to call `wo`, `di` or `du` modern Hepburn spellings. Verified against the app's
+  `KanaCatalog.kt` at kanji-cards-android `0f1ddcd3d932e485c597e5da98aca938e920aa5e` (Hepburn labels except を/ヲ `wo`,
+  ぢ/ヂ `di` with `ji` accepted, づ/ヅ `du` with `zu` accepted; ん is `n`).
+- Left as is: article 6's comparison of the 2025 Cabinet rules, Hepburn variants, Kunrei and Nihon-shiki, app labels and IME
+  input, and its verified exceptions (を `wo`, ぢ/づ `di`/`du`, `ji`/`zu` accepted, ん is `n`, `nn` only for typing).
+
+## Passport sentence (closure check)
+
+Article 6, *Long vowels in romaji*: "Passport spellings usually do not show vowel length: a family name 大野（おおの）is ONO,
+though the holder can ask for OONO or OHNO." It adopted the original comprehensibility reviewer's wording after that
+article's last confirmation snapshot. Closure: the correctness reviewer checked it against the Kanagawa passport-centre pages
+(Hepburn page: non-final long お and long う unmarked, 大野 ONO, 佐藤 SATO, a final long お written, 高遠 TAKATOO; non-Hepburn
+page: OONO or OHNO on request) and found it accurate, with "usually" keeping the final-long-o exception; the original
+comprehensibility reviewer found it clear, about written length rather than vanishing vowels, and reinforced by "The spoken
+length is still there" and the kana-by-kana paragraph after it; the consistency reviewer confirmed the sentence is unchanged
+from the base. The matching Sources shorthand now reads "vowel length usually unmarked (SATO, ONO, but a final long お is
+written: TAKATOO)". Article 6 was not otherwise reopened.
+
+## Independent review
+
+Blind, read-only, from the git object database (no extra worktrees: disk was nearly full). Each reviewer got the same
+snapshot, the request's scope quoted, the repository report contract, and one facet. Actual models come from the local
+execution records: the launch label equals the recorded model for all three sessions; no discrepancy.
+
+| Facet | Reviewer (actual model) | Verdicts: correctness / scoped coverage / comprehensibility |
+| --- | --- | --- |
+| Correctness, label wording, passport, backlink accuracy | Gemini 4 Neon (`gemini-4-neon`) | CLEAN / CLEAN / not examined |
+| Consistency, navigation, manifest, quiz safety, parser rendering | Claude Opus 5.5 (`claude-opus-5.5`) | CLEAN / CLEAN / NEEDS FIX (1 minor) |
+| Comprehensibility, scoped coverage, backlinks in context, passport | GPT-6.2 Sol (`gpt-6.2-sol`) | NEEDS FIX (same 1 minor) / CLEAN / NEEDS FIX |
+
+| Finding (source) | Resolution |
+| --- | --- |
+| Nouns lesson link said article 2 explains "where the same kana keep their usual sounds", which can suggest を has an ordinary non-particle reading (GPT, minor) | **Resolved**: "gives examples of all three readings and shows how は and へ sound in ordinary words" |
+| Article 2 promised `wo` is an older spelling "explained below", but nothing below explains it (Claude, minor) | **Resolved**: "explained below" removed; the next sentence already points to article 6 |
+| README overstated that every article links to the next and back (GPT, Claude, optional) | **Resolved**: articles 2 to 5 link forward and back; the last links back and points to Kana practice |
+| Source note "long vowels dropped" next to the corrected passport sentence (Gemini, GPT, optional) | **Resolved**: now "vowel length usually unmarked (SATO, ONO, but a final long お is written: TAKATOO)" |
+| Style sheet "the Hepburn spellings" was absolute (Claude, optional) | **Resolved**: "modern Hepburn spellings" |
+| Article 6's Hepburn bullet reads looser than "mostly" (Gemini, GPT, optional) | **Optional, not adopted**: its own particles section and Next state the exceptions, nothing contradicts, and the article had closed |
+| Article 4 uses di and du as sounds of ディ and ドゥ while the labels di and du name ぢ and づ (Claude, optional) | **Optional, not adopted**: article 3 already says the labels do not mean "dee" or "doo"; a note would duplicate it |
+| `仮名` could point to the overview (GPT, optional) | **Optional, not adopted**: neighbouring script cards already route learners |
+| This record first said the overview has no inbound link, although the README links to it (GPT confirmation, minor, record only) | **Resolved**: the Backlinks section now says no other article or card links to it, the README does, and the app entry owns the in-app route |
+| Device-gate step 2 said "every link" (GPT confirmation, optional) | **Resolved**: now "each series-navigation link", naming the forward links of articles 2 to 5 and the overview returns of articles 2 to 6 |
+
+Verified without findings: the changed-file list is exactly the 18 snapshot-1 pages; every new link resolves and uses the
+target's exact title; no fragments, code-block links or parentheses in targets; the app parser at `0f1ddcd` reads the
+overview list as an ordered list 1 to 6 with working links and joins wrapped lines intact; the manifest differs only in
+`contentVersion` and the changed files' hashes, each equal to the SHA-256 of the LF-normalised file; backlink sentences sit
+outside every structured field the quiz uses.
+
+Limits: the app parser was read, not run on a device. The 2025 Cabinet notice PDFs were cross-checked through the source
+records rather than re-parsed.
+
+### Confirmation of the fixes
+
+The same three reviewers read snapshot 2 as a diff from snapshot 1 (same blind, read-only method), limited to the changed
+passages and the record. Their execution records again match the launch labels.
+
+| Reviewer | Result |
+| --- | --- |
+| Gemini 4 Neon | correctness CLEAN, scoped coverage CLEAN, no findings; confirmed the Kanagawa source note, "an older spelling", "modern Hepburn spellings" (modified Hepburn and the 2025 Cabinet table write ヲ `o`, ヂ `ji`, ヅ `zu`), the nouns-lesson sentence, the README wording and this record's consistency, passport and review sections |
+| Claude Opus 5.5 | all facets CLEAN, no findings; its finding resolved; re-verified the manifest at snapshot 2 (only `contentVersion` and the 15 content hashes differ; each equals the LF-normalised SHA-256; `contentVersion` recomputes to `7d8253acfd99cbab`; the six "After" hashes below match) and the record's revisions, page table, sequence, backlinks and consistency check |
+| GPT-6.2 Sol | scoped coverage CLEAN, comprehensibility CLEAN; its finding resolved; one new record-only correctness note (the overview inbound-link sentence) and one optional wording for gate step 2, both applied above |
+
+Edits to this record after snapshot 2 (the snapshot id, this section, the Backlinks and gate-step wording GPT-6.2 Sol asked
+for, and the front-matter sentence under *What changed*) touch no learner content and were not sent for another pass. No
+actionable defect or consequential unresolved claim remains in scope.
+
+## Delivered article hashes
+
+SHA-256 of each file with CRLF normalised to LF, as in `manifest.json`. These supersede the hashes in the older source records.
+The "before" column is the base.
+
+| Article | Before | After |
+| --- | --- | --- |
+| `japanese-writing-system-overview` | `d051b2065b1a` | `ce7cfaaf3764ca45b1d3bebce435255af2508e30504796652cf5a82552de4840` |
+| `kana-sounds-and-mora` | `111c703b6c2b` | `8774e9d55f6d9984a3377e132096e49516f320b09a017114f244d7779cbd39e5` |
+| `dakuten-handakuten-and-small-kana` | `9d23668e6786` | `2a8a1fd6ef73a36ec3698d1537658bb6eefe834f9728e790294a68a16da3c203` |
+| `katakana-for-loanwords` | `274472172205` | `18ae27b1e9f918c0f9eca5eb0b022e5d8b28678421ee9b2ee2604e00dc007c5d` |
+| `kanji-furigana-and-okurigana` | `f34a594ed50d` | `4061c8d1f279a4020d3b227194cc030410d1557a52aa50c8873dc26837c0c7de` |
+| `romaji-and-japanese-input` | `2875ff5d00e5` | `21a5064e9a2abbcb6087f6ea0c487c3528965b316fca784e200b6eb3c498b8a0` |
+
+## Remaining native-device gate
+
+Content is complete. **Not done and not proven by the parser reading or a browser:** the app's own entry point to the series
+(kanji-cards-android#194) and the linked-series navigation on a device. #82 stays open until this passes:
+
+1. Reach the overview through the app entry point that #194 adds, and check how the six articles are listed.
+2. Follow each series-navigation link on a device: overview list items 2 to 6, the forward links of articles 2 to 5, the
+   overview returns of articles 2 to 6, and article 6's closing text (the Kana section is named, not linked).
+3. System Back after each hop returns to the previous screen in order; Back from a backlink target returns to the card or
+   lesson at the same place.
+4. From each of the seven word cards and two lessons above, the new link opens the named article.
+5. The overview's numbered list shows 1 to 6 with the first item bold and unlinked, at about 360 dp wide and at font scale
+   1.3 or more, without clipped or overlapping lines.
+6. The two kana charts in article 2 scroll sideways, and the tables in articles 2 and 6 fit or scroll at 360 dp.
+7. TalkBack reads the links by their full titles and the numbered list as a list.

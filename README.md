@@ -176,6 +176,18 @@ in five groups: wondering, confirmation/familiar questions, explanatory prefaces
 register/quoted voice. Its [ledger](docs/grammar-conversation-connectors-sources.json) preserves the existing
 N5 owners and distinguishes named formation from contextual interpretation, not gender or hierarchy tests.
 
+## Writing-system series
+
+The six Writing rows in the [Articles](#articles) table are one series on how Japanese is written. Start with
+[Four ways to write Japanese](articles/japanese-writing-system-overview.md): it lists all six in reading order.
+Articles 2 to 5 link to the next article and back to that overview; the last one links back to it and points to the app's
+Kana practice. Every article says what it assumes and can be read on its own.
+The [series style sheet](docs/writing-system/series-style.md) fixes the shared terminology, kana and romaji conventions and
+link rules, and each article has a source record in [docs/writing-system](docs/writing-system). The
+[integration record](docs/writing-system/series-integration.md) lists the cross-links, the word cards and lessons that link
+back to the series, the independent review and what remains to check on a device.
+The series is tracked in [issue #82](https://github.com/stop-cran/learning-japanese/issues/82).
+
 ## Confusable vocabulary
 
 The [candidate inventory](docs/confusable-words.md) collects overlapping meanings, misleading English glosses,

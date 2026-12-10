@@ -3,7 +3,8 @@
 Why is 花火（はなび）not はなひ, or 学校（がっこう）not がくこう?
 When elements combine in a word, their sounds can differ from familiar readings of the
 parts. The patterns below help explain **attested readings**, not predict every new
-compound. Learn each word with its reading.
+compound. Learn each word with its reading. If dakuten (゛) or small っ is new to you,
+[Dakuten, handakuten, small kana and long vowels](dakuten-handakuten-and-small-kana.md) explains how to read them.
 
 ## Rendaku: voicing a later element
 

@@ -132,9 +132,10 @@ exclamation is a matter of delivery.
 
 ## Next
 
-"Katakana for loanwords" (`katakana-for-loanwords`) shows how combinations such as ファ (fa) and
+Continue with [Katakana for loanwords](katakana-for-loanwords.md) to see how combinations such as ファ (fa) and
 ティ (ti) use small vowels to write sounds in borrowed words. For the place of kana alongside kanji,
-return to "Four ways to write Japanese" (`japanese-writing-system-overview`).
+return to the overview, [Four ways to write Japanese](japanese-writing-system-overview.md), which lists the
+whole series in order.
 
 ## Sources
 

@@ -143,8 +143,8 @@ names on signs, but you no longer need it to read Japanese or to learn how a wor
 ## Next
 
 This is the last article in the writing-system series. To see how romaji fits with kanji, hiragana and katakana,
-return to the overview, [Four ways to write Japanese](japanese-writing-system-overview.md). To practise reading
-kana, use the app's Kana section. It labels kana in Hepburn, except を as wo and ぢ, づ as di, du: older spellings that keep them apart from お, じ and ず (it also accepts ji and zu). There, ん is labelled n; `nn` is only for typing.
+return to the overview, [Four ways to write Japanese](japanese-writing-system-overview.md), which lists the
+whole series in order. To practise reading kana, use the app's Kana section. It labels kana in Hepburn, except を as wo and ぢ, づ as di, du: older spellings that keep them apart from お, じ and ず (it also accepts ji and zu). There, ん is labelled n; `nn` is only for typing.
 
 ## Sources
 
@@ -160,8 +160,8 @@ kana, use the app's Kana section. It labels kana in Hepburn, except を as wo an
   Kunrei taught mainly in schools but not established in daily life; Hepburn on passports and road signs;
   the ONO YUKI example; romaji spelling rules do not change keyboard input.
 - [Kanagawa Prefecture passport centre: Hepburn names](https://www.pref.kanagawa.jp/docs/h6d/passport/hepburn.html)
-  and [non-Hepburn names](https://www.pref.kanagawa.jp/docs/h6d/passport/hihepburn.html): long vowels dropped
-  (SATO, ONO), NAMBA, HOTCHI, and OO or OH spellings on request.
+  and [non-Hepburn names](https://www.pref.kanagawa.jp/docs/h6d/passport/hihepburn.html): vowel length usually
+  unmarked (SATO, ONO, but a final long お is written: TAKATOO), NAMBA, HOTCHI, and OO or OH spellings on request.
 - [Wikipedia: Hepburn romanization](https://en.wikipedia.org/wiki/Hepburn_romanization): learned by most foreign
   students; macrons in modified Hepburn; road signs without macrons; long-vowel variants (Tōkyō, Tôkyô, Tokyo, Toukyou).
 - [Wikipedia: Nihon-shiki](https://en.wikipedia.org/wiki/Nihon-shiki): Kunrei followed Nihon-shiki and is nearly

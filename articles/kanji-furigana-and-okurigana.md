@@ -5,7 +5,7 @@ is already there in hiragana? If a book prints a tiny た above 食, do you say 
 
 **Assumes:** you can follow a reading in **kana** (hiragana or katakana); [Hiragana and katakana: sounds and rhythm](kana-sounds-and-mora.md)
 introduces the basic shapes and sounds. For marks such as ゛ and ゜, small kana and long vowels, see
-"Dakuten, handakuten, small kana and long vowels" (`dakuten-handakuten-and-small-kana`).
+[Dakuten, handakuten, small kana and long vowels](dakuten-handakuten-and-small-kana.md).
 You do not need to know any kanji readings or verb endings yet.
 
 ## What the kanji tells you, and what the kana tells you
@@ -30,7 +30,7 @@ There are three jobs here. [パン](../words/パン.md) is the word "bread", wri
 を is a **particle**, a short word after a word or phrase; this one [marks what was eaten](japanese-nouns-and-basic-particles.md).
 べた, on the other hand, belongs to the verb. Even without spaces you can read the pieces in order:
 パン names the food, を marks it, and 食べた tells you what happened to it.
-For the katakana side of the sentence, see "Katakana for loanwords" (`katakana-for-loanwords`).
+For the katakana side of the sentence, see [Katakana for loanwords](katakana-for-loanwords.md).
 
 ## Why 食 does not always sound like た
 
@@ -120,9 +120,9 @@ and 食事 with "a meal" and しょくじ: those are things you can actually say
 
 ## Next
 
-Continue with "Romaji and typing Japanese" (`romaji-and-japanese-input`) to see how to enter a word
-when you know its reading. To see the jobs of all the scripts in one sentence, return to
-"Four ways to write Japanese" (`japanese-writing-system-overview`).
+Continue with [Romaji and typing Japanese](romaji-and-japanese-input.md) to see how to enter a word
+when you know its reading. To see the jobs of all the scripts in one sentence, return to the overview,
+[Four ways to write Japanese](japanese-writing-system-overview.md), which lists the whole series in order.
 
 ## Sources
 

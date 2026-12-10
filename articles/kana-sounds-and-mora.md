@@ -5,7 +5,7 @@ have three beats when English "Nihon" has two syllables? This article introduces
 sounds that hiragana and katakana write and the beat, or **mora**, that Japanese rhythm counts.
 
 **Assumes:** only that Japanese is written with a mix of kanji, hiragana, katakana and sometimes
-Roman letters. The series overview, "Four ways to write Japanese" (`japanese-writing-system-overview`),
+Roman letters. The series overview, [Four ways to write Japanese](japanese-writing-system-overview.md),
 introduces that mix. You do not need to know any kana yet.
 
 ## Two scripts, one set of sounds
@@ -16,7 +16,7 @@ introduces that mix. You do not need to know any kana yet.
 
 Hiragana writes grammar endings, **particles** (short words after a word or phrase; the ones in this article show
 that phrase's role in the sentence) and many native words. Katakana mainly writes loanwords and
-foreign names, and it has other jobs too; "Katakana for loanwords" (`katakana-for-loanwords`) covers them.
+foreign names, and it has other jobs too; [Katakana for loanwords](katakana-for-loanwords.md) covers them.
 Writing a word in one script or the other does not change how it sounds.
 
 A basic kana is not a letter. Most stand for a whole consonant-plus-vowel unit, such as か ka,
@@ -63,9 +63,10 @@ Katakana, in the same positions:
 
 Gaps mark sounds that the modern basic set does not write. を is labelled wo but said o; see the section on は, へ and を below. The charts scroll sideways on a narrow screen. The app's Kana section drills every one of these characters.
 
-The romaji labels are **names for the kana, not a pronunciation guide**. They follow the widely used Hepburn
-romanization, as the app's Kana practice does, so し is shi rather than si. Other romanization systems spell some kana
-differently; "Romaji and typing Japanese" (`romaji-and-japanese-input`) compares them.
+The romaji labels are **names for the kana, not a pronunciation guide**. They mostly follow the widely used Hepburn
+romanization, as the app's Kana practice does, so し is shi rather than si. The label wo for を is an older spelling.
+Other romanization systems spell some kana differently;
+[Romaji and typing Japanese](romaji-and-japanese-input.md) compares them.
 
 ## Five short vowels
 
@@ -82,7 +83,7 @@ In everyday standard (Tokyo-based) speech, い and う often become **very faint
 consonant such as k, s, t, h or p when another such consonant or a pause follows. For example, です (desu),
 the polite ending "is," often sounds close to "dess," and [好き](../words/好き.md)（すき, suki, "fond of"）can sound
 close to "ski." The kana are still written, and they still count in the rhythm. (で carries a voicing mark,
-explained in the next article.)
+explained in [Dakuten, handakuten, small kana and long vowels](dakuten-handakuten-and-small-kana.md).)
 
 ## Rows that do not follow the pattern
 
@@ -99,7 +100,7 @@ romaji label shows it:
 It is close to the "h" in "hue" as some English speakers say it.
 
 The basic table has no si, ti, tu or hu sounds. Katakana can write some of them in loanwords;
-"Katakana for loanwords" shows how.
+[Katakana for loanwords](katakana-for-loanwords.md) shows how.
 
 Two more rows need attention:
 
@@ -112,8 +113,8 @@ Two more rows need attention:
 
 ん (katakana ン) is the only basic kana without a vowel. It comes after a vowel, and ordinary Japanese
 words do not begin with it. Its sound changes with the sound that follows, even when that sound begins
-the next word. The romaji shows the following consonant; ば and ど carry voicing marks, explained in the
-next article:
+the next word. The romaji shows the following consonant; ば and ど carry voicing marks, explained in
+[Dakuten, handakuten, small kana and long vowels](dakuten-handakuten-and-small-kana.md):
 
 - before b, p or m, it sounds like "m": [今晩](../words/今晩.md)（こんばん, konban, "tonight"）;
 - before t, d or n, it sounds like "n": [今度](../words/今度.md)（こんど, kondo, "this time; next time"）;
@@ -148,8 +149,8 @@ Japanese words also have patterns of high and low pitch instead of English-style
 not teach them.
 
 Some other symbols also take a full beat: small っ, and the second half of a long vowel. Some take none:
-a small ゃ, ゅ or ょ joins the kana before it. "Dakuten, handakuten, small kana and long vowels"
-(`dakuten-handakuten-and-small-kana`) explains them.
+a small ゃ, ゅ or ょ joins the kana before it.
+[Dakuten, handakuten, small kana and long vowels](dakuten-handakuten-and-small-kana.md) explains them.
 
 ## Spelled one way, read another: は, へ and を
 
@@ -208,9 +209,10 @@ or story helps you remember a shape, use it, but treat it as a **memory aid, not
 
 ## Next
 
-Continue with "Dakuten, handakuten, small kana and long vowels" (`dakuten-handakuten-and-small-kana`):
+Continue with [Dakuten, handakuten, small kana and long vowels](dakuten-handakuten-and-small-kana.md):
 the marks that turn か into が, small kana such as ゃ and っ, and long vowels. To review how kana fit
-with kanji and romaji, return to "Four ways to write Japanese" (`japanese-writing-system-overview`).
+with kanji and romaji, return to the overview, [Four ways to write Japanese](japanese-writing-system-overview.md),
+which lists the whole series in order.
 Once you know dakuten, [Sound changes in Japanese compounds](compound-sound-changes.md) explains words such as
 [花火](../words/花火.md)（はなび, "fireworks"）, where a familiar sound changes.
 

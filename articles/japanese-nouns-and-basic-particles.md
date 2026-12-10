@@ -61,6 +61,8 @@ These are selected uses, not complete definitions:
 Three spellings need special attention: particle **は is pronounced wa**, **へ is pronounced e**, and
 **を is pronounced o**. Keep the written particles は, へ, and を.
 The other particles in the table have their ordinary kana readings.
+[Hiragana and katakana: sounds and rhythm](kana-sounds-and-mora.md) gives examples of all three readings and shows how
+は and へ sound in ordinary words.
 
 Two more particles will appear in the examples: **は** sets up a topic or contrast, while **も** adds an
 item to a relevant comparison. They do not simply name the same grammatical roles as が and を.
