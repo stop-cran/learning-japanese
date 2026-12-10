@@ -1594,7 +1594,8 @@ Contract (format version 1; content data, never hard-coded in the app):
 - **Body:** nonempty Markdown of at most 2,000 code points; no images and no tag-like `<` anywhere (stricter than
   other articles: this also rejects `<https://...>` autolinks and tag-like text inside code). Links use only the
   inline form `[text](target)` with an `https://` URL or a literal existing page (`name.md` or
-  `../kanji|words|articles/name.md`), without a title, percent-encoding or reference-style definitions. Notes are linkable like any
+  `../kanji|words|articles/name.md`), with the exact file name (no title, backslash, percent-encoding or reference-style links; the sequence `][` is
+  rejected even in plain text). Notes are linkable like any
   article (`[ん](kana-n.md)`), and may link the grammar and writing-system articles for detail.
 
 Lookup (for the app's kana study view, stop-cran/kanji-cards-android#193):

@@ -455,6 +455,9 @@ class ValidateTests(unittest.TestCase):
                 ([("kana-x", "kana: [は]", "[x](../words/%E5%9C%9F%E5%9C%B0.md)\n")], "link target must be"),
                 ([("kana-x", "kana: [は]", "[x](../words/土地.md \"Land\")\n")], "link target must be"),
                 ([("kana-x", "kana: [は]", "[x](../kanji/月.md) [y](missing.md)\n")], "link target must be"),
+                ([("kana-x", "kana: [は]", "[x](..\\words\\土地.md)\n")], "link target must be"),
+                ([("kana-x", "kana: [は]", "[x](../words/土地.MD)\n")], "link target must be"),
+                ([("kana-x", "kana: [は]", "[x](Kana-x.md)\n")], "link target must be"),
                 ([("kana-x", "kana: [は]", "[x][land]\n\n[land]: ../words/土地.md\n")], "reference-style links"),
                 ([("kana-x", "kana: [は]", "See <https://example.org>.\n")], "raw HTML is not allowed in kana notes"),
                 ([("kana-x", "kana: [" + ", ".join(sorted(validate_kana_notes.KANA_CATALOG)[:81]) + "]", "Text.\n")],
@@ -471,7 +474,8 @@ class ValidateTests(unittest.TestCase):
         for text, error in (
                 ("---\nkana: [は]\n---junk\n# Note\n", "must end with a standalone '---' line"),
                 ("---\nkana: [は]\n--- # end\n# Note\n", "must end with a standalone '---' line"),
-                ("---\nkana: [は]\n# Note\n", "declared outside parseable front matter")):
+                ("---\nkana: [は]\n# Note\n", "declared outside parseable front matter"),
+                ("---\ntitle: X\n---bad: ignored\nkana: [は]\n---\nA note.\n", "must end with a standalone '---' line")):
             with self.subTest(text=text):
                 validate.errors.clear()
                 path.write_text(text, encoding="utf-8")
@@ -482,6 +486,11 @@ class ValidateTests(unittest.TestCase):
         path.write_text("---\nkana: [は]\n--- \t\n# Note\n\nText with [a link](../kanji/日.md).\n", encoding="utf-8")
         meta, body = validate.parse(path)
         self.assertEqual({"は": "kana-x"}, validate_kana_notes.check_kana_notes(validate.err, [(path, meta, body)]))
+        self.assertEqual([], validate.errors)
+        example = self.root / "articles" / "example.md"
+        example.write_text("---\nIntro paragraph.\n\n```\nkana: [は]\n```\n", encoding="utf-8")
+        meta, body = validate.parse(example)
+        self.assertEqual({}, validate_kana_notes.check_kana_notes(validate.err, [(example, meta, body)]))
         self.assertEqual([], validate.errors)
 
     def test_non_mapping_or_invalid_yaml_is_an_error(self):

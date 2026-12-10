@@ -121,6 +121,11 @@ def parse(path: Path):
     if article and fields is not None:
         suffix = text[end + 4:after_marker] if after_marker >= 0 else text[end + 4:]
         check_article_kana_declaration(path, header, suffix)
+    if article:
+        current = current_reader_end(text)
+        if current != end and (word_declarations(header, "kana")
+                               or (current >= 0 and word_declarations(text[4:current], "kana"))):
+            err(path, "kana note front matter must end with a standalone '---' line")
     try:
         if article and fields is None and not has_yaml_mapping_root(header):
             return None, text
@@ -275,6 +280,17 @@ def check_kanji_quiz_exclusions_declaration(path: Path, header: str) -> None:
     raw = word_declarations(header, "quiz_exclusions")
     if len(decoded) != len(raw):
         err(path, "'quiz_exclusions' must be a single top-level unquoted key with an inline list")
+
+
+def current_reader_end(text: str) -> int:
+    """Header end as found by the current FrontMatter.kt, which skips '---' lines followed by text."""
+    end = text.find("\n---", 3)
+    while end >= 0:
+        line_end = text.find("\n", end + 1)
+        if not text[end + 4:line_end if line_end >= 0 else len(text)].strip(KOTLIN_WHITESPACE):
+            break
+        end = text.find("\n---", end + 1)
+    return end
 
 
 def check_article_kana_declaration(path: Path, header: str, suffix: str) -> None:
