@@ -17,6 +17,7 @@ import yaml
 
 from validate_scenes import IMAGE_PATH, check_scenes
 from content_language import HEADINGS, read_language
+from validate_kana_notes import check_kana_notes
 
 ROOT = Path(__file__).resolve().parent.parent
 # Kotlin Char.isWhitespace includes Unicode separators, but not U+0085 (NEL).
@@ -117,6 +118,8 @@ def parse(path: Path):
                 if line.partition(":")[0].rstrip(KOTLIN_WHITESPACE) == "typing_hint" else line
                 for line in header.split("\n"))
     article = path.parent.name == "articles"
+    if article and fields is not None and word_declarations(header, "kana"):
+        check_word_list_declaration(path, header, "kana")
     try:
         if article and fields is None and not has_yaml_mapping_root(header):
             return None, text
@@ -283,7 +286,7 @@ def check_android_front_matter(path: Path, fields: dict | None, meta: dict) -> N
         known = WORD_REQUIRED + ["jlpt", "quiz_exclusions", "quiz_distractors", "image", "image_scene",
                                  "typing_hint", "typing_alternatives"]
     else:
-        known = ["title"]
+        known = ["title", "kana"]
     for key in known:
         if key not in meta and key not in fields:
             continue
@@ -721,11 +724,13 @@ def main() -> int:
     titles: dict[str, str] = {}
     word_images: dict[str, str] = {}
     word_metadata: dict[str, dict] = {}
+    articles: list[tuple[Path, dict | None, str]] = []
     for folder in ("kanji", "words", "articles"):
         for path in sorted((ROOT / folder).glob("*.md")):
             meta, body = parse(path)
             if folder == "articles":
                 check_links(path, body)
+                articles.append((path, meta, body))
                 continue
             if meta is None:
                 if not err_count_for(path):
@@ -741,6 +746,7 @@ def main() -> int:
                 check_word_kanji_links(path, meta, body)
             check_body(path, meta, body)
             check_links(path, body)
+    check_kana_notes(err, articles)
     scene_images = check_scenes(err, ROOT, word_metadata, check_image_file)
     from validate_listening import check_listening
     listening_images = check_listening(err, ROOT, check_image_file)

@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import validate
+import validate_kana_notes
 
 
 REPO = validate.ROOT
@@ -397,6 +398,63 @@ class ValidateTests(unittest.TestCase):
         self.assertTrue(body.startswith("---\nIntroduction.\n"))
         validate.check_links(path, body)
         self.assert_error("broken link: missing.md")
+
+    def check_kana_notes(self, *notes):
+        parsed = []
+        for name, header, body in notes:
+            path = self.write(f"articles/{name}.md", header, body)
+            meta, text = validate.parse(path)
+            validate.check_links(path, text)
+            parsed.append((path, meta, text))
+        return validate_kana_notes.check_kana_notes(validate.err, parsed)
+
+    def test_kana_catalog_mirrors_the_app_practice_set(self):
+        catalog = validate_kana_notes.KANA_CATALOG
+        self.assertEqual(208, len(catalog))
+        self.assertTrue({"を", "ヲ", "ぢ", "ヅ", "ん", "ン", "ぴょ", "ピョ", "じゃ"} <= catalog)
+        self.assertFalse({"っ", "ッ", "ゃ", "ャ", "ぁ", "ー", "ヴ", "ゐ", "ゑ"} & catalog)
+
+    def test_kana_note_mapping(self):
+        self.write("articles/japanese-nouns-and-basic-particles.md", "title: Particles", "# Particles\n")
+        owners = self.check_kana_notes(
+            ("kana-particles", "title: は, へ and を as particles\nkana: [は, へ, を, ヲ]",
+             "# は, へ and を\n\nSee [particles](japanese-nouns-and-basic-particles.md).\n"),
+            ("kana-small-ya-yu-yo", "kana: [きゃ, キャ]", "Small ゃ joins the kana before it.\n"),
+            ("kana-sounds-and-mora", "title: Sounds", "# A kana- article without a mapping\n"))
+        self.assertEqual([], validate.errors)
+        self.assertEqual({"は": "kana-particles", "へ": "kana-particles", "を": "kana-particles",
+                          "ヲ": "kana-particles", "きゃ": "kana-small-ya-yu-yo", "キャ": "kana-small-ya-yu-yo"}, owners)
+
+    def test_kana_note_mapping_errors(self):
+        for notes, error in (
+                ([("kana-x", "kana: [っ]", "Text.\n")], "'っ' is not a practice-catalog kana"),
+                ([("kana-x", "kana: [ー, ヴ]", "Text.\n")], "'ー' is not a practice-catalog kana"),
+                ([("kana-x", "kana: [ha]", "Text.\n")], "'ha' is not a practice-catalog kana"),
+                ([("kana-x", "kana: [は, は]", "Text.\n")], "'kana' lists 'は' more than once"),
+                ([("kana-a", "kana: [ら]", "A.\n"), ("kana-b", "kana: [ら, ラ]", "B.\n")],
+                 "'ら' is already mapped by articles/kana-a.md"),
+                ([("particles", "kana: [は]", "Text.\n")], "only allowed in articles/kana-<id>.md"),
+                ([("kana-Big", "kana: [は]", "Text.\n")], "only allowed in articles/kana-<id>.md"),
+                ([("kana-x", "kana: [は]\ntags: [x]", "Text.\n")], "allows only 'title' and 'kana', not: tags"),
+                ([("kana-x", "kana: []", "Text.\n")], "nonempty inline list"),
+                ([("kana-x", "kana: は", "Text.\n")], "nonempty inline list"),
+                ([("kana-x", "kana:\n  - は", "Text.\n")], "Android front matter"),
+                ([("kana-x", "kana: [は]\nkana: [へ]", "Text.\n")], "'kana' must be a single top-level unquoted key"),
+                ([("kana-x", "kana: ['は', \"へ']", "Text.\n")], "'kana' must be a single top-level unquoted key"),
+                ([("kana-x", "kana: [は]", "")], "kana note body is empty"),
+                ([("kana-x", "kana: [は]", "Say <b>wa</b>.\n")], "raw HTML is not allowed in kana notes"),
+                ([("kana-x", "kana: [は]", "![mouth](../images/x.webp)\n")], "images are not allowed"),
+                ([("kana-x", "kana: [は]", "x" * 2001)], "the limit is 2000"),
+                ([("kana-x", "kana: [は]", "[Format](../docs/content-format.md)\n")],
+                 "relative link targets non-imported content"),
+                ([("kana-x", "kana: [" + ", ".join(sorted(validate_kana_notes.KANA_CATALOG)[:81]) + "]", "Text.\n")],
+                 "a note may map at most 80")):
+            with self.subTest(notes=notes):
+                validate.errors.clear()
+                for leftover in (self.root / "articles").glob("*.md"):
+                    leftover.unlink()
+                self.check_kana_notes(*notes)
+                self.assert_error(error)
 
     def test_non_mapping_or_invalid_yaml_is_an_error(self):
         for header in ("", "false", "null", "42", "a scalar", "[one, two]", "- one\n- two",
