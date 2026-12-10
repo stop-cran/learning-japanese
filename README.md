@@ -59,6 +59,7 @@ This repository starts as a collection of standalone articles prompted by specif
 | Writing | [Dakuten, handakuten, small kana and long vowels](articles/dakuten-handakuten-and-small-kana.md) | When does a mark change the consonant, when do two kana share a beat, and when does an extra beat change the word? |
 | Writing | [Katakana for loanwords](articles/katakana-for-loanwords.md) | How do you read combinations like ファ, recognize a borrowed word, and tell what it means in Japanese? |
 | Writing | [Kanji in the whole system: readings, okurigana and furigana](articles/kanji-furigana-and-okurigana.md) | How can 食 sound different in 食べる and 食事, and which kana belong to the word rather than guide its reading? |
+| Writing | [Romaji and typing Japanese](articles/romaji-and-japanese-input.md) | Which romaji spellings (Hepburn, Kunrei, long vowels, particles) will a learner meet, and how does typed romaji become kana? |
 
 ## N5 grammar series
 
