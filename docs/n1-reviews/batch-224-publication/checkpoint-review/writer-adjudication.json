@@ -1,0 +1,68 @@
+{
+  "approved": true,
+  "snapshot": "576bb30bcdf302d7ca19487016d3852d088cca81",
+  "contentCommit": "ec7c5f081fe28f05e91b8be217471d8f9d74ff73",
+  "draftSha256": "1093ee6f0555ecc73a17bda622bf58a458fc673977206b70f5443aa05c3bdcf6",
+  "reviews": [
+    {
+      "facet": "consistency",
+      "actualResponseAndUsageModel": "gpt-6.1-sol",
+      "disposition": "accepted",
+      "receiptSha256": "cbaae25cdc1200c6da8b0236eb4779859565546bf05fa681cdf5d05be6448b3b",
+      "reportSha256": [
+        "482f3eca998b21e29cac211f30393b446ca87852d5605d183d74e185b3c5ebd0"
+      ]
+    },
+    {
+      "facet": "comprehensibility",
+      "actualResponseAndUsageModel": "gemini-4-neon",
+      "disposition": "accepted",
+      "receiptSha256": "64f45ca7e1d0b06c00ce117cee756d5ec28f7565616b470a3221e1e290c68c3c",
+      "reportSha256": [
+        "cfa32507d0120951a2e2dfbda25298b512978ca35c8b5b7f8b8e381a68e14636"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "facet": "comprehensibility",
+      "id": "F1",
+      "status": "resolved",
+      "originalDraftSha256": "9b6db3dc5ba52fc72e085dc8bdad32dd6902f425c294d86069a47e791ecf3001",
+      "issue": "Singling out 工 under Common words implied that 線 and 豊 did not add corresponding entries.",
+      "decision": "The immutable diff shows each retained kanji adds its word in both the reading table and Common words, with its own new Metadata citation. Lines 5 and 13 now distinguish all three parallel edits from the まれ spelling-sentence change. Both reviewers found the revision clear and supported."
+    }
+  ],
+  "openFindings": [],
+  "optional": [
+    {
+      "facet": "consistency",
+      "disposition": "applied",
+      "issue": "Attribute unauthenticated package verification to the delivery receipts.",
+      "decision": "Line 11 now identifies the two receipts, not an implied new download by the text reviewer."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "Avoid briefly implying that KANJIDIC2 lists the two Kanjipedia-only readings.",
+      "decision": "Line 7 explicitly scopes the KANJIDIC2 statement to the following recognition-only list."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "Distinguish missing JMdict entry IDs from missing Dictionary lines.",
+      "decision": "The immutable lint output distinguishes six cards with a Dictionary line but no ID from two cards with no Dictionary line. Line 15 now gives both counts."
+    },
+    {
+      "facet": "writer",
+      "disposition": "applied",
+      "issue": "Name the actual Starter trial inputs, not an unchanged Starter deck.",
+      "decision": "Line 17 specifies sampled N1 and All, and Starter with 稀 added, with or without one additional card; no universal or handset guarantee. Both confirmation reports checked the boundary."
+    }
+  ],
+  "reviewLimits": [
+    "The first-round consistency review found no factual defect; the first comprehensibility review found one low issue. Both unposted first-round reports and receipts are retained. The final v2 reviewers used their own initial findings and the actual diff; neither consulted the other checkpoint report.",
+    "The consistency reviewer freshly read every packet file, its prior report, the diff and selected immutable cards and logs, including the reading-pool evidence and lint breakdown. Signature, CI, membership, sparse-pool and other unchanged claims carry forward its first-round checks. Archive and package downloads were not repeated, dictionaries not refetched and tests not rerun by the checkpoint reviewers.",
+    "The comprehensibility reviewer freshly read the full packet, diff and its prior report, and confirmed F1 resolved and no regression. It did not open external sources or underlying articles in the confirmation. The two reviews cover checkpoint prose, not fresh linguistic, whole-deck or device acceptance."
+  ]
+}
