@@ -1,0 +1,57 @@
+{
+  "approved": true,
+  "snapshot": "898529c74548be4f420596f3d5178ac62e7ccf6b",
+  "contentCommit": "861546fc7f4d0a82da36fac2ca94e5f59e727d87",
+  "draftSha256": "8c3741b59e4e80b0639919300c335e8fc02710d4883c3de4008b4e8dff362b8d",
+  "reviews": [
+    {
+      "facet": "consistency",
+      "actualResponseAndUsageModel": "gpt-6.1-sol",
+      "disposition": "accepted",
+      "receiptSha256": "61a3e748e8a9ae38ec9de9202fba50926511636e19e9f1f3e440c131887358dc",
+      "reportSha256": [
+        "2fad582445bc87d5c914ee028d413473cb4928474b3b3525b36d76348f2a8604"
+      ]
+    },
+    {
+      "facet": "comprehensibility",
+      "actualResponseAndUsageModel": "gemini-4-neon",
+      "disposition": "accepted",
+      "receiptSha256": "d46770596c0c3335ce9b4d0ef604b09b163cdf618d5867edb54d1ec7ae69056d",
+      "reportSha256": [
+        "92fd827988ee5a69b25201cd4551f0bdb45ce62ada493b0812fd918d0bb1d86a"
+      ]
+    }
+  ],
+  "findings": [],
+  "openFindings": [],
+  "optional": [
+    {
+      "facet": "consistency",
+      "issue": "Attribute test/validator results more explicitly.",
+      "decision": "The checkpoint reports writer and CI results, not an independent rerun by every reviewer.",
+      "disposition": "not applied"
+    },
+    {
+      "facet": "comprehensibility",
+      "issue": "Gloss KanaOnly.",
+      "decision": "The wording contrasts all three actual grades and identifies the written-answer cue. The linked report explains partial kana recognition.",
+      "disposition": "not applied"
+    },
+    {
+      "facet": "comprehensibility",
+      "issue": "Expand the tiny-deck sentence.",
+      "decision": "The brief sentence distinguishes an unavailable prompt from a success without making a claim about arbitrary pools.",
+      "disposition": "not applied"
+    },
+    {
+      "facet": "comprehensibility",
+      "issue": "State that review is not native-speaker certification.",
+      "decision": "The scope and linked limitations are explicit and the draft makes no native-speaker claim.",
+      "disposition": "not applied"
+    }
+  ],
+  "reviewLimits": [
+    "Both reviewers read the four supplied checkpoint files in full. Live HTTP, delivery downloads, grading and device behavior were not independently rerun by these wording reviewers."
+  ]
+}

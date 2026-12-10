@@ -1,0 +1,130 @@
+{
+  "approved": true,
+  "snapshot": "898529c74548be4f420596f3d5178ac62e7ccf6b",
+  "contentCommit": "861546fc7f4d0a82da36fac2ca94e5f59e727d87",
+  "draftSha256": "8c3741b59e4e80b0639919300c335e8fc02710d4883c3de4008b4e8dff362b8d",
+  "reviews": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b225-checkpoint-reviews/consistency-f5b42250cb68-receipt.json",
+      "receiptSha256": "61a3e748e8a9ae38ec9de9202fba50926511636e19e9f1f3e440c131887358dc",
+      "boundary": "b225-checkpoint-launch-consistency.json",
+      "reviewedDraftSha256": "8c3741b59e4e80b0639919300c335e8fc02710d4883c3de4008b4e8dff362b8d",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 11
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 11
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b225-checkpoint-reviews/comprehensibility-905730e3fab8-receipt.json",
+      "receiptSha256": "d46770596c0c3335ce9b4d0ef604b09b163cdf618d5867edb54d1ec7ae69056d",
+      "boundary": "b225-checkpoint-launch-comprehensibility.json",
+      "reviewedDraftSha256": "8c3741b59e4e80b0639919300c335e8fc02710d4883c3de4008b4e8dff362b8d",
+      "observedResponseModels": {
+        "gemini-4-neon": 11
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 11
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewStages": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b225-checkpoint-reviews/consistency-f5b42250cb68-receipt.json",
+      "receiptSha256": "61a3e748e8a9ae38ec9de9202fba50926511636e19e9f1f3e440c131887358dc",
+      "boundary": "b225-checkpoint-launch-consistency.json",
+      "reviewedDraftSha256": "8c3741b59e4e80b0639919300c335e8fc02710d4883c3de4008b4e8dff362b8d",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 11
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 11
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b225-checkpoint-reviews/comprehensibility-905730e3fab8-receipt.json",
+      "receiptSha256": "d46770596c0c3335ce9b4d0ef604b09b163cdf618d5867edb54d1ec7ae69056d",
+      "boundary": "b225-checkpoint-launch-comprehensibility.json",
+      "reviewedDraftSha256": "8c3741b59e4e80b0639919300c335e8fc02710d4883c3de4008b4e8dff362b8d",
+      "observedResponseModels": {
+        "gemini-4-neon": 11
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 11
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "start": "2026-12-10T02:22:19.531Z",
+      "end": "2026-12-10T02:23:29.836Z"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "start": "2026-12-10T02:24:20.782Z",
+      "end": "2026-12-10T02:26:16.476Z"
+    }
+  ],
+  "openFindings": [],
+  "findings": [],
+  "optional": [
+    {
+      "facet": "consistency",
+      "issue": "Attribute test/validator results more explicitly.",
+      "decision": "The checkpoint reports writer and CI results, not an independent rerun by every reviewer.",
+      "disposition": "not applied"
+    },
+    {
+      "facet": "comprehensibility",
+      "issue": "Gloss KanaOnly.",
+      "decision": "The wording contrasts all three actual grades and identifies the written-answer cue. The linked report explains partial kana recognition.",
+      "disposition": "not applied"
+    },
+    {
+      "facet": "comprehensibility",
+      "issue": "Expand the tiny-deck sentence.",
+      "decision": "The brief sentence distinguishes an unavailable prompt from a success without making a claim about arbitrary pools.",
+      "disposition": "not applied"
+    },
+    {
+      "facet": "comprehensibility",
+      "issue": "State that review is not native-speaker certification.",
+      "decision": "The scope and linked limitations are explicit and the draft makes no native-speaker claim.",
+      "disposition": "not applied"
+    }
+  ],
+  "packets": [
+    {
+      "folder": "b225-checkpoint-review-898529c74548",
+      "label": "packet",
+      "inventorySha256": "742a2ef634ecfb40e556c22dca6ec61b42cbbce7bcf62331f142fc52dd7c8aa1"
+    }
+  ],
+  "reviewLimits": [
+    "Both reviewers read the four supplied checkpoint files in full. Live HTTP, delivery downloads, grading and device behavior were not independently rerun by these wording reviewers."
+  ],
+  "writerAdjudication": {
+    "source": "b225-checkpoint-adjudication.json",
+    "sha256": "fcaa5941a4807ef24d6133042962ac185415413fa3a1d14a23fa22fdd78efe3b"
+  }
+}
