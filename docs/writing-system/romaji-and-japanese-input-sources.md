@@ -27,7 +27,7 @@ Hepburn as the current official basis and Kunrei as the former main table that l
 | Direct test of Microsoft IME, this machine: Windows 11 build 26300.10248, `IMJPTIP.DLL` 10.0.26100.10248, romaji style `MS-IME` (default), hiragana mode, each string committed with Enter in a test window | `konnichiwa` → こんいちわ; `konnnichiha` → こんにちは; `kinnenn` → きんえん; `kin'en` and `kinnen` → きんえ + letter n; `hon` → ほ + letter n, `honn` → ほん; `kanji` → かんじ; `kitte` → きって; `gakkou` → がっこう; `maccha` → まっちゃ; `matcha` → ま + letter t + ちゃ; `ko-hi-` → こーひー, then F7 → コーヒー; `toukyou` → とうきょう; `ookii` → おおきい; `oosaka` → おおさか; `watashiha` → わたしは; `wo` → を; `o` → お; `xtu`, `ltu` → っ; `axtu` → あっ; `la` → ぁ; `xya` → ゃ; `di` → ぢ; `du` → づ; `shi`/`si` → し; `tsu`/`tu` → つ; `fu`/`hu` → ふ; `ji`/`zi` → じ; `ha` → は; `he` → へ; `shimbun` → し + letter m + ぶ + letter n; `tempura` → て + letter m + ぷら. |
 | [kanji-cards-android 0f1ddcd](https://github.com/stop-cran/kanji-cards-android/tree/0f1ddcd3d932e485c597e5da98aca938e920aa5e): `core/.../kana/KanaCatalog.kt`, `core/.../content/Romaji.kt`, `core/.../markdown/Markdown.kt` | The Kana practice labels を wo, ぢ di (also accepts ji), づ du (also zu), shi, chi, tsu, fu, ji; inline code spans render; reading search maps ō to おう. |
 | [Wikipedia, Japanese phonology](https://en.wikipedia.org/wiki/Japanese_phonology), revision 1390302499 (as in the pilot's record) | /r/ prototypically an apical tap. |
-| Word cards in this repository: 東京, 春, ローマ字, 抹茶, ビール, ビル, 大阪, 学校, 時計, コーヒー, 禁煙, 大きい, 切手, 漢字, こんにちは | Readings and glosses for linked words. |
+| Word cards in this repository: 東京, 春, ローマ字, 抹茶, ビール, ビル, 大阪, 学校, 時計, コーヒー, 禁煙, こんにちは (linked); 大きい, 切手, 漢字 (glosses checked, not linked) | Readings and glosses. |
 
 ## Approximations and editorial choices
 
@@ -96,3 +96,14 @@ Findings and resolutions in the revised snapshot:
 - Optional items adopted: a one-line answer to the opening question (GPT); quoted ローマ字 gloss (Claude).
 - Branch behind main (Claude limit): rebased before publication; manifest regenerated. Articles 1 and 3 reached main during
   review, so their plain-text references became links.
+
+Confirmation pass on revised snapshot `e00b45b1e` by the same three reviewers: Gemini 4 Neon correctness CLEAN, scoped
+coverage CLEAN, all its items resolved; Claude Opus 5.5 all facets CLEAN, all items resolved (branch-behind-main partially,
+since main moved again before publication); GPT-6.2 Sol scoped coverage CLEAN, all items resolved, one new minor regression:
+"Passports drop most long vowels" suggests the vowel itself vanishes. **Resolved** before publication with the reviewer's
+wording ("Passport spellings usually do not show vowel length"). Optional polish adopted: `nn` in backticks and "only for
+typing" (Claude); "in Microsoft IME" in the ー row (GPT); the word-card row above split into linked and gloss-checked words
+(Claude). These last edits use the reviewers' own remedies and were not sent for a further pass.
+
+Remaining limits: no Android device or phone keyboard was tested; Google Japanese Input was checked from its public table,
+not run.

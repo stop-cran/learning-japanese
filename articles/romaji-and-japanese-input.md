@@ -71,7 +71,7 @@ The official rules allow two ways of showing length. With marks, a long vowel ge
 Without marks, the vowels are spelled as in kana: Oosaka, gakkou. Long い and the えい spelling are usually
 written ii and ei, as in [時計](../words/時計.md)（とけい, tokei, "clock"）.
 
-Passports drop most long vowels by default: a family name 大野（おおの）is ONO, though the holder can ask for
+Passport spellings usually do not show vowel length: a family name 大野（おおの）is ONO, though the holder can ask for
 OONO or OHNO.
 
 This series spells long vowels kana by kana, without macrons: おう is ou, えい is ei, and katakana ー repeats the
@@ -118,7 +118,7 @@ The key rule for typing: **type the kana, not the sound.** Keys to press are sho
 | --- | --- |
 | ん | `nn` (one `n` is enough before most consonants: `kanji` gives かんじ, "kanji") |
 | small っ | the next consonant twice: `kitte` (きって, "stamp") |
-| ー | the hyphen key: `ko-hi-` gives こーひー; F7 makes it コーヒー |
+| ー | the hyphen key: `ko-hi-` gives こーひー; in Microsoft IME, F7 makes it コーヒー |
 | particle は, へ | `ha`, `he` |
 | を | `wo` (`o` gives お) |
 | ぢ, づ | `di`, `du` (`ji`, `zu` give じ, ず) |
@@ -144,7 +144,7 @@ names on signs, but you no longer need it to read Japanese or to learn how a wor
 
 This is the last article in the writing-system series. To see how romaji fits with kanji, hiragana and katakana,
 return to the overview, [Four ways to write Japanese](japanese-writing-system-overview.md). To practise reading
-kana, use the app's Kana section. It labels kana in Hepburn, except を as wo and ぢ, づ as di, du: older spellings that keep them apart from お, じ and ず (it also accepts ji and zu). There, ん is labelled n; nn is only a typing habit.
+kana, use the app's Kana section. It labels kana in Hepburn, except を as wo and ぢ, づ as di, du: older spellings that keep them apart from お, じ and ず (it also accepts ji and zu). There, ん is labelled n; `nn` is only for typing.
 
 ## Sources
 
