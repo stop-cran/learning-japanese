@@ -1,0 +1,63 @@
+{
+  "candidate": "70bf8e161a9f0e37cb444b3ff32950fefe55e9bd",
+  "base": "7db53a24dc9c4f243af9ab7f7a32b38c02bfcff4",
+  "manifestSha256": "03c13dbc5acc4b5332abb05448f2c8d95a20ec5b2f720ae5ecd25b84bd498207",
+  "exits": {
+    "audit": 0,
+    "quiz_safety": 0,
+    "reading_exposure": 0,
+    "reading_options": 0,
+    "lint": 1,
+    "meta_scan": 0,
+    "word_quiz": 0,
+    "budget": 0,
+    "grammar": 0
+  },
+  "lintSha256": "acbfa01e1d4d01e107032096fa8284f2a198a0630075589e1a9c025ee44463f5",
+  "lintErrors": [
+    "ERROR kanji/束.md: metadata reading つか has no Readings row",
+    "ERROR kanji/束.md: metadata reading つか.ねる has no Readings row",
+    "ERROR kanji/肇.md: unknown keys ['phonetic']",
+    "ERROR kanji/肇.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/胤.md: tags ['jlpt-n1', 'grade-9', 'compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/脩.md: unknown keys ['phonetic']",
+    "ERROR kanji/脩.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/脹.md: unknown keys ['phonetic']",
+    "ERROR kanji/脹.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/落.md: metadata reading お.ち has no Readings row"
+  ],
+  "lintWarnings": [
+    "WARN  kanji/国.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/国.md: no quizOnyomi",
+    "WARN  kanji/国.md: no quizKunyomi",
+    "WARN  kanji/束.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/束.md: no quizOnyomi",
+    "WARN  kanji/束.md: no quizKunyomi",
+    "WARN  kanji/脹.md: チョウ example 膨張 does not declare 脹 in kanji:",
+    "WARN  kanji/落.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/落.md: no quizOnyomi",
+    "WARN  kanji/落.md: no quizKunyomi",
+    "WARN  words/国内.md: no Dictionary: line",
+    "WARN  words/外国.md: no Dictionary: line",
+    "WARN  words/威張る.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/膨らます.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/膨らむ.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/落ちる.md: no Dictionary: line"
+  ],
+  "sharedSpellingWarnings": [
+    "WARN  kanji/脹.md: チョウ example 膨張 does not declare 脹 in kanji:"
+  ],
+  "retainedReadingRowGaps": {
+    "kanji/束.md": [
+      "つか",
+      "つか.ねる"
+    ],
+    "kanji/落.md": [
+      "お.ち"
+    ]
+  },
+  "legacyQuizSafetySha256": "a5d7275b205b0e13c6808cdbffd76db34fd87bdccaacb41eb3ca6fbb4391e5cc",
+  "legacyQuizSafetyErrors": 0,
+  "legacyQuizSafetyWarnings": 41,
+  "limits": "Legacy lint rejects the allowed phonetic field and expects an unclassified structure. The 束 and 落 metadata-reading errors concern unchanged front matter and unchanged reading rows on retained cards (B228 edits only their example cells and notes); 束 discloses its gap, 落 does not and is recorded as a pre-existing limit. The 脹 warning is the established shared-spelling pattern: 膨張 carries 膨 and 張 and names 膨脹 with a link to 脹. Other warnings target unchanged word text or unchanged retained headers. Current validation, sampled actual choices and external device verification are distinct."
+}
