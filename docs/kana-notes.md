@@ -18,7 +18,8 @@ Evidence (app inspected read-only at kanji-cards-android `0f1ddcd`, full history
   same flat reader (`key: value` lines, inline `[a, b]` lists, unknown keys kept in a map and ignored) already existed.
   Every app source revision therefore imports a note as a normal article and ignores `kana`. This is source-level
   evidence: the app has no tagged releases, and no APK was run against a note fixture (to be covered by #193's
-  old-content tests and before the pilot is published).
+  old-content tests and before the pilot is published; #193 has since run a fixture of the same shape, see
+  [kana-notes-pilot.md](kana-notes-pilot.md#not-included-or-limited)).
 - Unknown keys never reject an article; a header line without `:` only makes the whole file plain text (the validator
   already enforces the flat subset through `check_android_front_matter`, now including `kana`). The first reader ended
   the header at the first line starting with `---`; the current one skips such a line if text follows. Notes therefore
@@ -83,9 +84,10 @@ marked skip. Total: **23 notes**, 6 pilot + 17 in three batches. They map 159 of
 
 ### Pilot (6)
 
-Status: the six notes are written (`articles/kana-*.md`); sources, claim-by-claim reconciliation and review are in
-[kana-notes-pilot.md](kana-notes-pilot.md). The table below is the original plan; the pilot record states what the
-notes actually claim.
+Status: the six notes are written (`articles/kana-*.md`); sources, claim-by-claim reconciliation and the review record
+are in [kana-notes-pilot.md](kana-notes-pilot.md). The table below is the original plan; the review changed some
+claims (for example the r-row l-variant and the ふ "phew" comparison were dropped), and the pilot record states what
+the notes actually claim.
 
 | Note | Kana | Reason | Sources | May claim |
 |---|---|---|---|---|
@@ -177,5 +179,5 @@ One independent reviewer, GPT-6.2 Sol (`gpt-6.2-sol`, a different model family f
 | Minor: hedging (Tokyo scope, approximations, Shimbashi, apostrophe, utterance-initial /r/, "shoot/food", long vowels in hiragana, handwriting splits) | Resolved in the selection list |
 | Minor: ふ weakening toward h unsupported | Withdrawn in part: S4 ("Voiceless bilabial fricative") reports it as "some descriptions"; kept hedged |
 | Minor: S7 missing SVGs, ハ source, コ/ユ and ヌ/ス wording, れ/わ/ね links, は/ほ rationale, #82 link gating | Resolved |
-| Minor: "every released reader" is source evidence only; runtime validation and parser epoch for #193 | Resolved in wording and contract; a run of the real importer on a note fixture remains for #193 and before the pilot is published |
+| Minor: "every released reader" is source evidence only; runtime validation and parser epoch for #193 | Resolved in wording and contract; a run of the real importer on a note fixture remained for #193 and before the pilot is published. #193 has since run a fixture of the same shape through the old JVM importer and the new archive-to-Room path (compatibility evidence, not a test of the real notes) |
 | Optional: 86 cards share two generic notes | Recorded as an optional #193 consideration |

@@ -11,6 +11,8 @@ These four katakana are built from short strokes and one long stroke. Check two 
 - **ツ** (tsu): two short strokes side by side at the top, then a long stroke that **falls** from the top right.
 - **ソ** (so): one short stroke, then a long stroke that **falls** from the top right.
 
+**In print:** the short strokes of ツ and ソ usually stand steeper; in シ and ン they lie flatter.
+
 **Practice:** write each one slowly, short strokes first. Notice where the long stroke starts: the lower left for シ and ン, the top right for ツ and ソ.
 
 For how シ and ツ sound, see [Hiragana and katakana: sounds and rhythm](kana-sounds-and-mora.md). ン is the katakana form of ん, described in [ん is a beat of its own](kana-n.md).

@@ -61,9 +61,9 @@ This repository starts as a collection of standalone articles prompted by specif
 | Writing | [Kanji in the whole system: readings, okurigana and furigana](articles/kanji-furigana-and-okurigana.md) | How can 食 sound different in 食べる and 食事, and which kana belong to the word rather than guide its reading? |
 | Writing | [Romaji and typing Japanese](articles/romaji-and-japanese-input.md) | Which romaji spellings (Hepburn, Kunrei, long vowels, particles) will a learner meet, and how does typed romaji become kana? |
 
-Kana notes (`articles/kana-*.md`) are short pages tied to individual kana by a `kana:` front-matter line, so the kana
+Kana notes are `articles/kana-*.md` pages with a `kana:` front-matter line that ties them to individual kana, so the kana
 study view can show them beside the character. They are listed in [docs/kana-notes.md](docs/kana-notes.md), not in this
-table.
+table; `articles/kana-sounds-and-mora.md` has no `kana:` line and is a series article in the table above.
 
 ## N5 grammar series
 

@@ -23,7 +23,7 @@ distinct kana (checked mechanically against the files and `tools/validate_kana_n
 | `kana-shi-tsu-so-n-katakana` | シ ツ ソ ン | 4 |
 | `kana-sa-ki-handwriting` | さ き | 2 |
 
-Links are literal and point to existing pages only: published articles 1–4 and 6 (`kana-sounds-and-mora.md`,
+Links are literal and point to existing pages only: published articles 2, 4 and 6 (`kana-sounds-and-mora.md`,
 `katakana-for-loanwords.md` and `romaji-and-japanese-input.md`) and the two particle lessons, word and kanji cards, and
 the pilot's own `kana-n.md`. There are no links to unshipped notes (`kana-shi-chi-tsu`, `kana-wa-ne`,
 `kana-small-ya-yu-yo`).
@@ -54,39 +54,38 @@ the pilot's own `kana-n.md`. There are no links to unshipped notes (`kana-shi-ch
 | Claim in the note | Evidence |
 | --- | --- |
 | は, へ and を written so as particles and read wa, e, o | 現代仮名遣い 第2; 2025 notice note 7. |
-| Inside words は = ha, へ = he (花, 部屋) | Word cards 花 (はな), 部屋 (へや). |
-| こんにちは and こんばんは end in は read wa | 現代仮名遣い 第2 examples; article 2 source record (Kotobank: greetings shortened from 今日は…, 今晩は…). |
-| を is read o, the same as お; used almost only as the particle; ヲ rare, katakana form | Wo (kana) rev 1385918754. |
+| In most words は = ha and へ = he (花, 部屋); the two greetings こんにちは and こんばんは are exceptions that end in は read wa | Word cards 花 (はな), 部屋 (へや); 現代仮名遣い 第2 examples (the greetings are listed under は); article 2 source record (Kotobank: greetings shortened from 今日は…, 今晩は…). |
+| を is read o, the same as お, in standard Japanese; used almost only as the particle; ヲ rare, katakana form | Wo (kana) rev 1385918754 (secondary); the 現代仮名遣い sound comparison table lists お and the particle を in the same オ group (found in the correctness review). "Almost all modern speakers" was dropped: the standard is not a population estimate. |
 | Government romanization writes the particle and を/ヲ as o; older wo survives in some older systems and in names | 2025 notice main table (ヲ = o) and note 7; its comparison table (1954 Table 2 wo "sometimes used in proper names"); Wo (kana): wo in Nihon-shiki and traditional Hepburn. |
-| The app's practice cards label を and ヲ wo so they do not share a label with お and オ; the label names the kana and is not an instruction to say w | `KanaCatalog.kt` (を/ヲ = `wo`, no alternate; お/オ = `o`); the series rule "romaji names a kana, not its exact sound" in `docs/writing-system/series-style.md`; the 2025 notice for the contrast. The note does not say which typed answers are accepted: a typed `o` for を/ヲ is a separate Android change (kanji-cards-android#195, not shipped), so the wording stays true when it lands. |
+| The app's practice cards label は ha and へ he (their sounds inside words) and を and ヲ wo; the labels name the kana and are not instructions to say w | `KanaCatalog.kt` (は = `ha`, へ = `he`, を/ヲ = `wo`, no alternates; お/オ = `o`); the series rule "romaji names a kana, not its exact sound" in `docs/writing-system/series-style.md`; the 2025 notice for the contrast. The は/へ clause was added in the consistency review: the typed answer is the label, so a learner who has just read "は is read wa" must not be left to guess. The note does not say which typed answers are accepted: a typed `o` for を/ヲ is a separate Android change (kanji-cards-android#195, not shipped), so the wording stays true when it lands. |
 | Example sentences 私は学生です, 駅へ行きます, 水を飲みます | Ordinary textbook sentences, as in article 2; readings are plain hiragana. |
-| On a computer keyboard the keys wo give を and o gives お | `articles/romaji-and-japanese-input.md` (typing table) and its source record `docs/writing-system/romaji-and-japanese-input-sources.md`. Limits stated there: Microsoft IME was tested; phone keyboards were not verified, so the note says "computer keyboard". |
+| With a Japanese romaji input method on a computer, the keys wo give を and o gives お | `articles/romaji-and-japanese-input.md` (typing table) and its source record `docs/writing-system/romaji-and-japanese-input-sources.md`; the correctness review also read Mozc's pinned romaji table (`wo` → を, `o` → お). Limits: Microsoft IME was tested; phone keyboards were not verified, so the note says "on a computer". |
 
 ### kana-n
 
 | Claim in the note | Evidence |
 | --- | --- |
-| ん is the one basic kana that is a consonant without a vowel; a full beat; ほん is two beats, にほん three | N (kana); Japanese phonology (mora); Japan Foundation (Toda) via article 2; counted on the word cards 本 and 日本. |
-| m-like before p, b, m (新聞); ng-like before k, g (銀行); n-like before t, d, n (今度); nasal vowel before a vowel, y, w (電話); varies at the end of a word | Japanese phonology rev 1390302499; TUFS 02-03-01 and 02-04-01. Word readings from the cards. |
-| Practice: しんぶん (lips close), ぎんこう (back of the tongue lifts) | Same sources; a listening/speaking action, not a source claim. |
-| 禁煙 is four beats and 記念 three; kin'en, kinen | Beat count of きんえん and きねん; apostrophe from 2025 notice note 4. |
-| The app labels ん n; on a computer keyboard you usually type nn for it | `KanaCatalog.kt`; typed ん must be exactly `n`. Keyboard typing: `articles/romaji-and-japanese-input.md` (ん is `nn`; one `n` suffices before most consonants, hence "usually"); Microsoft IME tested, phone keyboards not verified. |
+| ん is the one basic kana with no vowel in it; a full beat, about as long as the kana beside it; ほん is two beats, にほん three | N (kana); Japanese phonology (mora); Japan Foundation (Toda) via article 2; TUFS 02-03-01 (roughly equal length as a practice instruction); counted on the word cards 本 and 日本. "A consonant without a vowel" was dropped as a phonetic over-statement. |
+| Common patterns: m-like before p, b, m (the first ん of 新聞); ng-like before k, g (銀行); n-like before t, d, n (今度); nasal vowel, with air through the nose, before a vowel, y, w (電話); varies before a pause (ほん said alone) | Japanese phonology rev 1390302499; TUFS 02-03-01 and 02-04-01; the correctness review also read Youngberg (Glossa 2024) on ほん alone versus before a particle. Word readings from the cards. |
+| Practice: しんぶん (lips close for the first ん), ぎんこう (back of the tongue lifts) | Same sources; a listening/speaking action, not a source claim. |
+| 禁煙 is four beats (き・ん・え・ん) and 記念 three (き・ね・ん); in romaji an apostrophe separates ん from a following vowel or y: kin'en, kinen | Beat count of きんえん and きねん; apostrophe from 2025 notice note 4. |
+| The app labels ん n, so that is what you type in its practice; with a Japanese romaji input method on a computer, nn enters ん | `KanaCatalog.kt`; typed ん must be exactly `n` (nn is rejected). Keyboard typing: `articles/romaji-and-japanese-input.md` (ん is `nn`; one `n` suffices before most consonants); Microsoft IME tested, phone keyboards not verified. |
 
 ### kana-r-row
 
 | Claim in the note | Evidence |
 | --- | --- |
-| A quick single tap of the tongue tip behind the upper front teeth; not English r; not d or n where the tongue first closes | TUFS 01-02-01; Japanese phonology (apical tap); Help:IPA/Japanese (American "atom"). |
-| Practice with American English "better" | Flap consonant rev 1386820727 (intervocalic /t, d/ tap). The note says American English. |
-| It can sound like r, l or d; more like l at the start of a phrase and in り | Japanese phonology ([l] variant, especially utterance-initially and before i). The note does not claim how often learners hear it. |
-| る ends in a small loop, ろ has none; れ ends with a flick up and to the right | App stroke data: る 1 stroke with an end loop, ろ 1 stroke without, れ 2 strokes with a kick up and right; rendering below. |
+| A quick tap: the tongue tip touches the ridge behind the upper front teeth very briefly and lightly, then flicks away; not the English r; not a d or n held against the ridge | TUFS 01-02-01; Japanese phonology (apical tap); Help:IPA/Japanese (American "atom"). Changed in the correctness review: a tap also makes a brief closure, so the earlier "not a d or n, where the tongue first closes" taught the wrong distinction; the note now contrasts a brief tap with a held d or n (Arai, Interspeech 2013, on brief closure and variants). |
+| Practice with American English "better", where the tt is often a tap | Flap consonant rev 1386820727 (intervocalic /t, d/ tap); Ooigawa (2016) found the North American flap the closest English consonant for Japanese listeners. The note says American English and "often". |
+| The sound varies with the speaker and its place in the word; to an English ear it can come across as r, l or d; a light tap is a good target, not one exact sound | Japanese phonology ([l] a common variant); Arai (2013) on stop, tap and approximant variants. The earlier claim that it sounds "more like l at the start of a phrase and in り" was dropped: Arai describes phrase-initial /r/ as often stop-like and lateral or stop-like outputs before /i/ only as observations, so the specific environments exceeded the evidence the reviewers could confirm. |
+| る ends in a small loop, ろ has none; れ ends with a flick up and to the right; ね ends in a loop and わ curves inward | App stroke data (re-checked at `9420e4c`): る 1 stroke with an end loop, ろ 1 stroke without, れ 2 strokes whose second ends up and to the right; ね's second stroke crosses itself (a loop, total turn about 404°), わ's second stroke curves (about 168°) without crossing; rendering below. |
 | ロ is a closed square of three strokes; it looks almost like 口 | Stroke data (ロ 3 strokes); Unicode confusables (visual only). |
 
 ### kana-fu
 
 | Claim in the note | Evidence |
 | --- | --- |
-| Lips, not teeth; gently blowing out a candle; close to the f of "phew"; sometimes nearer to the h of "who" | TUFS 03-06-01 (candle image is the source's; the note presents it as a practice image); Help:IPA/Japanese ("phew"); Japanese phonology and Voiceless bilabial fricative (weak or no lip friction; hedged as "some speakers"). |
+| Lips, not teeth; gently blowing out a candle; the upper teeth stay away from the lower lip; some speakers make it so lightly that it is little more than a breath | TUFS 03-06-01 (candle image is the source's; the note presents it as a practice image); Japanese phonology and Voiceless bilabial fricative (weak or no lip friction; hedged as "some speakers"). The earlier "close to the f of phew" and "h of who" comparisons were dropped in the review: three reviewers found "phew" points back at the teeth-on-lip f the note says to avoid, and the "who" comparison was not verified. |
 | ふ has four strokes (top, central curve, small left, small right); fonts draw the small strokes differently; フ is one stroke | App stroke data (ふ 4, フ 1, KanjiVG); font renders (below). |
 | The app labels both fu | `KanaCatalog.kt`; consistent with the 2025 notice (フ = fu). |
 | ファ フィ フェ フォ are taught in the loanwords article | Real link to `katakana-for-loanwords.md` (published). |
@@ -100,13 +99,14 @@ the pilot's own `kana-n.md`. There are no links to unshipped notes (`kana-shi-ch
 | ツ: two short strokes side by side at the top, then a long stroke falling from the top right | Stroke data: 3 strokes; dots side by side; long stroke from (84.6,28) to (38,88). |
 | ソ: one short stroke, then a long stroke falling from the top right | Stroke data: 2 strokes, long stroke from the top right. |
 | Practice: short strokes first; watch where the long stroke starts | A writing action derived from the table above. |
+| In print the short strokes of ツ and ソ usually stand steeper and those of シ and ン lie flatter | Added from the correctness and comprehensibility reviews, which found that stroke direction is invisible on a static glyph. App stroke data (author re-check at `9420e4c`): the short strokes run about 34-37° below horizontal in シ, 42° in ン, 65-71° in ツ and 59° in ソ. Reviewers saw the same ordering in Meiryo, BIZ UDGothic, MS Gothic and Yu Gothic; "usually" because it was checked in a few fonts only. |
 | ン is the katakana of ん | Link to `kana-n.md`. The note does not describe the sounds of シ and ツ (the future `kana-shi-chi-tsu` note covers them). |
 
 ### kana-sa-ki-handwriting
 
 | Claim in the note | Evidence |
 | --- | --- |
-| Some fonts join the bottom curve to the stroke above; school textbooks show it separate; same kana either way | NDL Reference DB id 1000237298; Sa and Ki pages (rev above); font renders: separate in Noto Sans JP, Klee One, UD Digi Kyokasho; joined in Yu Gothic, Meiryo, Noto Serif JP, Yu Mincho. The note says "some fonts" and does not say which one the app shows. |
+| Some fonts join the bottom curve to the stroke above; school handwriting textbooks show it separate; same kana either way | NDL Reference DB id 1000237298 (the library found separate shapes in the primary-school Japanese-language (国語) and handwriting (書写) textbooks and joined shapes in some other subjects' books, so "school textbooks" was narrowed to "school handwriting textbooks" after the correctness review); Sa and Ki pages (rev above); font renders: separate in Noto Sans JP, Klee One, UD Digi Kyokasho; joined in Yu Gothic, Meiryo, Noto Serif JP, Yu Mincho. The note says "some fonts" and does not say which one the app shows. |
 | Textbook form: さ three strokes (short horizontal, slanting stroke, bottom curve), き four (two short horizontals, slanting stroke, bottom curve) | App stroke data (さ 3, き 4; the bottom curve is a separate stroke in KanjiVG). |
 | The app's stroke reference also has three and four strokes | `kana-strokes.json`. |
 
@@ -134,8 +134,11 @@ faces are described as "some fonts". A claim that り is joined in some fonts co
   archive-to-Room path, which is compatibility evidence, not a visual test of these notes. Real-note device acceptance
   is separate and is not claimed here.
 - Quiz safety: the notes state the app's romaji labels. They are meant to be shown at introduction or after an answer,
-  not before a recall prompt. When a note is shown is the delivered app's behavior (#196). The #193 report gives the
-  rule as: shown until the first scored review across modes of the same script, and an unanswered Study view is not
-  lasting exposure. No note reveals an answer on its own beyond its stated label. The consistency review inspects
-  the app code at `9420e4c`; this record does not re-derive the rule.
+  not before a recall prompt. The consistency review read the app at `9420e4c`: the note is expanded on the Study
+  (introduction) screen, which already shows the kana, its "romaji" label and stroke count, and collapsed after a wrong
+  multiple-choice answer, a wrong typed answer or an unrecognized drawing; it is never shown on an unanswered
+  question screen, and only when the UI language equals the source `baseLanguage`. The #193 coordinator's summary of
+  the exposure rule (shown until the first scored review across modes of the same script; an unanswered Study view is
+  not lasting exposure) is stated here as reported and was not re-derived. No note reveals an answer on its own
+  beyond its stated label.
 - A typed `o` answer for を and ヲ (kanji-cards-android#195) has not shipped; the particle note does not depend on it.
