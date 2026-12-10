@@ -1,0 +1,30 @@
+{
+  "candidate": "1b3cedc5c03d73153f8608a3e15dfb76f86a7c01",
+  "base": "468eb52041cfa4993cc5e3484f0af4cb5d51b4e2",
+  "exits": {
+    "audit": 0,
+    "quiz_safety": 1,
+    "reading_exposure": 0,
+    "reading_options": 0,
+    "lint": 1,
+    "meta_scan": 0,
+    "word_quiz": 0,
+    "budget": 0,
+    "grammar": 0
+  },
+  "lintSha256": "dce2d5e3b4b43f161591351705e1ca7307ec3186180aaa3d265937565a82765a",
+  "lintErrors": [
+    "ERROR kanji/綺.md: unknown keys ['phonetic']",
+    "ERROR kanji/綺.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/麗.md: unknown keys ['phonetic']",
+    "ERROR kanji/麗.md: tags ['jlpt-n1', 'grade-8', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-8', 'structure-unclassified']"
+  ],
+  "lintWarnings": [
+    "WARN  kanji/綺.md: キ example きれい does not declare 綺 in kanji:",
+    "WARN  kanji/麗.md: レイ example きれい does not declare 麗 in kanji:"
+  ],
+  "legacyQuizSafetySha256": "7bb20e540ea0be3b309bcedfa3e471c6655660293f94a0f688db382e1592f3a0",
+  "legacyQuizSafetyErrors": 3,
+  "legacyQuizSafetyWarnings": 20,
+  "limits": "Legacy lint assumes every card has an unclassified structure and no phonetic field, and does not recognize the alternate written form of a kana-headed word. Meaning/reading/typing options and present-day validator results are separate."
+}
