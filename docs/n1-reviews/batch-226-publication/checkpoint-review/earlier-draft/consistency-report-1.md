@@ -1,0 +1,23 @@
+Checkpoint wording review verdict: CLEAN against the four supplied records; no actionable factual or numerical inconsistency established. This is a separate review of the draft for receipt 0b76449a8dfd9ad80734e374b85cefd512e53c5f, not article re-review or publication approval.
+
+Coverage: directly read 01-draft.md, 02-delivery.json, 03-accounting.json and 04-scope.json fully, in that order, using four serial direct view calls. No Git, edits, posting, additional reports, agents or external link retrieval. Model: GPT-6.1 Sol (gpt-6.1-sol).
+
+Actionable findings: none.
+
+Cross-checks
+- Accounting reconciles exactly: 1,140 N1 + 6 retained N2 = 1,146 delivered; 1,228 − 1,146 = 82 absent. The accounting record marks all absent grade 9 and separates the four older members and 妖. Scope's 1,144/1,228 statement is explicitly conditional on the period before separate signed public delivery, not a competing current total; delivery/accounting provide the later state.
+- Both commit links and both Actions URLs exactly match 02-delivery.json, with content db00fae7d7107a94eb4b97724b335101daec6ff9 and receipt 0b76449a8dfd9ad80734e374b85cefd512e53c5f attributed correctly. Both records identify stop-cran author/committer, valid signatures, 11,580 runtime hashes, the same manifest and content version 16dc537d98cf7060. Five unauthenticated assets per delivery are consistent with an index and four packages; scope separately identifies four indexed packages. 11,581 package files including manifest is not confused with 11,580 runtime hashes.
+- Six article scopes are accurately bounded: three full new articles and changed passages/direct interactions on three retained ones. Scope records three distinct reviewer models and six-by-three CLEAN verdicts. The draft does not claim that all 75 families, all images, arbitrary decks or handset behavior were independently certified.
+- Reading dispositions, four reciprocal pairs, kana identity of きれい, source-only あや/リン, and excluded-from-frozen リョウ agree with scope. Spelling grades and changed hint versus unchanged grades agree with the explicit Type limitations/findings.
+- Pool counts 1,145 versus 2,136, 64 seeds per selected target/pool, 9/128 versus 15/128 retained 竜 observations and the eight repeated two-card donor combinations all agree with scope. Draft uses installed-order counts, not obsolete append-order 9 versus 12. It does not turn unavailable questions or two-choice pools into four-choice successes, nor extrapolate seeded rates to all decks.
+- The literal-parent provenance qualification from my earlier article review is addressed in this supplied scope record by supplementary writer reconstruction and byte-identical replay of all 426 rows. The draft's parent/candidate observation is supported at that recorded-evidence level; it does not falsely describe a third reviewer execution.
+- Zero current-validator errors, 528 passing tests, four older-linter errors, two kana-metadata warnings and 18 older quiz-safety warnings are reproduced accurately. The historical lint is not presented as passing. Project-open status and browser/JVM versus handset/import limits remain explicit.
+
+Optional wording only
+1. Draft 'Neither new card supplies リン' (Checks and limits paragraph): context means a practiced distractor donor, but 綾 does contain raw/source-only リン. For precision, use 'Neither new card supplies a practiced リン distractor.' This is not an established factual defect given the preceding source-only explanation.
+2. Draft 'Review caught two problems' (Review paragraph): those are the two actionable reviewer findings; scope also records mechanical/editorial corrections. 'Review caught two actionable problems' would make the intended distinction explicit without implying the list covers every correction.
+
+Evidence limitations
+- Delivery, signature validation, test/lint execution, literal-parent replay and other reviewers' work were checked for consistency against these supplied records, not independently rerun. I did not fetch GitHub verification details, CI, ZIPs/packages, or the reconciliation Markdown.
+- The reconciliation URL has the correct repository and content-commit attribution, but its file existence/content and whether that commit contains all linked review material are not independently established by these four files. Likewise, 'GitHub verified' is accepted as the delivery record's intended interpretation of signature: valid, not a fresh GitHub verification by me.
+- No new claim of linguistic, rendering, phone, font, scheduler or Android-import acceptance is made. No publication performed.

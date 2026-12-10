@@ -1,0 +1,61 @@
+{
+  "approved": true,
+  "snapshot": "0b76449a8dfd9ad80734e374b85cefd512e53c5f",
+  "contentCommit": "db00fae7d7107a94eb4b97724b335101daec6ff9",
+  "draftSha256": "20ea58835d3f95b830c32a43e819848d1dac75ec7eade83f1eb1b6ed9cbd62e5",
+  "reviews": [
+    {
+      "facet": "consistency",
+      "actualResponseAndUsageModel": "gpt-6.1-sol",
+      "disposition": "accepted",
+      "receiptSha256": "e850cc4c200fd4f65c27533255f6a12563c7f6c9df39a78d09031890bb71c7ed",
+      "reportSha256": [
+        "dd5956ed4ad947ebdbdc89f5f22f1e681adbd9dbd89d3c42bf652f4ef5a25a0c"
+      ]
+    },
+    {
+      "facet": "comprehensibility",
+      "actualResponseAndUsageModel": "gemini-4-neon",
+      "disposition": "accepted",
+      "receiptSha256": "a9e77d191db626909df88a6f03eb7c85f346abb17ce6c4ed9eaef1676734a93f",
+      "reportSha256": [
+        "1c5b041c9db6010519c911bbe4a7fa53aa98340661cedd1ffc273c9440f11490"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "recognition-versus-practice",
+      "facet": "comprehensibility",
+      "status": "resolved",
+      "issue": "The first draft said 綾 has リン and later said neither card supplies リン, without distinguishing the quiz.",
+      "decision": "The revised draft says neither supplies リン as a quiz option; the fabric-name reading on 綾 remains explicit. The first consistency report raised the same point as optional."
+    },
+    {
+      "id": "spelling-grades",
+      "facet": "comprehensibility",
+      "status": "resolved",
+      "issue": "The first draft did not name the actual grade for the dictionary spellings 綾織 and あや織り.",
+      "decision": "Both are explicitly Wrong for the requested form. The revision distinguishes them from the primary kana あやおり, graded KanaOnly."
+    }
+  ],
+  "openFindings": [],
+  "optional": [
+    {
+      "facet": "consistency",
+      "disposition": "applied",
+      "issue": "Bound the two problems to the actionable reviewer findings.",
+      "decision": "The review paragraph now specifies two actionable problems; it does not count every editorial correction."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "Name the direct pairs and explain the 竜 collision, unavailable questions and phone boundary.",
+      "decision": "The draft names all four links, explains why りん is not a suitable wrong choice for 竜, excludes unavailable questions from passes, and distinguishes parsed hint/grades from phone presentation."
+    }
+  ],
+  "reviewLimits": [
+    "Two independent wording facets reviewed each version in sequence. Both final confirmations used the revised packet, actual diff and the reviewer's original report. These are not new article, package or device reviews.",
+    "The writer verified the public reconciliation blob a22fdf3590b1730886cb9185927e5a001f8ae668, GitHub signatures, exact-SHA CI and downloads separately; the wording reviewers did not repeat those operations."
+  ]
+}
