@@ -1,0 +1,54 @@
+Private B227 R2 consistency/quiz-safety and scoped-coverage recheck
+
+Candidate: 69cb08e3642560efc44fcd7fdfa9a89a3b400125
+Public base: d9f6ea3c7ac9b117e00784a333bde172c56fbc0d
+Prior: 2d6bd0ed3f260534bbbe9cd26d3593fe0b7ce47f
+Actual model: GPT-6.1 Sol (gpt-6.1-sol).
+
+Outcome: CLEAN within the bounded article and supplied-evidence scope. No actionable defect or R1→R2 regression found. The R1 緋色 classification uncertainty is resolved, not retained. No public delivery or publication was performed.
+
+Per-path verdicts
+| Path | Consistency / quiz-safety | Scoped coverage |
+| --- | --- | --- |
+| kanji/緋.md | CLEAN | CLEAN |
+| kanji/翔.md | CLEAN | CLEAN |
+| kanji/翠.md | CLEAN | CLEAN |
+| words/緋色.md | CLEAN | CLEAN |
+| words/飛翔.md | CLEAN | CLEAN |
+| words/翠玉.md | CLEAN | CLEAN |
+| kanji/玉.md | CLEAN | CLEAN |
+| kanji/色.md | CLEAN | CLEAN |
+| kanji/飛.md | CLEAN | CLEAN |
+
+These verdicts are scoped findings, not exhaustive deck, device or whole-project acceptance. For retained 玉/色/飛, only changed passages and their direct interactions were judged.
+
+Disposition of R1 uncertainty and limits
+1. RESOLVED — words/緋色.md type: kango / kango tag. Freshly read 06b-source-exhibits.json quotes the literal public-base docs/content-format.md rule: mixed on+kun has no separate type; use kango for an on-first compound and explain the mixed readings in the body. The article explicitly teaches ひ (on) + いろ (kun), so its schema classification and learner explanation agree with that rule. My prior uncertainty was about the unavailable repository contract, not a proven defect. No change of type is warranted by the supplied base rule. Confidence: high in this packet-scoped disposition; I did not independently read the base Git blob.
+2. RESOLVED at content/parsed-hint level — 緋色 spelling task. Front matter now has typing_hint: ～色, and “Distinctive meaning” explicitly says 緋 (ひ) alone also means scarlet, then requests “the compound ending in 色: 緋色.” This explains why 緋, despite semantic overlap, is not the requested spelling. Supplied entry 2857752 supports standalone 緋. Fresh installed typing output contains the ～色 hint for all six 緋色 cases; exact compound is Exact, ひいろ is KanaOnly and 緋 is Wrong. No claim is made that the hint changes grading or that I saw it on a native screen.
+3. Integration limit NARROWED — 06c now supplies explicit parent/candidate signed-blob integration evidence: three new kanji, three new words and three stroke assets added; retained 玉/色/飛 changed; no removals; runtime hashes match the fresh snapshot bindings, and all six reciprocal pairs have matching spellings, readings and relative paths. Dictionary-packet, selection, progress, membership and source-index hashes are supplied. This closes the missing-integration-evidence concern for packet-level review. Independent signature verification, hash recomputation, actual manifest traversal and filesystem link-resolution remain UNVERIFIED by me. Those are verification limits, not demonstrated defects.
+
+Fresh article/delta review
+• 緋: added standalone ひ observation agrees with JMdict 2857752. “Read 緋 as ひ, not あけ” is more explicit than R1 and does not activate source-only kun. あか's “vivid red” matches 06b's 鮮やかな赤色; the broader character red-silk sense is separately supported. Identity/title, raw metadata, selected ヒ, distractor labels and exclusions remain coherent.
+• 翔: explicitly naming 翔ける or 翔る for the ichidan verb agrees with entry 2872558 and does not contradict the separately qualified godan 翔った (かけった). Selected ショウ, source-only kun, 羊 historical phonetic explanation and 飛翔 pair remain consistent.
+• 翠: kana-first bird guidance agrees with entry 1390090. Whole-word かわせみ allocation is preserved. New ひすい note correctly states jade in jewelry context while allowing the bird sense present in entry 2869691; it does not assert one-reading/one-meaning exclusivity. Selected スイ and source-only kun remain unchanged.
+• 緋色: classification and spelling-task changes are resolved above. Existing examples, ひ・い・ろ, color distinctions and reciprocal 緋/色 links remain coherent. No new equivalence declaration is introduced.
+• 飛翔: replacement of “add する when saying what flies” with an explicit noun-to-verb explanation and 鳥が飛翔する example is accurate for supplied noun/suru/intransitive entry 1485610. Existing examples and flying/flight distinctions remain coherent.
+• 翠玉: new jewelry-description example is well formed, its kana matches and translation is accurate. Loanword-first guidance does not claim that written labels exclude エメラルド; the new specimen record supports that limited written-use observation, not a frequency measurement. The article still distinguishes emerald/jade/jasper and requests the 羽-initial two-kanji spelling. No semantic-equivalence or reading confusion introduced.
+• 玉/色/飛: fresh bodies and base→R2 retained diff show the same narrow reciprocal-support edits as R1; supplied 09 reports these three articles unchanged R1→R2, and their runtime hashes match the R1 snapshot I previously read. I did not perform a byte comparison myself. New-pair examples, reading allocations and source references remain aligned. No unrelated retained cleanup was required.
+
+Quiz and regression evidence: distinguish the comparisons
+A. R1→R2 typing comparison: b227-r2-revision-comparison.json reports 24 shared cases, no extra cases, no changed grades, and exactly SIX changed hints — the six 緋色 cases gain ～色. This agrees with my fresh full R2 typing reads and the R1 outputs previously read. The 翠玉 hint is unchanged across revisions.
+B. Within-R2 declaration-removal control: installed versus without-target-declarations outputs differ in TWELVE hint cells — six 緋色 ～色 and six 翠玉 “羽 on the first kanji” cells disappear — and no grades change. This is what b227-r2-type-boundary.json's changedHints: 12 / changedGrades: 0 means; it is not twelve R1→R2 changes. I freshly inspected all 24 cases plus summary in each TSV.
+C. Reading replay versus literal public parent: fresh literal-installed/receipt.json binds 2,136 parent and 2,139 candidate kanji to the correct manifests, with 750 arms × 128 seeds and 31,744 unavailable draws. These unavailable draws are NOT passes. New source-only kun and sparse singleton questions were unavailable in the R1 rows I inspected; no new evidence makes them available. The listed 竜/りん collision is inherited in public parent and candidate, including 15/128 N1 collisions on each side, not a new B227 failure. The first example seed/options differ between parent and candidate, so equal counts are not universal behavioral equivalence.
+D. Bounded R1→R2 selector comparison: fresh selector-comparison.json explicitly reports independently run outputs and byte-identical stdout for kanji reading (35 lines), kanji meaning (131), word reading (13) and word meaning (237). Revision-comparison likewise reports complete literal-reading TSV equality, with the same stdout SHA in both receipts. This is supplied explicit byte-comparison evidence, not a comparison or execution performed by me. It supports carrying forward only my actual R1 observations in those bounded outputs; I did not freshly read the R2 selector TSVs or enlarge R1 sampling coverage.
+E. Fresh R2 selected-prompt pool boundary: 64/64 available four-option draws with four distinct keys and zero reported attested-wrong choices in each of six target×pool arms (緋/ひ, 翔/しょう, 翠/すい × N1-only/N1-and-easier). N1-only 1,148 and N1-and-easier 2,139 are distinct pools. The displayed seed-zero options are consistent with selected readings. This does not certify arbitrary seeds, custom decks, reverse reading modes or device presentation.
+F. Carried R1 quiz findings: selected on readings and empty kun projection; declared 16 kanji and 14 word semantic-overlap pairs tested in supplied forward/reverse meaning outputs; target word reading outputs distinguish incorrect kana without requiring meaning-exclusion partners to be suppressed. No fresh R2 article metadata change alters those declarations. Prior inspected meaning partials sometimes have three choices, not four. R1 carried observations retain the exact sampling/truncation limits from my original report; supplied word-meaning comparison says 237 lines, so my original requested endpoint 238 was an endpoint request, not proof of an actual 238th line.
+G. Typing semantics remain narrow: quiz exclusions do not establish typing alternatives; observed grade equality after declaration removal prevents crediting exclusions with grade changes. 赤/緋色 and 飛行/飛翔 overlap semantically without being interchangeable target spellings. エメラルド truly names the same gemstone but is absent from installed content; the observed Wrong result is justified only as this explicitly hinted spelling target, not a universal synonym-grading guarantee. 緋, 翡翠 and 飛しょう are also absent according to these outputs; the latter is search-only in the supplied lexical family. No new false equivalence was introduced.
+
+Actionable findings: none. Optional suggestions: none needed for this bounded recheck. Confidence: high in textual consistency, type-rule resolution and spelled-target explanation; bounded confidence in runtime behavior because all execution and byte comparisons were supplied rather than performed by me.
+
+Precise fresh-read scope
+All reads used direct in-place view, one call at a time. First read R2 blind/shared-read-list.json, then all THIRTEEN listed files fully and in order: 01-snapshot.json; 02-articles-01.txt; 02-articles-02.txt; 02-articles-03.txt; 03-retained.diff; 04-declarations.json; 05-relevant-families-01.xml; 05-relevant-families-02.xml; 06-publisher-evidence.json; 06b-source-exhibits.json; 06c-integration.json; 08-article-delta.diff; 09-revision-bindings.json. No truncation occurred in these reads. This freshly covers all six new articles in full, the three retained article bodies as provided, their scoped public-base changes, all actual R1→R2 article deltas and the listed lexical families.
+Also freshly read in full: b227-r2-type-boundary.json; b227-r2-revision-comparison.json; b227-r2-selector-comparison.json; b227-r2-pool-boundary.json; b227-69cb08e36425-type-r2/installed-stdout.tsv and without-target-declarations-stdout.tsv (each all 24 case rows plus summary); b227-69cb08e36425-literal-installed/receipt.json. No other R2 TSV, driver, full-family, stroke geometry or source-check file was read. Carried R1 observations are explicitly labeled above, not presented as fresh R2 reads.
+
+Remaining limits: no independent execution, Git/commands, edits, other reports/reviewers, agents, live dictionary fetches, signing/hash checks, native screen, handwriting, scheduler, import or handset trial. Publisher captures are supplied headings/terms/exhibits, not pages I fetched. No exhaustive family or all-deck safety claim and no final N1-project acceptance. No permission denial encountered.
