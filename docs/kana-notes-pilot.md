@@ -161,7 +161,8 @@ acceptance.
 | Draft rebased on `main` | `4443d0aa` | Same six notes, regenerated manifest |
 | Review snapshot 1 | `02a95a0989359a85d57c7399096a26d9b7775603` | All three blind initial reviews read this commit (one author-pass edit on top of the rebased draft: an unsupported frequency claim in `kana-r-row`) |
 | Revision 2 | `3a47aae9c8130e366d6e7c129f6f029d024a34ce` | Reconciled fixes; read by the same three reviewers in the first confirmation round |
-| Revision 3 | named in the hand-off | Fixes from the first confirmation round and this section; read by the same reviewers in the final confirmation round |
+| Revision 3 | `72cc6f2867e14403054f82c04e4f19c12978bff4` | Fixes from the first confirmation round and the first version of this section; read by the same three reviewers in the final confirmation round |
+| Final | named in the hand-off | Revision 3 plus the final-confirmation entry below only (a docs-only change: `docs/` is not hashed, so `manifest.json` is unchanged) |
 
 ### Reviewers and the models actually used
 
@@ -201,8 +202,9 @@ Severities are the reviewers'. Evidence for each change is in the claim tables a
 | さ/き: "school textbooks" too broad (GPT) | Resolved | "School handwriting textbooks" |
 | Records: "articles 1–4 and 6", README glob, status and #193 lines, quiz-safety description, Youngberg year, "exactly n" (Opus, GPT) | Resolved | Corrected here, in `README.md` and in `kana-notes.md`; this section is the review record the claim tables cite |
 
-Not adopted, with reasons: following ふ with う (no verified rounding claim to add); Kunrei `hu` for ふ (the app rejects
-it and series article 2 does not teach it); the シツソン sibling-label preview is accepted as it is, since the notes
+Not adopted, with reasons: naming the Japanese vowel う after the ふ onset as a practice cue (GPT offered it as optional and
+said it was not needed to resolve the finding; the note makes no claim about rounding); Kunrei `hu` for ふ (the app
+rejects it and series article 2 does not teach it); the シツソン sibling-label preview is accepted as it is, since the notes
 appear only at introduction or after a wrong answer. The author's pre-review pass had already removed "Learners often
 hear the sound as r, l or d" from the r-row note because the record disclaimed any frequency claim.
 
@@ -228,4 +230,24 @@ rule, when a note is shown) but did not run it. Font checks used a few Windows J
 and are illustrative. Sources that appear only in the reviewer reports (Arai 2013, Ooigawa 2016, Youngberg 2021, the
 Mozc romaji table, the Sakai City Library comparison as read by GPT) were not re-opened by the author. Phone keyboards,
 accepted spellings after kanji-cards-android#195, and the "usually" in the シ ツ ソ ン cue beyond the fonts checked remain
-unverified. The final confirmation round on revision 3 is recorded below once it is complete.
+unverified. The final confirmation round on revision 3 is recorded next.
+
+### Final confirmation at `72cc6f28`
+
+The same three reviewers read the actual diff `3a47aae9..72cc6f28` and re-checked only the changed passages, with
+per-note verdicts. Each confirmed the clean tree at `72cc6f28`.
+
+- **Correctness and scoped coverage (GPT-6.2 Sol):** findings 4 (r-row lead), 8 (typed ん), 9 (ふ onset sentence) and 10
+  (Youngberg year) resolved; all six notes CLEAN for correctness and scoped coverage; no new learner-facing defect. It could
+  not verify, and did not disprove, the removed breath-like-onset claim.
+- **Consistency, quiz safety and scoped coverage (Claude Opus 5.5):** F3 (review record) and F4 resolved; the review
+  section matches its reports; `check_kana_notes` 0 errors for 23 distinct kana; body lengths at most 1,942 code points;
+  links exist; manifest hashes for the six notes and `contentVersion` `f64cf0ab99610f7d` recomputed and equal; all 96 article
+  titles unique; the "answer n when it asks for the romaji" sentence matches `KanaStudyViewModel.submit`. All six notes CLEAN
+  for consistency, quiz safety and scoped coverage; the shared records (README, docs, manifest) CLEAN. No findings.
+- **Comprehensibility and scoped coverage (Gemini 4 Neon):** the revised r-row title and lead, the ん typing sentence and the
+  ふ wording read clearly; the other three notes are unchanged since `3a47aae9`. All six notes CLEAN for comprehensibility
+  and scoped coverage. No findings.
+
+No actionable defect or consequential unresolved claim remains in the reviewed scope. That is not a claim of exhaustive
+correctness, of device acceptance, or of publication: see Limits.
