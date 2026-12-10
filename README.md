@@ -54,6 +54,7 @@ This repository starts as a collection of standalone articles prompted by specif
 | Vocabulary | [Eating and drinking](articles/onomatopoeia-eating-and-drinking.md) | How do gulps, chewing, appetite, texture, and flavor differ? |
 | Vocabulary | [Body sensations and feelings](articles/onomatopoeia-body-and-feelings.md) | How do mimetics describe pain, excitement, disappointment, and attention without identifying their causes? |
 | Vocabulary | [Motion, voices, and everyday sounds](articles/onomatopoeia-motion-and-sound.md) | Which descriptions concern movement, sound, result, or manner, and where do they overlap? |
+| Writing | [Hiragana and katakana: sounds and rhythm](articles/kana-sounds-and-mora.md) | What sounds do the basic kana write, how are beats (morae) counted, and why are particles は, へ and を read wa, e and o? |
 
 ## N5 grammar series
 
