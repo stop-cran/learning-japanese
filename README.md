@@ -57,6 +57,7 @@ This repository starts as a collection of standalone articles prompted by specif
 | Writing | [Four ways to write Japanese](articles/japanese-writing-system-overview.md) | How do kanji, hiragana, katakana and romaji work together in a sentence without spaces? |
 | Writing | [Hiragana and katakana: sounds and rhythm](articles/kana-sounds-and-mora.md) | What sounds do the basic kana write, how are beats (morae) counted, and why are particles は, へ and を read wa, e and o? |
 | Writing | [Dakuten, handakuten, small kana and long vowels](articles/dakuten-handakuten-and-small-kana.md) | When does a mark change the consonant, when do two kana share a beat, and when does an extra beat change the word? |
+| Writing | [Kanji in the whole system: readings, okurigana and furigana](articles/kanji-furigana-and-okurigana.md) | How can 食 sound different in 食べる and 食事, and which kana belong to the word rather than guide its reading? |
 
 ## N5 grammar series
 
