@@ -52,7 +52,7 @@ Info-only kana: **none.** Small っ/ッ, standalone small ゃゅょ/ャュョ, s
 so no app surface would show a note for them. They are covered by the writing-system articles 3 and 4 of
 [#82](https://github.com/stop-cran/learning-japanese/issues/82) (`dakuten-handakuten-and-small-kana`,
 `katakana-for-loanwords`). `KANA_INFO_ONLY` stays empty until an app surface needs it. Notes link those articles
-only once they are published; until then the validator rejects the broken link.
+only once they are published; until then the validator rejects the broken link. Articles 3 and 4 are published.
 
 ## Sources inspected
 
@@ -82,6 +82,10 @@ R = special reading, W = writing variant), sources, what the note may claim. All
 marked skip. Total: **23 notes**, 6 pilot + 17 in three batches. They map 159 of the 208 practice cards (86 of them through the two combination and ば/ぱ notes); 49 cards get no note. The mapping columns were checked mechanically for catalog membership and overlaps.
 
 ### Pilot (6)
+
+Status: the six notes are written (`articles/kana-*.md`); sources, claim-by-claim reconciliation and review are in
+[kana-notes-pilot.md](kana-notes-pilot.md). The table below is the original plan; the pilot record states what the
+notes actually claim.
 
 | Note | Kana | Reason | Sources | May claim |
 |---|---|---|---|---|
@@ -146,8 +150,10 @@ tracing data and include no claim about frequency of confusion.
 - Origins of ニ エ ト カ タ ロ from specific kanji: S9 lists visual confusables only, not derivation.
 - Whether learners commonly confuse each shape pair: no corpus or teaching source inspected; notes describe the visible
   difference only.
-- That the app's typed answer for ん is exactly `n` in every context (for example before a vowel): check the app's
-  typed-answer rules before stating it.
+- ~~That the app's typed answer for ん is exactly `n` in every context~~ Checked at `0f1ddcd`: `KanaCatalog` labels ん
+  `n` with no alternate and the typed answer matches the label (ignoring case) or an alternate, so it is exactly `n`
+  whatever follows. The kana study screen (#193) and a typed `o` for を/ヲ (kanji-cards-android#195) have not
+  shipped; notes state labels and do not depend on accepted spellings.
 
 ## Writing and review rules for the notes
 
