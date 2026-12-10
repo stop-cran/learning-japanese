@@ -67,6 +67,13 @@ the local runtime usage records independently matched the three selected models,
   without making it a property of all particles. The examples, special readings and greetings are consistent with
   that wording. No change to the pilot.
 
+All three original reviewers independently re-checked the diff through `9adc668c20cb75d849ed0e7d31f27945ebc0e985`.
+Gemini confirmed correctness and coverage; GPT confirmed consistency, quiz safety, coverage and the generated manifest;
+Claude confirmed beginner comprehensibility and coverage. None found an actionable regression. We kept **hiragana**
+bold in the four-script list as well as at its first mention so the list can be scanned on its own. The remaining
+suggestions about mentioning “script” before its formal explanation and the punctuation of the long-vowel gloss
+were optional, not comprehension or correctness defects.
+
 The [app's Markdown parser at 0f1ddcd](https://github.com/stop-cran/kanji-cards-android/blob/0f1ddcd3d932e485c597e5da98aca938e920aa5e/core/src/main/kotlin/io/github/stopcran/kanji/core/markdown/Markdown.kt)
 was run on the revised Markdown. It produced three separate paragraphs in the notebook quotation, the bold linked
 “kana” label, and a working relative link to the pilot. The article has no tables, charts or code blocks needing a
