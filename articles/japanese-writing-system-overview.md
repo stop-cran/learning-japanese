@@ -1,7 +1,7 @@
 # Four ways to write Japanese
 
-Why would someone write both 猫 and neko on a card for the Japanese word for "cat"? If
-both say the same thing, what does each spelling tell you? The difference is easier to see
+Why would someone write 猫, ねこ and neko on a card for the Japanese word for "cat"? If
+all three say the same thing, what does each spelling tell you? The difference is easier to see
 in a sentence than in a list of characters.
 
 **Assumes:** no knowledge of Japanese. Start here even if you cannot yet read a single
@@ -18,9 +18,11 @@ want to write it down using letters you already know. Here's how you might descr
 >
 > In the morning, I write “neko” in my notebook. (Read asa, nooto ni “neko” to kaku.)
 
-The first line is the sentence as someone might write it. The second shows how to read it;
-its spaces are there to help you. The last line translates the sentence. In the English,
-“neko” stays just as it is: those are the four letters the writer actually puts on the page.
+The first line is the sentence as someone might write it. The second gives its sounds in
+**hiragana**, one of the Japanese scripts. Even ノート and neko are rewritten there; the
+spaces group the sounds to help you read. If you don't know hiragana yet, use the Roman
+letters in parentheses after the English translation. In that translation, “neko” stays
+just as it is: those are the four letters the writer actually puts on the page.
 
 Start with what you can pick out even without knowing Japanese. Find the four familiar
 letters in the middle. Now look just to their left and right: two little corners enclose
@@ -33,7 +35,7 @@ A **script** is a set of written signs, such as the Roman alphabet used in Engli
 normally mixes three scripts and sometimes uses Roman letters too. The writer hasn't changed
 languages halfway through the sentence.
 
-- **Kanji** are characters of Chinese origin used to write Japanese words or parts of words.
+- **Kanji** are characters used to write Japanese words or parts of words. Most came from Chinese writing.
   The first character, [朝](../words/朝.md)（あさ, asa, "morning"）, stands for a whole word here.
   Near the end, [書く](../words/書く.md)（かく, kaku, "to write"）uses a kanji for just part of a word.
 - **Hiragana** writes sounds. It can spell whole words, like [ありがとう](../words/ありがとう.md)
@@ -105,7 +107,7 @@ fit together:
   the last hiragana, it adds nothing to the reading of the word kaku.
 
 There is also a straight line **ー** in the middle of ノート. Leave it inside the word:
-it marks a long vowel, which is why the reading here is nooto. It's not a piece of
+it marks a long vowel: the o lasts an extra beat, which is why the reading here is nooto. It's not a piece of
 punctuation separating two parts of the sentence.
 
 ## Next
@@ -130,8 +132,8 @@ If you're coming back with a particular question, pick up the series where you n
   the four scripts, word roots, kana, katakana uses, and the lack of regular word spaces.
 - [Tae Kim: The writing system](https://guidetojapanese.org/learn/grammar/writing):
   kana as two ways to write the same sounds, hiragana for grammar and words, and kanji as clues to word divisions.
-- [W3C: Requirements for Japanese Text Layout](https://www.w3.org/TR/2020/NOTE-jlreq-20200811/#fig2_3):
-  Japanese commas, full stops and corner quotation marks.
+- W3C, Requirements for Japanese Text Layout: examples of [the comma and full stop](https://www.w3.org/TR/2020/NOTE-jlreq-20200811/#fig2_3)
+  and [the corner quotation marks](https://www.w3.org/TR/2020/NOTE-jlreq-20200811/#fig2_4).
 - [Romanization of Japanese](https://en.wikipedia.org/wiki/Romanization_of_Japanese):
   Roman letters for Japanese on signs and as a way to enter Japanese text.
 

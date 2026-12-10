@@ -37,3 +37,37 @@ article 1). References below were opened and inspected on 2026-12-10.
 - No frequency estimate for script choice, no percentage of Japanese words written in kanji, and no claim that script
   changes find every boundary: no corpus or segmentation study was used.
 - No historical dates for the scripts, and no universal rule about placing commas or full stops inside quotations.
+
+## Review and reconciliation
+
+Three blind reviews of `915032697be5f7a7cec252d0a58154fd4c96ae7a` on the temporary branch
+`review/writing-overview` used the complete article and source record. Each reviewer reported its own model;
+the local runtime usage records independently matched the three selected models, with no different response family recorded.
+
+| Facet | Model | Initial verdicts (correctness / scoped coverage / comprehensibility) |
+| --- | --- | --- |
+| Correctness and scoped coverage | Gemini 4 Neon (`gemini-4-neon`) | CLEAN / CLEAN / UNVERIFIED (not assigned) |
+| Consistency and quiz safety | GPT-6.2 Sol (`gpt-6.2-sol`) | NEEDS FIX (one source/wording discrepancy) / CLEAN / UNVERIFIED (not assigned); navigation, manifest and quiz safety CLEAN |
+| Beginner comprehensibility and scoped coverage | Claude Opus 5.5 (`claude-opus-5.5`) | UNVERIFIED (not assigned) / CLEAN / NEEDS FIX (one minor) |
+
+- **Resolved, shared (GPT/Gemini):** “of Chinese origin” could be read as applying to every kanji. Ishida's actual claim is
+  “mostly derived”; the definition now distinguishes what kanji do from where most came from. GPT classified this as a
+  minor discrepancy and Gemini as optional; the same underlying observation was present in both.
+- **Resolved, shared (Claude/Gemini):** the kana line changed the script of ノート, and of the literal quote *neko*,
+  without making its purpose clear. It now explicitly identifies the second line as a hiragana reading, points a
+  pre-kana reader to the Roman letters after the translation and distinguishes the quote from its reading. Keeping
+  the illustrative reading line rather than the original katakana lets a reader compare both. Claude classified this
+  as a minor comprehension issue; Gemini offered keeping the katakana as optional.
+- **Optional, adopted:** Claude's suggestions to name all three spellings on the opening vocabulary card and to gloss
+  the long vowel in ノート as an extra beat; GPT and Gemini's suggestion to point more precisely to the W3C quotation guidance.
+  The future-article slugs remain plain text until the series linking pass, as the style sheet requires.
+- **Pilot re-check (separate item, Gemini):** the definition of “particles” in `articles/kana-sounds-and-mora.md` and the
+  passages that rely on it are CLEAN for correctness and scoped coverage; beginner comprehension was not assigned.
+  “The ones in this article” limits the role-marking claim to は (topic), へ (direction/destination) and を (direct object),
+  without making it a property of all particles. The examples, special readings and greetings are consistent with
+  that wording. No change to the pilot.
+
+The [app's Markdown parser at 0f1ddcd](https://github.com/stop-cran/kanji-cards-android/blob/0f1ddcd3d932e485c597e5da98aca938e920aa5e/core/src/main/kotlin/io/github/stopcran/kanji/core/markdown/Markdown.kt)
+was run on the revised Markdown. It produced three separate paragraphs in the notebook quotation, the bold linked
+“kana” label, and a working relative link to the pilot. The article has no tables, charts or code blocks needing a
+wide layout. This was a parser check, not an on-device visual test or a test of the app's entry point.
