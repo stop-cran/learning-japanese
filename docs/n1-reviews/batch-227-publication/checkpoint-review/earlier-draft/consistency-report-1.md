@@ -1,0 +1,20 @@
+Pre-post facts/consistency review — proposed B227 issue #60 summary only
+
+Actual model: GPT-6.1 Sol (gpt-6.1-sol).
+Draft SHA-256 supplied for review: 9e65511e53c07bba3e2c43f4491ac566b69d3f5a510b00b02a7569071702b3a6. I read the draft but did not independently hash its bytes.
+
+Publication-wording verdict: CLEAN against the four supplied exhibits; no actionable finding. This is wording review, not authorization to post, renewed article acceptance or independent delivery verification.
+
+Checks
+• Accounting is exact: 1,143 N1 + 6 retained N2 = 1,149 delivered; 1,228 − 1,149 = 79 absent. The pre-B227 figures in scope (1,146 delivered, 1,140 N1, 82 absent) advance by precisely three N1 cards. Grade-9/name-use remainder is supported by allAbsentGrade9, with the four pre-existing members and 妖 explicitly outside the additions count. The draft does not claim overall completion.
+• Examples and identities are coherent: 緋色 ひいろ preserves both い; 鳥が飛翔する correctly illustrates suru use without saying する marks the subject; 翠玉/エメラルド are emerald, not jade. The 翡翠 wording preserves the contextual jewelry ひすい versus whole-word bird かわせみ distinction without asserting that ひすい can never name a bird.
+• Three selected on readings and six recognition-only frozen kun tally with all nine reading dispositions. Six reciprocal pairs tally with the listed mappings. The two spelling cues specify target spellings rather than denying that 緋 and エメラルド are legitimate words. The draft correctly says the cue changed the prompt, not grades; it does not confuse the six R1→R2 hint changes with twelve within-R2 control changes.
+• All four delivery hyperlinks exactly match the supplied content/receipt commits and CI URLs. Content version 25cd072f2b4ea883 and 11,589 verified runtime hashes match both delivery records. Five downloaded assets is consistent with the index plus four packages. Signature and unauthenticated-download assertions are expressly attributed to delivery receipts, not this review. The draft makes no unsupported explicit CI-success claim merely by linking runs. The reconciliation URL targets the stated public content commit and expected closure path; I did not resolve it externally.
+• The review paragraph faithfully compresses the supplied finding dispositions: two correctness gaps, separate author typing finding, original reviewers' R2 rechecks and scope-bounded clean results. It does not erase the optional cosmetic/translation notes or claim exhaustive certification. The three-model provenance and nine per-path scoped verdicts support the described review facets; I did not read the other original reports during this assignment.
+• The retained 竜 limit accurately reports 15/128 before and after, without calling the trials entirely clean or attributing リン to the new cards. Sparse/unavailable draws are explicitly not successes. Native Android/font/handset acceptance is expressly excluded; supplied scope supports that exclusion.
+
+Optional notes (not blockers)
+1. For maximum precision, “not offered as quiz answers” could be “not selected as correct quiz answers” or “remain recognition-only.” The current sentence naturally describes these three cards' curated reading exercises, but should not be read as a universal guarantee that those strings never appear anywhere as distractors.
+2. The reconciliation link's existence/content and actual public commit/CI/signature/ZIP/package state were not independently checked. The supplied delivery/scope records support the draft's attributions; this review does not upgrade them to fresh external verification.
+
+Exact read extent: freshly read 01-draft.md, 02-delivery.json, 03-accounting.json and 04-scope.json completely, in that order, one direct in-place view call per response; all four returned without truncation. No commands, Git, external lookups, edits, posting, other reports or permission denial. No new article verdicts issued. All delivery and other-reviewer evidence is supplied evidence, not execution or independent fetching by me.

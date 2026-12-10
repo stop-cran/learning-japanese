@@ -1,0 +1,73 @@
+{
+  "approved": true,
+  "snapshot": "ac603c8ff9287694a37d1dc16b8cac8201109a9b",
+  "contentCommit": "63ca2e87237c569de5e4da64bdaee479b59399da",
+  "draftSha256": "eb4050ac98c4e86377e10c4e533ec8de0360b6d473f77bcafb0bcb5e07183aa0",
+  "reviews": [
+    {
+      "facet": "consistency",
+      "actualResponseAndUsageModel": "gpt-6.1-sol",
+      "disposition": "accepted",
+      "receiptSha256": "c4d932f795c3018fdde4e09cf45be6e1fbea32cc538bb989f391923f69249bbc",
+      "reportSha256": [
+        "fe2a915d22239b2b5571ef0a8b63cd553288857e4367d5a608d747dde3977fe9"
+      ]
+    },
+    {
+      "facet": "comprehensibility",
+      "actualResponseAndUsageModel": "gemini-4-neon",
+      "disposition": "accepted",
+      "receiptSha256": "77665e2685cc071c0f4c6fc2c0f0fcc37524832bd5c9373f7ce1eccac8314935",
+      "reportSha256": [
+        "184522fe397ef2356ff82d82c242844b4018a77b3e235264c272e891c8604d7d"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "sparse-pool-context",
+      "facet": "comprehensibility",
+      "status": "resolved",
+      "issue": "The first draft's sentence 'A sparse pool that cannot produce a question is not a successful draw.' gave no context: which pools, whether unavailable draws occurred, or whether the three new kanji were affected.",
+      "decision": "The revised Quiz limits paragraph states the replay size (750 arms of 128 draws), counts its 31,744 unavailable draws as unavailable rather than passes, attributes 30,208 to constructed one- and two-card pools and 1,536 to kun requests for 緋, 翔 and 翠 (none has a selected kun reading), and gives the 128/128 and 64/64 results for ヒ, ショウ and スイ. The new packet file 05-replay-unavailable.json derives these totals from the public receipt and stdout at the snapshot."
+    },
+    {
+      "id": "grading-wording",
+      "facet": "comprehensibility",
+      "status": "resolved",
+      "issue": "'The revised cue changed the prompt, not the grades.' could be read as school or name-use kanji grades.",
+      "decision": "Revised to 'changed only the prompt shown to the learner, not how answers are graded.'"
+    }
+  ],
+  "openFindings": [],
+  "optional": [
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "Give a reading for 鳥が飛翔する.",
+      "decision": "Added (とりがひしょうする) after the example."
+    },
+    {
+      "facet": "consistency",
+      "disposition": "applied",
+      "issue": "'not offered as quiz answers' could be read as a guarantee that those strings never appear as distractors.",
+      "decision": "Revised to say the other six frozen readings, all kun, are explained for recognition only and are not quiz targets."
+    },
+    {
+      "facet": "consistency",
+      "disposition": "limit",
+      "issue": "The wording review did not independently check links, CI, signatures, ZIPs or packages.",
+      "decision": "Recorded in reviewLimits; the writer verified those separately."
+    },
+    {
+      "facet": "consistency",
+      "disposition": "declined",
+      "issue": "Round 2 suggested 'In the tested larger pools' to make the bounded interpretation more explicit.",
+      "decision": "Not applied: the reviewer judged the current wording naturally scoped by the preceding 'broader replay' and not an overclaim, and changing the reviewed text would require another review round."
+    }
+  ],
+  "reviewLimits": [
+    "Two independent wording facets reviewed each version in sequence. Both final confirmations used the revised packet, actual diff and the reviewer's original report. These are not new article, package or device reviews.",
+    "The writer verified the public reconciliation blob 5ee558f191ba6730f924060a7073e5595ff43504, GitHub signatures, exact-SHA CI and downloads separately; the wording reviewers did not repeat those operations."
+  ]
+}

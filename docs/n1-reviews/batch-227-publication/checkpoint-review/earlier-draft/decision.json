@@ -1,0 +1,28 @@
+{
+  "status": "First draft not posted; replaced before publication",
+  "firstDraftSha256": "9e65511e53c07bba3e2c43f4491ac566b69d3f5a510b00b02a7569071702b3a6",
+  "revisedDraftSha256": "eb4050ac98c4e86377e10c4e533ec8de0360b6d473f77bcafb0bcb5e07183aa0",
+  "firstRound": {
+    "consistency": "CLEAN; two optional notes",
+    "comprehensibility": "NEEDS FIX; one medium and one low finding, with one optional reading"
+  },
+  "changes": [
+    [
+      "takes する as in 鳥が飛翔する, “a bird soars”",
+      "takes する as in 鳥が飛翔する (とりがひしょうする), “a bird soars”"
+    ],
+    [
+      "The other six frozen readings remain explained on the cards, not offered as quiz answers.",
+      "The other six frozen readings, all kun, are explained on the cards for recognition only; they are not quiz targets."
+    ],
+    [
+      "The revised cue changed the prompt, not the grades.",
+      "The revised cue changed only the prompt shown to the learner, not how answers are graded."
+    ],
+    [
+      "A sparse pool that cannot produce a question is not a successful draw.",
+      "The broader replay (750 test arms of 128 draws each) had 31,744 draws that could not form a question; they are counted as unavailable, not as passes. Of these, 30,208 came from constructed one- and two-card test pools, and 1,536 asked for a kun reading of 緋, 翔 or 翠; none of the three has a kun reading selected for quizzes. In the larger pools (119 to 2,139 cards), ヒ, ショウ and スイ formed a question in all 128 draws, and a separate check gave each four distinct options in all 64 draws in both the N1-only and the N1-and-easier decks."
+    ]
+  ],
+  "evidence": "The published R2 literal replay output (stdout SHA-256 bound by its receipt) attributes all 31,744 unavailable draws to one- and two-card test pools (30,208) or to kun-reading requests for the three new kanji, which have no kun quiz target (1,536); ヒ, ショウ and スイ formed questions in all 128 draws of each larger pool. The 64-draw four-option result and six recognition-only kun are in the unchanged scope record. 05-replay-unavailable.json is new in the revised packet. The other packet payloads are byte-identical between rounds."
+}
