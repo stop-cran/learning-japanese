@@ -1,0 +1,178 @@
+{
+  "approved": true,
+  "snapshot": "70085b53427f9b6e16e52a7a4b8cb90062cdf842",
+  "contentCommit": "c0895cdbc5b03ebb14109e14848d7bc5e0f91057",
+  "draftSha256": "bc989a9a41e61ae05cdd2cd032546a89fcee6314ab1cd99f99c4a61b70312173",
+  "reviews": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b228-checkpoint-v2-reviews/consistency-80def258b117-receipt.json",
+      "receiptSha256": "33fedd039dbf91c9181dfcf7f8f69b04a1183a80849b5f86c64d72f3dc9cad88",
+      "boundary": "b228-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "bc989a9a41e61ae05cdd2cd032546a89fcee6314ab1cd99f99c4a61b70312173",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 15
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 15
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b228-checkpoint-v2-reviews/comprehensibility-f2b0e063f87f-receipt.json",
+      "receiptSha256": "d37d8338115739e79bc3ddc57b25534d572c53d697cdd56dc65bb3dafe0e97a4",
+      "boundary": "b228-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "bc989a9a41e61ae05cdd2cd032546a89fcee6314ab1cd99f99c4a61b70312173",
+      "observedResponseModels": {
+        "gemini-4-neon": 13
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 13
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewStages": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b228-checkpoint-v2-reviews/consistency-80def258b117-receipt.json",
+      "receiptSha256": "33fedd039dbf91c9181dfcf7f8f69b04a1183a80849b5f86c64d72f3dc9cad88",
+      "boundary": "b228-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "bc989a9a41e61ae05cdd2cd032546a89fcee6314ab1cd99f99c4a61b70312173",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 15
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 15
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b228-checkpoint-v2-reviews/comprehensibility-f2b0e063f87f-receipt.json",
+      "receiptSha256": "d37d8338115739e79bc3ddc57b25534d572c53d697cdd56dc65bb3dafe0e97a4",
+      "boundary": "b228-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "bc989a9a41e61ae05cdd2cd032546a89fcee6314ab1cd99f99c4a61b70312173",
+      "observedResponseModels": {
+        "gemini-4-neon": 13
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 13
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "start": "2026-12-10T14:08:25.991Z",
+      "end": "2026-12-10T14:11:17.510Z"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "start": "2026-12-10T14:13:03.032Z",
+      "end": "2026-12-10T14:15:45.501Z"
+    }
+  ],
+  "openFindings": [],
+  "findings": [
+    {
+      "id": "integration-byte-identity",
+      "facet": "consistency",
+      "status": "resolved",
+      "issue": "The first draft said a later upstream merge left 'every B228 file byte-identical to the reviewed revision', so the reviews were not rerun. The packet did not compare the reviewed revision with the public commits, identify the merge, or define 'every B228 file'.",
+      "decision": "Added 06-integration.json, a writer-computed comparison naming the reviewed snapshot 17c7ba36, the integration snapshot e5e7766c, upstream head 39180418 with the five #82 commits, and both public commits, with a 17-path list (nine kanji cards, four word articles, four stroke files) whose Git blobs are equal at all four revisions. The sentence now names the #82 merge and limits byte identity to those 17 files. The reviewed and integration commits are not publicly fetchable; this is disclosed in the packet and reviewLimits."
+    },
+    {
+      "id": "quotation-clause",
+      "facet": "comprehensibility",
+      "status": "resolved",
+      "issue": "'no reviewer had flagged them' was too broad: the comprehensibility R1 report had noted the two Kanjipedia definitions as untranslated Japanese, although no reviewer raised them as a quotation problem.",
+      "decision": "Revised to say the comprehensibility review had noted them only as untranslated Japanese and no reviewer had raised them as a quotation problem."
+    }
+  ],
+  "optional": [
+    {
+      "facet": "consistency",
+      "disposition": "applied",
+      "issue": "(a) 'The drop comes from sampling a larger deck' implied a demonstrated cause.",
+      "decision": "Revised to 'The count changed with the larger deck; it is not a fix'."
+    },
+    {
+      "facet": "consistency",
+      "disposition": "declined",
+      "issue": "(b) Write 'name-use (grade 9)' to show where the remaining-kanji category comes from.",
+      "decision": "Not applied: the reviewer judged the current wording understandable, and 03-accounting.json already states that all 75 absent kanji are grade 9."
+    },
+    {
+      "facet": "consistency",
+      "disposition": "no change",
+      "issue": "(c) The short update does not list the legacy lint failure or every publisher-source limitation.",
+      "decision": "Kept in the linked reconciliation; the update does not claim that every check passes or that the review was exhaustive."
+    },
+    {
+      "facet": "consistency",
+      "disposition": "no change",
+      "issue": "(d) The signature clause rests on condensed receipt attestations.",
+      "decision": "The clause attributes the verification to the delivery receipts; the writer checked GitHub's verification object separately."
+    },
+    {
+      "facet": "consistency",
+      "disposition": "limit",
+      "issue": "v2: unchanged target files cannot certify whole-deck or post-merge runtime behavior with the seven upstream word changes.",
+      "decision": "The update makes no such claim; future summaries must not either without post-merge behavioral evidence."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(1) 'both revisions' did not say which two.",
+      "decision": "Revised to 'both rounds of changes'."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(2a) 'a valid reading of retained 竜, リン,' was hard to parse and used internal jargon.",
+      "decision": "Revised to 'リン, a valid reading of the existing card 竜, appeared as a wrong option against りゅう'."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(2b) 'all 128 draws' could be read as 128 draws in total.",
+      "decision": "Revised to 'all 128 draws of each arm'."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(3) 'Both commit ZIPs' was compact shorthand.",
+      "decision": "Revised to 'The ZIP archives of both commits'."
+    }
+  ],
+  "packets": [
+    {
+      "folder": "b228-checkpoint-v2-review-70085b53427f",
+      "label": "packet",
+      "inventorySha256": "f132c08065938833f8407e0ae207e89b5bf6629b9a896fb988403fbba109abf8"
+    }
+  ],
+  "reviewLimits": [
+    "Two independent wording facets reviewed each version in sequence. Both rechecks used the revised packet, the actual diff and the reviewer's original findings. These are not new article, package or device reviews.",
+    "The writer's first v2 prompt to the consistency reviewer asked it to compare 02-05 by inventory hash instead of rereading them. The receipt requires full fresh reads of every packet file, so the writer asked for a supplementary turn; the reviewer read 02-05 completely and kept its CLEAN verdict with no new findings. Both reports are bound, and the seal was extended to keep every final report instead of only the last.",
+    "06-integration.json is writer-computed; the reviewed snapshot 17c7ba36 and the integration snapshot e5e7766c are not on GitHub, so readers cannot reproduce that comparison from public commits.",
+    "The writer verified the GitHub signatures, exact-SHA CI and unauthenticated downloads separately; the wording reviewers did not repeat those operations."
+  ],
+  "writerAdjudication": {
+    "source": "b228-checkpoint-adjudication.json",
+    "sha256": "12c90de90de2da3374bb64c9c09b1c55f11884c3b87c47f10084437f4cb15446"
+  }
+}
