@@ -1,0 +1,59 @@
+{
+  "candidate": "a870776226caada6fad347052cb1a1ea1fd79057",
+  "base": "b3024d7ec3f3d5b2a1b3d9cb1ef75f6383d67131",
+  "manifestSha256": "99cef93ae6e48ceda1d5cb57de352f66a771e065e8bf7a5b2e9a7577fcd35e0f",
+  "exits": {
+    "audit": 0,
+    "quiz_safety": 0,
+    "reading_exposure": 0,
+    "reading_options": 0,
+    "lint": 1,
+    "meta_scan": 0,
+    "word_quiz": 0,
+    "budget": 0,
+    "grammar": 0
+  },
+  "lintSha256": "873e8e1597c46436a5b89614b5f4bc548c934de135298d5cf753528fbe23b45f",
+  "lintErrors": [
+    "ERROR kanji/秋.md: metadata reading とき has no Readings row",
+    "ERROR kanji/萌.md: unknown keys ['phonetic']",
+    "ERROR kanji/萌.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/萩.md: unknown keys ['phonetic']",
+    "ERROR kanji/萩.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/葵.md: unknown keys ['phonetic']",
+    "ERROR kanji/葵.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/蒼.md: unknown keys ['phonetic']",
+    "ERROR kanji/蒼.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/蓮.md: unknown keys ['phonetic']",
+    "ERROR kanji/蓮.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']"
+  ],
+  "lintWarnings": [
+    "WARN  kanji/山.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/山.md: no quizOnyomi",
+    "WARN  kanji/山.md: no quizKunyomi",
+    "WARN  kanji/白.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/白.md: no quizOnyomi",
+    "WARN  kanji/白.md: no quizKunyomi",
+    "WARN  kanji/秋.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/秋.md: no quizOnyomi",
+    "WARN  kanji/秋.md: no quizKunyomi",
+    "WARN  kanji/秋.md: no Metadata: line",
+    "WARN  words/山水.md: no Dictionary: line",
+    "WARN  words/火山.md: no Dictionary: line",
+    "WARN  words/白い.md: no Dictionary: line",
+    "WARN  words/真っ白.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/秋.md: no Dictionary: line"
+  ],
+  "sharedSpellingWarnings": [],
+  "retainedReadingRowGaps": {
+    "kanji/秋.md": [
+      "とき"
+    ]
+  },
+  "legacyQuizSafetySha256": "cd682bc84d9ea4b997397c209fb1d628625b6f23a6a46ec6a3392d7d74cfe6f2",
+  "legacyQuizSafetyErrors": 0,
+  "legacyQuizSafetyWarnings": 0,
+  "legacyQuizSafetyMirrored": [],
+  "legacyQuizSafetyNotesMentions": 0,
+  "limits": "Legacy lint rejects the allowed phonetic field and expects an unclassified structure on all five new cards. On the six retained articles, front matter is unchanged. The 秋 とき reading-row error concerns unchanged front matter and unchanged reading rows (B231 adds 秋萩 to the あき row and the word list); the 秋 card already says that metadata also preserves とき. It is recorded as a pre-existing limit. The fifteen lint warnings concern unchanged headers of the retained 山, 白 and 秋 cards (not N1 source-index cards, no quiz readings, 秋 without a Metadata line) and five unchanged word articles linked from them. Legacy quiz_safety reports no errors and no warnings. Current validation, sampled actual choices and external device verification are distinct."
+}
