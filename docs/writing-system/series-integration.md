@@ -270,12 +270,13 @@ no coverage of its own. It is emulator evidence only (AVD `W194_Pixel_7`, API 35
 API 29 device, no APK was delivered, and TalkBack speech was read from logs, not heard. It does not say that the pull request
 has landed or that its checks are green; the issue and the pull request carry that.
 
-Against the checklist above: steps 1 to 6 were reported passed on the earlier build `dad7b6b3`, and later builds re-observed
-the entry and Back from it. Step 7 is PARTIAL and deferred by the owner to
+Against the checklist above: steps 1 to 6 were reported passed on the earlier, pre-rebase APK tree `dad7b6b3`, and later
+builds re-observed the entry and Back from it. Step 7 is PARTIAL and deferred by the owner to
 [kanji-cards-android#199](https://github.com/stop-cran/kanji-cards-android/issues/199); it is not relabelled here.
 
-- **`dad7b6b3` on content `a5cd8b08d53813cf0a7ffaf0833f6d9c334fb06e`** (the marker merge,
-  [#83](https://github.com/stop-cran/learning-japanese/pull/83); a pre-final-integration check,
+- **APK tree `dad7b6b3` on content `a5cd8b08d53813cf0a7ffaf0833f6d9c334fb06e`** (the head commit of
+  [#83](https://github.com/stop-cran/learning-japanese/pull/83), which `main` was fast-forwarded to when the marker was
+  published; a pre-final-integration check,
   [#82 comment](https://github.com/stop-cran/learning-japanese/issues/82#issuecomment-7622976275)). The report lists steps 1 to
   6 as passed: the entry opens the overview, series links and backlinks, Back order, 360 dp at font scale 1.3, horizontally
   scrollable tables. Offline entry and Back, and entry visibility through English, Russian and English again, were also
@@ -303,8 +304,9 @@ the entry and Back from it. Step 7 is PARTIAL and deferred by the owner to
   - Scroll restoration did not hold: Back from a source-linked note to the Kana Study screen or to wrong-answer feedback
     came back at the top of a scrolled page, with link and route return intact. All six scrolled returns did so (five
     feedback, one Study), as did one more in a bounded recheck on ん, while 17 unscrolled returns restored identical sampled
-    bounds. The earlier scrolled Back that had worked (`dad7b6b3`, content `be813ba0`) went from article 2 to a note and
-    back, document to document, so it does not show Study restoration.
+    bounds. The earlier scrolled Back that had worked (the same APK tree `dad7b6b3`, synced to another content revision,
+    `be813ba0`, a later `main` commit than `a5cd8b08d`) went from article 2 to a note and back, document to document, so it
+    does not show Study restoration.
 - **Carried forward from `dad7b6b3` to `82b7b20d`, not rerun:** absent and present marker fixtures, offline open, the
   no-recording check on entry and article navigation, English, Russian and English again, an earlier upgrade case and the
   TalkBack pass.
