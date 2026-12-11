@@ -23,9 +23,14 @@
     "苑",
     "蓉"
   ],
-  "status": "review closed; publication pending",
-  "runtimePublished": false,
-  "published": [],
+  "status": "published-verified-with-disclosed-review-limits",
+  "runtimePublished": true,
+  "published": [
+    "芙",
+    "芹",
+    "苑",
+    "蓉"
+  ],
   "reviewClosed": [
     "芙",
     "芹",
@@ -2651,7 +2656,9 @@
     "The r1 consistency review's finding that the frozen hand-off linter rejects the phonetic key and the phonetic-compound tag was withdrawn as a content defect: docs/content-format.md and tools/validate.py accept both, and published cards such as 陶, 肇, 脩 and 脹 use them. The hand-off linter still reports those errors; the repository validator reports 0 errors.",
     "No native Android, font or handset acceptance; rare-glyph coverage remains tracked in stop-cran/kanji-cards-android#147. After delivery the accepted accounting would be 1,157 delivered (1,151 N1 + 6 retained N2) and 71 remaining.",
     "The inherited retained 竜 reading りん was offered against りゅう in 10/128 N1-only draws on the parent and 9/128 on the candidate. Neither the finite trial nor its 12,928 unavailable draws, including the deliberately absent reading questions for 芙 and 蓉, establish global quiz safety.",
-    "Local review closure is not public delivery or Android or font approval."
+    "Local review closure is not public delivery or Android or font approval.",
+    "This exact published runtime and ZIP are verified, not the remaining N1 set.",
+    "A later contributor-only receipt commit needs its own CI and exported-tree equality check."
   ],
   "initialSnapshot": "4e75145966a4a3779297e32056ac1b620929431f",
   "intermediateSnapshots": [
@@ -2721,11 +2728,16 @@
   },
   "accounting": {
     "frozenPendingRecords": 1228,
-    "publishedPendingRecordsWithCards": 1153,
-    "publishedN1Additions": 1147,
+    "publishedPendingRecordsWithCards": 1157,
+    "publishedN1Additions": 1151,
     "n2Placements": 6,
-    "undelivered": 75,
+    "undelivered": 71,
     "overallN1TaskComplete": false
   },
-  "accountingBasis": "Counts before this batch's publication; tools/n1_record_publication.py adds this batch's members when publication is recorded."
+  "accountingBasis": "Counts before this batch's publication; tools/n1_record_publication.py adds this batch's members when publication is recorded.",
+  "publication": {
+    "commit": "cc7cde3d9304dfd60e05e2d279129410ee79020f",
+    "url": "https://github.com/stop-cran/learning-japanese/commit/cc7cde3d9304dfd60e05e2d279129410ee79020f",
+    "receipt": "../n1-reviews/batch-229-publication/provenance.json"
+  }
 }
