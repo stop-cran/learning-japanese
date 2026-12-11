@@ -1,0 +1,56 @@
+{
+  "candidate": "89718c03a79c2083b1b569361037fc9b25427e84",
+  "base": "d0578da5b22b5387a2b0cbfe1aa1b02d4adc8fe2",
+  "manifestSha256": "9df9fd6bb0f99d7e3f6647db1359e2717b78292714504128ec000d2f245b91b5",
+  "exits": {
+    "audit": 0,
+    "quiz_safety": 0,
+    "reading_exposure": 0,
+    "reading_options": 0,
+    "lint": 1,
+    "meta_scan": 0,
+    "word_quiz": 0,
+    "budget": 0,
+    "grammar": 0
+  },
+  "lintSha256": "0a8cd22cbdcffb1d3b681cc7a5ae816c5fb28799bec791418d82f4fe1f206d06",
+  "lintErrors": [
+    "ERROR kanji/外.md: metadata reading はず.す has no Readings row",
+    "ERROR kanji/外.md: metadata reading はず.れる has no Readings row",
+    "ERROR kanji/外.md: metadata reading と- has no Readings row",
+    "ERROR kanji/芙.md: unknown keys ['phonetic']",
+    "ERROR kanji/芙.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/芹.md: unknown keys ['phonetic']",
+    "ERROR kanji/芹.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/苑.md: unknown keys ['phonetic']",
+    "ERROR kanji/苑.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/蓉.md: unknown keys ['phonetic']",
+    "ERROR kanji/蓉.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']"
+  ],
+  "lintWarnings": [
+    "WARN  kanji/外.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/外.md: no quizOnyomi",
+    "WARN  kanji/外.md: no quizKunyomi",
+    "WARN  words/例外.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/外.md: no Dictionary: line",
+    "WARN  words/外れる.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/外国.md: no Dictionary: line"
+  ],
+  "sharedSpellingWarnings": [],
+  "retainedReadingRowGaps": {
+    "kanji/外.md": [
+      "はず.す",
+      "はず.れる",
+      "と-"
+    ]
+  },
+  "legacyQuizSafetySha256": "3c67dbbfc29a3def052eebe8b067c7726ce4621399615f344f505718324960fb",
+  "legacyQuizSafetyErrors": 0,
+  "legacyQuizSafetyWarnings": 22,
+  "legacyQuizSafetyMirrored": [
+    "WARN  芙 (lotus; cotton rose): exclusion 蓉 is mirrored on both cards (convention: one side only)",
+    "WARN  蓉 (lotus blossom in compounds): exclusion 芙 is mirrored on both cards (convention: one side only)"
+  ],
+  "legacyQuizSafetyNotesMentions": 20,
+  "limits": "Legacy lint rejects the allowed phonetic field and expects an unclassified structure on all four new cards. The three 外 metadata-reading errors concern unchanged front matter and unchanged reading rows on a retained card (B229 adds only 外苑 to its ガイ example cell, a word-list line and a note); they are recorded as a pre-existing limit. Lint warnings target unchanged word text or the unchanged 外 header. Legacy quiz_safety reports no errors: 20 warnings say an exclusion is not named in Notes, and 2 say the 芙/蓉 exclusion is declared on both cards. content-format.md states that a declaration on either card excludes the pair, so the mirror is redundant rather than wrong; B225 紗/紬 and B226 綺/綾 published the same pattern. Whether the Notes should name the excluded meaning neighbours is an editorial question for review. Current validation, sampled actual choices and external device verification are distinct."
+}
