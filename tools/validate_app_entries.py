@@ -17,6 +17,8 @@ APP_ENTRIES = frozenset({"writing-system"})
 ENTRY_TOKEN = re.compile(r"[a-z0-9-]+")
 # The key of a flat `key: value` header line: a bare identifier in any script, or a quoted key that may hold escapes.
 HEADER_KEY = re.compile(r"""\s*("(?:[^"\\]|\\.)*"|'(?:[^']|'')*'|[^\W\d][\w-]*)\s*:""")
+# The marker itself with unbalanced quotes (`"app_entry': x`) is still the marker, mistyped.
+LITERAL_ENTRY = re.compile(rf"""\s*["']?{APP_ENTRY_KEY}["']?\s*:""")
 
 
 def _header_key(line: str) -> str | None:
@@ -26,7 +28,7 @@ def _header_key(line: str) -> str | None:
     """
     match = HEADER_KEY.match(line)
     if not match:
-        return None
+        return APP_ENTRY_KEY if LITERAL_ENTRY.match(line) else None
     key = match.group(1)
     if key[0] in "\"'":
         try:

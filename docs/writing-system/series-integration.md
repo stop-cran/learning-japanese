@@ -207,9 +207,18 @@ A follow-up on its own feature branch, for contract B of
   (neither the tools nor the app treat a nested file as content, and *Where* now says so), and found 1 only partly
   resolved: decoding each header line as YAML let a bad value (`title: 2026-99-99`) or a tab after the colon hide a marker
   line, and flagged a standalone `{app_entry: ...}` illustration. Its comprehensibility finding was this record's wording
-  of 1 and 3. The next commit matches only the key of a header-shaped line (a bare identifier in any script, or a quoted
-  key with escapes), never decodes the value, and rewords this record. Each added test case was run against the code it
-  fixes and fails there, and the wiring test fails when `main()` does not call `check_app_entries`.
+  of 1 and 3. The next commit matched only the key of a header-shaped line (a bare identifier in any script, or a quoted
+  key with escapes) and never decoded the value.
+
+  Round 3 read that commit, `84fa8b6e18f700eb32bd49d2b087fea6f1043f38` (correctness NEEDS FIX, scoped coverage CLEAN,
+  comprehensibility NEEDS FIX; nothing above minor). It resolved both regressions and found no exception or slow input
+  in a 5,000-string fuzz and in quote-heavy lines of up to a million characters. It found that a marker with unbalanced
+  quotes and no closing `---` (`"app_entry': writing-system`), which round 1 reported, was no longer reported, and that
+  this record said every added test fails on the code it fixes, whereas the fenced illustration and the quoted-title
+  neighbour are passing controls. The last commit restores a literal match of the marker line for that input and
+  rewords the claim: the reproduced regressions fail on the previous implementation, the wiring test fails when `main()`
+  does not call `check_app_entries`, and the controls pass throughout. The author ran that commit and the three
+  reviewed ones on twenty inputs from the three rounds and their controls; the reviewer did not read it.
 - **Still pending:** the whole gate below. The marker makes the entry possible and proves nothing about the app.
 
 ## Remaining native-device gate

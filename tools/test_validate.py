@@ -558,6 +558,9 @@ class ValidateTests(unittest.TestCase):
                 ("---\n日本語: title\napp_entry: writing-system\n\n# A\n", "declared outside parseable front matter"),
                 ("---\n\"title\": T\napp_entry: writing-system\n\n# A\n", "declared outside parseable front matter"),
                 ("---\n\"app\\u005fentry\": writing-system\n\n# A\n", "declared outside parseable front matter"),
+                # The marker with unbalanced quotes is still the marker, mistyped.
+                ("---\n\"app_entry': writing-system\n\n# A\n", "declared outside parseable front matter"),
+                ("---\n\"app_entry: writing-system\n\n# A\n", "declared outside parseable front matter"),
                 # An unrelated bad value, or a tab after the colon, must not hide the marker line.
                 ("---\ntitle: 2026-99-99\napp_entry: writing-system\n\n# A\n", "declared outside parseable front matter"),
                 ("---\napp_entry:\twriting-system\n\n# A\n", "declared outside parseable front matter")):
