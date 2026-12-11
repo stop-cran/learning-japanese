@@ -15,23 +15,36 @@ APP_ENTRY_KEY = "app_entry"
 APP_ENTRIES = frozenset({"writing-system"})
 # The reader's value grammar (ContentParser in stop-cran/kanji-cards-android#194): one bare kebab-case token.
 ENTRY_TOKEN = re.compile(r"[a-z0-9-]+")
+# The key of a flat `key: value` header line: a bare identifier in any script, or a quoted key that may hold escapes.
+HEADER_KEY = re.compile(r"""\s*("(?:[^"\\]|\\.)*"|'(?:[^']|'')*'|[^\W\d][\w-]*)\s*:""")
+
+
+def _header_key(line: str) -> str | None:
+    """The decoded key of a line shaped like a flat `key: value` header line, else None.
+
+    Only a quoted key is decoded, never the value, so a bad value or a tab after the colon cannot hide the line.
+    """
+    match = HEADER_KEY.match(line)
+    if not match:
+        return None
+    key = match.group(1)
+    if key[0] in "\"'":
+        try:
+            key = yaml.safe_load(key)
+        except (yaml.YAMLError, ValueError, OverflowError):
+            return ""  # undecodable (PyYAML raises OverflowError for an escape such as \UFFFFFFFF)
+    return key if isinstance(key, str) else ""
 
 
 def _header_like_entry(text: str) -> bool:
-    """True if the leading `key: value` lines after an opening '---' declare an app entry (Markdown after them is ignored).
-
-    Each line is decoded as YAML, so a quoted, escaped or non-ASCII neighbouring key does not hide the marker.
-    """
+    """True if the leading `key: value` lines after an opening '---' declare an app entry (Markdown after them is ignored)."""
     for line in text.split("\n")[1:]:
         if not line.strip() or line.lstrip().startswith("#"):
             continue
-        try:
-            entry = yaml.safe_load(line)
-        except (yaml.YAMLError, ValueError, RecursionError):
+        key = _header_key(line)
+        if key is None:
             return False
-        if not isinstance(entry, dict):
-            return False
-        if APP_ENTRY_KEY in entry:
+        if key == APP_ENTRY_KEY:
             return True
     return False
 

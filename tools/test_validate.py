@@ -529,7 +529,10 @@ class ValidateTests(unittest.TestCase):
     def test_missing_app_entry_is_valid_for_older_and_forked_content(self):
         owners = self.check_app_entries(
             ("japanese-writing-system-overview", "# Four ways to write Japanese\n"),
-            ("kana-sounds-and-mora", "---\ntitle: Sounds\n---\n# Sounds\n"))
+            ("kana-sounds-and-mora", "---\ntitle: Sounds\n---\n# Sounds\n"),
+            # Ordinary articles that open with a thematic break and only illustrate the syntax.
+            ("fenced-example", "---\nIntro paragraph.\n\n```\napp_entry: writing-system\n```\n"),
+            ("inline-example", "---\n\n{app_entry: writing-system}\n\nThis is the inline representation.\n"))
         self.assertEqual({}, owners)
         self.assertEqual([], validate.errors)
 
@@ -554,7 +557,10 @@ class ValidateTests(unittest.TestCase):
                 ("---\napp_entry: writing-system\n# A\n", "declared outside parseable front matter"),
                 ("---\n日本語: title\napp_entry: writing-system\n\n# A\n", "declared outside parseable front matter"),
                 ("---\n\"title\": T\napp_entry: writing-system\n\n# A\n", "declared outside parseable front matter"),
-                ("---\n\"app\\u005fentry\": writing-system\n\n# A\n", "declared outside parseable front matter")):
+                ("---\n\"app\\u005fentry\": writing-system\n\n# A\n", "declared outside parseable front matter"),
+                # An unrelated bad value, or a tab after the colon, must not hide the marker line.
+                ("---\ntitle: 2026-99-99\napp_entry: writing-system\n\n# A\n", "declared outside parseable front matter"),
+                ("---\napp_entry:\twriting-system\n\n# A\n", "declared outside parseable front matter")):
             with self.subTest(text=text):
                 validate.errors.clear()
                 self.check_app_entries(("a", text))

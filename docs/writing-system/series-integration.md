@@ -189,25 +189,27 @@ A follow-up on its own feature branch, for contract B of
   the first slug in string order wins. Authoring is stricter only where the app accepts or stays silent: it rejects an
   unsupported role, a marker on a kana note and a missing closing `---`, which the app accepts, ignores or shows as body
   text. The app work and its tests belong to #194.
-- **Independent review** by GPT-6.2 Sol (`gpt-6.2-sol`), read-only on the committed merge `87d5b252e564586af8d77bae2236d5bfa0f7eb82`
-  (net diff against main `a7701e71692e257097d2fee91dd51a2ef97a19a3`: 9 files), covering the validator, tests, manifest,
-  contract text and this record. It ran the committed tests and its own adversarial inputs, and found the overview body
-  byte-unchanged under the four added lines and the hash above equal to the manifest. Verdicts: correctness, scoped
-  coverage and comprehensibility each NEEDS FIX, for four minor findings and no major one:
-  1. *Missing closing `---`:* the guard missed a marker after a non-ASCII or escaped neighbouring key. **Resolved:** each
-     leading line is decoded as YAML. The same change stops a YAML error in a header that does have a closing `---` from
-     also being reported as a missing one (its optional note).
-  2. *Escaped key on a kanji card* (`"app\u005fentry"`) was not diagnosed. **Resolved:** cards are checked on the decoded key.
-  3. *Nested path and tests that bypass discovery.* **Partly adopted:** a `validate.main()` test now covers the claimant
-     wiring. **Not adopted:** a marked file under `articles/<subfolder>/` is neither hashed nor read by any check, like every
-     nested content file, and the app never sees it; *Where* above now says so.
-  4. *Compatibility wording* said "since the first commit", but article parsing arrived in `a7134df` (three commits after the
-     app's root). **Resolved** here and in the format page, which now also separates an older app (ordinary article, no
-     entry) from one that implements the lookup. Its other optional (spaces around the value and after the closing `---`
-     are accepted) is stated in the *Declaration* bullet.
+- **Independent review** by GPT-6.2 Sol (`gpt-6.2-sol`), read-only on committed objects, in rounds that the same reviewer
+  reconciled. Round 1 read the merge `87d5b252e564586af8d77bae2236d5bfa0f7eb82` (net diff against main
+  `a7701e71692e257097d2fee91dd51a2ef97a19a3`: 9 files): validator, tests, manifest, contract text and this record. It ran
+  the committed tests and its own adversarial inputs and found the overview body byte-unchanged under the four added lines
+  and the hash above equal to the manifest. Verdicts: correctness, scoped coverage and comprehensibility each NEEDS FIX,
+  for four minor findings and no major one:
+  1. *Missing closing `---`:* the guard missed a marker that follows a non-ASCII key and a marker whose own key is escaped
+     (`"app\u005fentry"`), and a YAML error in a header that does have a closing `---` was also reported as a missing one.
+  2. *Escaped key on a kanji card* was not diagnosed.
+  3. *Nested path:* no test ran the claimant check through `validate.main()`, and a marked file under
+     `articles/<subfolder>/` is not diagnosed.
+  4. *Compatibility wording* said "since the first commit", but article parsing arrived in `a7134df`, three commits later.
 
-  Run against the reviewed validator the new tests fail five times, and the wiring test fails without its `main()` call,
-  so they guard these fixes.
+  Round 2 read the fixes at `8584cb62d1dbaf3cf4233a07a02cc25348c72468` (correctness NEEDS FIX, scoped coverage CLEAN,
+  comprehensibility NEEDS FIX). It resolved 2 and 4, resolved the wiring half of 3 and withdrew its nested-path half
+  (neither the tools nor the app treat a nested file as content, and *Where* now says so), and found 1 only partly
+  resolved: decoding each header line as YAML let a bad value (`title: 2026-99-99`) or a tab after the colon hide a marker
+  line, and flagged a standalone `{app_entry: ...}` illustration. Its comprehensibility finding was this record's wording
+  of 1 and 3. The next commit matches only the key of a header-shaped line (a bare identifier in any script, or a quoted
+  key with escapes), never decodes the value, and rewords this record. Each added test case was run against the code it
+  fixes and fails there, and the wiring test fails when `main()` does not call `check_app_entries`.
 - **Still pending:** the whole gate below. The marker makes the entry possible and proves nothing about the app.
 
 ## Remaining native-device gate
