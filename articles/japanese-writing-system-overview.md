@@ -1,3 +1,7 @@
+---
+app_entry: writing-system
+---
+
 # Four ways to write Japanese
 
 Why would someone write 猫, ねこ and neko on a card for the Japanese word for "cat"? If

@@ -24,6 +24,8 @@ for example `[Katakana for loanwords](katakana-for-loanwords.md)` (`../articles/
 Link the whole article, without a `#fragment`: the app opens an article, not a heading. `tools/validate.py` rejects links to
 missing files. Back-links from an existing word card or lesson go only where its passage is about what the article teaches:
 one sentence, no mass linking. [series-integration.md](series-integration.md) lists the ones added.
+The overview's front matter holds the series' one `app_entry: writing-system` marker, which the app uses as its entry
+point ([format](../content-format.md#article-app-entries)): keep it when editing the overview and never copy it to another article.
 Docs under `docs/` are not shipped to the app, so learner articles never link here.
 Each published article also gets a row in the README article table, area **Writing**; the README section
 *Writing-system series* is the repository entry to the ordered series.

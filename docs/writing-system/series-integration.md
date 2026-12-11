@@ -19,8 +19,9 @@ is in the #82 hand-off, because a commit cannot name itself. Snapshots 1 and 2 a
 
 ## What changed
 
-19 pages. Out of scope by design: a seventh article, app-entry metadata and manifest sections
-([kanji-cards-android#194](https://github.com/stop-cran/kanji-cards-android/issues/194) owns the entry), the register wording
+19 pages. Out of scope by design: a seventh article, app-entry metadata and manifest sections (the later `app_entry`
+marker is under *App entry marker* below, and
+[kanji-cards-android#194](https://github.com/stop-cran/kanji-cards-android/issues/194) owns the entry itself), the register wording
 at `kanji/食.md` line 43 (separate triage), and the six pilot kana notes (`articles/kana-fu.md`, `kana-n.md`,
 `kana-particles-ha-he-wo.md`, `kana-r-row.md`, `kana-sa-ki-handwriting.md`, `kana-shi-tsu-so-n-katakana.md`, with the
 README paragraph and `docs/kana-notes*.md` that belong to them). `articles/kana-sounds-and-mora.md` matches the `kana-*`
@@ -156,8 +157,9 @@ actionable defect or consequential unresolved claim remains in scope.
 
 ## Delivered article hashes
 
-SHA-256 of each file with CRLF normalised to LF, as in `manifest.json`. These supersede the hashes in the older source records.
-The "before" column is the base.
+SHA-256 of each file with CRLF normalised to LF, as in `manifest.json`, at the integration commit `3918041`. These supersede
+the hashes in the older source records. The "before" column is the base. The overview's hash after the later `app_entry`
+marker is under *App entry marker* below; the other five are unchanged.
 
 | Article | Before | After |
 | --- | --- | --- |
@@ -167,6 +169,76 @@ The "before" column is the base.
 | `katakana-for-loanwords` | `274472172205` | `18ae27b1e9f918c0f9eca5eb0b022e5d8b28678421ee9b2ee2604e00dc007c5d` |
 | `kanji-furigana-and-okurigana` | `f34a594ed50d` | `4061c8d1f279a4020d3b227194cc030410d1557a52aa50c8873dc26837c0c7de` |
 | `romaji-and-japanese-input` | `2875ff5d00e5` | `21a5064e9a2abbcb6087f6ea0c487c3528965b316fca784e200b6eb3c498b8a0` |
+
+## App entry marker
+
+A follow-up on its own feature branch, for contract B of
+[kanji-cards-android#194](https://github.com/stop-cran/kanji-cards-android/issues/194): the app opens the series through an
+`app_entry` marker that content declares, and hides the entry when the marker is absent.
+
+- **Content:** the overview gained four lines at the top (`---`, `app_entry: writing-system`, `---` and a blank line). Its
+  heading, body and links are unchanged and it has no `title` key, so every app revision since article parsing was
+  introduced (`a7134df`) still titles it by its heading (`ContentParser.parseArticle` has not changed since). Its hash is
+  now `78b96c60778f273026a927d5e6abc6160dc9a158141d1c376169899a27144a93`; the other five articles are untouched.
+- **Contract and tools:** [content-format.md](../content-format.md#article-app-entries) defines the marker;
+  `tools/validate_app_entries.py` and `tools/validate.py` enforce it and `tools/test_validate.py` covers it. There is no new
+  manifest section or schema and no fixed slug, no marker stays valid for older content and forks, and the kana-note rules
+  still allow only `title` and `kana`.
+- **With the kana pilot:** the branch also merges main at `3be75931523c3e62bef4453ab4e756b8294b34ea`, which holds the six
+  reviewed pilot notes of [#81](https://github.com/stop-cran/learning-japanese/issues/81), so one tree carries the series,
+  the marker and the notes. Only `manifest.json` conflicted and it was regenerated: against main only the overview's hash
+  and `contentVersion` differ, and the six notes, their sources and their manifest hashes are byte for byte main's. All six
+  still pass the kana-note rules and none declares the marker. On that merge the full unit suite (539 tests),
+  `validate.py`, `check_content_budget.py`, `grammar_vocabulary.py check`, `build_manifest.py` (no change) and
+  `content_packages.py check` passed. Rounds 1 to 3 below read earlier commits, before the pilot was on main; round 4 read
+  this merge.
+- **Runtime semantics** were read from the app branch's uncommitted reader on 2026-12-11 and confirmed by its author: a
+  claim is one unindented, unquoted `app_entry` key with a `[a-z0-9-]+` value, an unknown well-formed role is ignored, and
+  the first slug in string order wins. Authoring is stricter only where the app accepts or stays silent: it rejects an
+  unsupported role, a marker on a kana note and a missing closing `---`, which the app accepts, ignores or shows as body
+  text. The app work and its tests belong to #194.
+- **Independent review** by GPT-6.2 Sol (`gpt-6.2-sol`), read-only on committed objects, in rounds that the same reviewer
+  reconciled. Round 1 read the merge `87d5b252e564586af8d77bae2236d5bfa0f7eb82` (net diff against main
+  `a7701e71692e257097d2fee91dd51a2ef97a19a3`: 9 files): validator, tests, manifest, contract text and this record. It ran
+  the committed tests and its own adversarial inputs and found the overview body byte-unchanged under the four added lines
+  and the hash above equal to the manifest. Verdicts: correctness, scoped coverage and comprehensibility each NEEDS FIX,
+  for four minor findings and no major one:
+  1. *Missing closing `---`:* the guard missed a marker that follows a non-ASCII key and a marker whose own key is escaped
+     (`"app\u005fentry"`), and a YAML error in a header that does have a closing `---` was also reported as a missing one.
+  2. *Escaped key on a kanji card* was not diagnosed.
+  3. *Nested path:* no test ran the claimant check through `validate.main()`, and a marked file under
+     `articles/<subfolder>/` is not diagnosed.
+  4. *Compatibility wording* said "since the first commit", but article parsing arrived in `a7134df`, three commits later.
+
+  Round 2 read the fixes at `8584cb62d1dbaf3cf4233a07a02cc25348c72468` (correctness NEEDS FIX, scoped coverage CLEAN,
+  comprehensibility NEEDS FIX). It resolved 2 and 4, resolved the wiring half of 3 and withdrew its nested-path half
+  (neither the tools nor the app treat a nested file as content, and *Where* now says so), and found 1 only partly
+  resolved: decoding each header line as YAML let a bad value (`title: 2026-99-99`) or a tab after the colon hide a marker
+  line, and flagged a standalone `{app_entry: ...}` illustration. Its comprehensibility finding was this record's wording
+  of 1 and 3. The next commit matched only the key of a header-shaped line (a bare identifier in any script, or a quoted
+  key with escapes) and never decoded the value.
+
+  Round 3 read that commit, `84fa8b6e18f700eb32bd49d2b087fea6f1043f38` (correctness NEEDS FIX, scoped coverage CLEAN,
+  comprehensibility NEEDS FIX; nothing above minor). It resolved both regressions and found no exception or slow input
+  in a 5,000-string fuzz and in quote-heavy lines of up to a million characters. It found that a marker with unbalanced
+  quotes and no closing `---` (`"app_entry': writing-system`), which round 1 reported, was no longer reported, and that
+  this record said every added test fails on the code it fixes, whereas the fenced illustration and the quoted-title
+  neighbour are passing controls. The last commit restores a literal match of the marker line for that input and
+  rewords the claim: the reproduced regressions fail on the previous implementation, the wiring test fails when `main()`
+  does not call `check_app_entries`, and the controls pass throughout. The author ran that commit and the three
+  reviewed ones on twenty inputs from the three rounds and their controls.
+
+  Round 4 confirmed that commit with the same reviewer, narrowly, at
+  `79f1e44dcf3700ce862c0b90f53a0c3910e86deb` (correctness, scoped coverage and comprehensibility CLEAN; no finding). Both
+  round-3 findings are resolved: an unbalanced-quote marker and an unpaired opening quote each give the missing-closing-line
+  error again (as at `87d5b252e`, which the two commits between had lost), a differently spelled key stays unclaimed, and the
+  flow-mapping, fenced, blockquoted, prose, bad-date, tab and non-ASCII or quoted-neighbour controls behave as in round 3.
+  This record's wording of the tests is accurate. From git objects it also confirmed the merge claims above: the parents
+  are `25eb76427c8464db5b095aae7196df8709fa04b9` and main `3be75931523c3e62bef4453ab4e756b8294b34ea`, the net diff
+  against main is the nine files, the six notes, both `docs/kana-notes*.md` files, `README.md` and `kanji/食.md` are byte
+  for byte main's, only the overview hash and `contentVersion` change in the manifest, and no pilot note carries the
+  marker. It reran only the seven `app_entry` tests (OK), not the recorded gates, and ran no Android or native check.
+- **Still pending:** the whole gate below. The marker makes the entry possible and proves nothing about the app.
 
 ## Remaining native-device gate
 
