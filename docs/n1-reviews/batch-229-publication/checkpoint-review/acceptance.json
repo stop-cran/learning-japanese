@@ -1,0 +1,207 @@
+{
+  "approved": true,
+  "snapshot": "a7701e71692e257097d2fee91dd51a2ef97a19a3",
+  "contentCommit": "cc7cde3d9304dfd60e05e2d279129410ee79020f",
+  "draftSha256": "13010f9a90bc61dd8341f4d8efdc4394969edaf79e715f5072d34954e8387e88",
+  "reviews": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b229-checkpoint-v3-reviews/consistency-9d9f2c0670a3-receipt.json",
+      "receiptSha256": "08cb6bad1695b719cc69e1c9444d5d43ff4b1e66bc2bf270f8927dc549ee51b3",
+      "boundary": "b229-checkpoint-v3-launch-consistency.json",
+      "reviewedDraftSha256": "13010f9a90bc61dd8341f4d8efdc4394969edaf79e715f5072d34954e8387e88",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 13
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 13
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b229-checkpoint-v3-reviews/comprehensibility-f6c871e012cd-receipt.json",
+      "receiptSha256": "e3274d2ebc6baa878fb488b96ebac20d08a61a3b79d2b138f520879184d1e523",
+      "boundary": "b229-checkpoint-v3-launch-comprehensibility.json",
+      "reviewedDraftSha256": "13010f9a90bc61dd8341f4d8efdc4394969edaf79e715f5072d34954e8387e88",
+      "observedResponseModels": {
+        "gemini-4-neon": 11
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 11
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewStages": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b229-checkpoint-v3-reviews/consistency-9d9f2c0670a3-receipt.json",
+      "receiptSha256": "08cb6bad1695b719cc69e1c9444d5d43ff4b1e66bc2bf270f8927dc549ee51b3",
+      "boundary": "b229-checkpoint-v3-launch-consistency.json",
+      "reviewedDraftSha256": "13010f9a90bc61dd8341f4d8efdc4394969edaf79e715f5072d34954e8387e88",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 13
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 13
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b229-checkpoint-v3-reviews/comprehensibility-f6c871e012cd-receipt.json",
+      "receiptSha256": "e3274d2ebc6baa878fb488b96ebac20d08a61a3b79d2b138f520879184d1e523",
+      "boundary": "b229-checkpoint-v3-launch-comprehensibility.json",
+      "reviewedDraftSha256": "13010f9a90bc61dd8341f4d8efdc4394969edaf79e715f5072d34954e8387e88",
+      "observedResponseModels": {
+        "gemini-4-neon": 11
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 11
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "start": "2026-12-11T09:58:42.731Z",
+      "end": "2026-12-11T09:59:54.144Z"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "start": "2026-12-11T10:02:26.200Z",
+      "end": "2026-12-11T10:04:07.692Z"
+    }
+  ],
+  "openFindings": [],
+  "findings": [
+    {
+      "id": "repeated-report-disclosure",
+      "facet": "consistency",
+      "status": "resolved",
+      "issue": "Medium. The procedure sentence disclosed the correctness recheck's parallel and out-of-order reads but not that it repeated its report in a task-completion summary, which 04-scope.json limits records.",
+      "decision": "The sentence now says the reviewer read several files at once, read the two change files first and repeated its report in a task-completion summary, because the request left out the one-file-at-a-time and single-report rules and pointed to those two files."
+    },
+    {
+      "id": "article-claims-evidence",
+      "facet": "consistency",
+      "status": "resolved",
+      "issue": "Low. The packet did not contain the article passages or typing-hint fields behind the draft's descriptions of 芙蓉 (mallow family, withers within a day), 芹 (seven herbs of spring; 三つ葉) and 外苑, or the typing-hint contrasts.",
+      "decision": "Added 06-article-evidence.json, computed with Git from both published commits: it quotes the published titles, typing_hint fields and article lines for words/芙蓉.md, words/芹.md and words/外苑.md, and the three kanji/外.md lines that link 外苑, with blob ids and SHA-256 hashes equal at both commits. The draft's wording was already supported, so it was not changed."
+    },
+    {
+      "id": "reconciliation-link-target",
+      "facet": "consistency",
+      "status": "resolved",
+      "issue": "Low. No packet file established that docs/n1-reviews/batch-229-closure/reconciliation.md exists at cc7cde3d.",
+      "decision": "06-article-evidence.json linkTargets binds that path as a blob at cc7cde3d, with the same blob at a7701e71."
+    },
+    {
+      "id": "collision-card-wording",
+      "facet": "writer",
+      "status": "resolved",
+      "issue": "Found by the writer while checking a comprehensibility suggestion: 'readings those cards do not show' was loose, because the 舗 and 陶 cards mention フ and ヨウ in their notes although they list only ホ and トウ as on readings.",
+      "decision": "Revised in the second draft to 'those cards mention these readings only in their notes'; after the consistency recheck asked for evidence of 'only', the third draft says 'those cards list only ホ and トウ as on readings while mentioning フ and ヨウ in their notes', supported by the 06 excerpts."
+    },
+    {
+      "id": "attested-options-bound",
+      "facet": "consistency",
+      "status": "resolved",
+      "issue": "Low, second draft. 'none of them another valid reading of the kanji' was categorical, while 05-quiz-limits.json records zero attested wrong choices in bounded trials and disclaims an exhaustive option guarantee.",
+      "decision": "Revised to 'and none of those draws offered another attested reading of the kanji as a wrong option'."
+    },
+    {
+      "id": "notes-location-evidence",
+      "facet": "consistency",
+      "status": "resolved",
+      "issue": "Low, second draft. 'only in their notes' had no 舗 or 陶 excerpts in the packet.",
+      "decision": "06-article-evidence.json now quotes the 舗 and 陶 onyomi and quizOnyomi lines, Notes headings and note lines, and lists every line of each card containing フ or ヨウ (舗 line 41, 陶 line 48); the sentence was reworded as above."
+    }
+  ],
+  "optional": [
+    {
+      "facet": "consistency",
+      "disposition": "applied",
+      "issue": "Distinguish source-only う.つ from the readings explained with examples.",
+      "decision": "Added a sentence: う.つ is marked source-only; KANJIDIC2 lists it as a kun reading, Kanjipedia gives ウツ as an on reading, and no word using it is selected."
+    },
+    {
+      "facet": "consistency",
+      "disposition": "applied",
+      "issue": "Acknowledge that the hand-off linter still exits 1 while the repository validator reports zero errors.",
+      "decision": "Added: 'The old linter still reports these errors; the repository's validator reports none.'"
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(1) Gloss 外延, 外縁, 不要 and 扶養 in the typing-hint sentence.",
+      "decision": "Glossed them as homophones using the articles' own glosses; 扶養 is 'supporting dependents', as in the 芙蓉 article, rather than the suggested 'financial support'."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "partially applied",
+      "issue": "(2) Add 'on those cards' to make the collision direction explicit.",
+      "decision": "Named フ and ヨウ as the options that could be wrongly marked, but did not say on which cards' questions: the 芙 and 蓉 cards themselves say only that フ or ヨウ 'could appear as a \"wrong\" choice that is actually right', and the writer did not establish the direction from the batch evidence."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(3) Mention the repository validator beside the withdrawn linter finding.",
+      "decision": "Applied with the consistency suggestion above, in one sentence."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(4) Gloss 芹菜 and clarify the removed source-only sentence.",
+      "decision": "Added 'Chinese celery' and 'garden', 'on 外苑', and 'from the three kanji cards that have none'; source-only is introduced earlier through う.つ."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(5) Mention that the 64-draw check found no attested wrong options.",
+      "decision": "Added in the second draft and bounded in the third, after the consistency recheck: 'none of those draws offered another attested reading of the kanji as a wrong option', from attestedWrongChoices 0 in all four pool-boundary arms."
+    },
+    {
+      "facet": "consistency",
+      "disposition": "applied",
+      "issue": "Second draft, optional: explain why 外's hash in 04 (56f12b…) differs from 06 (e78df3…).",
+      "decision": "06 now gives manifestSha256 for each quoted file and explains that kanji/外.md is stored with CRLF: the manifest hash normalizes CRLF to LF, and the raw blob hash does not."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "declined",
+      "issue": "Third draft, optional: break up the double ', and' chain in the quiz-limits sentence about the separate 64-draw check.",
+      "decision": "Not applied: the reviewer judged the sentence fully intelligible as written, and a stylistic change would need another review round before posting."
+    }
+  ],
+  "packets": [
+    {
+      "folder": "b229-checkpoint-v3-review-a7701e71692e",
+      "label": "packet",
+      "inventorySha256": "fa1432fac30ee34f0a9b44535be33035e0294b7b04f0cfad6018030c30d22c0a"
+    }
+  ],
+  "reviewLimits": [
+    "Two independent wording facets reviewed in sequence. The consistency reviewer reviewed all three drafts; the comprehensibility reviewer reviewed the first and third, and its recheck used the third packet, the first-to-third diff and its first-round report. The second draft's consistency report is bound in the archive. These are not new article, package or device reviews.",
+    "The writer's first request to the consistency reviewer did not ask for a snapshot line, and its report has none. For that receipt only, the seal accepted a final report containing 'verdict' without the usual 'snapshot' keyword; the receipt records this criterion. Packet identity is bound by the inventory hash and launch boundary.",
+    "The first-round comprehensibility reviewer delivered its report through a cross-session message rather than a final chat message; the receipt binds that message.",
+    "06-article-evidence.json is writer-computed from the two public commits, so readers can reproduce it.",
+    "The writer verified the GitHub signatures, exact-SHA CI and unauthenticated downloads separately; the wording reviewers did not repeat those operations."
+  ],
+  "writerAdjudication": {
+    "source": "b229-checkpoint-adjudication.json",
+    "sha256": "ec86b1d68605afe5f51165505d27023c3ee05991e69a9d4ea00b0dcb311256de"
+  }
+}
