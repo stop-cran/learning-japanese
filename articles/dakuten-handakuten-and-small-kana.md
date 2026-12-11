@@ -26,7 +26,7 @@ Start with one kana from each row. Then follow the same pattern across the row, 
 The little open circle is **handakuten** (゜). On the h-row it gives a p sound: は ひ ふ へ ほ become
 ぱ ぴ ぷ ぺ ぽ (pa, pi, pu, pe, po). The p is not a quieter b or a "half-voiced" sound. Look at
 the three shapes side by side: は ha, ば ba, ぱ pa. Katakana works the same way: ハ ha, バ ba, パ pa.
-You read the mark as part of the kana, never as a beat after it.
+You read the mark as part of the kana, never as a beat after it. See [Two strokes for b, a circle for p](kana-ba-pa.md).
 
 ## When two spellings sound alike: じ and ぢ, ず and づ
 
@@ -42,7 +42,7 @@ Modern spelling keeps ぢ and づ in certain words. Here are two useful places t
 These are clues to established spellings, not a way to invent them. In the app's Kana practice, the
 labels **di** for ぢ and **du** for づ distinguish the two written cards from じ and ず. When you
 see ぢ or づ and type its romaji, ji and zu are also accepted, respectively. The same applies to
-katakana ヂ and ヅ. The labels don't mean you should say "dee" or "doo."
+katakana ヂ and ヅ. The labels don't mean you should say "dee" or "doo." See [じ or ぢ, ず or づ? Sound and spelling](kana-ji-zu-di-du.md).
 
 ## Small ゃ, ゅ and ょ: read the pair in one beat
 
@@ -62,6 +62,7 @@ Size can distinguish whole words. Compare [客](../words/客.md)（きゃく, ky
 規約（きやく, kiyaku, "rules; agreement"）. The first is きゃ・く, two beats. The second is
 き・や・く, three beats: here you really do say ki and then ya. The dots show where to count, not
 where to pause. The same size contrast carries over to katakana: キャ is kya, while キヤ is ki-ya.
+See [Small ゃ, ゅ or ょ makes the pair one beat](kana-small-ya-yu-yo.md).
 
 ## Small っ or ッ: give the next consonant time
 

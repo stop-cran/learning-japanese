@@ -100,10 +100,17 @@ the notes actually claim.
 
 ### Batch A: sounds and readings (6)
 
+The six notes are written. [Batch A's source and review record](kana-notes-batch-a.md) covers the 107 new
+practice cards (including all 66 two-kana combinations), the approved shape cues and the links to the series.
+With the pilot this is 12 notes for 130 distinct cards. Batches B and C account for the remaining 11 planned
+notes and 29 cards; the other 49 of the 208 practice cards are intentionally outside the selection.
+The table below is the original scope, not a transcription of the articles. The batch record gives the examples,
+claims and qualifications actually used.
+
 | Note | Kana | Reason | Sources | May claim |
 |---|---|---|---|---|
 | `kana-shi-chi-tsu` | し ち つ チ | P | S3, S4, S5 | English approximations, not rules: shi ≈ "sheep" (not "see"); chi ≈ "cheese"; tsu ≈ the ts of "cats", here at the start of a beat; Hepburn shi/chi/tsu versus Kunrei si/ti/tu (S3 comparison table). Shape line: ち is roughly a mirror image of さ. シ, ツ use the katakana look-alike note. |
-| `kana-ji-zu-di-du` | じ ず ぢ づ ジ ズ ヂ ヅ | R, B | S1, S3, S4, S6, S10 | In standard (Tokyo-based) Japanese ぢ/づ sound the same as じ/ず; ぢ/づ are written mainly in repeated-sound words (ちぢむ, つづく) and compounds (はなぢ, みかづき), otherwise じ/ず, with some words allowing both (default せかいじゅう, also せかいぢゅう); the 2025 standard romanizes them ji/zu; the app's typed answer is di/du (the older regular-table spelling) and it also accepts ji/zu. |
+| `kana-ji-zu-di-du` | じ ず ぢ づ ジ ズ ヂ ヅ | R, B | S1, S3, S4, S6, S10 | In standard (Tokyo-based) Japanese ぢ/づ sound the same as じ/ず; ぢ/づ are written mainly in repeated-sound words (ちぢむ, つづく) and compounds (はなぢ, みかづき), otherwise じ/ず, with some words allowing both (default せかいじゅう, also せかいぢゅう); the 2025 standard romanizes them ji/zu; the app's primary labels are di/du (1954 Table 2 spellings) and it also accepts ji/zu when typing romaji in response to kana. |
 | `kana-vowels` | あ い う え お イ オ | P, C | S4, S5 | Five short, steady vowels that do not glide; う is often described with little lip rounding, though sources differ (no English-word comparison); in hiragana a long vowel is often written with an added vowel kana, while katakana usually uses ー (pointer to article 3). Shape lines: あ/お, い/り. ア, ウ and エ use their katakana shape notes. |
 | `kana-hi` | ひ ヒ | P | S4, S5 | The h of ひ is approximately the sound at the start of "hue", not of "he". Low priority; drop in pilot review if it adds little. |
 | `kana-small-ya-yu-yo` | 33 combinations × 2 scripts (66) | B, P | S2, S3 | A small ゃ/ゅ/ょ joins the kana before it into one beat: きゃ is kya, not ki-ya; compare large や; romaji from S3 (sha, cha, ja). Includes りゃ, しゃ, ちゃ, じゃ. |

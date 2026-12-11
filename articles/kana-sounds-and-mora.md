@@ -75,7 +75,7 @@ English vowels do. The English comparisons below are approximate, and English ac
 
 - **あ a:** like the "a" in "father," but short.
 - **い i:** like the "ee" in "see," but short.
-- **う u:** like a short "oo" in "food," but with little or no lip rounding: the lips are not pushed forward.
+- **う u:** like a short "oo" in "food," but with little or no lip rounding: the lips are not pushed forward. See [Keep a short vowel steady](kana-vowels.md).
 - **え e:** like the "e" in "pet." It is not the "ay" of "day."
 - **お o:** like a short "o" in "go," without sliding into a "w" at the end.
 
@@ -92,12 +92,12 @@ romaji label shows it:
 
 - **し shi:** close to English "she," not "see."
 - **ち chi:** close to the "chee" in "cheese," not "tee."
-- **つ tsu:** begins with the "ts" of "cats," then the vowel. Say it as one beat, not "tuh-soo."
+- **つ tsu:** begins with the "ts" of "cats," then the vowel. Say it as one beat, not "tuh-soo." See [How to start shi, chi and tsu](kana-shi-chi-tsu.md).
 - **ふ fu:** made by blowing air between the two lips, which come close together without touching.
   Unlike English "f," the upper teeth do not touch the lower lip. It can sound between English "h" and "f."
 
 ひ keeps the label hi, but its "h" is made with the tongue raised toward the roof of the mouth.
-It is close to the "h" in "hue" as some English speakers say it.
+It is close to the "h" in "hue" as some English speakers say it. See [Where the h in ひ and ヒ is made](kana-hi.md).
 
 The basic table has no si, ti, tu or hu sounds. Katakana can write some of them in loanwords;
 [Katakana for loanwords](katakana-for-loanwords.md) shows how.
