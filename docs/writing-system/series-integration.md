@@ -190,7 +190,8 @@ A follow-up on its own feature branch, for contract B of
   and `contentVersion` differ, and the six notes, their sources and their manifest hashes are byte for byte main's. All six
   still pass the kana-note rules and none declares the marker. On that merge the full unit suite (539 tests),
   `validate.py`, `check_content_budget.py`, `grammar_vocabulary.py check`, `build_manifest.py` (no change) and
-  `content_packages.py check` passed. The reviewer's rounds below read earlier commits, before the pilot was on main.
+  `content_packages.py check` passed. Rounds 1 to 3 below read earlier commits, before the pilot was on main; round 4 read
+  this merge.
 - **Runtime semantics** were read from the app branch's uncommitted reader on 2026-12-11 and confirmed by its author: a
   claim is one unindented, unquoted `app_entry` key with a `[a-z0-9-]+` value, an unknown well-formed role is ignored, and
   the first slug in string order wins. Authoring is stricter only where the app accepts or stays silent: it rejects an
@@ -225,7 +226,18 @@ A follow-up on its own feature branch, for contract B of
   neighbour are passing controls. The last commit restores a literal match of the marker line for that input and
   rewords the claim: the reproduced regressions fail on the previous implementation, the wiring test fails when `main()`
   does not call `check_app_entries`, and the controls pass throughout. The author ran that commit and the three
-  reviewed ones on twenty inputs from the three rounds and their controls; the reviewer did not read it.
+  reviewed ones on twenty inputs from the three rounds and their controls.
+
+  Round 4 confirmed that commit with the same reviewer, narrowly, at
+  `79f1e44dcf3700ce862c0b90f53a0c3910e86deb` (correctness, scoped coverage and comprehensibility CLEAN; no finding). Both
+  round-3 findings are resolved: an unbalanced-quote marker and an unpaired opening quote each give the missing-closing-line
+  error again (as at `87d5b252e`, which the two commits between had lost), a differently spelled key stays unclaimed, and the
+  flow-mapping, fenced, blockquoted, prose, bad-date, tab and non-ASCII or quoted-neighbour controls behave as in round 3.
+  This record's wording of the tests is accurate. From git objects it also confirmed the merge claims above: the parents
+  are `25eb76427c8464db5b095aae7196df8709fa04b9` and main `3be75931523c3e62bef4453ab4e756b8294b34ea`, the net diff
+  against main is the nine files, the six notes, both `docs/kana-notes*.md` files, `README.md` and `kanji/食.md` are byte
+  for byte main's, only the overview hash and `contentVersion` change in the manifest, and no pilot note carries the
+  marker. It reran only the seven `app_entry` tests (OK), not the recorded gates, and ran no Android or native check.
 - **Still pending:** the whole gate below. The marker makes the entry possible and proves nothing about the app.
 
 ## Remaining native-device gate
