@@ -159,7 +159,7 @@ actionable defect or consequential unresolved claim remains in scope.
 
 SHA-256 of each file with CRLF normalised to LF, as in `manifest.json`, at the integration commit `3918041`. These supersede
 the hashes in the older source records. The "before" column is the base. The overview's hash after the later `app_entry`
-marker is under *App entry marker* below; the other five are unchanged.
+marker is under *App entry marker* below; the marker touched no other article.
 
 | Article | Before | After |
 | --- | --- | --- |
@@ -169,6 +169,10 @@ marker is under *App entry marker* below; the other five are unchanged.
 | `katakana-for-loanwords` | `274472172205` | `18ae27b1e9f918c0f9eca5eb0b022e5d8b28678421ee9b2ee2604e00dc007c5d` |
 | `kanji-furigana-and-okurigana` | `f34a594ed50d` | `4061c8d1f279a4020d3b227194cc030410d1557a52aa50c8873dc26837c0c7de` |
 | `romaji-and-japanese-input` | `2875ff5d00e5` | `21a5064e9a2abbcb6087f6ea0c487c3528965b316fca784e200b6eb3c498b8a0` |
+
+Articles 2 and 3 have changed since that commit, so their current hashes (in `manifest.json`) differ from the *After* column:
+the kana-note batches added links to their notes, three in each article in `10e306e41` (six sound and reading notes) and two
+more in article 2 in `aeaafbad2` (eleven shape notes). The table stays the integration snapshot.
 
 ## App entry marker
 
@@ -238,12 +242,14 @@ A follow-up on its own feature branch, for contract B of
   against main is the nine files, the six notes, both `docs/kana-notes*.md` files, `README.md` and `kanji/食.md` are byte
   for byte main's, only the overview hash and `contentVersion` change in the manifest, and no pilot note carries the
   marker. It reran only the seven `app_entry` tests (OK), not the recorded gates, and ran no Android or native check.
-- **Still pending:** the whole gate below. The marker makes the entry possible and proves nothing about the app.
+- **Native check:** the whole gate below was pending when the marker was published; the dated results are under *Native
+  evidence* below. The marker makes the entry possible and proves nothing about the app by itself.
 
 ## Remaining native-device gate
 
-Content is complete. **Not done and not proven by the parser reading or a browser:** the app's own entry point to the series
-(kanji-cards-android#194) and the linked-series navigation on a device. #82 stays open until this passes:
+Content is complete. The seven steps below are the original acceptance checklist, unchanged. A parser run or a browser proves
+none of them; what a device has shown is under *Native evidence* below, where step 7 is PARTIAL and deferred. Whether #82 can
+close with that deferral is for the issue, not this record:
 
 1. Reach the overview through the app entry point that #194 adds, and check how the six articles are listed.
 2. Follow each series-navigation link on a device: overview list items 2 to 6, the forward links of articles 2 to 5, the
@@ -255,3 +261,66 @@ Content is complete. **Not done and not proven by the parser reading or a browse
    1.3 or more, without clipped or overlapping lines.
 6. The two kana charts in article 2 scroll sideways, and the tables in articles 2 and 6 fit or scroll at 360 dp.
 7. TalkBack reads the links by their full titles and the numbered list as a list.
+
+## Native evidence
+
+Dated 2026-12-11, from the public records of the app work, [kanji-cards-android#194](https://github.com/stop-cran/kanji-cards-android/issues/194)
+and its pull request [kanji-cards-android#197](https://github.com/stop-cran/kanji-cards-android/pull/197); this section adds
+no coverage of its own. It is emulator evidence only (AVD `W194_Pixel_7`, API 35): the records name no physical phone and no
+API 29 device, no APK was delivered, and TalkBack speech was read from logs, not heard. It does not say that the pull request
+has landed or that its checks are green; the issue and the pull request carry that.
+
+Against the checklist above: steps 1 to 6 were reported passed on the earlier build `dad7b6b3`, and later builds re-observed
+the entry and Back from it. Step 7 is PARTIAL and deferred by the owner to
+[kanji-cards-android#199](https://github.com/stop-cran/kanji-cards-android/issues/199); it is not relabelled here.
+
+- **`dad7b6b3` on content `a5cd8b08d53813cf0a7ffaf0833f6d9c334fb06e`** (the marker merge,
+  [#83](https://github.com/stop-cran/learning-japanese/pull/83); a pre-final-integration check,
+  [#82 comment](https://github.com/stop-cran/learning-japanese/issues/82#issuecomment-7622976275)). The report lists steps 1 to
+  6 as passed: the entry opens the overview, series links and backlinks, Back order, 360 dp at font scale 1.3, horizontally
+  scrollable tables. Offline entry and Back, and entry visibility through English, Russian and English again, were also
+  exercised. It does not establish acceptance of the final combined APK. Step 7: TalkBack speaks the entry buttons and opens
+  the overview, but double-tap cannot open links in list items (the Links menu works) and the swipe order in lists is
+  inconsistent.
+- **`82b7b20d`** (tree `9cd19bfb`; debug APK SHA-256 `1066E4A7FE0993A4881694DC4000F23ED89C9B3AFE69FD627B299958CBC38E29`) on
+  content `b3024d7ec3f3d5b2a1b3d9cb1ef75f6383d67131`
+  ([#194 comment](https://github.com/stop-cran/kanji-cards-android/issues/194#issuecomment-7628328893), last edited
+  2026-12-11T17:21:34Z and read as edited). That content is main's `8395a5ac` plus two verified commits (`e5c734c8` and the
+  merge `b3024d7e` of [#84](https://github.com/stop-cran/learning-japanese/pull/84)) that change only
+  `articles/ki-expressions-attention-and-feelings.md` and `manifest.json`: the kana notes, the series articles and the entry
+  marker are identical to `8395a5ac`, the whole trees are not. Fresh on this build:
+  - The Home Starting-guide button and the Kana-page button each open "Four ways to write Japanese", and Back returns to Home
+    or Kana with the entry at identical bounds. The database holds one entry row: `stop-cran/learning-japanese`,
+    `writing-system`, `japanese-writing-system-overview`.
+  - The five links that article 2 gained from the kana notes (see *Delivered article hashes*) each opened their note, and
+    Back restored identical paragraph bounds.
+  - All 23 kana notes rendered, with one link and route return per note, not every link in every note; each opened link
+    reached the expected article or word card.
+  - Controls, which are main builds and not the owner's installed APK (that one is unidentified): the old reader `0f1ddcd3`
+    imported `b3024d7e` and showed Home and Kana with no error banner, no entry and no notes; an upgrade from `9420e4c2`,
+    run offline, showed the "Couldn't update content..." banner with the entry hidden, and the online relaunch indexed
+    `b3024d7e` and showed the entry.
+  - Scroll restoration did not hold: Back from a source-linked note to the Kana Study screen or to wrong-answer feedback
+    came back at the top of a scrolled page, with link and route return intact. All six scrolled returns did so (five
+    feedback, one Study), as did one more in a bounded recheck on ん, while 17 unscrolled returns restored identical sampled
+    bounds. The earlier scrolled Back that had worked (`dad7b6b3`, content `be813ba0`) went from article 2 to a note and
+    back, document to document, so it does not show Study restoration.
+- **Carried forward from `dad7b6b3` to `82b7b20d`, not rerun:** absent and present marker fixtures, offline open, the
+  no-recording check on entry and article navigation, English, Russian and English again, an earlier upgrade case and the
+  TalkBack pass.
+- **`30407038c75361194c3e7d95b75778f4ef84fde3`**, the owner-approved fix on top of `82b7b20d` (debug APK SHA-256
+  `2d899a9d037a33a6cb68a94d739845429ae70681f5c179f8e8ad7e7e7580ae6c`; API 35, airplane mode, the same accepted content
+  `b3024d7e`; [#194 comment](https://github.com/stop-cran/kanji-cards-android/issues/194#issuecomment-7629551447)). The Kana
+  page now waits for the note lookup to resolve before it measures its scroll range, so a short loading frame can no longer
+  clamp a saved offset to zero. Fresh, each with the same anchor before opening and after one Back: the Home Starting-guide
+  and Kana-page entries; an expanded ん feedback scrolled to "More about beats…", opening "Hiragana and katakana: sounds and
+  rhythm"; the カ first-study screen at 360 dp and font scale 1.3 scrolled to ニ in テニス, opening "テニス — tennis", where the
+  next Back restored the top and a further Back left for Katakana. These are navigation reproductions on a disposable
+  database copy with test-only seeding, not intake evidence. A test that holds the note lookup open
+  (`KanaNoteReturnTest#delayedNoteRestoresStudyAndExpandedFeedbackAfterDocumentBack`) passed 1/1 and the adjacent
+  `KanaIntroductionFlowTest` 8/8; the first runner launch ended in an Android startup ANR before any test status, which the
+  passing rerun after dex precompilation does not erase. The 23 notes were not retested on this build.
+
+Limits: the records do not report rerunning the series links, backlinks, the overview list at 360 dp or the tables after
+`dad7b6b3`; they rest on that observation. For `30407038c` they report only the four navigation reproductions and the two
+tests above. Article 3's three links to kana notes (`10e306e41`) are not among the links the records report exercising.
