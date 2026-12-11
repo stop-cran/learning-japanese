@@ -15,7 +15,7 @@ from pathlib import Path
 
 from validate_listening import (
     HASH, MAX_AUDIO_BYTES, _id, _records, _require, _text, _unique_ids,
-    canonical_hash, opus_duration_ms,
+    canonical_hash, check_option_label, opus_duration_ms,
 )
 
 MAX_IMAGE_BYTES = 150 * 1024
@@ -162,7 +162,7 @@ def validate_document(document: dict, path: str, root: Path | None = None,
         _fields(option, "option", "id number label translation rationale")
         _require(type(option["number"]) is int and option["number"] == number,
                  "option numbers must be consecutive 1..N in authored order")
-        _bounded_text(option["label"], "option label", 500)
+        check_option_label(_bounded_text(option["label"], "option label", 500))
         for field in ("translation", "rationale"):
             _bounded_text(option[field], f"option {field}")
     _require(len({option["label"] for option in options}) == count, "option labels must be distinct")

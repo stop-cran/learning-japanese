@@ -16,7 +16,7 @@ legacy schema's `audio` or `listening` maps; preserve this collection's existing
 - Write exactly three independent English multiple-choice questions: one marked main point and two useful details/actions.
   Each has four distinct options, one answer, option rationales, an explanation and evidence referring to complete spoken turns.
   All answers must follow from the audio, not cultural knowledge, a revealing title/picture or another answer's feedback.
-  Options are shuffled in practice: write `Platform 3`, not `B) Platform 3`, and refer to the platform rather than “the second option” in feedback.
+  Options are shuffled in practice: write `Platform 3`, not `B) Platform 3` (`validate.py` rejects such list markers), and refer to the platform rather than “the second option” in feedback.
 - Essential spoken vocabulary, grammar, reductions, speed, length and inference all contribute to an N5-oriented estimate.
   Written kanji lists do not determine listening difficulty. Do not silently reuse grammar-only classification.
 - Keep each character's voice consistent. Cast by apparent age, gender and role, then vary voices across the collection;

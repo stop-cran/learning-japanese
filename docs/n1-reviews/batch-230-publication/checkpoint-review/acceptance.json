@@ -1,0 +1,141 @@
+{
+  "approved": true,
+  "snapshot": "be813ba09abcb364facf7bcfb1a628b7aa84587a",
+  "contentCommit": "15c5fa20d2baf17e42856c5299f1ae47c3352af4",
+  "draftSha256": "8d69140e577a4aa33ecdc145a4a930d37142dd9952008b6f1945972caa639b60",
+  "reviews": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b230-checkpoint-v2-reviews/consistency-92cf726ddd97-receipt.json",
+      "receiptSha256": "2fbdc3b9249b6bc744e63737470074f991ce27f79ff9cc9f20566a90d14f71a5",
+      "boundary": "b230-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "8d69140e577a4aa33ecdc145a4a930d37142dd9952008b6f1945972caa639b60",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 16
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 16
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b230-checkpoint-v2-reviews/comprehensibility-be6fd14747b7-receipt.json",
+      "receiptSha256": "a61ff4994a8fce5764e911fe16b5755d4de490fe1fa40f312679a226332775e1",
+      "boundary": "b230-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "8d69140e577a4aa33ecdc145a4a930d37142dd9952008b6f1945972caa639b60",
+      "observedResponseModels": {
+        "gemini-4-neon": 14
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 14
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewStages": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b230-checkpoint-v2-reviews/consistency-92cf726ddd97-receipt.json",
+      "receiptSha256": "2fbdc3b9249b6bc744e63737470074f991ce27f79ff9cc9f20566a90d14f71a5",
+      "boundary": "b230-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "8d69140e577a4aa33ecdc145a4a930d37142dd9952008b6f1945972caa639b60",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 16
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 16
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b230-checkpoint-v2-reviews/comprehensibility-be6fd14747b7-receipt.json",
+      "receiptSha256": "a61ff4994a8fce5764e911fe16b5755d4de490fe1fa40f312679a226332775e1",
+      "boundary": "b230-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "8d69140e577a4aa33ecdc145a4a930d37142dd9952008b6f1945972caa639b60",
+      "observedResponseModels": {
+        "gemini-4-neon": 14
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 14
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "start": "2026-12-11T13:55:29.996Z",
+      "end": "2026-12-11T13:56:52.217Z"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "start": "2026-12-11T14:09:25.789Z",
+      "end": "2026-12-11T14:11:11.143Z"
+    }
+  ],
+  "openFindings": [],
+  "findings": [],
+  "optional": [
+    {
+      "facet": "consistency",
+      "disposition": "applied",
+      "issue": "Low, optional. 'The count rose with the larger deck' could be read causally; 05-quiz-limits.json records the two pool sizes and counts but does not isolate the mechanism.",
+      "decision": "The sentence now says 'in decks of 1,156 and 1,161 cards. None of the five additions supplies リン.', from 05 retained竜N1Only poolCards."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(1) 'writes 菫花色 in hiragana, きんかしょく' reads as if the word itself changed script, not its reading gloss.",
+      "decision": "Now 'writes the reading of 菫花色 in hiragana, きんかしょく', matching 06 kanji/菫.md line 32."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(2) 'the other nine frozen readings' follows a sentence naming かや, あかね and すみれ, which are among the nine.",
+      "decision": "Now 'Of the nine frozen readings not quizzed on the kanji cards', the reviewer's wording."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(3) The nested clause about the dropped 字通 image is hard to parse.",
+      "decision": "Reordered to 'shows the character it borrows for the smiling sense as an image, which the capture dropped'."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(4) The review block is one long paragraph.",
+      "decision": "Split before 'The consistency review found', so correctness findings and edits come first and the linter note, other edits, integration merge and rechecks second."
+    }
+  ],
+  "packets": [
+    {
+      "folder": "b230-checkpoint-v2-review-be813ba09abc",
+      "label": "packet",
+      "inventorySha256": "52c1d0d10dd4b82e02da36ce86889cd55186e64e1cc1966a321d781428dfe3eb"
+    }
+  ],
+  "reviewLimits": [
+    "Two independent wording facets reviewed in sequence, each on the first draft and then on the revised draft with the actual first-to-revised diff. These are not new article, package or device reviews.",
+    "The first-round comprehensibility report gives 02-delivery.json as lines 1–39; the sealed receipt shows a single full read returning all 42 lines.",
+    "06-article-evidence.json is writer-computed from the two public commits, so readers can reproduce it.",
+    "The writer verified the GitHub signatures, exact-SHA CI and unauthenticated downloads separately; the wording reviewers did not repeat those operations.",
+    "The revised comprehensibility report gives 02-delivery.json as lines 1–39 and the diff as lines 1–17; the execution records show complete reads of all 42 and all 18 lines. Both revised reviewers read the complete 18-line first-to-revised diff, which the sealed packet inventory does not itself list.",
+    "Public main gained the owner's listening commits after the receipt (27434f6e, 7b2ed95d and 7e3847e8 when adjudicated). None touches kanji/, words/, strokes/ or docs/n1-*. The comment's delivery claims bind content 15c5fa20 and receipt be813ba0; the checkpoint archive is committed on the then-current main so those commits are kept."
+  ],
+  "writerAdjudication": {
+    "source": "b230-checkpoint-adjudication.json",
+    "sha256": "70087aff2e3862a284009c956dc5989bc2087de91c5acb7d6f295e3df8bc15d4"
+  }
+}

@@ -64,6 +64,18 @@ class ListeningTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, f"omit {name}"):
                     validate_document(data, "listening/example.json")
 
+    def test_option_labels_reject_list_markers_but_keep_answer_numbers(self):
+        for label in ("B) Platform 3", "1. Platform 3", "2)Platform 3", "(c) Platform 3", "1。月に六万円"):
+            data = passage()
+            data["questions"][0]["options"][1]["label"] = label
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError, 'list marker.*"(Platform 3|月に六万円)"'):
+                validate_document(data, "listening/example.json")
+        for label in ("2:30 p.m.", "2.5 hours", "3 people", "A.M. train", "3、4人", "Platform 3"):
+            data = passage()
+            data["questions"][0]["options"][1]["label"] = label
+            with self.subTest(label=label):
+                self.assertFalse(validate_document(data, "listening/example.json"))
+
     def test_strict_n5_questions_and_evidence(self):
         for mutation in (
             lambda d: d.update(jlpt=True), lambda d: d.update(jlpt=4),
