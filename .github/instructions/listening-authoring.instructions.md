@@ -33,6 +33,12 @@ and the shared [language/task review rules](../copilot-instructions.md).
   with the collection's approved range and record the comparison.
 - Review every option as an actual utterance in that situation. A plausible polite
   refusal or contraction is not wrong simply because it differs from the model answer.
+- Before rendering, read each spoken line as the voice will. Adjacent kanji from separate
+  words can merge into a wrong compound (今来た read as こんらいた), and some numbers
+  change reading with meaning (あと十分 is じゅっぷん, not じゅうぶん). Write such readings
+  in kana in `spokenText` (いまきた), keep the displayed `text`, and listen to those spots
+  before approval. A `vocabulary[].reading` documents the intended reading but does not
+  reach the voice.
 - Write only the answer in `options[].label`; `validate.py` rejects list markers such as `1.`
   or `A)` and explains why. For shuffleable choices, also read the feedback in a different
   order: it should explain answers by content, not position. In Japanese task packages, keep
@@ -97,5 +103,7 @@ revision, and image-service throttling. The casting rule follows the 2026-12-08 
 working library borrower and eleven other roles voiced by the child-like Aoi. The 2026-12-09
 option-label review found that on [the rent task](../../listening-tasks/n5-task-apartment-room.json)
 the reader, not the label, supplied the out-of-order number; after the reader fix (Android `4ee5317`)
-labels are shown as written, so the validator now enforces the label rule. They add no mandatory reviewer
-count or new linguistic certification.
+labels are shown as written, so the validator now enforces the label rule. The kana rule follows
+the 2026-12-11 correction of choice 1 in [the late-arrival task](../../listening-tasks/n5-task-late-apology.json):
+the voice read 今来た as こんらいた despite its vocabulary reading いまきたところ and earlier owner
+acceptance. They add no mandatory reviewer count or new linguistic certification.
