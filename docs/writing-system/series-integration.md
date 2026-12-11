@@ -19,8 +19,9 @@ is in the #82 hand-off, because a commit cannot name itself. Snapshots 1 and 2 a
 
 ## What changed
 
-19 pages. Out of scope by design: a seventh article, app-entry metadata and manifest sections
-([kanji-cards-android#194](https://github.com/stop-cran/kanji-cards-android/issues/194) owns the entry), the register wording
+19 pages. Out of scope by design: a seventh article, app-entry metadata and manifest sections (the later `app_entry`
+marker is under *App entry marker* below, and
+[kanji-cards-android#194](https://github.com/stop-cran/kanji-cards-android/issues/194) owns the entry itself), the register wording
 at `kanji/食.md` line 43 (separate triage), and the six pilot kana notes (`articles/kana-fu.md`, `kana-n.md`,
 `kana-particles-ha-he-wo.md`, `kana-r-row.md`, `kana-sa-ki-handwriting.md`, `kana-shi-tsu-so-n-katakana.md`, with the
 README paragraph and `docs/kana-notes*.md` that belong to them). `articles/kana-sounds-and-mora.md` matches the `kana-*`
@@ -156,8 +157,9 @@ actionable defect or consequential unresolved claim remains in scope.
 
 ## Delivered article hashes
 
-SHA-256 of each file with CRLF normalised to LF, as in `manifest.json`. These supersede the hashes in the older source records.
-The "before" column is the base.
+SHA-256 of each file with CRLF normalised to LF, as in `manifest.json`, at the integration commit `3918041`. These supersede
+the hashes in the older source records. The "before" column is the base. The overview's hash after the later `app_entry`
+marker is under *App entry marker* below; the other five are unchanged.
 
 | Article | Before | After |
 | --- | --- | --- |
@@ -167,6 +169,27 @@ The "before" column is the base.
 | `katakana-for-loanwords` | `274472172205` | `18ae27b1e9f918c0f9eca5eb0b022e5d8b28678421ee9b2ee2604e00dc007c5d` |
 | `kanji-furigana-and-okurigana` | `f34a594ed50d` | `4061c8d1f279a4020d3b227194cc030410d1557a52aa50c8873dc26837c0c7de` |
 | `romaji-and-japanese-input` | `2875ff5d00e5` | `21a5064e9a2abbcb6087f6ea0c487c3528965b316fca784e200b6eb3c498b8a0` |
+
+## App entry marker
+
+A follow-up on its own feature branch, for contract B of
+[kanji-cards-android#194](https://github.com/stop-cran/kanji-cards-android/issues/194): the app opens the series through an
+`app_entry` marker that content declares, and hides the entry when the marker is absent.
+
+- **Content:** the overview gained four lines at the top (`---`, `app_entry: writing-system`, `---` and a blank line). Its
+  heading, body and links are unchanged and it has no `title` key, so every app revision still titles it by its heading
+  (`ContentParser.parseArticle` has not changed since the app's first commit). Its hash is now
+  `78b96c60778f273026a927d5e6abc6160dc9a158141d1c376169899a27144a93`; the other five articles are untouched.
+- **Contract and tools:** [content-format.md](../content-format.md#article-app-entries) defines the marker;
+  `tools/validate_app_entries.py` and `tools/validate.py` enforce it and `tools/test_validate.py` covers it. There is no new
+  manifest section or schema and no fixed slug, no marker stays valid for older content and forks, and the kana-note rules
+  still allow only `title` and `kana`.
+- **Runtime semantics** were read from the app branch's uncommitted reader on 2026-12-11 and confirmed by its author: a
+  claim is one unindented, unquoted `app_entry` key with a `[a-z0-9-]+` value, an unknown well-formed role is ignored, and
+  the first slug in string order wins. Authoring is stricter only where the app accepts or stays silent: it rejects an
+  unsupported role, a marker on a kana note and a missing closing `---`, which the app accepts, ignores or shows as body
+  text. The app work and its tests belong to #194.
+- **Still pending:** the whole gate below. The marker makes the entry possible and proves nothing about the app.
 
 ## Remaining native-device gate
 

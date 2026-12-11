@@ -9,7 +9,9 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
+import build_manifest
 import validate
+import validate_app_entries
 import validate_kana_notes
 
 
@@ -492,6 +494,90 @@ class ValidateTests(unittest.TestCase):
         meta, body = validate.parse(example)
         self.assertEqual({}, validate_kana_notes.check_kana_notes(validate.err, [(example, meta, body)]))
         self.assertEqual([], validate.errors)
+
+    def check_app_entries(self, *articles):
+        """Parse each (name, full text) article as main() does and run both article-wide front-matter checks."""
+        parsed = []
+        for name, text in articles:
+            path = self.root / "articles" / f"{name}.md"
+            path.write_text(text, encoding="utf-8")
+            meta, body = validate.parse(path)
+            parsed.append((path, meta, body))
+        validate_kana_notes.check_kana_notes(validate.err, parsed)
+        return validate_app_entries.check_app_entries(validate.err, parsed)
+
+    def test_app_entry_marks_one_ordinary_article_without_changing_it(self):
+        text = "---\napp_entry: writing-system\n---\n\n# Overview\n\nText.\n"
+        owners = self.check_app_entries(
+            ("overview", text), ("other", "# Other\n"), ("titled", "---\ntitle: Titled\n---\n\n# Titled\n"))
+        self.assertEqual({"writing-system": "overview"}, owners)
+        self.assertEqual([], validate.errors)
+        path = self.root / "articles" / "overview.md"
+        meta, body = validate.parse(path)
+        self.assertEqual({"app_entry": "writing-system"}, meta)
+        self.assertEqual("# Overview\n\nText.\n", body)
+        # The generator hashes the claimant like any article, so a clean manifest ships it.
+        self.assertEqual(build_manifest.sha256(path), build_manifest.build_manifest(self.root)["files"]["articles/overview.md"])
+        # CRLF line endings and a byte order mark read the same, and a title may sit beside the marker.
+        path.write_bytes(("\ufeff" + text.replace("\n", "\r\n")).encode("utf-8"))
+        meta, body = validate.parse(path)
+        self.assertEqual({"writing-system": "overview"}, validate_app_entries.check_app_entries(validate.err, [(path, meta, body)]))
+        titled = "---\ntitle: Overview\napp_entry: writing-system\n---\n# Overview\n"
+        self.assertEqual({"writing-system": "overview"}, self.check_app_entries(("overview", titled)))
+        self.assertEqual([], validate.errors)
+
+    def test_missing_app_entry_is_valid_for_older_and_forked_content(self):
+        owners = self.check_app_entries(
+            ("japanese-writing-system-overview", "# Four ways to write Japanese\n"),
+            ("kana-sounds-and-mora", "---\ntitle: Sounds\n---\n# Sounds\n"))
+        self.assertEqual({}, owners)
+        self.assertEqual([], validate.errors)
+
+    def test_app_entry_declaration_errors(self):
+        single = "'app_entry' must be a single top-level unquoted key"
+        bare = "'app_entry' must be one bare lowercase kebab-case value"
+        for text, error in (
+                ("---\napp_entry: writing-system\napp_entry: writing-system\n---\n# A\n", single),
+                ("---\n\"app_entry\": writing-system\n---\n# A\n", single),
+                ("---\n'app_entry': writing-system\n---\n# A\n", single),
+                ("---\n\"app\\u005fentry\": writing-system\n---\n# A\n", single),
+                ("---\n  app_entry: writing-system\n---\n# A\n", single),
+                ("---\napp_entry: \"writing-system\"\n---\n# A\n", bare),
+                ("---\napp_entry: [writing-system]\n---\n# A\n", bare),
+                ("---\napp_entry: Writing-System\n---\n# A\n", bare),
+                ("---\napp_entry: writing system\n---\n# A\n", bare),
+                ("---\napp_entry: writing-system # entry\n---\n# A\n", bare),
+                ("---\napp_entry:\n---\n# A\n", bare),
+                ("---\napp_entry: writing-sytem\n---\n# A\n", "'app_entry: writing-sytem' is not a supported app entry"),
+                ("---\napp_entry: another-entry\n---\n# A\n", "'app_entry: another-entry' is not a supported app entry"),
+                ("---\napp_entry: writing-system\n---junk\n# A\n", "front matter must end with a standalone '---' line"),
+                ("---\napp_entry: writing-system\n# A\n", "declared outside parseable front matter")):
+            with self.subTest(text=text):
+                validate.errors.clear()
+                self.check_app_entries(("a", text))
+                self.assert_error(error)
+
+    def test_app_entry_has_one_claimant_and_keeps_the_lexical_first(self):
+        marked = "---\napp_entry: writing-system\n---\n# {}\n"
+        owners = self.check_app_entries(("z-last", marked.format("Z")), ("a-first", marked.format("A")))
+        self.assertEqual({"writing-system": "a-first"}, owners)
+        self.assert_error("articles/z-last.md: 'writing-system' is already claimed by articles/a-first.md")
+        self.assertEqual(1, len(validate.errors), validate.errors)
+
+    def test_app_entry_is_only_for_ordinary_articles(self):
+        validate.errors.clear()
+        owners = self.check_app_entries(("kana-x", "---\nkana: [は]\napp_entry: writing-system\n---\nA note.\n"))
+        self.assertEqual({}, owners)
+        # The note rules still allow only 'title' and 'kana'; the marker must not widen them.
+        self.assert_error("kana note front matter allows only 'title' and 'kana', not: app_entry")
+        self.assert_error("'app_entry' is not allowed on a kana note")
+        self.assertNotIn("app_entry", validate_kana_notes.NOTE_KEYS)
+        for path, header, body in ((self.kanji_path, KANJI_HEADER, KANJI_BODY), (self.word_path, WORD_HEADER, WORD_BODY)):
+            with self.subTest(folder=path.parent.name):
+                validate.errors.clear()
+                self.write(f"{path.parent.name}/{path.name}", header + "\napp_entry: writing-system", body)
+                validate.parse(path)
+                self.assert_error("'app_entry' is only allowed in an ordinary articles/<slug>.md")
 
     def test_non_mapping_or_invalid_yaml_is_an_error(self):
         for header in ("", "false", "null", "42", "a scalar", "[one, two]", "- one\n- two",

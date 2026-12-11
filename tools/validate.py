@@ -17,6 +17,7 @@ import yaml
 
 from validate_scenes import IMAGE_PATH, check_scenes
 from content_language import HEADINGS, read_language
+from validate_app_entries import APP_ENTRIES, APP_ENTRY_KEY, ENTRY_TOKEN, check_app_entries
 from validate_kana_notes import check_kana_notes
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -117,15 +118,19 @@ def parse(path: Path):
                 "typing_hint: " + json.dumps(typing_hint, ensure_ascii=False)
                 if line.partition(":")[0].rstrip(KOTLIN_WHITESPACE) == "typing_hint" else line
                 for line in header.split("\n"))
+    if path.parent.name in ("kanji", "words") and word_declarations(header, APP_ENTRY_KEY):
+        err(path, f"'{APP_ENTRY_KEY}' is only allowed in an ordinary articles/<slug>.md")
     article = path.parent.name == "articles"
     if article and fields is not None:
         suffix = text[end + 4:after_marker] if after_marker >= 0 else text[end + 4:]
         check_article_kana_declaration(path, header, suffix)
+        check_article_app_entry_declaration(path, header, suffix)
     if article:
         current = current_reader_end(text)
-        if current != end and (word_declarations(header, "kana")
-                               or (current >= 0 and word_declarations(text[4:current], "kana"))):
-            err(path, "kana note front matter must end with a standalone '---' line")
+        for key, label in (("kana", "kana note"), (APP_ENTRY_KEY, "app entry")):
+            if current != end and (word_declarations(header, key)
+                                   or (current >= 0 and word_declarations(text[4:current], key))):
+                err(path, f"{label} front matter must end with a standalone '---' line")
     try:
         if article and fields is None and not has_yaml_mapping_root(header):
             return None, text
@@ -312,6 +317,33 @@ def check_article_kana_declaration(path: Path, header: str, suffix: str) -> None
         err(path, "'kana' must be a single top-level unquoted key with an inline list")
 
 
+def check_article_app_entry_declaration(path: Path, header: str, suffix: str) -> None:
+    """An app entry marker must read identically in YAML, the first app reader and the current one, with a supported role."""
+    declared = word_declarations(header, APP_ENTRY_KEY)
+    try:
+        root = yaml.compose(header)
+    except (yaml.YAMLError, ValueError, RecursionError):
+        root = None  # The normal front-matter parse reports malformed YAML.
+    decoded = ([key for key, _ in root.value if isinstance(key, yaml.ScalarNode) and key.value == APP_ENTRY_KEY]
+               if isinstance(root, yaml.MappingNode) else [])
+    if not declared and not decoded:
+        return
+    # Current FrontMatter.kt skips a '---' line with trailing text and keeps searching; the first reader stopped there.
+    if suffix.strip(KOTLIN_WHITESPACE):
+        err(path, "app entry front matter must end with a standalone '---' line")
+    if (len(declared) != 1 or declared[0][0] != APP_ENTRY_KEY or declared[0][2]
+            or (isinstance(root, yaml.MappingNode) and len(decoded) != len(declared))):
+        err(path, f"'{APP_ENTRY_KEY}' must be a single top-level unquoted key")
+        return
+    role = declared[0][1]
+    if not ENTRY_TOKEN.fullmatch(role):
+        err(path, f"'{APP_ENTRY_KEY}' must be one bare lowercase kebab-case value "
+            "without quotes, brackets, comments or spaces")
+    elif role not in APP_ENTRIES:
+        err(path, f"'{APP_ENTRY_KEY}: {role}' is not a supported app entry "
+            f"(supported: {', '.join(sorted(APP_ENTRIES))})")
+
+
 def check_android_front_matter(path: Path, fields: dict | None, meta: dict) -> None:
     if fields is None:
         err(path, "Android front matter requires 'key: value' on each non-comment header line")
@@ -322,7 +354,7 @@ def check_android_front_matter(path: Path, fields: dict | None, meta: dict) -> N
         known = WORD_REQUIRED + ["jlpt", "quiz_exclusions", "quiz_distractors", "image", "image_scene",
                                  "typing_hint", "typing_alternatives"]
     else:
-        known = ["title", "kana"]
+        known = ["title", "kana", APP_ENTRY_KEY]
     for key in known:
         if key not in meta and key not in fields:
             continue
@@ -783,6 +815,7 @@ def main() -> int:
             check_body(path, meta, body)
             check_links(path, body)
     check_kana_notes(err, articles)
+    check_app_entries(err, articles)
     scene_images = check_scenes(err, ROOT, word_metadata, check_image_file)
     from validate_listening import check_listening
     listening_images = check_listening(err, ROOT, check_image_file)
