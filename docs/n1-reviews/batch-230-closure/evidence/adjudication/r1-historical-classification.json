@@ -1,0 +1,50 @@
+{
+  "candidate": "295c43bb6b69ec2d906e9cdbc71de3750c582078",
+  "base": "3be75931523c3e62bef4453ab4e756b8294b34ea",
+  "manifestSha256": "2a0ae719df05e680c535b1b648e458e454f3cadfa005210706430cf26ed37e27",
+  "exits": {
+    "audit": 0,
+    "quiz_safety": 0,
+    "reading_exposure": 0,
+    "reading_options": 0,
+    "lint": 1,
+    "meta_scan": 0,
+    "word_quiz": 0,
+    "budget": 0,
+    "grammar": 0
+  },
+  "lintSha256": "b1e7cb9b4241ca9afb66f35c65361e777443bc19ec5d7de31fd392174c6fa26c",
+  "lintErrors": [
+    "ERROR kanji/爾.md: tags ['jlpt-n1', 'grade-9', 'pictograph'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/石.md: metadata reading シャク has no Readings row",
+    "ERROR kanji/石.md: metadata reading コク has no Readings row",
+    "ERROR kanji/茅.md: unknown keys ['phonetic']",
+    "ERROR kanji/茅.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/茜.md: unknown keys ['phonetic']",
+    "ERROR kanji/茜.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/莞.md: unknown keys ['phonetic']",
+    "ERROR kanji/莞.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/菖.md: unknown keys ['phonetic']",
+    "ERROR kanji/菖.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/菫.md: unknown keys ['phonetic']",
+    "ERROR kanji/菫.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']"
+  ],
+  "lintWarnings": [
+    "WARN  kanji/石.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/石.md: no quizOnyomi",
+    "WARN  kanji/石.md: no quizKunyomi"
+  ],
+  "sharedSpellingWarnings": [],
+  "retainedReadingRowGaps": {
+    "kanji/石.md": [
+      "シャク",
+      "コク"
+    ]
+  },
+  "legacyQuizSafetySha256": "76c32cc1a99e53b6b0d9087411e6fd5926d5dc7c9f7b7aa708f4f13da8298a3e",
+  "legacyQuizSafetyErrors": 0,
+  "legacyQuizSafetyWarnings": 12,
+  "legacyQuizSafetyMirrored": [],
+  "legacyQuizSafetyNotesMentions": 12,
+  "limits": "Legacy lint rejects the allowed phonetic field and expects an unclassified structure on all five new cards. On the retained cards, front matter is unchanged: the 爾 tag error and the 石 シャク and コク reading-row errors concern unchanged front matter and unchanged reading rows (B230 adds only 莞爾 or 石菖 to an example cell, a word-list line, a note and a JMdict id); the 石 card already says that シャク and コク are retained in metadata. They are recorded as pre-existing limits. All three lint warnings concern 石's unchanged header (it is not an N1 source-index card and has no quiz readings). Legacy quiz_safety reports no errors and no mirrored exclusions; its 12 warnings say an exclusion is not named in Notes. Whether the Notes should name the excluded meaning neighbours is an editorial question for review. Current validation, sampled actual choices and external device verification are distinct."
+}
