@@ -15,6 +15,7 @@ In the table, **X** is the thing that occupies your attention, that you mind, th
 | --- | --- | --- |
 | **Xが気になる**（きになる） | X **が** 気になる | X is on my mind; X interests or bothers me |
 | **Xを気にする**（きにする） | X **を** 気にする | mind, worry about, or be concerned about X |
+| **Xを気に病む**（きにやむ） | X **を** 気に病む | worry or fret about X; be troubled by it |
 | **Xが気に入る**（きにいる） | X **が** 気に入る | take a liking to X; find X pleasing |
 | **Xに気が付く／気づく**（きがつく／きづく） | X **に** 気が付く | notice or realize X |
 | **Xに気を付ける**（きをつける） | X **に** 気を付ける | be careful about X; watch out for X |
@@ -42,6 +43,13 @@ distinct use for simple interest or curiosity. **気にする** commonly means t
 Both sentences can describe the same concern, with the same past time reference. **気になる** puts the result in the
 position of something that occupies one's attention; **気にする** presents the speaker as minding or worrying about
 it. Neither sentence proves whether the speaker chose to worry.
+
+**気に病む** also means to worry about something, often with the sense of being troubled or fretting over it. It
+overlaps with **気にする**; treat the nuance as a useful distinction, not a strict scale of worry.
+
+> 彼は自分のやった誤りを気にやんだ。\
+> かれは じぶんの やった あやまりを きにやんだ。\
+> He brooded over the mistake he had made.
 
 For simple curiosity, use **気になる**, not **気にする**:
 
@@ -233,6 +241,7 @@ Choose a phrase to fit each situation. Suggested answers follow; they are exampl
 
 - [Kotobank / Digital Daijisen: 気](https://kotobank.jp/word/%E6%B0%97-49796), broad senses involving mind, attention, feeling, and atmosphere.
 - [Kotobank / Digital Daijisen: 気にする](https://kotobank.jp/word/%E6%B0%97%E3%81%AB%E3%81%99%E3%82%8B-471893) and [Kotobank / Nihon Kokugo Daijiten: 気になる](https://kotobank.jp/word/%E6%B0%97%E3%81%AB%E3%81%AA%E3%82%8B-471895), worry/concern senses.
+- [Kotobank / Digital Daijisen: 気に病む](https://kotobank.jp/word/%E6%B0%97%E3%81%AB%E7%97%85%E3%82%80-471896), worry or distress; [Jisho / JMdict: 気に病む](https://jisho.org/search/%E6%B0%97%E3%81%AB%E7%97%85%E3%82%80), reading and an attested example.
 - [Jisho / JMdict: 気になる](https://jisho.org/search/%E6%B0%97%E3%81%AB%E3%81%AA%E3%82%8B) and [気にする](https://jisho.org/search/%E6%B0%97%E3%81%AB%E3%81%99%E3%82%8B), separate worry/concern and interest/curiosity senses, including 気になる after a verb for "feel like doing."
 - [Kotobank / Digital Daijisen: 気に入る](https://kotobank.jp/word/%E6%B0%97%E3%81%AB%E5%85%A5%E3%82%8B-471887), liking or pleasing someone.
 - [Kotobank / Nihon Kokugo Daijiten: 気が付く](https://kotobank.jp/word/%E6%B0%97%E3%81%8C%E4%BB%98%E3%81%8F-471861), noticing and related senses.
