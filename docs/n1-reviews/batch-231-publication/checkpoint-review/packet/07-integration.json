@@ -1,0 +1,237 @@
+{
+  "source": {
+    "publicContentCommit": "e06e6fcd74de21266c323ec4a4f848c955222c27",
+    "publicContentCommitParents": [
+      "d29ebdae2c928324220ad9efe763d3537506dbee"
+    ],
+    "publicReceiptCommit": "a0c8715f25829925eb9702c7cdcc8012ca562092",
+    "acceptance": "https://github.com/stop-cran/learning-japanese/blob/e06e6fcd74de21266c323ec4a4f848c955222c27/docs/n1-reviews/batch-231-closure/acceptance.json",
+    "acceptanceSha256": "571e194411775efb55a56fa251ecd1f8485d482779d86f1950d0dacdc62345e2",
+    "integrationRecord": "https://github.com/stop-cran/learning-japanese/blob/e06e6fcd74de21266c323ec4a4f848c955222c27/docs/n1-reviews/batch-231-closure/evidence/integration-r3i/record.json",
+    "integrationRecordSha256": "fe57880e897ca63f53684d57ab93905b1a4b1ce6b7bed1efe33131ed57ddee49"
+  },
+  "reviewedRevision": {
+    "snapshot": "66dbf38032243b78a957c48139b55d7a954eae13",
+    "integrationDuringReview": {
+      "pullRequests": [
+        85
+      ],
+      "upstream": "2f706df9821c0d293aa6eecc10d025319b9eca71",
+      "previousBase": "b3024d7ec3f3d5b2a1b3d9cb1ef75f6383d67131",
+      "changedPaths": [
+        "manifest.json",
+        "words/暑い.md"
+      ],
+      "note": "Public main moved during review through pull request #85, which touches only words/暑い.md and manifest.json; no kanji/, strokes/ or B231 source path."
+    }
+  },
+  "upstreamCommitsAfterReview": [
+    {
+      "commit": "8f7aa9622fb2f9819c0041f83724c4a36912bbcd",
+      "parent": "2f706df9821c0d293aa6eecc10d025319b9eca71",
+      "author": "Roman Konstantinovskiy <stop-cran@list.ru>",
+      "committer": "Roman Konstantinovskiy <stop-cran@list.ru>",
+      "committerDate": "2026-12-11T18:18:57+01:00",
+      "subject": "Clarify crossroads vocabulary and flag unpublished work",
+      "paths": [
+        ".github/copilot-instructions.md",
+        "manifest.json",
+        "words/交差点.md"
+      ],
+      "url": "https://github.com/stop-cran/learning-japanese/commit/8f7aa9622fb2f9819c0041f83724c4a36912bbcd"
+    },
+    {
+      "commit": "6df1a7705ff8bf6b62723fb8ce309e5baef8cec3",
+      "parent": "8f7aa9622fb2f9819c0041f83724c4a36912bbcd",
+      "author": "Roman Konstantinovskiy <stop-cran@list.ru>",
+      "committer": "Roman Konstantinovskiy <stop-cran@list.ru>",
+      "committerDate": "2026-12-11T18:31:32+01:00",
+      "subject": "Clarify the reference point in その次",
+      "paths": [
+        "words/次.md"
+      ],
+      "url": "https://github.com/stop-cran/learning-japanese/commit/6df1a7705ff8bf6b62723fb8ce309e5baef8cec3"
+    },
+    {
+      "commit": "d29ebdae2c928324220ad9efe763d3537506dbee",
+      "parent": "6df1a7705ff8bf6b62723fb8ce309e5baef8cec3",
+      "author": "stop-cran <stop-cran@list.ru>",
+      "committer": "stop-cran <stop-cran@list.ru>",
+      "committerDate": "2026-12-11T18:46:45+01:00",
+      "subject": "Regenerate manifest for the その次 example",
+      "paths": [
+        "manifest.json"
+      ],
+      "url": "https://github.com/stop-cran/learning-japanese/commit/d29ebdae2c928324220ad9efe763d3537506dbee"
+    }
+  ],
+  "staleManifest": {
+    "commit": "6df1a7705ff8bf6b62723fb8ce309e5baef8cec3",
+    "path": "words/次.md",
+    "manifestHashAtCommit": "3a9f8581a2d0f25fe13a20311cd1f6126ee44c65f8b88e872d62a2abcff6b200",
+    "actualNormalizedBlobSha256": "9ba635b3ad519fc0dd53f57bf44326d59199fd94acb25270060117b482e679fe",
+    "manifestHashAfterFix": "9ba635b3ad519fc0dd53f57bf44326d59199fd94acb25270060117b482e679fe",
+    "fixCommit": "d29ebdae2c928324220ad9efe763d3537506dbee",
+    "publishedRecord": {
+      "commit": "d29ebdae2c928324220ad9efe763d3537506dbee",
+      "parent": "6df1a7705ff8bf6b62723fb8ce309e5baef8cec3",
+      "contentVersion": "ac316c129d9bd0c2",
+      "changes": {
+        "contentVersion": [
+          "5366aa086663d18b",
+          "ac316c129d9bd0c2"
+        ],
+        "words/次.md": [
+          "3a9f8581a2d0f25fe13a20311cd1f6126ee44c65f8b88e872d62a2abcff6b200",
+          "9ba635b3ad519fc0dd53f57bf44326d59199fd94acb25270060117b482e679fe"
+        ]
+      },
+      "cause": "Upstream owner commit 6df1a770 edited words/次.md without regenerating manifest.json; Validate content run 48837251944 failed at the manifest check. The B231 N1 audit compares against the base manifest and failed on the same stale hash.",
+      "failedRun": 48837251944,
+      "fixRun": 48840049861,
+      "fixRunConclusion": "success",
+      "githubVerification": {
+        "verified": true,
+        "reason": "valid"
+      },
+      "scope": "Derived manifest only; no content or N1 change."
+    }
+  },
+  "ciRuns": {
+    "ownerEdit": {
+      "id": 48837251944,
+      "name": "Validate content",
+      "event": "push",
+      "head_sha": "6df1a7705ff8bf6b62723fb8ce309e5baef8cec3",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/stop-cran/learning-japanese/actions/runs/48837251944"
+    },
+    "manifestFix": {
+      "id": 48840049861,
+      "name": "Validate content",
+      "event": "push",
+      "head_sha": "d29ebdae2c928324220ad9efe763d3537506dbee",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/stop-cran/learning-japanese/actions/runs/48840049861"
+    }
+  },
+  "postReviewMerge": {
+    "mergeCommit": "27704419393671a551e528dd71ec69b1281da7b6",
+    "parents": [
+      "66dbf38032243b78a957c48139b55d7a954eae13",
+      "d29ebdae2c928324220ad9efe763d3537506dbee"
+    ],
+    "deliveredContentCommitChangesFromMerge": {
+      "files": 229,
+      "onlyUnder": [
+        "docs/n1-reviews/batch-231-closure/",
+        "docs/n1-sources/batch-231-progress.json",
+        "docs/n1-sources/batch-231-review-reconciliation.json"
+      ]
+    },
+    "runtimePathsDifferingFromReviewedRevision": [
+      "words/交差点.md",
+      "words/次.md"
+    ],
+    "reviewedRuntimeTreesUnchanged": {
+      "kanji": "7c5602ccf258e274ba1f119d04d6f8c95ad59b3a",
+      "strokes": "ca4eb8514659cf23f5d2561d309bb8175da3c3c9"
+    },
+    "reviewedB231RuntimeBlobsUnchanged": {
+      "kanji/山.md": "609877329b1b2b72a6b627877fa45212610fb91c",
+      "kanji/白.md": "9f5e6c1db9ee52e86745db648401770b9c424635",
+      "kanji/秋.md": "1706af65baaa22315efe86257e7708f09c6dba77",
+      "kanji/芽.md": "a93d5fafa777d73549b64338e35edd8ae4689f4e",
+      "kanji/華.md": "b3c142ea1f88c818de4d2ccca109faf65214b6b3",
+      "kanji/萌.md": "a8d26c13defc72f99d4527ac824fc60da9586e2e",
+      "kanji/萩.md": "f61448514d44e3e0b7040d2bfc883558833f949d",
+      "kanji/葵.md": "95aa7d9bb5d08bad6c526dd168d2626783689b65",
+      "kanji/蒼.md": "4711e0c62aa7765bec7a98076180bbab2cb9eaec",
+      "kanji/蓮.md": "3ce813dda2ac8f3e7790b1127805c0e67f9d2f74",
+      "strokes/萌.json": "b5d128d397d3f72f668a169c4a766ef9b89f674b",
+      "strokes/萩.json": "983354624b201b3ccdd1611a79bd25f4cb5cbe84",
+      "strokes/葵.json": "a0147fb98ba369decd5f72ca9e5ff1f112314efc",
+      "strokes/蒼.json": "259140f24450f4a237f5df7f31b0cf9a8ff2d8aa",
+      "strokes/蓮.json": "074909df6bd0a44911ad54c8c4fce219f4778350",
+      "words/山葵.md": "9f43710d5648b76ba7a33576fe8d9fa242b08da9",
+      "words/秋萩.md": "888dbb39c8c29b5573ee710e8984d0e1f7a52da9",
+      "words/芙蓉.md": "a009e6b9ded4c300f52d8b394474c4ed462472ea",
+      "words/萌える.md": "c9a8fecf3e247c5e26d2db10650e9e88c9995e5d",
+      "words/萌芽.md": "f429dd36be2de1b2105afe2adac63d933e1b9b9c",
+      "words/葵.md": "eac038f3d5069b7ef9d9a49e4a96526c454829e8",
+      "words/蒼白.md": "270f728820295ee0ecce8cfa7d64c653b9fc9f2d",
+      "words/蓮.md": "d10179d6e1ea3c1ad93fc8f8bcb41c133bc07fac",
+      "words/蓮華.md": "b05fe50d06ff717085dd7eab5926d820b438b0db"
+    },
+    "method": "Reviews were not repeated: kanji/ and strokes/ at the merge equal the reviewed trees, and every B231 runtime blob, including the eight new words and retained 芙蓉, is the reviewed blob; words/ differs from the reviewed tree only in the upstream owner edits to words/交差点.md and words/次.md, outside B231's paths. The manifest was regenerated, membership and progress were re-rooted, and gates, tests, links, packages and native witnesses were rerun on the merge.",
+    "limits": [
+      "All reviewed B231 blobs remain byte-exact at 27704419: the kanji/ and strokes/ trees equal the reviewed 66dbf380 trees, and every B231 runtime path, including the eight new words and retained 芙蓉, keeps its reviewed blob. words/ differs from 66dbf380 only in words/交差点.md and words/次.md, outside B231's paths, each equal to its d29ebdae blob; membership/progress baseCommit is re-rooted and the manifest regenerated.",
+      "Owner commit 6df1a770 edited words/次.md without regenerating manifest.json; its Validate content run 48837251944 failed, and the B231 audit failed against that base manifest. The writer pushed d29ebdae, which changes only the words/次.md hash and the content version (CI run 48840049861 passed), before this merge. That push is outside B231's review scope.",
+      "Independent reviews, render captures and installed Type-grading receipts remain bound to 66dbf380 (contentVersion 0ab70d7193f146ec); they were not re-run on 27704419 because every reviewed runtime blob is identical. r3i outputs equal r2i except binding fields (head, revision, manifest version/hash, base, ledger hash), the word witness reports' hashes of the two upstream words, and budget/package/git-bytes totals that grow by those upstream edits.",
+      "The upstream edits to words/交差点.md and words/次.md and the instruction rule were not reviewed by the B231 reviewers; their runtime hashes are verified only as preserved upstream blobs.",
+      "Legacy lint still exits 1 with its reconciled baseline errors; it is not a fully green lint run. Unit-test completion was observed with exit 0; its log retains fixture output.",
+      "Native witnesses are finite source-sliced replays, not Android/device or arbitrary-pool certification; the inherited 竜 literal-reading collisions remain disclosed.",
+      "Local integrated evidence only. Signed fast-forward publication, GitHub signature/email verification of every new commit, exact public CI, immutable ZIP and indexed-package verification remain pending."
+    ]
+  },
+  "rerunsOnMerge": {
+    "snapshot": "27704419393671a551e528dd71ec69b1281da7b6",
+    "baseCommit": "d29ebdae2c928324220ad9efe763d3537506dbee",
+    "contentVersion": "13f4bc508687df96",
+    "manifestSha256": "dd654d617a43ae61a0d313a7716f188c90da4bc318a280ef9911768c55e31f20",
+    "gateExitCodes": {
+      "audit": 0,
+      "quiz_safety": 0,
+      "reading_exposure": 0,
+      "reading_options": 0,
+      "lint": 1,
+      "meta_scan": 0,
+      "word_quiz": 0,
+      "budget": 0,
+      "grammar": 0
+    },
+    "gateWrapperExitCode": 1,
+    "gateOutputsByteIdenticalToR2i": [
+      "grammar.txt",
+      "lint.txt",
+      "meta_scan.txt",
+      "quiz_safety.txt",
+      "reading_exposure.txt",
+      "reading_options.txt",
+      "results.json",
+      "supplemental-readings.json",
+      "word_quiz.txt"
+    ],
+    "tests": {
+      "count": 541,
+      "seconds": 68.42,
+      "exitCode": 0,
+      "log": "b231-r3i-unittest.txt",
+      "deltaFromR2i": "0; the upstream commits changed no tools/ or test files"
+    },
+    "pairs": {
+      "required": 2387,
+      "frozenActive": 810,
+      "requiredAbsent": 0,
+      "directionsFailed": 0
+    },
+    "packages": {
+      "files": 11675,
+      "compressedBytes": 39586261
+    },
+    "links": {
+      "local": 170,
+      "external": 44,
+      "non200": 0
+    },
+    "nativeWitnesses": {
+      "kanji-meaning": "result\tmeaning\t2157\t21\t8064\t2688\t0",
+      "kanji-reading": "result\treading\t2157\t118\t6\t29\t1856\t0",
+      "words-meaning": "result\tmeaning\t5920\t31\t27\t23808\t23808\t6912\t0",
+      "words-reading": "result\treading\t5920\t8\t32\t2048\t0"
+    }
+  },
+  "limits": "Computed by the writer with git from public commits and the local reviewed revision 66dbf380 and merge 27704419, which are not public; the published acceptance and integration record name both. The public content commit has the single parent d29ebdae and carries the merge's tree plus the B231 closure records. The CI run fields were read from GitHub's API when the packet was built. The rerun figures are copied from the published integration record, not rerun for this packet; its last limit was written before publication. The upstream word edits were not reviewed in B231."
+}

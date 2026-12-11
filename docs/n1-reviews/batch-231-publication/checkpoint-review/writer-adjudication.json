@@ -1,0 +1,107 @@
+{
+  "approved": true,
+  "snapshot": "a0c8715f25829925eb9702c7cdcc8012ca562092",
+  "contentCommit": "e06e6fcd74de21266c323ec4a4f848c955222c27",
+  "draftSha256": "7d99f1d87f1fc7229d50d60b600887356400402a6f6dbdbe4635e5722b186156",
+  "firstDraftSha256": "5fc2c2eb872e1fba56b8929b4bdc4917a27fd742aad05cebf7f54d68c456050f",
+  "reviews": [
+    {
+      "facet": "consistency",
+      "actualResponseAndUsageModel": "gpt-6.1-sol",
+      "disposition": "accepted",
+      "receiptSha256": "e94ee6e66cc273bf3fe856858008426fba9500166afbd0abcb645b613ccbcf08",
+      "reportSha256": [
+        "a52b78d66ce71f0dee276a8278360d778bae30032b7363d030e7aee1acf56e96"
+      ],
+      "firstRoundReportSha256": "5604d47275f846e10faefbbd6a963608214bd4b10067ea1e1f888d82379af290"
+    },
+    {
+      "facet": "comprehensibility",
+      "actualResponseAndUsageModel": "gemini-4-neon",
+      "disposition": "accepted",
+      "receiptSha256": "8925ea68c3533b51510fb3a137cd2186705bc92167c852bdfad7ef3146b93308",
+      "reportSha256": [
+        "9eefb421d57a594801a4aed1b7260ea27b73c11caf5eaa3c2e7064f46ac5f65e"
+      ],
+      "firstRoundReportSha256": "c4be5d26f09d8a303c82f2dcb761b29018f9d374c4b2e39a6d69d9ccbf998946"
+    }
+  ],
+  "findings": [
+    {
+      "facet": "consistency",
+      "id": "F1",
+      "severity": "Medium",
+      "status": "resolved",
+      "originalDraftSha256": "5fc2c2eb872e1fba56b8929b4bdc4917a27fd742aad05cebf7f54d68c456050f",
+      "issue": "The three sentences about the owner edits after the rechecks, the stale manifest and failed CI run, the manifest-only fix d29ebdae, the merge and the reruns were not supported by packet files 02-06.",
+      "decision": "The writer kept the sentences and added packet file 07-integration.json, built from public commits, the published acceptance and integration record (both bound by sha256) and GitHub's run records: owner commits 8f7aa962 and 6df1a770 with their paths and parents (8f7aa962's parent is 2f706df9, the main merged during the review), the stale words/次.md manifest hash at 6df1a770 against the blob's hash and the d29ebdae fix, failed run 48837251944 and passing run 48840049861, the merge 27704419 with parents 66dbf380 and d29ebdae, unchanged kanji/ and strokes/ trees and all 24 reviewed B231 runtime blobs, and the recorded gate, test, link, package and native-witness reruns. The sentences now say 'Main then moved again' instead of 'After the rechecks', 'did not regenerate manifest.json', link the failed run and d29ebdae, and state that the owner's two word edits were not part of this batch's review."
+    },
+    {
+      "facet": "consistency",
+      "id": "F2",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "5fc2c2eb872e1fba56b8929b4bdc4917a27fd742aad05cebf7f54d68c456050f",
+      "issue": "'as in B230' (with 'again') is not established: 04-scope.json supports the B231 withdrawal and identical diagnostics on published B230 controls, not a B230 reviewer withdrawal.",
+      "decision": "Both words were removed; the sentence now reads 'The consistency review found ... and withdrew the finding because the current content format documents both.'"
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F1",
+      "severity": "Medium",
+      "status": "resolved",
+      "originalDraftSha256": "5fc2c2eb872e1fba56b8929b4bdc4917a27fd742aad05cebf7f54d68c456050f",
+      "issue": "The same post-recheck integration sentences were unsupported by 02-06; the reviewer noted that 04/06 bind the reviewed article hashes and 05 binds its witnesses to 66dbf380.",
+      "decision": "The writer kept the sentences and added packet file 07-integration.json, built from public commits, the published acceptance and integration record (both bound by sha256) and GitHub's run records: owner commits 8f7aa962 and 6df1a770 with their paths and parents (8f7aa962's parent is 2f706df9, the main merged during the review), the stale words/次.md manifest hash at 6df1a770 against the blob's hash and the d29ebdae fix, failed run 48837251944 and passing run 48840049861, the merge 27704419 with parents 66dbf380 and d29ebdae, unchanged kanji/ and strokes/ trees and all 24 reviewed B231 runtime blobs, and the recorded gate, test, link, package and native-witness reruns. The sentences now say 'Main then moved again' instead of 'After the rechecks', 'did not regenerate manifest.json', link the failed run and d29ebdae, and state that the owner's two word edits were not part of this batch's review."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F2",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "5fc2c2eb872e1fba56b8929b4bdc4917a27fd742aad05cebf7f54d68c456050f",
+      "issue": "'eight dictionary names' followed by three listed names reads as a count mismatch; 04 scanner-bibliography counts 字通 five times, 説文解字 twice and 名義抄 once.",
+      "decision": "Now 'eight occurrences of three dictionary names', which also applies the consistency reviewer's optional suggestion."
+    }
+  ],
+  "openFindings": [],
+  "optional": [
+    {
+      "facet": "consistency",
+      "disposition": "applied",
+      "issue": "'eight dictionary names' could be 'eight occurrences of three dictionary names'.",
+      "decision": "Applied with comprehensibility F2."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(1) Gloss 'source-only' for learners.",
+      "decision": "Now 'marked source-only: kanji dictionaries list them, but no checked JMdict word spells めばえ with 萌 or reads 萩 as しゅう', from the 04 readingDispositions reasons and evidence limits. The reviewer's wording 'no checked JMdict word using them' was narrowed because JMdict has めばえ as 芽生え."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(2) 方が alone can be misread as かたが.",
+      "decision": "Now 'the 方が of 〜た方がいい', matching 06 words/萌芽.md."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(3) Split the two longest paragraphs.",
+      "decision": "The readings paragraph is split before 'Of the eight frozen readings', and the second review paragraph before 'Public main moved during the review' and before 'Main then moved again'."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(4) The usually-kana sentence could add the two plant senses of 蓮華.",
+      "decision": "Now 'JMdict marks 葵, 山葵 and 蓮, and the two plant senses of 蓮華, as usually written in kana', matching 06 words/蓮華.md."
+    }
+  ],
+  "reviewLimits": [
+    "Two independent wording facets reviewed in sequence, each on the first draft and then on the revised draft with the actual first-to-revised diff and the new 07-integration.json. These are not new article, package or device reviews.",
+    "Both first-round reviews were NEEDS FIX on the same unsupported integration sentences; each reviewer reconciled its own round-1 items and did not see the other's report.",
+    "06-article-evidence.json and 07-integration.json are writer-computed from public commits, the published acceptance and GitHub's run records; 07 also reads the local reviewed revision and merge, which are not public but are named with their trees in the published integration record.",
+    "The writer verified the GitHub signatures, exact-SHA CI and unauthenticated downloads separately; the wording reviewers did not repeat those operations.",
+    "The round-2 comprehensibility report was the Gemini reviewer's last assistant message without tool requests, but the runtime recorded no phase on it; that seal alone accepted a phase-less final message and records the criterion in its receipt. The round-2 consistency report carried phase final_answer."
+  ]
+}

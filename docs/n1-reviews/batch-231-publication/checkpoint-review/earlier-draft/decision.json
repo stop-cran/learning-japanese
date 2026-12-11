@@ -1,0 +1,44 @@
+{
+  "status": "First draft not posted; replaced before publication",
+  "firstDraftSha256": "5fc2c2eb872e1fba56b8929b4bdc4917a27fd742aad05cebf7f54d68c456050f",
+  "revisedDraftSha256": "7d99f1d87f1fc7229d50d60b600887356400402a6f6dbdbe4635e5722b186156",
+  "firstRound": {
+    "consistency": "NEEDS FIX; one medium and one low finding, one optional suggestion",
+    "comprehensibility": "NEEDS FIX; one medium and one low finding, four optional suggestions"
+  },
+  "changes": [
+    [
+      "JMdict marks 葵, 山葵 and 蓮 as usually written in kana.",
+      "JMdict marks 葵, 山葵 and 蓮, and the two plant senses of 蓮華, as usually written in kana."
+    ],
+    [
+      " Of the eight frozen readings not quizzed on the kanji cards, six are explained",
+      "\n\nOf the eight frozen readings not quizzed on the kanji cards, six are explained"
+    ],
+    [
+      "The other two, めばえ for 萌 and シュウ for 萩, are marked source-only, and no word using them is selected.",
+      "The other two, めばえ for 萌 and シュウ for 萩, are marked source-only: kanji dictionaries list them, but no checked JMdict word spells めばえ with 萌 or reads 萩 as しゅう, so no word using them is selected."
+    ],
+    [
+      "Typing hints separate 萌芽 from 邦画 (ほうが, “Japanese film”) and 方が,",
+      "Typing hints separate 萌芽 from 邦画 (ほうが, “Japanese film”) and the 方が of 〜た方がいい,"
+    ],
+    [
+      "The consistency review again found that the old hand-off linter rejects the optional `phonetic` field and `phonetic-compound` tag on the five new cards, and withdrew the finding, as in B230, because",
+      "The consistency review found that the old hand-off linter rejects the optional `phonetic` field and `phonetic-compound` tag on the five new cards, and withdrew the finding because"
+    ],
+    [
+      "and eight dictionary names that a citation scanner flags",
+      "and eight occurrences of three dictionary names that a citation scanner flags"
+    ],
+    [
+      " Public main moved during the review (pull request #85,",
+      "\n\nPublic main moved during the review (pull request #85,"
+    ],
+    [
+      " After the rechecks, the owner edited words/交差点.md and words/次.md. The second edit left `manifest.json` stale, so its CI run failed; the author pushed a manifest-only fix (d29ebdae) and merged that main into the reviewed revision. The merge changed no reviewed kanji card, word article or stroke file, so the reviews were not repeated; the gates, tests, link checks and quiz witnesses were rerun on it. [Review reconciliation](",
+      "\n\nMain then moved again: the owner edited words/交差点.md and words/次.md. The second edit did not regenerate `manifest.json`, so its [CI run](https://github.com/stop-cran/learning-japanese/actions/runs/48837251944) failed; the author pushed a manifest-only fix, [d29ebdae](https://github.com/stop-cran/learning-japanese/commit/d29ebdae2c928324220ad9efe763d3537506dbee), and merged that main into the reviewed revision. The merge changed no reviewed kanji card, word article or stroke file, so the reviews were not repeated; the gates, tests, link checks and quiz witnesses were rerun on it. The owner's two word edits were not part of this batch's review. [Review reconciliation]("
+    ]
+  ],
+  "evidence": "Both reviews found that 02-06 did not support the integration sentences. The writer kept them, made them precise ('Main then moved again'; 'did not regenerate manifest.json'; links to the failed run 48837251944 and d29ebdae; the upstream edits were not reviewed) and added packet file 07-integration.json, which binds the owner commits 8f7aa962 and 6df1a770, the stale words/次.md manifest hash, both CI runs, the merge parents, the unchanged reviewed trees and blobs and the rerun results to public commits, the published acceptance and integration record. 'again' and 'as in B230' were removed (04 records no B230 withdrawal); 'eight dictionary names' became 'eight occurrences of three dictionary names' (04 scanner-bibliography: 字通 5, 説文解字 2, 名義抄 1). The four optional comprehensibility suggestions were applied from 04 readingDispositions (source-only evidence limits) and 06 (words/萌芽.md 〜た方がいい; words/蓮華.md plant senses), and two long paragraphs were split. The other packet payloads are byte-identical between rounds."
+}
