@@ -79,10 +79,14 @@ requires three audio choices and **no picture**.
 
 `number` is the option's authored number, not its current screen position. Write just the
 answer in `label` (e.g. `月に六万円`, not `1. 月に六万円`); key answers by `id` and explain them
-by what they say. In [standalone graded practice](https://github.com/stop-cran/kanji-cards-android/blob/7bbbc0200d306fa8c9b52892c8e8cbf457ee2f92/app/src/main/java/io/github/stopcran/kanji/data/ListeningTaskData.kt#L56-L57),
-Android can [shuffle text choices without a picture](https://github.com/stop-cran/kanji-cards-android/blob/7bbbc0200d306fa8c9b52892c8e8cbf457ee2f92/core/src/main/kotlin/io/github/stopcran/kanji/core/listening/ListeningTaskPolicy.kt#L43-L50).
-Study, worked examples and assessments keep authored order, as do spoken and picture-bound
-choices. Keep a number that refers to the picture itself, such as `1の並べ方` (“arrangement 1”).
+by what they say. `validate.py` rejects a leading list marker such as `1.`, `A)`, `(2)` or `①`
+and explains why; decimals and times such as `2.5` or `2:30` are answer content.
+In [standalone graded practice](https://github.com/stop-cran/kanji-cards-android/blob/4ee53178958f926301c310228ad6c0bc59eb7146/app/src/main/java/io/github/stopcran/kanji/data/ListeningTaskData.kt#L56-L60),
+Android [shuffles text choices without a picture](https://github.com/stop-cran/kanji-cards-android/blob/4ee53178958f926301c310228ad6c0bc59eb7146/core/src/main/kotlin/io/github/stopcran/kanji/core/listening/ListeningTaskPolicy.kt#L43-L50)
+and [shows only the label](https://github.com/stop-cran/kanji-cards-android/blob/4ee53178958f926301c310228ad6c0bc59eb7146/app/src/main/java/io/github/stopcran/kanji/ui/ListeningTaskScreen.kt#L229-L234),
+also in feedback. Study, worked examples and assessments keep authored order and show
+`<number>. <label>`, as do spoken and picture-bound choices. Keep a number that refers to the
+picture itself, such as `1の並べ方` (“arrangement 1”).
 
 | Type | Required stage roles, in order |
 | --- | --- |

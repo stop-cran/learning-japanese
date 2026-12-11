@@ -40,6 +40,34 @@ def _text(value, name: str, maximum: int = 2000) -> str:
     return value
 
 
+# A leading list marker: "1.", "2)", "3。", "A) ", "(B)", "①". Decimals such as "2.5 hours" and
+# times such as "2:30 p.m." are answer content and do not match.
+LIST_MARKER = re.compile(
+    r"\s*(?P<marker>[0-9０-９]{1,2}\s*[.)．）。]|[A-Da-dＡ-Ｄａ-ｄ][.)．）](?=\s)"
+    r"|[(（](?:[0-9０-９]{1,2}|[A-Da-dＡ-Ｄａ-ｄ])[)）]|[①-⑳])(?![0-9０-９])"
+)
+
+
+def check_option_label(label: str, name: str = "option label") -> str:
+    """Reject list markers in choice labels; the reader owns choice order and numbering."""
+    found = LIST_MARKER.match(label)
+    if found:
+        marker = found.group("marker")
+        answer = label[found.end():].strip() or "<the answer>"
+        raise ValueError(
+            f'{name} "{label}" starts with the list marker "{marker}". Write only the answer: "{answer}". '
+            f"Why: the app shows the label exactly as written, and practice shuffles choices, so a written "
+            f'"{marker}" appears in whatever position the shuffle gives it (for example as the third button), '
+            f"telling the learner the wrong order. Japanese tasks shown in fixed order (study, assessments) "
+            f'already display "<number>. " before the label, so the marker would appear twice. Answers are graded '
+            f"by option id, so the marker adds nothing. Numbers that are part of the answer are fine "
+            f'("2:30 p.m.", "2.5 hours", "1の並べ方" for a numbered picture). Spoken choices keep their number in '
+            f'the option\'s "number" field and the recorded "<number>。<label>" turn, not in the label. '
+            f'See docs/listening-tasks.md ("number is the option\'s authored number") and docs/listening-n5.md.'
+        )
+    return label
+
+
 def _id(value, name: str) -> str:
     _require(isinstance(value, str) and len(value) <= 80 and ID.fullmatch(value) is not None, f"invalid {name}")
     return value
@@ -157,7 +185,7 @@ def validate_document(document: dict, path: str, root: Path | None = None) -> bo
             _text(question.get(name), f"question {name}")
         options = _records(question.get("options"), "options", 4, 4)
         option_ids = _unique_ids(options, "option")
-        labels = [_text(option.get("label"), "option label", 300) for option in options]
+        labels = [check_option_label(_text(option.get("label"), "option label", 300)) for option in options]
         _require(len(set(labels)) == 4, "option labels must be distinct")
         for option in options:
             _text(option.get("rationale"), "option rationale")

@@ -300,6 +300,16 @@ class TaskSchemaTests(unittest.TestCase):
         document["turns"][2]["spokenText"] = "いち。いいですね。行きましょう。"
         self.assertFalse(check(document))
 
+    def test_option_label_list_marker_is_rejected_with_reason(self):
+        for marker in ("1. ", "１．", "1。", "(2)", "①"):
+            document = example()
+            document["options"][0]["label"] = marker + document["options"][0]["label"]
+            with self.subTest(marker=marker), self.assertRaisesRegex(ValueError, "list marker.*shuffles.*graded"):
+                check(document)
+        document = example()
+        document["options"][0]["label"] = "1の並べ方"
+        self.assertFalse(check(document))
+
     def test_visual_and_choice_mode_rules(self):
         visual = {"role": "required", "description": "An unselected numbered grid."}
         for kind in FIXTURES:
