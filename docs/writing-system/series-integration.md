@@ -184,6 +184,13 @@ A follow-up on its own feature branch, for contract B of
   `tools/validate_app_entries.py` and `tools/validate.py` enforce it and `tools/test_validate.py` covers it. There is no new
   manifest section or schema and no fixed slug, no marker stays valid for older content and forks, and the kana-note rules
   still allow only `title` and `kana`.
+- **With the kana pilot:** the branch also merges main at `3be75931523c3e62bef4453ab4e756b8294b34ea`, which holds the six
+  reviewed pilot notes of [#81](https://github.com/stop-cran/learning-japanese/issues/81), so one tree carries the series,
+  the marker and the notes. Only `manifest.json` conflicted and it was regenerated: against main only the overview's hash
+  and `contentVersion` differ, and the six notes, their sources and their manifest hashes are byte for byte main's. All six
+  still pass the kana-note rules and none declares the marker. On that merge the full unit suite (539 tests),
+  `validate.py`, `check_content_budget.py`, `grammar_vocabulary.py check`, `build_manifest.py` (no change) and
+  `content_packages.py check` passed. The reviewer's rounds below read earlier commits, before the pilot was on main.
 - **Runtime semantics** were read from the app branch's uncommitted reader on 2026-12-11 and confirmed by its author: a
   claim is one unindented, unquoted `app_entry` key with a `[a-z0-9-]+` value, an unknown well-formed role is ignored, and
   the first slug in string order wins. Authoring is stricter only where the app accepts or stays silent: it rejects an
