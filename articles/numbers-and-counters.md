@@ -15,7 +15,7 @@ writing here; you do not have to convert them to kanji.
 
 **Read the expression** shows the Japanese expression and its context. Type its
 complete kana reading, not its English meaning or just the unit. Hiragana and
-katakana are accepted; small っ, long vowels and the number still matter.
+katakana are accepted; [small っ, long vowels](dakuten-handakuten-and-small-kana.md) and the number still matter.
 An accepted alternative unit is not an alternative reading: 八個 can be はっこ or
 はちこ, but やっつ reads 八つ. Likewise, 四時三十分 expresses the same time as 四時半,
 but only よじはん reads the displayed 四時半.

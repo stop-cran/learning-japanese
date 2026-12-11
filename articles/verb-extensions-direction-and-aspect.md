@@ -142,7 +142,7 @@ Continuation may also span repeated occasions: **毎日日記を書き続ける*
 
 For the limited comparison needed here, **読んでいる** can describe someone reading, while **読み続けている** explicitly presents them as continuing to read. ～ている has a broader aspectual system; it is not simply another way to say "keep doing."
 
-The spelling is **つづく／つづける**, not つずく／つずける. **続く（つづく）** is the intransitive verb "continue," and occurs in established compounds such as **降り続く（ふりつづく）**, "continue raining or snowing." But the broadly useful pattern here is **V-stem + 続ける**: do not replace it freely with 続く.
+The spelling is **つづく／つづける**, not つずく／つずける; see [ず and づ](kana-ji-zu-di-du.md). **続く（つづく）** is the intransitive verb "continue," and occurs in established compounds such as **降り続く（ふりつづく）**, "continue raining or snowing." But the broadly useful pattern here is **V-stem + 続ける**: do not replace it freely with 続く.
 
 ### Doing it again: ～直す
 

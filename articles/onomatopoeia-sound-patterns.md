@@ -54,7 +54,7 @@ securely, or properly depending on its partner: しっかり持つ（もつ）, 
 ## Voicing: a useful comparison, not a decoder
 
 **Voicing** means using vocal-fold vibration for a consonant: /k/ versus /g/ or /t/ versus /d/.
-Japanese writes many such pairs with dakuten, the two small marks: こ → ご, と → ど.
+Japanese writes many such pairs with [dakuten](dakuten-handakuten-and-small-kana.md#two-strokes-or-a-circle-change-the-consonant), the two small marks: こ → ご, と → ど.
 In some mimetic pairs the voiced form suggests more weight, force, or intensity.
 
 | Pair | Useful contrast | Limit |
@@ -82,8 +82,8 @@ remain the evidence.
 
 ## Keep spelling separate from a new word
 
-[ざあざあ](../words/ざあざあ.md) can also be written ザーザー. Kana script and long-vowel
-notation vary in expressive writing. Those changes are not by themselves a reason to memorize
+[ざあざあ](../words/ざあざあ.md) can also be written ザーザー. Kana script and
+[long-vowel notation](dakuten-handakuten-and-small-kana.md#the-long-vowel-mark-ー) vary in expressive writing. Those changes are not by themselves a reason to memorize
 two unrelated meanings or create two independent word cards.
 
 Compare actual situations in [rain and movement](onomatopoeia-sound-and-movement.md) and

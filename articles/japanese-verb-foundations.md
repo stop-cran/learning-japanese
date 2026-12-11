@@ -44,6 +44,8 @@ Other verbs have particular irregular forms too, notably ある becoming ない 
 | Affirmative past | 読んだ | 読みました | 食べた | 食べました |
 | Negative past | 読まなかった | 読みませんでした | 食べなかった | 食べませんでした |
 
+In every form the kanji stays the same and only the kana after it change; see [Okurigana stays in the word](kanji-furigana-and-okurigana.md#okurigana-stays-in-the-word).
+
 Plain forms are not automatically rude. Whether they suit a conversation depends on the relationship and
 setting; they also occur inside clauses in otherwise polite sentences.
 Conversational negatives such as 読まないです exist too. A drill explicitly requesting the **ます-series**
@@ -52,6 +54,7 @@ has a narrower task than "say this politely." Neither 読みますです nor 読
 The **ます-stem** is the part before ます: 読みます gives 読み, 食べます gives 食べ.
 To form it from a **godan dictionary form**, change the final u-row kana to the corresponding **i-row** kana:
 書く → 書き, 買う → 買い, 待つ → 待ち, 話す → 話し, 読む → 読み.
+The [basic kana table](kana-sounds-and-mora.md#the-basic-kana-table) shows each of these kana pairs side by side, such as く and き.
 Then add the requested ます-series ending: 待ちます, 待ちません, 待ちました, or 待ちませんでした.
 For an **ichidan** verb, remove final る: 食べる → 食べ, 見る → 見.
 The irregular する／来る stems are し／来（き）, as shown below.

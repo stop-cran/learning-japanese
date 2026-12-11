@@ -68,7 +68,7 @@ Check the card's examples rather than building a new construction from an Englis
 ## Spelling and patterns
 
 Both hiragana and katakana occur: ぴかぴか and ピカピカ do not automatically name different words.
-Katakana can make an effect stand out visually, but "sound words always use katakana, state words
+[Katakana can make an effect stand out visually](katakana-for-loanwords.md#what-katakana-tells-you), but "sound words always use katakana, state words
 always use hiragana" is not a reliable rule. This collection normally uses one hiragana card per
 word, rather than two review schedules for a spelling change.
 

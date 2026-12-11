@@ -17,7 +17,7 @@ A **predicate** says what happens, what something is, or what it is like: 来ま
 
 | Particle | Starting point | Do not turn it into this absolute rule |
 | --- | --- | --- |
-| は, pronounced **wa** | Make something the topic or a point of contrast. | "Always the subject," "only old information," or "everything else is false." |
+| は, [pronounced **wa**](kana-particles-ha-he-wo.md) | Make something the topic or a point of contrast. | "Always the subject," "only old information," or "everything else is false." |
 | が, pronounced **ga** | Mark the subject in ordinary action/state descriptions; also learn predicate-specific が patterns. | "Always the doer," "always new," or "always only this one." |
 | も, pronounced **mo** | Add the marked item to a relevant set: this one too, or this one neither. | "A word meaning also that can be put anywhere." |
 
