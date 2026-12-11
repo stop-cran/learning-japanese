@@ -1,0 +1,29 @@
+{
+  "purpose": "Disposition evidence for B229 R1 consistency finding F1 (lean-lint phonetic schema)",
+  "candidate": "4e75145966a4a3779297e32056ac1b620929431f",
+  "base": "d0578da5b22b5387a2b0cbfe1aa1b02d4adc8fe2",
+  "workingTree": "candidate plus uncommitted r2 kanji/外.md Metadata line",
+  "command": "N1_REPO=<worktree> python -X utf8 -B docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py lint --base d0578da5 --no-jmdict 陶 肇 脩 脹 (batch membership 芙 芹 苑 蓉 added by the tool)",
+  "result": "19 errors, exit 1: 8 on candidates 芙 芹 苑 蓉, 8 identical on published 陶 肇 脩 脹, 3 pre-existing 外 metadata-reading errors",
+  "publishedCardsAtBase": {
+    "phoneticKey": 187,
+    "phoneticKeyN1": 169,
+    "phoneticCompoundTag": 232
+  },
+  "canonicalSchema": [
+    "docs/content-format.md:107 lists phonetic-compound as a tag and structure-unclassified only when no classification is established",
+    "docs/content-format.md:110 documents optional phonetic",
+    "tools/validate.py:320 and :555 accept phonetic"
+  ],
+  "staleChecker": [
+    "docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py:18 KANJI_KEYS omits phonetic",
+    "line 87 reports unknown keys",
+    "line 105 expects structure-unclassified unconditionally"
+  ],
+  "disposition": "Withdrawn as a content defect: the hand-off lean checker predates the documented schema; CI validate.py is the repository contract and passes. Keep the source-backed phonetic data and tags. No checker change in this batch (hand-off code is dated history).",
+  "files": {
+    "lean-lint-published-and-candidate.txt": "2ee91029ab731662065739f33088402a71e8ece8592d958f36b24c40973c63a4",
+    "schema-lines.txt": "f6ac012ce2311c35a2904517e1e353b480cb1fb494feab492125cf85d20fb516",
+    "base-phonetic-cards.txt": "bbc8f4336df7b6dd42a327c2486329b5660cf42b3c5865a122bcfaa165058c17"
+  }
+}
