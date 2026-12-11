@@ -292,6 +292,12 @@ disappears, and cards that reference it fail to parse). Then check pairs in [doc
 
 These checks concern the local clone and the push, not learner content; they carry no linguistic claim.
 
+- **Always flag unpublished work.** At every hand-off or completion report, explicitly flag any changes you made that
+  are still uncommitted, unpushed, or absent from the repository's remote default branch (currently `main`).
+  Identify the affected files or commits, their worktree/branch, and the remaining publication step. A pushed feature
+  branch or open PR is not merged delivery; local commits are not a remote backup. Check against a freshly fetched
+  default branch before claiming publication, and disclose when that check is unavailable. This warning prevents
+  hidden local-only work and accumulating merge conflicts; it does not authorize committing, pushing, or merging.
 - **Windows path limit.** At `beca991c` the deepest tracked path is 165 characters
   (`docs/n1-reviews/batch-158-closure/confirm-packet/c3gpt/evidence/integrity/app-code/core/src/main/kotlin/io/github/stopcran/kanji/core/content/KanjiMeaningMetadata.kt`)
   and `core.longpaths` is unset by default. Two `git worktree add` attempts under a root of about 96 characters ran for
@@ -323,6 +329,10 @@ These checks concern the local clone and the push, not learner content; they car
 
 For each revision of the review rules, add a rule grounded in an observed failure, retire one that has not proved useful, or resolve a demonstrated conflict. Record the evidence and add/remove/regroup decision in the commit or PR and a short entry below. Do not add speculative process.
 
+- **2026-12-11 - Unpublished-work disclosure (add):** During the 交差点 comparison update, the owner requested an
+  explicit warning whenever authored changes remain unmerged or unpushed to the default branch, citing loss and
+  merge-conflict risks. The publishing checks now distinguish uncommitted edits, local commits, pushed branches,
+  and default-branch delivery at hand-off; this reporting rule grants no publication permission.
 - **2026-12-09 - Dictionary fallback (add):** B221's 瑶池 had no Digital Daijisen heading in either spelling on
   Kotobank or Weblio, so its Dictionary line could not meet issue 60 comment 7058679348, point 4, and the consistency
   reviewer kept its coverage UNVERIFIED. The owner accepted the Seisenban Nihon Kokugo Daijiten citation with a dated
