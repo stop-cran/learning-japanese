@@ -206,6 +206,8 @@ thousand years ago, two simplified styles emerged:
 
 The modern standard shapes were fixed in 1900. You do not need this history to read kana. If a picture
 or story helps you remember a shape, use it, but treat it as a **memory aid, not the character's history**.
+Look-alike katakana are collected in [Katakana or kanji? ニ, エ, ト, ハ and カ](kana-katakana-or-kanji.md) and
+[ヘ, キ, モ and セ next to へ, き, も and せ](kana-katakana-like-hiragana.md).
 
 ## Next
 

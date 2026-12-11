@@ -69,7 +69,7 @@ phonetics literature (Vance 2008, Okada 1999, Labrune 2012) and are used only fo
 | S5 | Wikipedia "Help:IPA/Japanese", rev 1388942619 (secondary) | English approximations: [ɾ] ≈ American "atom", [ɸ] ≈ "phew", [ts] ≈ "cats", [ɕ] ≈ "sheep", [tɕ] ≈ "cheese", [ç] ≈ "hue" |
 | S6 | Wikipedia "Yotsugana" rev 1365610134, "Ha (kana)" rev 1375752898, "Wo (kana)" rev 1385918754, "So (kana)" rev 1385617453, "Sa (kana)" rev 1389491370, "Ki (kana)" rev 1375752929, "He (kana)" rev 1375752904, "Katakana" rev 1390228788 (secondary) | を pronounced [o] by almost all modern speakers; そ has a common two-part handwritten form; さ/き written with or without the lower stroke joined; シ ツ ソ ン similar except slant and stroke shape; へ/ヘ nearly identical; は from 波 and ハ from 八 (Ha page, unreferenced there: label as origin only with a better source, else as a mnemonic) |
 | S7 | KanjiVG `kanji/030b7.svg` (シ), `030c4` (ツ), `030bd` (ソ), `030f3` (ン), `03055` (さ), `0304d` (き), `03075` (ふ), `030a6` (ウ), `030ef` (ワ), `030a2` (ア), `030de` (マ), `030cc` (ヌ), `030b9` (ス), `030af` (ク), `030bf` (タ), `030b3` (コ), `030e6` (ユ), `0306c` (ぬ), `03081` (め), `0308f` (わ), `0308c` (れ), `0306d` (ね), `0308b` (る), `0308d` (ろ), master, fetched 2026-12-10; the app's tracing data is converted from KanjiVG (app README) | Stroke counts and directions: シ/ン last stroke rises from lower left; ツ/ソ last stroke falls from top right; シ's dots stacked on the left, ツ's side by side on top; さ 3 strokes, き 4, ふ 4; stroke counts for the shape pairs below |
-| S8 | Rendering in Yu Gothic, Yu Mincho and UD Digi Kyokasho (textbook style) on Windows, 2026-12-10 (session artifact, not committed) | さ, き, り joined in Gothic/Mincho, separate in the textbook face; そ one stroke in Gothic and textbook, split top in Mincho; ふ shape differs between faces |
+| S8 | Rendering in Yu Gothic, Yu Mincho and UD Digi Kyokasho (textbook style) on Windows, 2026-12-10 (session artifact, not committed) | さ, き, り joined in Gothic/Mincho, separate in the textbook face; そ one stroke in Gothic and textbook, split top in Mincho (original hypothesis, **not reproduced**: the Batch B check drew the top connected to the rest in all ten faces, including the Mincho faces; see [the Batch B and C record](kana-notes-batch-bc.md)); ふ shape differs between faces |
 | S9 | Unicode confusables.txt 18.0.0 (2026-08-06) | ヘ→へ, ロ→口, ニ→二, カ→力, エ→工, タ→夕, ハ→八, ト→卜 listed as visual confusables (not evidence of origin); ー grouped with 一 and dashes |
 | S10 | App catalog `KanaCatalog.kt` at `0f1ddcd` | Practice set (46 + 25 + 33 per script); app romaji: を/ヲ wo with no alternate, ぢ primary di with alternate ji, づ primary du with alternate zu |
 
@@ -103,7 +103,8 @@ the notes actually claim.
 The six notes are written. [Batch A's source and review record](kana-notes-batch-a.md) covers the 107 new
 practice cards (including all 66 two-kana combinations), the approved shape cues and the links to the series.
 With the pilot this is 12 notes for 130 distinct cards. Batches B and C account for the remaining 11 planned
-notes and 29 cards; the other 49 of the 208 practice cards are intentionally outside the selection.
+notes and 29 cards, which completes the 23 notes for 159 cards; the other 49 of the 208 practice cards are
+intentionally outside the selection.
 The table below is the original scope, not a transcription of the articles. The batch record gives the examples,
 claims and qualifications actually used.
 
@@ -118,6 +119,11 @@ claims and qualifications actually used.
 
 ### Batch B: hiragana shapes (4)
 
+The four notes are written. [The Batch B and C record](kana-notes-batch-bc.md) gives the sources, the claim-by-claim
+reconciliation and the review. The table below is the original scope. Two of its claims changed: the "split top"
+そ is described for **handwriting only** (every typeface rendered for S8, including the Mincho faces, draws the top
+connected to the rest, so the S8 wording above is not supported), and the shape cues rest on the app's stroke data (S7).
+
 | Note | Kana | Reason | Sources | May claim |
 |---|---|---|---|---|
 | `kana-nu-me` | ぬ め | C | S8 | ぬ ends in a loop, め does not |
@@ -126,6 +132,10 @@ claims and qualifications actually used.
 | `kana-ya-yu-yo` | や ゆ よ ヤ ヨ | B | S2 | Large や/ゆ/よ are their own beat; small ones join (link `kana-small-ya-yu-yo`); ユ uses `kana-ko-yu` |
 
 ### Batch C: katakana shapes (7)
+
+The seven notes are written; see [the Batch B and C record](kana-notes-batch-bc.md). With Batch B, the selection
+is complete: 23 notes for 159 distinct cards, and 49 cards intentionally without a note. No per-kana origin is
+stated (S6, S9 are not sources for origins) and no statement is made about how often a pair is confused.
 
 | Note | Kana | Reason | Sources | May claim |
 |---|---|---|---|---|

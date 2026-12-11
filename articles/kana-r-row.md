@@ -13,8 +13,8 @@ The sound varies with the speaker and its place in the word. To an English ear i
 **Hiragana shapes:**
 
 - る ends in a small loop; ろ has no loop.
-- れ ends with a short flick up and to the right. ね ends in a loop, and わ curves inward.
+- れ ends with a short flick up and to the right. ね ends in a loop, and わ curves inward. See [わ curves in, ね ends in a loop](kana-wa-ne.md).
 
-**Katakana:** ロ is a closed square of three strokes. It looks almost the same as the kanji [口](../kanji/口.md)（くち, "mouth"）; the text around it shows which one it is.
+**Katakana:** ロ is a closed square of three strokes. It looks almost the same as the kanji [口](../kanji/口.md)（くち, "mouth"）; the text around it shows which one it is. コ and ユ are open on one side; see [コ stops at the upright, ユ sticks out](kana-ko-yu.md).
 
 The sounds are also described in [Hiragana and katakana: sounds and rhythm](kana-sounds-and-mora.md).

@@ -12,3 +12,5 @@ Written in the handwriting-textbook form, さ has **three strokes** and き has 
 - き: two short horizontal lines, a slanting stroke across them, then the bottom curve.
 
 **Practice:** lift your pen before the bottom curve and start it at the left, apart from the slanting stroke. The app's stroke reference for the two kana also has three and four strokes.
+
+そ has a similar choice in handwriting; see [そ in one stroke or with a split top](kana-so.md).
