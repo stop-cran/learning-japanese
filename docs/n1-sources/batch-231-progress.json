@@ -83,9 +83,15 @@
     "蒼",
     "蓮"
   ],
-  "status": "review closed; publication pending",
-  "runtimePublished": false,
-  "published": [],
+  "status": "published-verified-with-disclosed-review-limits",
+  "runtimePublished": true,
+  "published": [
+    "萌",
+    "萩",
+    "葵",
+    "蒼",
+    "蓮"
+  ],
   "reviewClosed": [
     "萌",
     "萩",
@@ -5050,7 +5056,9 @@
     "No native Android, font or handset acceptance; rare-glyph coverage remains tracked in stop-cran/kanji-cards-android#147. After delivery the accepted accounting would be 1,167 delivered (1,161 N1 + 6 retained N2) and 61 remaining.",
     "The inherited retained 竜 reading りん was offered against りゅう in 14/128 N1-only draws on the parent and 11/128 on the candidate. Neither the finite trial nor its 28,800 unavailable draws establish global quiz safety.",
     "Local review closure is not public delivery or Android or font approval.",
-    "Owner edits to words/交差点.md (8f7aa962) and words/次.md (6df1a770) and the writer's manifest-only fix d29ebdae were merged after review (27704419). kanji/ and strokes/ equal the reviewed 66dbf380 trees and every B231 runtime blob is unchanged, so reviews, render captures and Type-grading trials were not repeated on the merge."
+    "Owner edits to words/交差点.md (8f7aa962) and words/次.md (6df1a770) and the writer's manifest-only fix d29ebdae were merged after review (27704419). kanji/ and strokes/ equal the reviewed 66dbf380 trees and every B231 runtime blob is unchanged, so reviews, render captures and Type-grading trials were not repeated on the merge.",
+    "This exact published runtime and ZIP are verified, not the remaining N1 set.",
+    "A later contributor-only receipt commit needs its own CI and exported-tree equality check."
   ],
   "initialSnapshot": "a870776226caada6fad347052cb1a1ea1fd79057",
   "intermediateSnapshots": [
@@ -5080,11 +5088,16 @@
   },
   "accounting": {
     "frozenPendingRecords": 1228,
-    "publishedPendingRecordsWithCards": 1162,
-    "publishedN1Additions": 1156,
+    "publishedPendingRecordsWithCards": 1167,
+    "publishedN1Additions": 1161,
     "n2Placements": 6,
-    "undelivered": 66,
+    "undelivered": 61,
     "overallN1TaskComplete": false
   },
-  "accountingBasis": "Counts before this batch's publication; tools/n1_record_publication.py adds this batch's members when publication is recorded."
+  "accountingBasis": "Counts before this batch's publication; tools/n1_record_publication.py adds this batch's members when publication is recorded.",
+  "publication": {
+    "commit": "e06e6fcd74de21266c323ec4a4f848c955222c27",
+    "url": "https://github.com/stop-cran/learning-japanese/commit/e06e6fcd74de21266c323ec4a4f848c955222c27",
+    "receipt": "../n1-reviews/batch-231-publication/provenance.json"
+  }
 }
