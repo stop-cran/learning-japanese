@@ -1,0 +1,43 @@
+{
+  "candidate": "a4f584ffc1bde27c3be4d705d3015ba09f09c8d6",
+  "base": "6735099a5976ee409abd097dccb1c2ccdbb5d859",
+  "manifestSha256": "e7386202bdd857f64e6c361447eaacb5d4c38cbb36b5563681e60f8f3274428a",
+  "exits": {
+    "audit": 0,
+    "quiz_safety": 0,
+    "reading_exposure": 0,
+    "reading_options": 0,
+    "lint": 1,
+    "meta_scan": 0,
+    "word_quiz": 0,
+    "budget": 0,
+    "grammar": 0
+  },
+  "lintSha256": "29aa259712aacf7f365724fb15a55bb40e4d3cb79b5073bca6654cb5ab314044",
+  "lintErrors": [
+    "ERROR kanji/蔦.md: unknown keys ['phonetic']",
+    "ERROR kanji/蔦.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/蕉.md: unknown keys ['phonetic']",
+    "ERROR kanji/蕉.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/蕗.md: unknown keys ['phonetic']",
+    "ERROR kanji/蕗.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/蘭.md: unknown keys ['phonetic']",
+    "ERROR kanji/蘭.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/衿.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']"
+  ],
+  "lintWarnings": [
+    "WARN  kanji/学.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/学.md: no quizOnyomi",
+    "WARN  kanji/学.md: no quizKunyomi",
+    "WARN  words/大学院.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/学校.md: no Dictionary: line",
+    "WARN  words/学生.md: no Dictionary: line"
+  ],
+  "sharedSpellingWarnings": [],
+  "retainedReadingRowGaps": {},
+  "legacyQuizSafetySha256": "9cc4ccdf61d10bc24b6d18a0206d28aa48f338391294876234657e3eb7c72f16",
+  "legacyQuizSafetyErrors": 0,
+  "legacyQuizSafetyWarnings": 0,
+  "publishedPhoneticCompoundWithoutPhoneticField": 46,
+  "limits": "Legacy lint rejects the allowed phonetic field on 蔦, 蕉, 蕗 and 蘭 and expects an unclassified structure on all five new cards. 衿 is tagged phonetic-compound without a phonetic field because its sources name 金 or 今 as the sound element; 46 published cards at the base carry the tag without the field. The retained 学 card's front matter is unchanged; the retained 襟 article adds only a typing_hint line. The six lint warnings concern the unchanged header of the retained 学 card (not an N1 source-index card, no quiz readings) and three unchanged word articles linked from it. Legacy quiz_safety reports no errors and no warnings. Current validation, sampled actual choices and external device verification are distinct."
+}
