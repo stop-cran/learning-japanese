@@ -1,0 +1,44 @@
+{
+  "status": "First draft not posted; replaced before publication",
+  "firstDraftSha256": "c45d43f67bbd2634363b4ec4bae105ae1dc5cdd5dd81860ca4ebfbc90ff511da",
+  "revisedDraftSha256": "96d44a2b1613b350fc7c949cc1f5a96ed5636367e35cb6e0367408deb69854d9",
+  "firstRound": {
+    "consistency": "NEEDS FIX; two low findings, no optional suggestions",
+    "comprehensibility": "NEEDS FIX; the same two low findings, four optional suggestions"
+  },
+  "changes": [
+    [
+      "A wrong option such as タク, the on reading of 卓, or つつむ, a kun reading of 包, could then count as a reading of the kanji in those sources, and a correct answer could be marked wrong.",
+      "A wrong option such as タク, the on reading of 卓, or つつむ, a kun reading of 包, could then count as a reading of the kanji in those sources, so a choice that is valid there could be marked wrong."
+    ],
+    [
+      "It also asked for a source for 半襟 as another spelling of 半衿:",
+      "It also asked for a source for 半襟 as another spelling of 半衿 (はんえり, “a decorative collar on a kimono underrobe”):"
+    ],
+    [
+      "the 蕗 article adds that 石蕗 (つわぶき) is read as a whole word,",
+      "the 蕗 article adds that 石蕗 (つわぶき, “leopard plant”) is read as a whole word,"
+    ],
+    [
+      " The consistency review found that the spelling exercise for 蕗",
+      "\n\nThe consistency review found that the spelling exercise for 蕗"
+    ],
+    [
+      "It again found that the old hand-off linter rejects the optional `phonetic` field and `phonetic-compound` tag on the new cards, and withdrew the finding, as in B230 and B231, because the current content format documents both.",
+      "It found that the old hand-off linter rejects the optional `phonetic` field and `phonetic-compound` tag on the new cards, as it does on the published B231 cards 萌, 萩, 葵, 蒼 and 蓮, and withdrew the finding because the current content format documents both."
+    ],
+    [
+      " The comprehensibility review made suggestions only:",
+      "\n\nThe comprehensibility review made suggestions only:"
+    ],
+    [
+      "The broader replay (602 test arms of 128 draws each)",
+      "The broader replay (602 test arms, each a combination of deck version, kanji, reading type and test pool, with 128 draws each)"
+    ],
+    [
+      "The changed 学 card keeps an inherited rare code point, U+2E8D (⺍); Android font coverage for such characters is tracked in stop-cran/kanji-cards-android#147.",
+      "The changed 学 card keeps an inherited rare code point, U+2E8D (⺍), in its look-alike note; these trials do not show whether Android fonts display it."
+    ]
+  ],
+  "evidence": "Both reviews found that 02-06 did not support 'again ... as in B230 and B231' or the stop-cran/kanji-cards-android#147 clause. 'again' and the batch comparison were replaced by what 04 records (the lean linter gives the same errors on the published B231 controls 萌, 萩, 葵, 蒼 and 蓮), and the issue clause by the inherited U+2E8D in 学's look-alike note (04 limits; 06 kanji/学.md) and a plain font limit. The four optional comprehensibility suggestions were applied from the cards' own wording (06 kanji/蘭.md and kanji/衿.md Notes: a choice that counts as a reading in those sources), 05's columns (version, kanji, reading kind, pool) and 06 (kanji/衿.md 半衿 はんえり, a decorative collar on a kimono underrobe; words/蕗.md 石蕗 つわぶき, the leopard plant); the review paragraph was split into three. The other packet payloads are byte-identical between rounds."
+}
