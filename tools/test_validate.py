@@ -551,11 +551,20 @@ class ValidateTests(unittest.TestCase):
                 ("---\napp_entry: writing-sytem\n---\n# A\n", "'app_entry: writing-sytem' is not a supported app entry"),
                 ("---\napp_entry: another-entry\n---\n# A\n", "'app_entry: another-entry' is not a supported app entry"),
                 ("---\napp_entry: writing-system\n---junk\n# A\n", "front matter must end with a standalone '---' line"),
-                ("---\napp_entry: writing-system\n# A\n", "declared outside parseable front matter")):
+                ("---\napp_entry: writing-system\n# A\n", "declared outside parseable front matter"),
+                ("---\n日本語: title\napp_entry: writing-system\n\n# A\n", "declared outside parseable front matter"),
+                ("---\n\"title\": T\napp_entry: writing-system\n\n# A\n", "declared outside parseable front matter"),
+                ("---\n\"app\\u005fentry\": writing-system\n\n# A\n", "declared outside parseable front matter")):
             with self.subTest(text=text):
                 validate.errors.clear()
                 self.check_app_entries(("a", text))
                 self.assert_error(error)
+
+    def test_app_entry_yaml_error_is_not_reported_as_a_missing_closing_line(self):
+        # A tab after the colon is invalid YAML even though the app's flat reader trims it; the delimiter is present.
+        self.check_app_entries(("a", "---\napp_entry:\twriting-system\n---\n# A\n"))
+        self.assert_error("invalid front matter YAML")
+        self.assertFalse(any("missing a standalone closing" in error for error in validate.errors), validate.errors)
 
     def test_app_entry_has_one_claimant_and_keeps_the_lexical_first(self):
         marked = "---\napp_entry: writing-system\n---\n# {}\n"
@@ -573,11 +582,28 @@ class ValidateTests(unittest.TestCase):
         self.assert_error("'app_entry' is not allowed on a kana note")
         self.assertNotIn("app_entry", validate_kana_notes.NOTE_KEYS)
         for path, header, body in ((self.kanji_path, KANJI_HEADER, KANJI_BODY), (self.word_path, WORD_HEADER, WORD_BODY)):
-            with self.subTest(folder=path.parent.name):
-                validate.errors.clear()
-                self.write(f"{path.parent.name}/{path.name}", header + "\napp_entry: writing-system", body)
-                validate.parse(path)
-                self.assert_error("'app_entry' is only allowed in an ordinary articles/<slug>.md")
+            for key in ("app_entry", "\"app\\u005fentry\""):
+                with self.subTest(folder=path.parent.name, key=key):
+                    validate.errors.clear()
+                    self.write(f"{path.parent.name}/{path.name}", header + f"\n{key}: writing-system", body)
+                    validate.parse(path)
+                    self.assert_error("'app_entry' is only allowed in an ordinary articles/<slug>.md")
+
+    def test_cli_applies_the_app_entry_claimant_check(self):
+        for folder, pattern in (("kanji", "*.md"), ("words", "*.md"), ("strokes", "*.json")):
+            for leftover in (self.root / folder).glob(pattern):
+                leftover.unlink()
+        marked = "---\napp_entry: writing-system\n---\n\n# {}\n"
+        (self.root / "articles" / "b-second.md").write_text(marked.format("B"), encoding="utf-8")
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(0, validate.main())
+        self.assertEqual([], validate.errors)
+        (self.root / "articles" / "a-first.md").write_text(marked.format("A"), encoding="utf-8")
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(1, validate.main())
+        self.assert_error("articles/b-second.md: 'writing-system' is already claimed by articles/a-first.md")
+        self.assertIn("1 error(s)", output.getvalue())
 
     def test_non_mapping_or_invalid_yaml_is_an_error(self):
         for header in ("", "false", "null", "42", "a scalar", "[one, two]", "- one\n- two",

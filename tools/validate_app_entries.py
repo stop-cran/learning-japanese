@@ -1,13 +1,13 @@
 """Check article app entries: `app_entry: <role>` front matter that names one ordinary article as an app entry point.
 
 Format and lookup contract: docs/content-format.md#article-app-entries. Declaration syntax is checked per file while
-parsing (`validate.check_article_app_entry_declaration`); this module checks what a marker may sit on and that each role
-has a single claimant.
+parsing (`validate.check_article_app_entry_declaration`); this module checks that a marker sits in parseable front matter
+of an ordinary article and that each role has a single claimant.
 """
 import re
 from pathlib import Path
 
-from validate_kana_notes import HEADER_LINE
+import yaml
 
 APP_ENTRY_KEY = "app_entry"
 # Roles authoring supports. A reader ignores a well-formed role it does not know, so a later role stays compatible with
@@ -18,11 +18,20 @@ ENTRY_TOKEN = re.compile(r"[a-z0-9-]+")
 
 
 def _header_like_entry(text: str) -> bool:
-    """True if the leading `key: value` lines after an opening '---' declare an app entry (Markdown after them is ignored)."""
+    """True if the leading `key: value` lines after an opening '---' declare an app entry (Markdown after them is ignored).
+
+    Each line is decoded as YAML, so a quoted, escaped or non-ASCII neighbouring key does not hide the marker.
+    """
     for line in text.split("\n")[1:]:
-        if not HEADER_LINE.fullmatch(line):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        try:
+            entry = yaml.safe_load(line)
+        except (yaml.YAMLError, ValueError, RecursionError):
             return False
-        if re.match(rf"\s*[\"']?{APP_ENTRY_KEY}[\"']?\s*:", line):
+        if not isinstance(entry, dict):
+            return False
+        if APP_ENTRY_KEY in entry:
             return True
     return False
 
@@ -36,7 +45,8 @@ def check_app_entries(err, articles: list[tuple[Path, dict | None, str]]) -> dic
     """
     owners: dict[str, str] = {}
     for path, meta, body in sorted(articles, key=lambda article: article[0].stem):
-        if meta is None and body.startswith("---\n") and _header_like_entry(body):
+        # No closing delimiter at all (as parse() finds it): a reader shows the header lines as body text.
+        if meta is None and body.startswith("---\n") and body.find("\n---", 4) < 0 and _header_like_entry(body):
             err(path, f"'{APP_ENTRY_KEY}' is declared outside parseable front matter "
                 "(missing a standalone closing '---')")
             continue

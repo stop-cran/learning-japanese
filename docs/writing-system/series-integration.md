@@ -177,9 +177,9 @@ A follow-up on its own feature branch, for contract B of
 `app_entry` marker that content declares, and hides the entry when the marker is absent.
 
 - **Content:** the overview gained four lines at the top (`---`, `app_entry: writing-system`, `---` and a blank line). Its
-  heading, body and links are unchanged and it has no `title` key, so every app revision still titles it by its heading
-  (`ContentParser.parseArticle` has not changed since the app's first commit). Its hash is now
-  `78b96c60778f273026a927d5e6abc6160dc9a158141d1c376169899a27144a93`; the other five articles are untouched.
+  heading, body and links are unchanged and it has no `title` key, so every app revision since article parsing was
+  introduced (`a7134df`) still titles it by its heading (`ContentParser.parseArticle` has not changed since). Its hash is
+  now `78b96c60778f273026a927d5e6abc6160dc9a158141d1c376169899a27144a93`; the other five articles are untouched.
 - **Contract and tools:** [content-format.md](../content-format.md#article-app-entries) defines the marker;
   `tools/validate_app_entries.py` and `tools/validate.py` enforce it and `tools/test_validate.py` covers it. There is no new
   manifest section or schema and no fixed slug, no marker stays valid for older content and forks, and the kana-note rules
@@ -189,6 +189,25 @@ A follow-up on its own feature branch, for contract B of
   the first slug in string order wins. Authoring is stricter only where the app accepts or stays silent: it rejects an
   unsupported role, a marker on a kana note and a missing closing `---`, which the app accepts, ignores or shows as body
   text. The app work and its tests belong to #194.
+- **Independent review** by GPT-6.2 Sol (`gpt-6.2-sol`), read-only on the committed merge `87d5b252e564586af8d77bae2236d5bfa0f7eb82`
+  (net diff against main `a7701e71692e257097d2fee91dd51a2ef97a19a3`: 9 files), covering the validator, tests, manifest,
+  contract text and this record. It ran the committed tests and its own adversarial inputs, and found the overview body
+  byte-unchanged under the four added lines and the hash above equal to the manifest. Verdicts: correctness, scoped
+  coverage and comprehensibility each NEEDS FIX, for four minor findings and no major one:
+  1. *Missing closing `---`:* the guard missed a marker after a non-ASCII or escaped neighbouring key. **Resolved:** each
+     leading line is decoded as YAML. The same change stops a YAML error in a header that does have a closing `---` from
+     also being reported as a missing one (its optional note).
+  2. *Escaped key on a kanji card* (`"app\u005fentry"`) was not diagnosed. **Resolved:** cards are checked on the decoded key.
+  3. *Nested path and tests that bypass discovery.* **Partly adopted:** a `validate.main()` test now covers the claimant
+     wiring. **Not adopted:** a marked file under `articles/<subfolder>/` is neither hashed nor read by any check, like every
+     nested content file, and the app never sees it; *Where* above now says so.
+  4. *Compatibility wording* said "since the first commit", but article parsing arrived in `a7134df` (three commits after the
+     app's root). **Resolved** here and in the format page, which now also separates an older app (ordinary article, no
+     entry) from one that implements the lookup. Its other optional (spaces around the value and after the closing `---`
+     are accepted) is stated in the *Declaration* bullet.
+
+  Run against the reviewed validator the new tests fail five times, and the wiring test fails without its `main()` call,
+  so they guard these fixes.
 - **Still pending:** the whole gate below. The marker makes the entry possible and proves nothing about the app.
 
 ## Remaining native-device gate

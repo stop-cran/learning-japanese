@@ -1639,15 +1639,17 @@ app_entry: writing-system
 Contract (format version 1; content data, never a hard-coded slug in the app):
 
 - **Declaration:** `app_entry:` is a single top-level, unindented, unquoted key whose value is one bare lowercase
-  kebab-case token (no quotes, brackets, comment or spaces). The front matter must end with a standalone `---` line, as
-  for kana notes. The one supported value is `writing-system`.
+  kebab-case token (no quotes, brackets, comment or inner spaces; spaces around it are ignored). The front matter must
+  end with a standalone `---` line (trailing spaces allowed), as for kana notes. The one supported value is
+  `writing-system`.
 - **Where:** an ordinary `articles/<slug>.md` that `build_manifest.py` hashes into `files` like every article: not a
   kana note (a note allows only `title` and `kana`), kanji card or word article. The slug is free, because an edition
-  or fork may name its overview differently; the app never looks for a fixed file name.
+  or fork may name its overview differently; the app never looks for a fixed file name. A file in a subfolder is not
+  content (neither hashed nor validated), so a nested path never claims.
 - **One claimant:** at most one article claims a role. No claimant is valid: older content, a fork or an edition
   without the series has no entry and the app hides the entry point.
 - **Authoring:** `tools/validate.py` (`tools/validate_app_entries.py`) rejects a duplicate, quoted, escaped or
-  indented key; an empty, quoted, list, uppercase, spaced or commented value; a well-formed value that is not
+  indented key; an empty, quoted, list, uppercase, inner-spaced or commented value; a well-formed value that is not
   supported (a typo would silently hide the entry); a marker above a missing or non-standalone closing `---`; a marker
   on a kana note, kanji card or word article; and a second claimant. It only reports problems: the marker never
   changes how readers import the article.
@@ -1664,11 +1666,12 @@ Lookup (for the app's entry points, stop-cran/kanji-cards-android#194):
    as Python's `sorted()` for ASCII slugs) and report a problem for the others. The validator forbids it.
 4. No claim, older content or a source without the series: no entry point and no error.
 
-Compatibility: every app source revision since the first commit parses article front matter with the flat reader and
-titles an article by its `title`, else its first `# ` heading, else its slug (`ContentParser.parseArticle`, unchanged
-since `a7134df`), so a marked article imports as an ordinary article with the same title and the `app_entry` field is
-ignored (source evidence; the app has no tagged releases and no older APK was run against it). The tree, manifest
-schema and sections do not change.
+Compatibility: every app source revision since article parsing was introduced (`a7134df`) parses article front matter
+with the flat reader and titles an article by its `title`, else its first `# ` heading, else its slug
+(`ContentParser.parseArticle`, unchanged since then). An app without the lookup above therefore imports a marked article
+as an ordinary article with the same title, ignores the `app_entry` field and shows no entry point; only an app that
+implements the lookup shows one (source evidence; the app has no tagged releases and no older APK was run against it).
+The tree, manifest schema and sections do not change.
 
 ## Links and safety
 

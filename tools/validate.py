@@ -118,8 +118,6 @@ def parse(path: Path):
                 "typing_hint: " + json.dumps(typing_hint, ensure_ascii=False)
                 if line.partition(":")[0].rstrip(KOTLIN_WHITESPACE) == "typing_hint" else line
                 for line in header.split("\n"))
-    if path.parent.name in ("kanji", "words") and word_declarations(header, APP_ENTRY_KEY):
-        err(path, f"'{APP_ENTRY_KEY}' is only allowed in an ordinary articles/<slug>.md")
     article = path.parent.name == "articles"
     if article and fields is not None:
         suffix = text[end + 4:after_marker] if after_marker >= 0 else text[end + 4:]
@@ -147,6 +145,8 @@ def parse(path: Path):
         err(path, "front matter must be a mapping of field names to values")
         return None, body
     check_android_front_matter(path, fields, meta)
+    if path.parent.name in ("kanji", "words") and APP_ENTRY_KEY in meta:
+        err(path, f"'{APP_ENTRY_KEY}' is only allowed in an ordinary articles/<slug>.md")
     return meta, text if article and fields is None else body
 
 
