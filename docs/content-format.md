@@ -213,9 +213,15 @@ a small pool can yield fewer options, as with exact-title deduplication.
 Curate these pairs from actual overlapping meanings and register, not merely shared tags or similar spelling. This mechanism
 does not discover every synonym or guarantee semantic uniqueness for uncurated pairs. Earlier apps ignore this field.
 The validator checks declaration shape and reference integrity; editorial review establishes which pairs belong in the list.
+It also fails when two word titles differ but match after case-folding, whitespace normalization and reordering of
+`;`-separated segments (for example "however; but" and "but; however"), unless one of the pair directly excludes the other:
+the app's exact-title deduplication does not catch them. Near-identical titles such as "which one; which way" (どっち) and
+"which one; which direction" (どちら) are not detected and still need editorial review
+([#90](https://github.com/stop-cran/learning-japanese/issues/90)).
 
 When to add one: a pair needs an exclusion when a learner could reasonably accept either `title` as the answer for either word
-(for example あげる/くれる, 開く/開ける, 良い/いい). Titles that are exactly equal need none, because the app already keeps them apart.
+(for example あげる/くれる, 開く/開ける, 良い/いい). Titles that are exactly equal need none, because the app already keeps them apart; titles that differ only in case, spacing
+or segment order do.
 Homophones such as 暑い/熱い need none either: the reading quiz asks for the reading of a written word and compares readings, and
 the meaning quizzes show different titles. Work through the pairs in [confusable-words.md](confusable-words.md) when you add or
 reword a `title`; declare the exclusion on one of the two cards.
