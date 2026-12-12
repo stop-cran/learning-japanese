@@ -1,0 +1,38 @@
+{
+  "purpose": "Disposition evidence for the hand-off lean lint vs the documented phonetic schema on B235 R2; same procedure as B231 V1, B232 L1, B233 L1 and B234 L1",
+  "candidate": "9a74cbf81320f539a4983677e2e48111010cec4f",
+  "base": "929b7783ccad87f4aac36b58698778c085eeb65a",
+  "workingTree": "candidate (clean)",
+  "command": "N1_REPO=<worktree> python -X utf8 -B docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py lint --base 929b7783 --no-jmdict 萌 萩 葵 蒼 蓮 (the tool adds the current batch membership)",
+  "result": "24 error(s), 13 warning(s), exit 1: the same phonetic-key and tag errors on each published control (B231 萌 萩 葵 蒼 蓮) and on 遼, 郁, 銑 and 錘; 邑, tagged compound without a phonetic field, gets only the tag error",
+  "publishedCardsAtBase": {
+    "phoneticKey": 212,
+    "phoneticKeyN1": 194,
+    "phoneticCompoundTag": 258,
+    "phoneticCompoundTagWithoutKey": 48
+  },
+  "canonicalSchema": [
+    "929b7783ccad87f4aac36b58698778c085eeb65a:docs/content-format.md:107:| `tags` | Free tags, e.g. `jlpt-n5` (must match `jlpt`), `starter` (the original words-driven starter set), `grade-1`, `pictograph`, `indicative`, `compound`, `phonetic-compound`. Use `structure-unclassified` when a historical structural classification has not been established. Stacks will filter on tags. |",
+    "929b7783ccad87f4aac36b58698778c085eeb65a:docs/content-format.md:110:| `phonetic` | Optional; a verified phonetic component. Omission means it is not supplied, not necessarily that the character has none. |",
+    "929b7783ccad87f4aac36b58698778c085eeb65a:tools/validate.py:352:        known = KANJI_REQUIRED + [\"phonetic\", \"distractors\", \"quizOnyomi\", \"quizKunyomi\", \"quiz_exclusions\"]",
+    "929b7783ccad87f4aac36b58698778c085eeb65a:tools/validate.py:453:            err(path, \"omit the Phonetic item from the facts line when no phonetic component is known\")",
+    "929b7783ccad87f4aac36b58698778c085eeb65a:tools/validate.py:587:    if not check_metadata(path, meta, KANJI_REQUIRED, KANJI_LISTS, KANJI_INTS, (\"phonetic\",)):"
+  ],
+  "staleChecker": [
+    "docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py:18: KANJI_KEYS = [\"kanji\", \"title\", \"jlpt\", \"tags\", \"strokes\", \"radical\", \"radicalNumber\", \"onyomi\", \"kunyomi\",",
+    "docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py:83: required = KANJI_KEYS[:9]",
+    "docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py:87: unknown = [k for k in keys if k not in KANJI_KEYS]",
+    "docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py:89: R.err(rel, \"unknown keys %s\" % unknown)",
+    "docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py:90: order = [k for k in KANJI_KEYS if k in keys]",
+    "docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py:91: if order != [k for k in keys if k in KANJI_KEYS]:",
+    "docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py:105: want = [\"jlpt-n\" + expected_jl, \"grade-%s\" % meta[\"grade\"], \"structure-unclassified\"]"
+  ],
+  "currentValidator": "0 error(s)",
+  "disposition": "Proposed: not a content defect. The hand-off lean checker predates the documented schema (content-format.md lists phonetic-compound and an optional phonetic field; validate.py accepts phonetic) and rejects the same fields on already published cards, including B231's five; B231's V1, B232's L1, B233's and B234's lint findings were withdrawn on this evidence. The repository validator reports 0 errors. Keep the source-backed phonetic data and tags; no checker change in this batch (hand-off code is dated history).",
+  "files": {
+    "base-phonetic-cards.txt": "bb35d040ad14a222b8cf70535f72776011ae846b0ba2aef62dd4963520aa39be",
+    "current-validator.txt": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5",
+    "lean-lint-published-and-candidate.txt": "6eb3b9a33b5787bcae1ea8363cb5d2cd25c0ad9c5131bbac1e750375cb6b5768",
+    "schema-lines.txt": "680bdc3e83ba1723c1a337eb481f038fb403e09a16dd054a3c0184eabbce0c29"
+  }
+}

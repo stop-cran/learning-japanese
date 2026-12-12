@@ -1,0 +1,71 @@
+{
+  "candidate": "2082185e3ef578a18e740e98d86f69454aa8dec6",
+  "base": "929b7783ccad87f4aac36b58698778c085eeb65a",
+  "manifestSha256": "234641f7539c876606da857b847e9ad3949872c7efd07a2fbabef35b943bb60e",
+  "exits": {
+    "audit": 0,
+    "quiz_safety": 0,
+    "reading_exposure": 0,
+    "reading_options": 0,
+    "lint": 1,
+    "meta_scan": 0,
+    "word_quiz": 0,
+    "budget": 0,
+    "grammar": 0
+  },
+  "lintSha256": "0e804ebe91f8167ee669a50a2988b4314b4fe474ee83c178cc11635b143620cc",
+  "lintErrors": [
+    "ERROR kanji/形.md: metadata reading かた has no Readings row",
+    "ERROR kanji/形.md: metadata reading -がた has no Readings row",
+    "ERROR kanji/形.md: metadata reading なり has no Readings row",
+    "ERROR kanji/遠.md: metadata reading オン has no Readings row",
+    "ERROR kanji/遼.md: unknown keys ['phonetic']",
+    "ERROR kanji/遼.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/邑.md: tags ['jlpt-n1', 'grade-9', 'compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/郁.md: unknown keys ['phonetic']",
+    "ERROR kanji/郁.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/都.md: metadata reading ツ has no Readings row",
+    "ERROR kanji/銑.md: unknown keys ['phonetic']",
+    "ERROR kanji/銑.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/錘.md: unknown keys ['phonetic']",
+    "ERROR kanji/錘.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']"
+  ],
+  "lintWarnings": [
+    "WARN  kanji/形.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/形.md: no quizOnyomi",
+    "WARN  kanji/形.md: no quizKunyomi",
+    "WARN  kanji/遠.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/遠.md: no quizOnyomi",
+    "WARN  kanji/遠.md: no quizKunyomi",
+    "WARN  kanji/都.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/都.md: no quizOnyomi",
+    "WARN  kanji/都.md: no quizKunyomi",
+    "WARN  kanji/鉄.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/鉄.md: no quizOnyomi",
+    "WARN  kanji/鉄.md: no quizKunyomi",
+    "WARN  words/正方形.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/遠足.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/都.md: no Dictionary: line",
+    "WARN  words/都心.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/長方形.md: Dictionary: line cites no JMdict entry id"
+  ],
+  "sharedSpellingWarnings": [],
+  "retainedReadingRowGaps": {
+    "kanji/形.md": [
+      "かた",
+      "-がた",
+      "なり"
+    ],
+    "kanji/遠.md": [
+      "オン"
+    ],
+    "kanji/都.md": [
+      "ツ"
+    ]
+  },
+  "legacyQuizSafetySha256": "93b6c3cbafb82561450abcd952573d662ad28962ece9daa15bbbae4d267b18e4",
+  "legacyQuizSafetyErrors": 0,
+  "legacyQuizSafetyWarnings": 0,
+  "publishedPhoneticCompoundWithoutPhoneticField": 48,
+  "limits": "Legacy lint rejects the allowed phonetic field on 遼, 郁, 銑 and 錘 and expects an unclassified structure on all five new cards (邑 is tagged compound and has no phonetic field). 48 published cards at the base carry the phonetic-compound tag without a phonetic field. The five retained kanji cards (遠, 都, 鉄, 紡 and 形) keep their front matter and reading rows; each gains a linked example in an existing reading row, a Common words bullet and a JMdict entry ID. The 形 かた, -がた and なり, 遠 オン and 都 ツ reading-row errors concern unchanged front matter and unchanged reading rows, and each card already says that the metadata keeps further readings; they are recorded as pre-existing limits. The 17 lint warnings concern the unchanged headers of the retained 形, 遠, 都 and 鉄 cards (not N1 source-index cards, no quiz readings) and five unchanged word articles linked from them. Legacy quiz_safety reports no errors and no warnings. Current validation, sampled actual choices and external device verification are distinct."
+}
