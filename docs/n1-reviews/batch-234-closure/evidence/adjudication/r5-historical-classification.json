@@ -1,0 +1,38 @@
+{
+  "candidate": "54674d5942860b09df944a2ac82d366fa4cd5b12",
+  "base": "16a739383572541779839c503c0ba6d8b900635e",
+  "manifestSha256": "3bfcae93148c70000ee822b59cfde08879886f7f968bab8b6bf43c17ca044ddc",
+  "exits": {
+    "audit": 0,
+    "quiz_safety": 0,
+    "reading_exposure": 0,
+    "reading_options": 0,
+    "lint": 1,
+    "meta_scan": 0,
+    "word_quiz": 0,
+    "budget": 0,
+    "grammar": 0
+  },
+  "lintSha256": "783dd6dc5f206708b1558a489d933e9f26862253a90d9a99958b7c23a5be6290",
+  "lintErrors": [
+    "ERROR kanji/諒.md: unknown keys ['phonetic']",
+    "ERROR kanji/諒.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/輔.md: unknown keys ['phonetic']",
+    "ERROR kanji/輔.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/迪.md: unknown keys ['phonetic']",
+    "ERROR kanji/迪.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/遥.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']"
+  ],
+  "lintWarnings": [
+    "WARN  kanji/拝.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/拝.md: no quizOnyomi",
+    "WARN  kanji/拝.md: no quizKunyomi"
+  ],
+  "sharedSpellingWarnings": [],
+  "retainedReadingRowGaps": {},
+  "legacyQuizSafetySha256": "1ce2cf23f2a5132c82bcfce52c0b5236d9d8df4c9e2bff521e218e26ce23e6ea",
+  "legacyQuizSafetyErrors": 0,
+  "legacyQuizSafetyWarnings": 0,
+  "publishedPhoneticCompoundWithoutPhoneticField": 47,
+  "limits": "Legacy lint rejects the allowed phonetic field on 諒, 輔 and 迪 and expects an unclassified structure on all four new cards. 遥 carries the phonetic-compound tag without a phonetic field, because its phonetic element (U+4343) lies in a rare-glyph range; 47 published cards at the base carry the tag without the field. The three retained kanji cards (啓, 翼 and 拝) keep their front matter and gain only a Common words bullet and a Metadata entry ID. The 3 lint warnings concern the unchanged header of the retained 拝 card (not an N1 source-index card, no quiz readings). Legacy quiz_safety reports no errors and no warnings. Current validation, sampled actual choices and external device verification are distinct."
+}

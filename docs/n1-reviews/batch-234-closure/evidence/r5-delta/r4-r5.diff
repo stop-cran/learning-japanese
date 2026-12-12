@@ -1,0 +1,292 @@
+diff --git a/docs/n1-sources/batch-234-progress.json b/docs/n1-sources/batch-234-progress.json
+index 5a416a57d..272a3512a 100644
+--- a/docs/n1-sources/batch-234-progress.json
++++ b/docs/n1-sources/batch-234-progress.json
+@@ -596,7 +596,12 @@
+           "理解",
+           "許す",
+           "亮察",
+-          "汲む"
++          "汲む",
++          "応ずる",
++          "承る",
++          "嘉納",
++          "許諾",
++          "分かる"
+         ]
+       },
+       {
+@@ -604,7 +609,10 @@
+         "exclude": [
+           "啓発",
+           "指導",
+-          "教える"
++          "教える",
++          "案内",
++          "教授",
++          "教育"
+         ]
+       },
+       {
+@@ -612,7 +620,15 @@
+         "exclude": [
+           "補佐",
+           "援助",
+-          "助ける"
++          "助ける",
++          "手伝い",
++          "手伝う",
++          "世話",
++          "支える",
++          "応援",
++          "守る",
++          "天佑",
++          "おかげ"
+         ]
+       },
+       {
+@@ -621,7 +637,8 @@
+           "遠い",
+           "遠く",
+           "昔",
+-          "ずっと"
++          "ずっと",
++          "とっくに"
+         ]
+       },
+       {
+@@ -629,11 +646,13 @@
+         "exclude": [
+           "拝む",
+           "崇拝",
+-          "祈る"
++          "祈る",
++          "お参り",
++          "祭る"
+         ]
+       }
+     ],
+-    "uniquePairCount": 21
++    "uniquePairCount": 40
+   },
+   "kanjiQuizAudit": {
+     "directExclusions": [
+@@ -643,6 +662,7 @@
+           "承",
+           "認",
+           "諾",
++          "肯",
+           "納",
+           "誠",
+           "実",
+@@ -660,13 +680,17 @@
+           "祐",
+           "援",
+           "佐",
+-          "補"
++          "補",
++          "丞",
++          "匡",
++          "陪"
+         ]
+       },
+       {
+         "kanji": "迪",
+         "exclude": [
+           "導",
++          "率",
+           "道",
+           "途",
+           "路",
+@@ -685,14 +709,14 @@
+         ]
+       }
+     ],
+-    "uniquePairCount": 27
++    "uniquePairCount": 32
+   },
+   "deferredWindowRows": [
+     {
+       "kanji": "赳",
+       "sourceRow": 1054,
+       "entryIds": [],
+-      "reason": "赳 has no written form in the pinned JMdict: its discovery family is empty. 赳赳 (きゅうきゅう), 'strong and brave', is given only by 字通 and the character dictionaries; Digital Daijisen has no heading for it on Weblio. The hand-off already recorded 赳 among the name-use rows without a usable pinned spelling, and this recheck against the 2026-12-01 pin finds the same. 赳 stays held; no claim that any reading of 赳 is invalid."
++      "reason": "赳 has no written form in the pinned JMdict: its discovery family is empty. 赳赳 (きゅうきゅう), 'strong and brave', is given in 字通's entry for 赳, in Kanjipedia's Shinjigen account of 赳 and as an example in Digital Daijisen's kanji item きゅう【×赳】 (［音］キュウ). Weblio's Digital Daijisen has no word heading for 赳赳 (its page returned HTTP 404). The hand-off already recorded 赳 among the name-use rows without a usable pinned spelling, and this recheck against the 2026-12-01 pin finds the same. 赳 stays held; no claim that any reading of 赳 is invalid."
+     }
+   ],
+   "rejectedSupportCandidates": [],
+diff --git a/kanji/諒.md b/kanji/諒.md
+index d627edd2d..d68d258a7 100644
+--- a/kanji/諒.md
++++ b/kanji/諒.md
+@@ -12,7 +12,7 @@ kunyomi: [あきら.か, まことに]
+ quizOnyomi: [リョウ]
+ quizKunyomi: []
+ distractors: [鯨, 就, 謙]
+-quiz_exclusions: [承, 認, 諾, 納, 誠, 実, 真, 信, 亮]
++quiz_exclusions: [承, 認, 諾, 肯, 納, 誠, 実, 真, 信, 亮]
+ ---
+ 
+ # 諒 — truth; accept as reasonable
+@@ -21,7 +21,7 @@ quiz_exclusions: [承, 認, 諾, 納, 誠, 実, 真, 信, 亮]
+ 
+ ## Meaning and origin
+ 
+-諒 has two related senses. Digital Daijisen gives "clear truth," as in 諒闇 (りょうあん), and "to agree that something is reasonable," as in 諒解, 諒察 and 諒恕 (りょうじょ). The second sense is the one in [諒とする](../words/諒とする.md) (りょうとする), to accept something as reasonable. Kanjipedia's word page for 諒 read まこと defines it as truth free of lies or pretence.
++諒 has two related senses. Digital Daijisen gives "clear truth," as in 諒闇 (りょうあん), and "to agree that something is reasonable," as in 諒解 (りょうかい), 諒察 (りょうさつ) and 諒恕 (りょうじょ). The second sense is the one in [諒とする](../words/諒とする.md) (りょうとする), to accept something as reasonable. Kanjipedia's word page for 諒 read まこと defines it as truth free of lies or pretence.
+ 
+ Kanjipedia's Shinjigen account calls 諒 a sound-and-meaning compound: [言](言.md), "say; words," gives the meaning, and [京](京.md), "capital," gives the sound. It explains the original sense as weighing what the other person means, which came to mean "truth." 字通 (じつう) also treats 京 as the sound element.
+ 
+@@ -49,7 +49,7 @@ Kanjipedia also lists さと.る, "to understand," which KANJIDIC2 does not; 字
+ 
+ 諒 is not one of the Jōyō kanji, and [了](了.md), "completion; settling," can stand in for it: Digital Daijisen's entry for 了 says it replaces 諒 in 了解 (りょうかい), 了察 and 了承 (りょうしょう). JMdict lists 諒解 and 諒承 as rarely used spellings of 了解 and 了承.
+ 
+-[承](承.md), "accept; undertake," [認](認.md), "recognize; acknowledge," [諾](諾.md), "assent; consent," [納](納.md), "pay; deliver; put away; accept," [誠](誠.md), "sincerity; truth," [実](実.md), "reality; fruit," [真](真.md), "true, genuine," [信](信.md), "trust; belief," and [亮](亮.md), "clear; bright," are excluded from meaning choices, because their titles overlap accepting, truth or clarity, the senses Digital Daijisen and 字通 give for 諒. 亮 is also read リョウ, and JMdict spells 諒察 with 亮 as well.
++[承](承.md), "accept; undertake," [認](認.md), "recognize; acknowledge," [諾](諾.md), "assent; consent," [肯](肯.md), "affirm; consent," [納](納.md), "pay; deliver; put away; accept," [誠](誠.md), "sincerity; truth," [実](実.md), "reality; fruit," [真](真.md), "true, genuine," [信](信.md), "trust; belief," and [亮](亮.md), "clear; bright," are excluded from meaning choices, because their titles overlap accepting, truth or clarity, the senses Digital Daijisen and 字通 give for 諒. 亮 is also read リョウ, and JMdict spells 諒察 with 亮 as well.
+ 
+ [鯨](鯨.md), "whale," and [就](就.md), "take a position; undertake," also contain 京, and [謙](謙.md), "humble; modest," has 言 on the left.
+ 
+diff --git a/kanji/輔.md b/kanji/輔.md
+index 99e3d85bc..c61d28ddc 100644
+--- a/kanji/輔.md
++++ b/kanji/輔.md
+@@ -12,7 +12,7 @@ kunyomi: [たす.ける]
+ quizOnyomi: []
+ quizKunyomi: []
+ distractors: [輸, 輪, 軸]
+-quiz_exclusions: [助, 扶, 佑, 祐, 援, 佐, 補]
++quiz_exclusions: [助, 扶, 佑, 祐, 援, 佐, 補, 丞, 匡, 陪]
+ ---
+ 
+ # 輔 — assist; help
+@@ -25,7 +25,7 @@ quiz_exclusions: [助, 扶, 佑, 祐, 援, 佐, 補]
+ 
+ Kanjipedia's Shinjigen account calls 輔 a sound-and-meaning compound: [車](車.md), "car, vehicle," gives the meaning, and 甫 gives the sound (フ). 字通 (じつう) also treats 甫 as the sound element. It records a view that 輔 first named a piece of wood added to a cart to strengthen it.
+ 
+-Kanjipedia and Digital Daijisen both note that [補](補.md) is used in place of 輔. 輔佐 is now written [補佐](../words/補佐.md), and JMdict lists 輔佐, 輔助 and 輔導 as rarely used spellings of 補佐, 補助 and 補導. Kanjipedia and Digital Daijisen also list the reading すけ, which Kanjipedia explains as the title of the second-ranking officials of a ministry under the ritsuryō system. Digital Daijisen gives たすく and たすけ as readings used in names.
++Kanjipedia and Digital Daijisen both note that [補](補.md) is used in place of 輔; 補 has 衣 (written 衤) on the left instead of 車, with the same 甫 on the right. 輔佐 is now written [補佐](../words/補佐.md), and JMdict lists 輔佐, 輔助 and 輔導 as rarely used spellings of 補佐, 補助 and 補導. Kanjipedia and Digital Daijisen also list the reading すけ, which Kanjipedia explains as the title of the second-ranking officials of a ministry under the ritsuryō system, the government of ancient Japan based on Chinese-style law codes. Digital Daijisen gives たすく and たすけ as readings used in names.
+ 
+ ## Readings
+ 
+@@ -46,7 +46,7 @@ Kanjipedia and Digital Daijisen both note that [補](補.md) is used in place of
+ 
+ This card has no reading question, so 輔's readings are not offered as choices in other cards' reading questions either. Otherwise, in a practice set holding only [簿](簿.md) and 輔, the reading question for 簿 would offer 輔's ほ as a wrong choice. Kanjipedia also gives 簿 the reading ホ, so a reading of 簿 in that source would be marked wrong. 輔 is still part of the meaning quiz, and its readings stay in the card's data.
+ 
+-[助](助.md), "help; rescue," [扶](扶.md), "help; support," [佑](佑.md), "help; assist," [祐](祐.md), "divine help; help," [援](援.md), "aid; assistance," and [佐](佐.md), "aide; assistant," are excluded from meaning choices, because their titles overlap helping. [補](補.md), "supplement; make good," is excluded too, because it is used in place of 輔.
++[助](助.md), "help; rescue," [扶](扶.md), "help; support," [佑](佑.md), "help; assist," [祐](祐.md), "divine help; help," [援](援.md), "aid; assistance," [佐](佐.md), "aide; assistant," [丞](丞.md), "assist; aid," [匡](匡.md), "correct; assist," and [陪](陪.md), "accompany; assist," are excluded from meaning choices, because their titles overlap helping. [補](補.md), "supplement; make good," is excluded too, because it is used in place of 輔.
+ 
+ [輸](輸.md), "transport; convey," [輪](輪.md), "wheel; ring," and [軸](軸.md), "axle; axis; pivot," also have 車 on the left.
+ 
+diff --git a/kanji/迪.md b/kanji/迪.md
+index 3907c571b..cbec49115 100644
+--- a/kanji/迪.md
++++ b/kanji/迪.md
+@@ -12,7 +12,7 @@ kunyomi: [みち, みちび.く, すす.む, いた.る]
+ quizOnyomi: [テキ]
+ quizKunyomi: []
+ distractors: [迫, 油, 抽]
+-quiz_exclusions: [導, 道, 途, 路, 径, 啓, 教, 訓]
++quiz_exclusions: [導, 率, 道, 途, 路, 径, 啓, 教, 訓]
+ ---
+ 
+ # 迪 — guide; way
+@@ -46,7 +46,7 @@ Rows marked **source-only** are reference readings, not selected for practice.
+ 
+ Kanjipedia also lists ふ.む, "to step," which KANJIDIC2 does not.
+ 
+-[導](導.md), "guide; conduct," [道](道.md), "road, way," [途](途.md), "route; course," [路](路.md), "path; route," [径](径.md), "diameter; path," [啓](啓.md), "teach; enlighten," [教](教.md), "teach, instruct," and [訓](訓.md), "instruction; kun reading," are excluded from meaning choices, because their titles overlap a way, or guiding and teaching.
++[導](導.md), "guide; conduct," [率](率.md), "rate; lead; frank," [道](道.md), "road, way," [途](途.md), "route; course," [路](路.md), "path; route," [径](径.md), "diameter; path," [啓](啓.md), "teach; enlighten," [教](教.md), "teach, instruct," and [訓](訓.md), "instruction; kun reading," are excluded from meaning choices, because their titles overlap a way, or guiding, leading and teaching.
+ 
+ [迫](迫.md), "press; approach," is also built on 辶, and [油](油.md), "oil; grease," and [抽](抽.md), "pull out; extract; abstract," contain the same 由.
+ 
+diff --git a/words/啓迪.md b/words/啓迪.md
+index 179fb327f..88f267838 100644
+--- a/words/啓迪.md
++++ b/words/啓迪.md
+@@ -5,7 +5,7 @@ title: enlightening guidance
+ type: kango
+ kanji: [啓, 迪]
+ tags: [kango, noun, suru-verb, education]
+-quiz_exclusions: [啓発, 指導, 教える]
++quiz_exclusions: [啓発, 指導, 教える, 案内, 教授, 教育]
+ ---
+ 
+ # 啓迪 (けいてき) — enlightening guidance
+diff --git a/words/諒とする.md b/words/諒とする.md
+index 2c21a71cd..cbe65c2e4 100644
+--- a/words/諒とする.md
++++ b/words/諒とする.md
+@@ -6,7 +6,7 @@ type: kango
+ kanji: [諒]
+ tags: [kango, expression, suru-verb, formal, understanding]
+ typing_hint: kanji has 言 on the left
+-quiz_exclusions: [承知, 納得, 認める, 承認, 理解, 許す, 亮察, 汲む]
++quiz_exclusions: [承知, 納得, 認める, 承認, 理解, 許す, 亮察, 汲む, 応ずる, 承る, 嘉納, 許諾, 分かる]
+ ---
+ 
+ # 諒とする (りょうとする) — accept as reasonable
+@@ -34,6 +34,8 @@ There is no single fixed antonym taught here.
+ 
+ 諒とする judges another side's proposal, position or feelings to be reasonable and accepts them. 承知 and 了承 can simply acknowledge or agree, and 納得 describes being convinced oneself.
+ 
++諒とする is formal and is a word to recognize when reading: the dictionary examples above concern a formal proposal and an imperial rescript, and JMdict does not mark it as common. To accept something in everyday speech or at work, 了承する and 承知する are the usual words.
++
+ [了](../kanji/了.md) can stand in for 諒 in words such as 了解 and 了承, but JMdict, Digital Daijisen and the *Seisenban Nihon Kokugo Daijiten* head this expression only as 諒とする. In the spelling exercise, write 諒, which has 言 on the left.
+ 
+ Dictionary: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation 2026-12-01, entry 1553300, sense 1; compare entries 2511780 (諒する), 1606280 (了承), 1349480 (承知) and 1470080 (納得); [Digital Daijisen and *Seisenban Nihon Kokugo Daijiten*, 諒とする](https://kotobank.jp/word/諒とする-659033); [Digital Daijisen, 諒する](https://www.weblio.jp/content/諒する).
+diff --git a/words/輔翼.md b/words/輔翼.md
+index 095371ae0..311e77086 100644
+--- a/words/輔翼.md
++++ b/words/輔翼.md
+@@ -6,7 +6,7 @@ type: kango
+ kanji: [輔, 翼]
+ tags: [kango, noun, suru-verb, support]
+ typing_hint: first kanji has 車 on the left
+-quiz_exclusions: [補佐, 援助, 助ける]
++quiz_exclusions: [補佐, 援助, 助ける, 手伝い, 手伝う, 世話, 支える, 応援, 守る, 天佑, おかげ]
+ ---
+ 
+ # 輔翼 (ほよく) — helping and protecting; aid
+@@ -22,7 +22,7 @@ The first example is Kanjipedia's. The second is from Shimazaki Tōson's novel *
+ 
+ ## How the kanji combine
+ 
+-[輔](../kanji/輔.md) (ホ) means to help someone by staying at their side, and [翼](../kanji/翼.md) (ヨク) is a wing. Kanjipedia's definition compares the help to a bird shielding something with its wings. The on readings ホ + ヨク give ほよく.
++[輔](../kanji/輔.md) (ホ) means to help someone by staying at their side, and [翼](../kanji/翼.md) (ヨク) is a wing. Kanjipedia and Digital Daijisen also give 翼 the sense "to help" (たすける), as in 扶翼. Kanjipedia's definition compares the help to a bird shielding something with its wings. The on readings ホ + ヨク give ほよく.
+ 
+ ## Synonyms and antonyms
+ 
+diff --git a/words/遥か.md b/words/遥か.md
+index 0d1063f46..e7dc15c1c 100644
+--- a/words/遥か.md
++++ b/words/遥か.md
+@@ -6,14 +6,14 @@ type: wago
+ kanji: [遥]
+ tags: [wago, na-adjective, adverb, distance, time]
+ typing_hint: the newer, 12-stroke kanji
+-quiz_exclusions: [遠い, 遠く, 昔, ずっと]
++quiz_exclusions: [遠い, 遠く, 昔, ずっと, とっくに]
+ ---
+ 
+ # 遥か (はるか) — far away; long ago; by far
+ 
+ ## Meaning
+ 
+-遥か describes something very far away in distance or in time. With に, it also marks a large difference in degree, "by far." JMdict marks the word as usually written in kana, so you will often see はるか.
++遥か describes something very far away in distance or in time. With に, it also marks a large difference in degree, "by far." JMdict marks it as a common word that is usually written in kana, so you will often see はるか.
+ 
+ - 遥か向こうに家がある。 (はるかむこうにいえがある。) — There is a house far off in the distance.
+ - 遥か昔の出来事 (はるかむかしのできごと) — an event from long ago
+diff --git a/words/遥拝.md b/words/遥拝.md
+index 435319dfa..c70a3c169 100644
+--- a/words/遥拝.md
++++ b/words/遥拝.md
+@@ -6,7 +6,7 @@ type: kango
+ kanji: [遥, 拝]
+ tags: [kango, noun, suru-verb, religion]
+ typing_hint: first kanji in 12-stroke form
+-quiz_exclusions: [拝む, 崇拝, 祈る]
++quiz_exclusions: [拝む, 崇拝, 祈る, お参り, 祭る]
+ ---
+ 
+ # 遥拝 (ようはい) — worshipping from afar
