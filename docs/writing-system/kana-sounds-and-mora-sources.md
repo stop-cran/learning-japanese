@@ -58,7 +58,7 @@ Models as reported by each reviewer session:
 | Consistency and quiz safety | Claude Opus 5.5 (`claude-opus-5.5`) | CLEAN (light) / CLEAN / CLEAN (light); app rendering and style sheet NEEDS FIX; quiz safety CLEAN |
 | Comprehensibility and scoped coverage | Gemini 4 Neon (`gemini-4-neon`) | UNVERIFIED (not examined) / CLEAN / NEEDS FIX |
 
-All findings were **resolved** in revised snapshot `fb3f77217`, confirmed by the same three reviewers:
+The initial findings were **resolved** in revised snapshot `fb3f77217`, confirmed by the same three reviewers:
 
 - ん before a pause, and assimilation across word boundaries (correctness): reworded with 本 said on its own.
 - Devoicing described as "whispered" and without its conditioning consonant (correctness): reworded after TUFS and the phonology source.
@@ -73,10 +73,15 @@ All findings were **resolved** in revised snapshot `fb3f77217`, confirmed by the
 - Optional items not adopted: the mora-versus-syllable wording was left as is, since it already contrasts counting methods without claiming that Japanese words lack syllables.
 
 The confirmation pass (GPT-6.2 Sol) found one regression: the new particle definition implied that every particle marks a
-phrase's role (sentence-final よ and ね do not). **Resolved** in the published commit by scoping the definition to the
+phrase's role (sentence-final よ and ね do not). The author corrected the wording in the published commit by scoping the definition to the
 particles in this article; the style-sheet row says the same. Optional suggestions adopted: both greeting origins
 are given. Not adopted: renaming the romaji convention in the apostrophe sentence (the app's `wo` label is already
 explained beside the chart).
+
+**Carried-forward review limit (2026-12-12):** that final narrowing ("the ones in this article show that phrase's role")
+came after the reviewers' confirmation round. The later [series integration review](series-integration.md#consistency-check)
+checked terminology and particle readings, but no reviewer report explicitly confirms the revised definition. This is
+a limit on review coverage, not a finding that the definition is wrong.
 
 Remaining limit: no Android device or emulator was used. Chart alignment was checked in a desktop browser at 360 px
 with a monospace font and against the renderer source, not on a phone.

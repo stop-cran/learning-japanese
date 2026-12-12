@@ -79,6 +79,22 @@ are part of the exercise, not interchangeable decoration.
 ## Independent review and reconciliation
 
 - When multi-model review is requested, use different model families on the same identified snapshot. Keep initial reviewers independent of one another's findings and the author's prior review rationale. Record the models actually used rather than pinning versions in this guide.
+- **Freeze one packet per snapshot.** Record the base commit, source commit, reviewed tree (`git write-tree` for a staged
+  change), and whether the working files match the index. Record the exact diff command with both endpoints, the patch
+  byte length and its raw SHA-256. Label blob IDs, raw-byte digests and normalized content hashes separately. README
+  review r2 got two fingerprints for the same change (default diff versus `--binary --full-index`); the Android Markdown
+  review mistook Git's LF-filtered hash for a different source blob. After freezing, do not edit or delete inputs:
+  make a new packet for a revision and put reports and generated scratch outside the frozen one. Batch A (kana sound notes)
+  deleted the frozen extract `2025.txt` and a kana shape-note review left `__pycache__` in evidence; set `PYTHONDONTWRITEBYTECODE=1` before
+  running Python against a packet.
+- **Try the reviewer's read recipe before dispatch.** The writing-series integration used `git archive` and got no
+  `tools/` because those paths are `export-ignore`. Check the expected files against the tree and read needed raw blobs
+  with `git cat-file blob <tree>:<path>` instead. Integration's temporary D: repositories hit Git's ownership check;
+  in recovery's exFAT clone, `check_content_budget.py` invoked Git without inheriting the caller's `git -c`. For
+  a known task-owned clone only, set command-process environment `GIT_CONFIG_COUNT=1`, `GIT_CONFIG_KEY_0=safe.directory`,
+  `GIT_CONFIG_VALUE_0=<exact absolute repo path>` so Git children inherit the same trust (append an indexed entry if
+  the environment already has entries). Never set global or wildcard trust; if permission or evidence access is
+  denied, report **BLOCKED** rather than routing around it.
 - For a **new word card or learner article** (a new app-facing file under `words/` or `articles/`), obtain blind,
   facet-split review before publication: use three separate reviewers, each from a different model family, for **correctness**,
   **consistency and quiz safety**, and **comprehensibility**. Include scoped coverage in these assignments and retain its separate report verdict;
@@ -296,8 +312,37 @@ These checks concern the local clone and the push, not learner content; they car
   are still uncommitted, unpushed, or absent from the repository's remote default branch (currently `main`).
   Identify the affected files or commits, their worktree/branch, and the remaining publication step. A pushed feature
   branch or open PR is not merged delivery; local commits are not a remote backup. Check against a freshly fetched
-  default branch before claiming publication, and disclose when that check is unavailable. This warning prevents
+  default branch before claiming publication, and disclose when that check is unavailable. In the kana sound/shape
+  clones, a narrow fetch refspec left `origin/main` stale: `git fetch origin main` can update only `FETCH_HEAD`.
+  Immediately compare `git rev-parse FETCH_HEAD` with `git ls-remote origin refs/heads/main`; if `main` moved, fetch
+  again. Compare ancestry or patch equivalence against that verified SHA to decide whether content is on `main`.
+  Check the remote feature branch or PR separately before calling it unpushed. This prevents
   hidden local-only work and accumulating merge conflicts; it does not authorize committing, pushing, or merging.
+- **Preflight space on the checkout volume before creating worktrees**, allowing for concurrent jobs (one full content
+  checkout was about 1.2 GiB). Prefer read-only chat or folder reviewers on one accessible frozen packet; do not
+  switch a shared checkout. On 2026-12-10 a full C: caused two reviewer checkouts to fail; kana pilot recovery traced
+  the author's context overflow to two subsequent app-generated failure notices of about 2.11 million characters each,
+  not to large author reads. On `No space left on device` stop spawning and report **BLOCKED** with the volume and a
+  short error excerpt. Use completion notifications, not shell polling loops.
+- **Separate permission from advice in the kickoff.** State the user's authorized publication route (or "not authorized"),
+  the stop point and any coordinator suggestions separately. If the route conflicts with repository policy, stop
+  before publication for an owner decision; a one-off direct-main instruction is not a standing exception. The
+  article-entry kickoff's merge-only advice was not an owner-approved exception. Several kana writers chased
+  the same moving README and manifest until one queue published articles 5, then 4, then 6. Parallel writers hand
+  off their reviewed net diff and base to **one integrator** for the merge onto fresh `main` via the authorized route.
+  Reserve a slot for heavy builds and native runs on the shared host: the kana-typing
+  author reported a timed-out listening test on both the change and its base while competing builds saturated the CPU.
+- **Name the shared contract before splitting content and reader work.** The [entry marker](../docs/writing-system/series-integration.md#app-entry-marker)
+  expanded beyond the initial assignment: identify the artifact, validator owner and committed reader revision up front.
+  For compatibility fixes retain focused cases for the observed failures and compare the old and new behavior before
+  requesting confirmation; the marker's round 3 rediscovered a missing-header regression.
+- **Preserve each blob's own EOL.** Use `git ls-files --eol` to distinguish index bytes from checkout conversion;
+  compare raw blobs when handing off. The MarkdownView mirror and shipped blob had identical CRLF bytes; hashing
+  an LF-filtered copy gave a different ID. A normalized manifest hash is not a raw-blob receipt.
+- **Bind native evidence to the build.** Record the tested source tree, APK hash and signer before testing: the
+  [list fix](https://github.com/stop-cran/kanji-cards-android/pull/201) distinguishes its bound APK from a pre-fix APK
+  without a recorded source tree. For phone delivery bind the packaged revision to clean, fetched `main` and compare
+  the hash of the file read back from the phone; the article-entry author's first delivery needed a supplementary source receipt.
 - **Windows path limit.** At `beca991c` the deepest tracked path is 165 characters
   (`docs/n1-reviews/batch-158-closure/confirm-packet/c3gpt/evidence/integrity/app-code/core/src/main/kotlin/io/github/stopcran/kanji/core/content/KanjiMeaningMetadata.kt`)
   and `core.longpaths` is unset by default. Two `git worktree add` attempts under a root of about 96 characters ran for
@@ -305,7 +350,7 @@ These checks concern the local clone and the push, not learner content; they car
   half-registered worktree and a branch that tracked `origin/main`. Use a short root (30 characters worked), keep
   root plus 165 under 260, and create the branch with `--no-track` so a bare `git push` cannot target `main`.
 - **Check a local stack against `main` before pushing.** Content may already be on `main` as a re-signed copy.
-  `git cherry -v origin/main <branch>` marks such commits `-`: it did so for two local content commits that duplicated
+  `git cherry -v <verified-main-sha> <branch>` marks such commits `-`: it did so for two local content commits that duplicated
   [6b988091](https://github.com/stop-cran/learning-japanese/commit/6b988091f84b8eb2ab177e1b2ebe9aa30d95b58f) and
   [491ecfd9](https://github.com/stop-cran/learning-japanese/commit/491ecfd9f8ba717f03995c07fd8e9b1ae6562c9b).
   Drop them rather than re-push; re-applying one also conflicts in `manifest.json`. A branch named `…-pre-resign`
@@ -329,6 +374,11 @@ These checks concern the local clone and the push, not learner content; they car
 
 For each revision of the review rules, add a rule grounded in an observed failure, retire one that has not proved useful, or resolve a demonstrated conflict. Record the evidence and add/remove/regroup decision in the commit or PR and a short entry below. Do not add speculative process.
 
+- **2026-12-12 - Kana rollout (regroup):** The *Kana rollout: child-session audit and retrospective*, sections A-C and E
+  (README r2, Batch A, kana pilot recovery, sound/shape notes, writing-series integration and Android workstream reports),
+  is a local audit; the PR for this change records the supporting observations. Consolidate packet identity and review access under independent review, and capacity,
+  integration and delivery under publishing. The reviewer profiles now distinguish file type, audience, evidence medium
+  and bounded checks; a bounded review is not another full publication gate.
 - **2026-12-11 - Unpublished-work disclosure (add):** During the 交差点 comparison update, the owner requested an
   explicit warning whenever authored changes remain unmerged or unpushed to the default branch, citing loss and
   merge-conflict risks. The publishing checks now distinguish uncommitted edits, local commits, pushed branches,
