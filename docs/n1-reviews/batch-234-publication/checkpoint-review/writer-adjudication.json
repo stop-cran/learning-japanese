@@ -1,0 +1,82 @@
+{
+  "approved": true,
+  "snapshot": "80478de89821f3fef7f77ccb5a341f485820812d",
+  "contentCommit": "3b88b851987aa8f4a9120e1325a20a718ab91aeb",
+  "draftSha256": "9a8a0beffa082c1848f098d233c4acb9e732db12cb08eafaa6fe00b399d2c7cd",
+  "firstDraftSha256": "15d6b851c09185a4925b5b91c9b538c88ac9f4205e16beb5a995b439f5b44a7f",
+  "reviews": [
+    {
+      "facet": "consistency",
+      "actualResponseAndUsageModel": "gpt-6.1-sol",
+      "disposition": "accepted",
+      "receiptSha256": "7e40116bb4d4c2875d83b8e2265774f7eadd1bd60c301e055020c6c8117f555a",
+      "reportSha256": [
+        "9cbc213457f13672f4545ba7797f955bda034b9fd21cfbf5c8174034da5339cf"
+      ],
+      "firstRoundReportSha256": "7dbc58d0b00fd80243568e893b78b419589e50076ade6d6bef2c2d47b1bc4989"
+    },
+    {
+      "facet": "comprehensibility",
+      "actualResponseAndUsageModel": "gemini-4-neon",
+      "disposition": "accepted",
+      "receiptSha256": "411d3336d1765cf972c1f4196344c0bbe55ffb9c420ef0be2270dcdd8021bdef",
+      "reportSha256": [
+        "90dd25fbcd7bb907bbf1419b8c1aedcb95663368ad949cf83d34e119f54ca0af"
+      ],
+      "firstRoundReportSha256": "ec78f5b9453310c94326cfb1fde2c554fab3953cd71830c3eb78901e2a995db7"
+    }
+  ],
+  "findings": [
+    {
+      "facet": "consistency",
+      "id": "F1",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "15d6b851c09185a4925b5b91c9b538c88ac9f4205e16beb5a995b439f5b44a7f",
+      "issue": "'After the reviews, the owner pushed three commits to main that add writing-system links to 42 word cards and 6 articles.': 02-06 do not show the upstream diffs or identify the changes as writing-system links.",
+      "decision": "The sentence now reads 'After the reviews, the owner pushed three commits to main that change 42 word cards and 6 articles outside B234's paths.' 04 (postReviewIntegration: upstreamCommits, upstreamRuntimePaths, method) records the three commits and the 48 paths; the characterization 'add writing-system links', which no packet file shows, was removed rather than adding unreviewed upstream diffs to the packet."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F1",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "15d6b851c09185a4925b5b91c9b538c88ac9f4205e16beb5a995b439f5b44a7f",
+      "issue": "The same unsupported 'add writing-system links' characterization of the upstream commits.",
+      "decision": "The sentence now reads 'After the reviews, the owner pushed three commits to main that change 42 word cards and 6 articles outside B234's paths.' 04 (postReviewIntegration: upstreamCommits, upstreamRuntimePaths, method) records the three commits and the 48 paths; the characterization 'add writing-system links', which no packet file shows, was removed rather than adding unreviewed upstream diffs to the packet."
+    }
+  ],
+  "openFindings": [],
+  "optional": [
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(1) 'These trials ran on the reviewed revision' may seem to contradict 'the gates, tests, link checks and quiz witnesses were rerun on it'.",
+      "decision": "Now 'The replay and the 64-draw check ran on the reviewed revision; ...', matching 05 (deliveredMerge.note) and 04 (postReviewIntegration.method)."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(2) 'Two suggestions were declined' could be read as the total, although a third decline follows.",
+      "decision": "Now 'Two of its suggestions were declined', scoped to the correctness review; the comprehensibility stroke-shape decline stays in the next paragraph."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(3) Separate the delivered cards' pairs and typing hints from the held 赳 row.",
+      "decision": "A paragraph break now precedes 'All eight kanji–word pairs link both ways.'; no words changed."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "not applied",
+      "issue": "(4) Add readings or glosses for 字通, 了承する, 承知する, 啓発 and 指導.",
+      "decision": "Not applied: 02-06 supply no readings or glosses for these words, so adding them would put text the wording reviews cannot check into the comment. The reviewer called the essential headwords cleanly glossed and offered this as optional."
+    }
+  ],
+  "reviewLimits": [
+    "Two independent wording facets reviewed in sequence, each on the first draft and then on the revised draft with the actual first-to-revised edits. These are not new article, package or device reviews.",
+    "Both first-round reviews were NEEDS FIX on the same Low support gap and were written without seeing the other's report. The revised-draft requests told each reviewer which edits came from the other facet's finding or suggestions; neither saw the other's report.",
+    "06-article-evidence.json is writer-computed from the two public commits; 02-05 come from the published closure, ledger, delivery receipts and replay evidence.",
+    "The writer verified the GitHub signatures, exact-SHA CI and unauthenticated downloads separately; the wording reviewers did not repeat those operations."
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "approved": true,
+  "snapshot": "80478de89821f3fef7f77ccb5a341f485820812d",
+  "contentCommit": "3b88b851987aa8f4a9120e1325a20a718ab91aeb",
+  "draftSha256": "9a8a0beffa082c1848f098d233c4acb9e732db12cb08eafaa6fe00b399d2c7cd",
+  "reviews": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b234-checkpoint-v2-reviews/consistency-fdb1f51f7596-receipt.json",
+      "receiptSha256": "7e40116bb4d4c2875d83b8e2265774f7eadd1bd60c301e055020c6c8117f555a",
+      "boundary": "b234-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "9a8a0beffa082c1848f098d233c4acb9e732db12cb08eafaa6fe00b399d2c7cd",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 13
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 13
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b234-checkpoint-v2-reviews/comprehensibility-d744328269b0-receipt.json",
+      "receiptSha256": "411d3336d1765cf972c1f4196344c0bbe55ffb9c420ef0be2270dcdd8021bdef",
+      "boundary": "b234-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "9a8a0beffa082c1848f098d233c4acb9e732db12cb08eafaa6fe00b399d2c7cd",
+      "observedResponseModels": {
+        "gemini-4-neon": 13
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 13
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewStages": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b234-checkpoint-v2-reviews/consistency-fdb1f51f7596-receipt.json",
+      "receiptSha256": "7e40116bb4d4c2875d83b8e2265774f7eadd1bd60c301e055020c6c8117f555a",
+      "boundary": "b234-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "9a8a0beffa082c1848f098d233c4acb9e732db12cb08eafaa6fe00b399d2c7cd",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 13
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 13
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b234-checkpoint-v2-reviews/comprehensibility-d744328269b0-receipt.json",
+      "receiptSha256": "411d3336d1765cf972c1f4196344c0bbe55ffb9c420ef0be2270dcdd8021bdef",
+      "boundary": "b234-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "9a8a0beffa082c1848f098d233c4acb9e732db12cb08eafaa6fe00b399d2c7cd",
+      "observedResponseModels": {
+        "gemini-4-neon": 13
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 13
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "start": "2026-12-12T06:30:02.760Z",
+      "end": "2026-12-12T06:31:45.577Z"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "start": "2026-12-12T06:32:10.083Z",
+      "end": "2026-12-12T06:33:53.092Z"
+    }
+  ],
+  "openFindings": [],
+  "findings": [
+    {
+      "facet": "consistency",
+      "id": "F1",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "15d6b851c09185a4925b5b91c9b538c88ac9f4205e16beb5a995b439f5b44a7f",
+      "issue": "'After the reviews, the owner pushed three commits to main that add writing-system links to 42 word cards and 6 articles.': 02-06 do not show the upstream diffs or identify the changes as writing-system links.",
+      "decision": "The sentence now reads 'After the reviews, the owner pushed three commits to main that change 42 word cards and 6 articles outside B234's paths.' 04 (postReviewIntegration: upstreamCommits, upstreamRuntimePaths, method) records the three commits and the 48 paths; the characterization 'add writing-system links', which no packet file shows, was removed rather than adding unreviewed upstream diffs to the packet."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F1",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "15d6b851c09185a4925b5b91c9b538c88ac9f4205e16beb5a995b439f5b44a7f",
+      "issue": "The same unsupported 'add writing-system links' characterization of the upstream commits.",
+      "decision": "The sentence now reads 'After the reviews, the owner pushed three commits to main that change 42 word cards and 6 articles outside B234's paths.' 04 (postReviewIntegration: upstreamCommits, upstreamRuntimePaths, method) records the three commits and the 48 paths; the characterization 'add writing-system links', which no packet file shows, was removed rather than adding unreviewed upstream diffs to the packet."
+    }
+  ],
+  "optional": [
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(1) 'These trials ran on the reviewed revision' may seem to contradict 'the gates, tests, link checks and quiz witnesses were rerun on it'.",
+      "decision": "Now 'The replay and the 64-draw check ran on the reviewed revision; ...', matching 05 (deliveredMerge.note) and 04 (postReviewIntegration.method)."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(2) 'Two suggestions were declined' could be read as the total, although a third decline follows.",
+      "decision": "Now 'Two of its suggestions were declined', scoped to the correctness review; the comprehensibility stroke-shape decline stays in the next paragraph."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(3) Separate the delivered cards' pairs and typing hints from the held 赳 row.",
+      "decision": "A paragraph break now precedes 'All eight kanji–word pairs link both ways.'; no words changed."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "not applied",
+      "issue": "(4) Add readings or glosses for 字通, 了承する, 承知する, 啓発 and 指導.",
+      "decision": "Not applied: 02-06 supply no readings or glosses for these words, so adding them would put text the wording reviews cannot check into the comment. The reviewer called the essential headwords cleanly glossed and offered this as optional."
+    }
+  ],
+  "packets": [
+    {
+      "folder": "b234-checkpoint-v2-review-80478de89821",
+      "label": "packet",
+      "inventorySha256": "ac05a62408b2ba09d4757529fc904172a080e3e60dc79c4d0d909f66698d2776"
+    }
+  ],
+  "reviewLimits": [
+    "Two independent wording facets reviewed in sequence, each on the first draft and then on the revised draft with the actual first-to-revised edits. These are not new article, package or device reviews.",
+    "Both first-round reviews were NEEDS FIX on the same Low support gap and were written without seeing the other's report. The revised-draft requests told each reviewer which edits came from the other facet's finding or suggestions; neither saw the other's report.",
+    "06-article-evidence.json is writer-computed from the two public commits; 02-05 come from the published closure, ledger, delivery receipts and replay evidence.",
+    "The writer verified the GitHub signatures, exact-SHA CI and unauthenticated downloads separately; the wording reviewers did not repeat those operations."
+  ],
+  "writerAdjudication": {
+    "source": "b234-checkpoint-adjudication.json",
+    "sha256": "6de426ecb306f0cde034a484b571c3a34436924230852f9871a0b6a3ba512108"
+  }
+}
