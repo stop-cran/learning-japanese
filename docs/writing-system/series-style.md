@@ -27,8 +27,8 @@ one sentence, no mass linking. [series-integration.md](series-integration.md) li
 The overview's front matter holds the series' one `app_entry: writing-system` marker, which the app uses as its entry
 point ([format](../content-format.md#article-app-entries)): keep it when editing the overview and never copy it to another article.
 Docs under `docs/` are not shipped to the app, so learner articles never link here.
-Each published article also gets a row in the README article table, area **Writing**; the README section
-*Writing-system series* is the repository entry to the ordered series.
+Each published article also gets a row in the **Writing** section of the [article catalog](../articles.md#writing) (the
+article table formerly in the README); the README section *Writing-system series* is the repository entry to the ordered series.
 
 ## Audience and depth
 
