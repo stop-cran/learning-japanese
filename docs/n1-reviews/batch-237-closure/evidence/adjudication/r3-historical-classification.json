@@ -1,0 +1,66 @@
+{
+  "candidate": "2cd5ba6373e4eeb83ff27cb14a1cd77578eaa492",
+  "base": "86a3ef21951c9f328b0e12f0c709a650251b3510",
+  "manifestSha256": "e188f5b9d0f2320a07c6d693b6565a7fd438a1c4a07275aac46bf9285e63c111",
+  "exits": {
+    "audit": 0,
+    "quiz_safety": 0,
+    "reading_exposure": 0,
+    "reading_options": 0,
+    "lint": 1,
+    "meta_scan": 0,
+    "word_quiz": 0,
+    "budget": 0,
+    "grammar": 0
+  },
+  "lintSha256": "9c14c6bb3967ced8b455cade7b7750a16bfa641aae48046174286f6787775afc",
+  "lintErrors": [
+    "ERROR kanji/優.md: metadata reading ウ has no Readings row",
+    "ERROR kanji/優.md: metadata reading まさ.る has no Readings row",
+    "ERROR kanji/颯.md: unknown keys ['phonetic']",
+    "ERROR kanji/颯.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/馨.md: unknown keys ['phonetic']",
+    "ERROR kanji/馨.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/駿.md: unknown keys ['phonetic']",
+    "ERROR kanji/駿.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/魁.md: unknown keys ['phonetic']",
+    "ERROR kanji/魁.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/麻.md: tags ['jlpt-n1', 'grade-8', 'compound'], expected prefix ['jlpt-n1', 'grade-8', 'structure-unclassified']"
+  ],
+  "lintWarnings": [
+    "WARN  kanji/優.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/優.md: no quizOnyomi",
+    "WARN  kanji/優.md: no quizKunyomi",
+    "WARN  kanji/呂.md: ロ example 麿 does not declare 呂 in kanji:",
+    "WARN  kanji/爽.md: さわ.やか example さわやか does not declare 爽 in kanji:",
+    "WARN  kanji/首.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/首.md: no quizOnyomi",
+    "WARN  kanji/首.md: no quizKunyomi",
+    "WARN  kanji/香.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/香.md: no quizOnyomi",
+    "WARN  kanji/香.md: no quizKunyomi",
+    "WARN  kanji/麻.md: マ example 麿 does not declare 麻 in kanji:",
+    "WARN  words/風呂敷.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/香典.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/香水.md: Dictionary: line cites no JMdict entry id"
+  ],
+  "sharedSpellingWarnings": [
+    "WARN  kanji/呂.md: ロ example 麿 does not declare 呂 in kanji:",
+    "WARN  kanji/爽.md: さわ.やか example さわやか does not declare 爽 in kanji:",
+    "WARN  kanji/麻.md: マ example 麿 does not declare 麻 in kanji:"
+  ],
+  "retainedReadingRowGaps": {
+    "kanji/優.md": [
+      "ウ",
+      "まさ.る"
+    ]
+  },
+  "retainedTagErrors": [
+    "ERROR kanji/麻.md: tags ['jlpt-n1', 'grade-8', 'compound'], expected prefix ['jlpt-n1', 'grade-8', 'structure-unclassified']"
+  ],
+  "legacyQuizSafetySha256": "4dfa4affb8fc7ca55bff5a030c4acc724cf3482ef0c1111cf6c922b95b075588",
+  "legacyQuizSafetyErrors": 0,
+  "legacyQuizSafetyWarnings": 0,
+  "publishedPhoneticCompoundWithoutPhoneticField": 48,
+  "limits": "Legacy lint rejects the allowed phonetic field and expects an unclassified structure on four new cards (颯, 馨, 駿 and 魁, each tagged phonetic-compound with a phonetic field); the new 麿 card is tagged structure-unclassified and has no lint error. 48 published cards at the base carry the phonetic-compound tag without a phonetic field. The six retained kanji cards (爽, 香, 優, 首, 麻 and 呂) keep their front matter and set of reading rows; each gains a link to a new word in an existing reading row, a Common words bullet, a note or its Metadata line. The 優 ウ and まさ.る reading-row errors concern unchanged front matter and unchanged reading rows, and the card already says that its metadata also preserves them; 麻's compound tag is unchanged and documented in content-format.md. They are recorded as pre-existing limits. Of the 15 lint warnings, the nine on 優, 首 and 香 concern their unchanged headers (not N1 source-index cards, no quiz readings) and three concern unchanged word articles linked from 呂 and 香. 爽's さわ.やか row is unchanged; the 呂 ロ and 麻 マ rows now cite 麻呂 まろ, an alternative spelling of the 麿 word card, which is written with 麿 alone, and say so, as published cards already do for alternative or related spellings (祐 with 天佑, 智 with 叡知, 汐 with 潮). Legacy quiz_safety reports no errors and no warnings; in R1 it reported the directly excluded pairs 魂/魅 in 魁's distractors and 磨/摩 in 麿's, which R2 replaced. Current validation, sampled actual choices and external device verification are distinct."
+}
