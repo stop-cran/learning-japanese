@@ -1,0 +1,208 @@
+{
+  "approved": true,
+  "snapshot": "50f276175eaaf776e129ded61bed58fa0af656bc",
+  "contentCommit": "4a7889026e2e02a305fa1ead4eeb13de97daf60e",
+  "draftSha256": "a9c40c87ab906316f29c0d014bc4d0aeb300f3687975669da616566bd4f96839",
+  "firstDraftSha256": "601b8d2d5278b83e5f34f0795d0d34e1103a078d7ea08cf993473ed869df152b",
+  "secondDraftSha256": "9908ef0aed50ea712befb1b855e443b1b6e5346f408b024925cbf2922fbae2b7",
+  "reviews": [
+    {
+      "facet": "consistency",
+      "actualResponseAndUsageModel": "gpt-6.1-sol",
+      "disposition": "accepted",
+      "receiptSha256": "725dc8b6a434dc95c7ec74f883278ab08262a981f6d306566a92aefd35569a46",
+      "reportSha256": [
+        "71217c61a8b1acdabb4594d88c67af365e66421d172131ef19db3ff3914dbcde"
+      ],
+      "firstRoundReportSha256": "e0457074cd309bbd64139cc99115b7bb297fc414275765dcba38b16a2ad0d16e",
+      "firstRoundReceiptSha256": "3013c4aa21a5a0107a0337e78f35cd88e6a195f87683ac039113d799ae170576",
+      "secondRoundReportSha256": [
+        "f74a8f72ebb5c06433c8d07a5044af37a2575f3c01b5bb89571236c2c73ea87d"
+      ],
+      "secondRoundReceiptSha256": "396fdffa80cddc631c8010b4ac552eebd9d5dbf94c7d89213e9789229746364f"
+    },
+    {
+      "facet": "comprehensibility",
+      "actualResponseAndUsageModel": "gemini-4-neon",
+      "disposition": "accepted",
+      "receiptSha256": "f72ce8545e79358f55132dc4d5ca112c36c72fc360396f87366f5d4ad949ad82",
+      "reportSha256": [
+        "1e25a9ee2f53b4d6eee10e0d1039ce1bd5211930ec5351af8ad240fbcf99819a"
+      ],
+      "firstRoundReportSha256": "c20fcabf498b27f2b14efa1e9ec0a22f688439bc558c019822cfcf4ca00374b0",
+      "firstRoundReceiptSha256": "2fc28937896810bfdad9aa5db2fb4d866c28b56fbc0d2885e12f03cd6a7d24a9",
+      "secondRoundReportSha256": [
+        "9d4963e11c9d95ce16ee19b8bb69abec7d455ee90d42f554a771dad66298c1a8"
+      ],
+      "secondRoundReceiptSha256": "6db423bca6577b02136b0d556f16cc0c2259b11a34a559172451e4a97d87520f"
+    }
+  ],
+  "findings": [
+    {
+      "facet": "consistency",
+      "id": "F1",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "601b8d2d5278b83e5f34f0795d0d34e1103a078d7ea08cf993473ed869df152b",
+      "issue": "'After the reviews, 15 commits reached main': 04 dates main's movement to the time of the reviews; only the writer's integration merge came after them.",
+      "decision": "Now 'During the reviews, main moved on by 15 commits: three that the owner pushed directly and four merged pull requests, #88, #89, #91 and #92 … After the reviews, the writer merged that main into the reviewed revision.', in a separate 'Merge with newer main' paragraph."
+    },
+    {
+      "facet": "consistency",
+      "id": "F2",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "601b8d2d5278b83e5f34f0795d0d34e1103a078d7ea08cf993473ed869df152b",
+      "issue": "'it is left, with the similar pairs of 私 and 僕 against こちら and こっち, to the final reconciliation': 04 records the reviewed 麿 -> こちら pair and the published 私 -> こちら/こっち pairs, but names 僕 only in the deferred decision.",
+      "decision": "Now 'No reviewer saw this pair; it is left to the final reconciliation, which will decide 私, 僕 and 麿 against こちら and こっち together.' No observation of 僕 pairs is claimed."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F1",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "601b8d2d5278b83e5f34f0795d0d34e1103a078d7ea08cf993473ed869df152b",
+      "issue": "The rejected-candidates sentence maps three words to three spellings in one run and omits readings and glosses (颯と, 馨しい, 芳しい, 駿足, 俊足, 花魁), blurring secondary kanji spellings and rare kanji forms of kana words.",
+      "decision": "The seven candidates are now a bulleted list, each with a reading and gloss from 06 and the reason recorded in 04 and 05. 魁 read さきがけ and 馨しい are called secondary spellings, 颯と a rarely used kanji form of a word usually written in kana, as 04 does. 駿足 is described as 06's 駿 card does, filed in JMdict with 俊足. 容貌魁偉 has no reading, because 02-06 give none."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F2",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "601b8d2d5278b83e5f34f0795d0d34e1103a078d7ea08cf993473ed869df152b",
+      "issue": "The draft does not say that a card without a reading question also supplies no wrong choices to other cards, so 魁's effect on 賄 is unexplained; 字通, 字鏡集 and 賄 have no readings.",
+      "decision": "The paragraph now says so, as the Notes lines of 颯, 馨 and 魁 in 06 do; names 字通 (じつう) as a dictionary and gives 字鏡集 (じきょうしゅう) and 賄 (わい). The second draft also added N1-deck figures for 賄 (7 of 128 and 17 of 128); the third draft dropped them after the second comprehensibility recheck (finding R2-F1 below) and says, as 06's 魁 Notes line does, that other cards read カイ already put かい among 賄's wrong choices in larger practice sets, and 魁 would add to them."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F3",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "601b8d2d5278b83e5f34f0795d0d34e1103a078d7ea08cf993473ed869df152b",
+      "issue": "'gates' and 'quiz witnesses' are undefined, and 'quiz witnesses were rerun on it' seems to contradict the later statement that the replay and 64-draw check ran on the reviewed revision.",
+      "decision": "The merge paragraph now names the checks: the repository's validation checks, unit tests and link checks were rerun on the merge, and the JVM quiz checks for kanji and word questions and the typing trial gave the same results as on the reviewed revision, apart from commit identifiers and the recorded hashes of the 17 upstream word cards (04's integration limits). Quiz limits now says only that the replay and the 64-draw check ran on the reviewed revision, whose kanji cards and stroke files are unchanged in the merge."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F4",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "601b8d2d5278b83e5f34f0795d0d34e1103a078d7ea08cf993473ed869df152b",
+      "issue": "The draft says the merge changed no reviewed file and then that a new meaning-quiz pair resulted, without the cause.",
+      "decision": "Now '#91's new exclusions reshape some ties among the words for places and directions, and one new pair results', from 04's postReviewIntegration limit, after the draft says that #91 adds quiz exclusions to eight upstream word cards."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F5",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "601b8d2d5278b83e5f34f0795d0d34e1103a078d7ea08cf993473ed869df152b",
+      "issue": "'its dictionary examples come from written texts' (馨香) is not bound in 02-06.",
+      "decision": "Kept and bound: 06 now quotes words/馨香.md line 33, 'The dictionaries' examples of 馨香 come from written texts: …'."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F6",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "601b8d2d5278b83e5f34f0795d0d34e1103a078d7ea08cf993473ed869df152b",
+      "issue": "The 550-word Review paragraph buries the post-review merge and the unreviewed pair.",
+      "decision": "The review is now a list of the fixed findings, a paragraph on suggestions and rechecks, and a separate 'Merge with newer main' paragraph."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "R2-F1",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "9908ef0aed50ea712befb1b855e443b1b6e5346f408b024925cbf2922fbae2b7",
+      "issue": "Second draft: 'In the N1 deck, other cards read カイ already put かい among 賄's wrong choices in 7 of 128 draws, and in the trial a 魁 reading question raised that to 17 of 128.' The reviewer read 04 line 995 as attributing both figures to a trial with a 魁 カイ question, 17 of 128 in the N1 deck and 7 of 128 in a larger published deck, and found the before-and-after reading unsupported.",
+      "decision": "The reviewer's reading of the figures is contradicted by the closure's native screen (docs/n1-reviews/batch-237-closure/evidence/reading/preselection-expanded-native-stdout.tsv lines 288 and 604 at 4a788902): the published N1 deck has 1,189 cards and no 魁, and offered かい in 7 of 128 draws; the proposed 1,194-card deck with a 魁 カイ question offered it in 17 of 128. The ledger's selectionReason says the same. The finding is still right that the packet does not state the attribution, so the third draft drops both figures and keeps 06's 魁 Notes line: 'Other cards read カイ already put かい among 賄's wrong choices in larger practice sets, and 魁 would add to them.'"
+    }
+  ],
+  "openFindings": [],
+  "optional": [
+    {
+      "facet": "consistency",
+      "disposition": "applied",
+      "issue": "(1) Disclose that four of the six substantive reports were written after a context compaction.",
+      "decision": "Now 'Four reports, the consistency reviewer's first report and all three recheck reports, were each written after the App had condensed that reviewer's earlier conversation into a summary because it had grown too long.', from 04's compaction limit; no process breach is claimed."
+    },
+    {
+      "facet": "consistency",
+      "disposition": "declined",
+      "issue": "(2) Label the leading 1,189 as delivered frozen additions placed at N1.",
+      "decision": "The sentence already reads 'Of the delivered additions, 1,189 are at N1 and 6 retain their N2 placement', and the later 1,189 and 1,194 are introduced as decks of that many cards."
+    },
+    {
+      "facet": "consistency",
+      "disposition": "applied",
+      "issue": "(3) Keep 'rerun' rather than claiming every check passed.",
+      "decision": "The merge paragraph says that checks were rerun and names which outputs matched, with 04's exceptions; it does not claim that every check passed."
+    },
+    {
+      "facet": "consistency",
+      "disposition": "declined",
+      "issue": "Recheck (1): name the binding category in the merge sentence ('their records have updated revision, manifest and ledger bindings and hashes for the 17 upstream word cards') instead of the two-item exception list.",
+      "decision": "The reviewer found the current wording supportable ('same results', not byte identity) and not an actionable falsehood. 04 line 1443, which lists every changed binding field, is archived with the packet. The draft was not changed again after both rechecks."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(1) Use one name for the typing exercise.",
+      "decision": "'typing exercise' and 'typing hint' throughout; 'spelling exercise' and 'spelling trials' no longer appear."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "partly applied",
+      "issue": "(2) Say that けいこう is graded kana-only while けいきょう is wrong.",
+      "decision": "Now 'the typing exercise marks the answer けいきょう wrong'. Kana-only grading applies to every word card and is not a B237 decision, so it is not explained here; the typed-answer rows remain in 05."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(3) Call the three direct commits 'direct owner commits' rather than commits to word cards.",
+      "decision": "Now 'three that the owner pushed directly', and the word-card edits are described for the 15 commits together."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(4) Give readings and glosses for 勇壮で快い, 颯然 and 芳馨.",
+      "decision": "勇壮で快い (ゆうそうでこころよい, 'brave and pleasing'), 颯然 (さつぜん) and 芳馨 (ほうけい), from the 06 lines added for them."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(5) Frame the 竜 collision as inherited.",
+      "decision": "Quiz limits now opens 'One limit is inherited from earlier batches:'."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(6) Clarify 'nine pairs'.",
+      "decision": "Now 'Every new word links both ways with each of its own kanji, nine pairs in all.'"
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "Recheck (1): '魁 read さきがけ, 颯と and 馨しい stay notes on the kanji cards' implies that only those three appear on the cards.",
+      "decision": "Now 'All but 容貌魁偉 stay as examples or notes on the 颯, 馨, 駿 and 魁 cards.' 06 binds 駿馬 and 駿足 on 駿, 魁 read さきがけ and 花魁 on 魁, 颯と on 颯 and 馨しい on 馨; 容貌魁偉 is on no card."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "declined",
+      "issue": "Recheck (2): call news2 a 'JMdict newspaper-frequency tag'.",
+      "decision": "04 calls news2 a priority tag, and 02-06 do not gloss it as a newspaper-frequency tag; the consistency reviewer confirmed 'priority tag news2' against 04."
+    }
+  ],
+  "reviewLimits": [
+    "Two independent wording facets reviewed in sequence in three rounds: on the first draft, on the revised draft with the actual first-to-revised edits, and on a third draft with the second-to-third edits. These are not new article, package or device reviews.",
+    "The first-round consistency review was NEEDS FIX with two Low findings and three optional suggestions; the first-round comprehensibility review was NEEDS FIX with six wording findings and six optional suggestions. Each was written without seeing the other's report. In the second round consistency was CLEAN with one optional suggestion and comprehensibility was NEEDS FIX with one new finding and two optional suggestions. The later requests told each reviewer which edits came from the other facet; neither saw the other's report.",
+    "Each reviewer sent each report once with send_session_message, so each receipt binds one report.",
+    "The comprehensibility reviewer reported a context compaction during its second-round review, after reading 04-scope.json lines 301-600, and reread 01-draft.md in full before writing its report.",
+    "Event-log timings: the consistency reviewer sent its second-round report at 21:48:24Z, and a compaction of its conversation ran from 21:48:27Z to 21:49:34Z, after that report and outside its sealed segment; its third-round report was written with earlier rounds summarized, after rereading every packet file in full. In the comprehensibility reviewer's third round a compaction ran from 22:00:06Z to 22:00:43Z, overlapping the report sent at 22:00:32Z; the reviewer then sent a separate one-line correction (22:01:14Z) saying that the report was written after that compaction. The correction lies inside the sealed event segment but is not a report artifact, because it does not start with the snapshot line.",
+    "A first build of the revised packet was discarded before any request was sent: the writer found that its 賄 sentence attributed both N1-deck figures to 魁, that 'gave the same output' omitted 04's exceptions for binding fields and upstream word hashes, and that 'newspaper-frequency tag' was not in the packet. A pre-send boundary had been recorded for that build and was deleted with it; no reviewer read it.",
+    "06-article-evidence.json is writer-computed from the two public commits; 02-05 come from the published closure, ledger, delivery receipts, replay, word-reading and typed-answer evidence.",
+    "The writer verified the GitHub signatures, exact-SHA CI and unauthenticated downloads separately; the wording reviewers did not repeat those operations."
+  ]
+}

@@ -1,0 +1,829 @@
+{
+  "source": {
+    "publicCommit": "50f276175eaaf776e129ded61bed58fa0af656bc",
+    "reviewedSnapshot": "b3e156ff425b4ffb8d23397e0407db3a94e5ef93",
+    "stdout": "https://github.com/stop-cran/learning-japanese/blob/50f276175eaaf776e129ded61bed58fa0af656bc/docs/n1-reviews/batch-237-closure/evidence/reading/r5-literal-installed-stdout.tsv",
+    "stdoutSha256": "08c38d236b29d9ee7a3dfe1a792ad0d483beb3a82ce9af18d7717c675b5cf634",
+    "receipt": "https://github.com/stop-cran/learning-japanese/blob/50f276175eaaf776e129ded61bed58fa0af656bc/docs/n1-reviews/batch-237-closure/evidence/reading/r5-literal-installed-receipt.json",
+    "receiptSha256": "086610d976bbf06ef37f8c824469d7592e9bee259ecfc61b812fb06a0abe567d",
+    "driver": "https://github.com/stop-cran/learning-japanese/blob/50f276175eaaf776e129ded61bed58fa0af656bc/docs/n1-reviews/batch-237-closure/evidence/reading/r5-literal-installed-Installed.kt",
+    "poolBoundary": "https://github.com/stop-cran/learning-japanese/blob/50f276175eaaf776e129ded61bed58fa0af656bc/docs/n1-reviews/batch-237-closure/evidence/adjudication/r5-pool-boundary.json",
+    "poolBoundarySha256": "b96a21e8c4af4f71cb4858dfca8454991b301f85ac96ddb80c7837a6ee613a9f",
+    "wordReading": "https://github.com/stop-cran/learning-japanese/blob/50f276175eaaf776e129ded61bed58fa0af656bc/docs/n1-reviews/batch-237-closure/evidence/native/words-reading.tsv",
+    "wordReadingSha256": "916c06e81eaa004c9c170bd3630f319f2b03bdbc8108990dba04baa9f1baf2d9",
+    "wordReadingBinding": "https://github.com/stop-cran/learning-japanese/blob/50f276175eaaf776e129ded61bed58fa0af656bc/docs/n1-reviews/batch-237-closure/evidence/native/words-reading-binding.json",
+    "typedAnswers": "https://github.com/stop-cran/learning-japanese/blob/50f276175eaaf776e129ded61bed58fa0af656bc/docs/n1-reviews/batch-237-closure/evidence/native/type-installed.tsv",
+    "typedAnswersSha256": "fb49582dd37e6ac9e5184e45464f5737560c5f34b83d8fab7ca5a2d840ff2e81"
+  },
+  "deliveredMerge": {
+    "publicContentCommit": "4a7889026e2e02a305fa1ead4eeb13de97daf60e",
+    "reviewedSnapshot": "b3e156ff425b4ffb8d23397e0407db3a94e5ef93",
+    "kanjiAndStrokeTreesEqualReviewedSnapshot": true,
+    "trees": {
+      "kanji": "bd8b38198a712a5bc91a2d4c4a7b224a6faecd78",
+      "strokes": "61f6a03b51b9f319d68dd01e36de581a9e3c58ae"
+    },
+    "note": "The replay and pool-boundary checks ran on the reviewed snapshot. The delivered content commit has the post-review integration merge's tree, whose kanji/ and strokes/ trees are those of the reviewed snapshot. The word-reading and typed-answer outputs quoted here are the reviewed snapshot's; the closure's integration record reports both byte-identical when rerun on the merge."
+  },
+  "columns": [
+    "version ('published' = before this batch, 'proposed' = after)",
+    "kanji",
+    "readingKind",
+    "selectedReading ('-' = none selected)",
+    "arm",
+    "poolCards",
+    "draws",
+    "unavailable (no question formed)",
+    "attestedWrongOptions",
+    "firstExample"
+  ],
+  "arms": 298,
+  "drawsPerArm": 128,
+  "unavailableDraws": 15488,
+  "unavailableByCause": [
+    {
+      "cause": "one- or two-card test pools",
+      "draws": 11392,
+      "arms": 89,
+      "smallPoolArmsThatFormedQuestions": 24,
+      "smallPoolArms": 113
+    },
+    {
+      "cause": "request in a larger pool for a reading the new cards do not quiz: any reading of 颯, 馨 or 魁, a kun reading of 駿, or an on reading of 麿, which has none",
+      "draws": 4096,
+      "arms": 32
+    }
+  ],
+  "unavailableFromAnyOtherArm": 0,
+  "newSelectedReadingsInLargerPools": [
+    {
+      "kanji": "駿",
+      "reading": "しゅん",
+      "arm": "full",
+      "poolCards": 2185,
+      "questionsFormed": 128,
+      "attestedWrongOptions": 0,
+      "draws": 128
+    },
+    {
+      "kanji": "駿",
+      "reading": "しゅん",
+      "arm": "reverse",
+      "poolCards": 2185,
+      "questionsFormed": 128,
+      "attestedWrongOptions": 0,
+      "draws": 128
+    },
+    {
+      "kanji": "駿",
+      "reading": "しゅん",
+      "arm": "starter",
+      "poolCards": 119,
+      "questionsFormed": 128,
+      "attestedWrongOptions": 0,
+      "draws": 128
+    },
+    {
+      "kanji": "駿",
+      "reading": "しゅん",
+      "arm": "n1",
+      "poolCards": 1194,
+      "questionsFormed": 128,
+      "attestedWrongOptions": 0,
+      "draws": 128
+    },
+    {
+      "kanji": "駿",
+      "reading": "しゅん",
+      "arm": "padded-寸",
+      "poolCards": 120,
+      "questionsFormed": 128,
+      "attestedWrongOptions": 0,
+      "draws": 128
+    },
+    {
+      "kanji": "麿",
+      "reading": "まろ",
+      "arm": "full",
+      "poolCards": 2185,
+      "questionsFormed": 128,
+      "attestedWrongOptions": 0,
+      "draws": 128
+    },
+    {
+      "kanji": "麿",
+      "reading": "まろ",
+      "arm": "reverse",
+      "poolCards": 2185,
+      "questionsFormed": 128,
+      "attestedWrongOptions": 0,
+      "draws": 128
+    },
+    {
+      "kanji": "麿",
+      "reading": "まろ",
+      "arm": "starter",
+      "poolCards": 119,
+      "questionsFormed": 128,
+      "attestedWrongOptions": 0,
+      "draws": 128
+    },
+    {
+      "kanji": "麿",
+      "reading": "まろ",
+      "arm": "n1",
+      "poolCards": 1194,
+      "questionsFormed": 128,
+      "attestedWrongOptions": 0,
+      "draws": 128
+    }
+  ],
+  "retained竜N1Only": [
+    {
+      "version": "published",
+      "kanji": "竜",
+      "readingKind": "On",
+      "selectedReading": "りゅう",
+      "arm": "n1",
+      "poolCards": "1189",
+      "draws": "128",
+      "unavailable": "0",
+      "attestedWrongOptions": "11",
+      "firstExample": "15:りゅう|りん|こう|しょう"
+    },
+    {
+      "version": "proposed",
+      "kanji": "竜",
+      "readingKind": "On",
+      "selectedReading": "りゅう",
+      "arm": "n1",
+      "poolCards": "1194",
+      "draws": "128",
+      "unavailable": "0",
+      "attestedWrongOptions": "9",
+      "firstExample": "6:こう|ちゅう|りん|りゅう"
+    }
+  ],
+  "poolBoundaryArms": [
+    {
+      "target": "駿",
+      "key": "しゅん",
+      "pool": "N1-only",
+      "draws": 64,
+      "available": 64,
+      "attestedWrongChoices": 0
+    },
+    {
+      "target": "駿",
+      "key": "しゅん",
+      "pool": "N1-and-easier",
+      "draws": 64,
+      "available": 64,
+      "attestedWrongChoices": 0
+    },
+    {
+      "target": "麿",
+      "key": "まろ",
+      "pool": "N1-only",
+      "draws": 64,
+      "available": 64,
+      "attestedWrongChoices": 0
+    },
+    {
+      "target": "麿",
+      "key": "まろ",
+      "pool": "N1-and-easier",
+      "draws": 64,
+      "available": 64,
+      "attestedWrongChoices": 0
+    }
+  ],
+  "poolBoundaryLimits": "An available trial yielded a non-null four-option question with four distinct keys. These arms concern the two selected prompts (駿 しゅん and 麿 まろ); retained 竜 and unavailable sparse pools are reported separately by the installed-order control. No phone or exhaustive option guarantee.",
+  "newWordReadingQuestions": {
+    "columns": [
+      "word",
+      "arm",
+      "draws",
+      "unavailable",
+      "optionsPerQuestion",
+      "readingsOffered"
+    ],
+    "arms": {
+      "All": "the full deck",
+      "All-reversed": "the full deck in reverse order",
+      "Small+猫+犬+山": "the word with the cards 猫, 犬 and 山",
+      "Undersized+camera+hotel": "a deliberately undersized test pool: the word with the cards カメラ and ホテル; the harness accepts two to four options here and four everywhere else"
+    },
+    "rows": [
+      [
+        "颯爽",
+        "All",
+        64,
+        0,
+        4,
+        [
+          "さそう",
+          "さっそ",
+          "さっそう",
+          "さっぞう",
+          "ざっそう",
+          "そうかい"
+        ]
+      ],
+      [
+        "颯爽",
+        "All-reversed",
+        64,
+        0,
+        4,
+        [
+          "さそう",
+          "さっそ",
+          "さっそう",
+          "さっぞう",
+          "ざっそう",
+          "そうかい"
+        ]
+      ],
+      [
+        "颯爽",
+        "Small+猫+犬+山",
+        64,
+        0,
+        4,
+        [
+          "いぬ",
+          "さそう",
+          "さっそ",
+          "さっそう",
+          "さっぞう",
+          "ざっそう",
+          "ねこ",
+          "やま"
+        ]
+      ],
+      [
+        "颯爽",
+        "Undersized+camera+hotel",
+        64,
+        0,
+        4,
+        [
+          "さそう",
+          "さっそ",
+          "さっそう",
+          "さっぞう",
+          "ざっそう"
+        ]
+      ],
+      [
+        "馨香",
+        "All",
+        64,
+        0,
+        4,
+        [
+          "けいこ",
+          "けいこう",
+          "けいごう",
+          "けいっこう",
+          "げいこう",
+          "ほうこう"
+        ]
+      ],
+      [
+        "馨香",
+        "All-reversed",
+        64,
+        0,
+        4,
+        [
+          "けいこ",
+          "けいこう",
+          "けいごう",
+          "けいっこう",
+          "げいこう",
+          "ほうこう"
+        ]
+      ],
+      [
+        "馨香",
+        "Small+猫+犬+山",
+        64,
+        0,
+        4,
+        [
+          "いぬ",
+          "けいこ",
+          "けいこう",
+          "けいごう",
+          "けいっこう",
+          "げいこう",
+          "ねこ",
+          "やま"
+        ]
+      ],
+      [
+        "馨香",
+        "Undersized+camera+hotel",
+        64,
+        0,
+        4,
+        [
+          "けいこ",
+          "けいこう",
+          "けいごう",
+          "けいっこう",
+          "げいこう"
+        ]
+      ],
+      [
+        "優駿",
+        "All",
+        64,
+        0,
+        4,
+        [
+          "ゆうあく",
+          "ゆうしゅう",
+          "ゆうしゅん",
+          "ゆうしょう",
+          "ゆうじゅん",
+          "ゆうっしゅん",
+          "ゆうれつ",
+          "ゆしゅん"
+        ]
+      ],
+      [
+        "優駿",
+        "All-reversed",
+        64,
+        0,
+        4,
+        [
+          "ゆうあく",
+          "ゆうしゅう",
+          "ゆうしゅん",
+          "ゆうしょう",
+          "ゆうじゅん",
+          "ゆうっしゅん",
+          "ゆうれつ",
+          "ゆしゅん"
+        ]
+      ],
+      [
+        "優駿",
+        "Small+猫+犬+山",
+        64,
+        0,
+        4,
+        [
+          "いぬ",
+          "ねこ",
+          "やま",
+          "ゆうしゅん",
+          "ゆうじゅん",
+          "ゆうっしゅん",
+          "ゆしゅん"
+        ]
+      ],
+      [
+        "優駿",
+        "Undersized+camera+hotel",
+        64,
+        0,
+        4,
+        [
+          "ゆうしゅん",
+          "ゆうじゅん",
+          "ゆうっしゅん",
+          "ゆしゅん"
+        ]
+      ],
+      [
+        "首魁",
+        "All",
+        64,
+        0,
+        4,
+        [
+          "しゅかい",
+          "しゅがい",
+          "しゅしょう",
+          "しゅっかい",
+          "しゅと",
+          "じゅかい"
+        ]
+      ],
+      [
+        "首魁",
+        "All-reversed",
+        64,
+        0,
+        4,
+        [
+          "しゅかい",
+          "しゅがい",
+          "しゅしょう",
+          "しゅっかい",
+          "しゅと",
+          "じゅかい"
+        ]
+      ],
+      [
+        "首魁",
+        "Small+猫+犬+山",
+        64,
+        0,
+        4,
+        [
+          "いぬ",
+          "しゅかい",
+          "しゅがい",
+          "しゅっかい",
+          "じゅかい",
+          "ねこ",
+          "やま"
+        ]
+      ],
+      [
+        "首魁",
+        "Undersized+camera+hotel",
+        64,
+        0,
+        4,
+        [
+          "しゅかい",
+          "しゅがい",
+          "しゅっかい",
+          "じゅかい"
+        ]
+      ],
+      [
+        "麿",
+        "All",
+        64,
+        0,
+        4,
+        [
+          "いろ",
+          "うしろ",
+          "おふろ",
+          "くろ",
+          "こころ",
+          "ころ",
+          "しろ",
+          "しんろ",
+          "せんろ",
+          "だんろ",
+          "つうろ",
+          "どうろ",
+          "どろ",
+          "ばくろ",
+          "ひいろ",
+          "ふくろ",
+          "ふろ",
+          "まい",
+          "まいご",
+          "まいど",
+          "まいる",
+          "まえ",
+          "まがる",
+          "まき",
+          "まく",
+          "まくら",
+          "まける",
+          "まご",
+          "まさつ",
+          "まざる",
+          "まじる",
+          "ます",
+          "まずい",
+          "まぜる",
+          "まち",
+          "まつ",
+          "まつり",
+          "まつる",
+          "まと",
+          "まど",
+          "まなこ",
+          "まなぶ",
+          "まね",
+          "まねく",
+          "まねる",
+          "まめ",
+          "まもる",
+          "まゆ",
+          "まよう",
+          "まる",
+          "まるい",
+          "まろ",
+          "まろう",
+          "まわり",
+          "まんが"
+        ]
+      ],
+      [
+        "麿",
+        "All-reversed",
+        64,
+        0,
+        4,
+        [
+          "いろ",
+          "うしろ",
+          "おふろ",
+          "きいろ",
+          "くろ",
+          "こころ",
+          "ころ",
+          "しろ",
+          "しんろ",
+          "せびろ",
+          "せんろ",
+          "だんろ",
+          "てごろ",
+          "ところ",
+          "どうろ",
+          "どろ",
+          "ばくろ",
+          "ふくろ",
+          "まいご",
+          "まいど",
+          "まいる",
+          "まえ",
+          "まく",
+          "まくら",
+          "まけ",
+          "まける",
+          "まげる",
+          "まご",
+          "まさき",
+          "まさつ",
+          "まざる",
+          "まじる",
+          "ます",
+          "ますい",
+          "まぜる",
+          "まっか",
+          "まつり",
+          "まつる",
+          "まと",
+          "まど",
+          "まなぶ",
+          "まね",
+          "まねく",
+          "まねる",
+          "まめ",
+          "まもる",
+          "まゆ",
+          "まよう",
+          "まる",
+          "まるい",
+          "まろ",
+          "まろう",
+          "まわる",
+          "まん",
+          "まんが",
+          "むしろ"
+        ]
+      ],
+      [
+        "麿",
+        "Small+猫+犬+山",
+        64,
+        0,
+        4,
+        [
+          "いぬ",
+          "ねこ",
+          "まろ",
+          "まろう",
+          "やま"
+        ]
+      ],
+      [
+        "麿",
+        "Undersized+camera+hotel",
+        64,
+        0,
+        2,
+        [
+          "まろ",
+          "まろう"
+        ]
+      ]
+    ],
+    "correction": "The closure's acceptance record and ledger say that 麿's reading question draws from an undersized pool and can show two options, not four. Only the deliberately undersized test arm showed two (まろ and まろう); in the full deck in both orders and with 猫, 犬 and 山, 麿's question had four options in all 64 draws, like the other four new words in every arm."
+  },
+  "typedAnswers": {
+    "columns": [
+      "head",
+      "typed",
+      "canonical",
+      "reading",
+      "verdict",
+      "matched",
+      "hint",
+      "peer"
+    ],
+    "maro": [
+      {
+        "head": "麿",
+        "typed": "麿",
+        "canonical": "Exact",
+        "reading": "KanaOnly",
+        "verdict": "Exact",
+        "matched": "麿",
+        "hint": "One kanji joining 麻 and 呂",
+        "peer": "present"
+      },
+      {
+        "head": "麿",
+        "typed": "まろ",
+        "canonical": "Exact",
+        "reading": "KanaOnly",
+        "verdict": "KanaOnly",
+        "matched": "麿",
+        "hint": "One kanji joining 麻 and 呂",
+        "peer": "absent"
+      },
+      {
+        "head": "麿",
+        "typed": "マロ",
+        "canonical": "Exact",
+        "reading": "KanaOnly",
+        "verdict": "KanaOnly",
+        "matched": "麿",
+        "hint": "One kanji joining 麻 and 呂",
+        "peer": "absent"
+      },
+      {
+        "head": "麿",
+        "typed": "麻呂",
+        "canonical": "Exact",
+        "reading": "KanaOnly",
+        "verdict": "Wrong",
+        "matched": "-",
+        "hint": "One kanji joining 麻 and 呂",
+        "peer": "absent"
+      },
+      {
+        "head": "麿",
+        "typed": "丸",
+        "canonical": "Exact",
+        "reading": "KanaOnly",
+        "verdict": "Wrong",
+        "matched": "丸",
+        "hint": "One kanji joining 麻 and 呂",
+        "peer": "present"
+      },
+      {
+        "head": "麿",
+        "typed": "まる",
+        "canonical": "Exact",
+        "reading": "KanaOnly",
+        "verdict": "Wrong",
+        "matched": "-",
+        "hint": "One kanji joining 麻 and 呂",
+        "peer": "absent"
+      },
+      {
+        "head": "麿",
+        "typed": "私",
+        "canonical": "Exact",
+        "reading": "KanaOnly",
+        "verdict": "Wrong",
+        "matched": "私",
+        "hint": "One kanji joining 麻 and 呂",
+        "peer": "present"
+      },
+      {
+        "head": "麿",
+        "typed": "僕",
+        "canonical": "Exact",
+        "reading": "KanaOnly",
+        "verdict": "Wrong",
+        "matched": "僕",
+        "hint": "One kanji joining 麻 and 呂",
+        "peer": "present"
+      }
+    ],
+    "keikou": [
+      {
+        "head": "馨香",
+        "typed": "馨香",
+        "canonical": "Exact",
+        "reading": "KanaOnly",
+        "verdict": "Exact",
+        "matched": "馨香",
+        "hint": "-",
+        "peer": "present"
+      },
+      {
+        "head": "馨香",
+        "typed": "けいこう",
+        "canonical": "Exact",
+        "reading": "KanaOnly",
+        "verdict": "KanaOnly",
+        "matched": "馨香",
+        "hint": "-",
+        "peer": "absent"
+      },
+      {
+        "head": "馨香",
+        "typed": "けいきょう",
+        "canonical": "Exact",
+        "reading": "KanaOnly",
+        "verdict": "Wrong",
+        "matched": "-",
+        "hint": "-",
+        "peer": "absent"
+      }
+    ],
+    "note": "verdict is the grade the real TypedAnswer code gives the typed spelling for the words 麿 and 馨香; KanaOnly is the grade for a kana answer instead of kanji. Hints are parsed separately and do not change the grade; '-' means no hint."
+  },
+  "readingSplit": {
+    "selected": [
+      "駿 シュン",
+      "麿 まろ"
+    ],
+    "noReadingQuestion": [
+      "颯",
+      "馨",
+      "魁"
+    ],
+    "sourceOnly": [
+      "颯 ソウ",
+      "馨 キョウ",
+      "駿 すぐ.れる",
+      "魁 かしら"
+    ],
+    "recognitionWithExample": [
+      "颯 サツ",
+      "颯 さっ.と",
+      "馨 ケイ",
+      "馨 かお.る",
+      "馨 かおり",
+      "駿 スン",
+      "魁 カイ",
+      "魁 さきがけ"
+    ],
+    "notSelectedKun": 6,
+    "notSelectedOn": 6
+  },
+  "requiredReciprocalPairs": 9,
+  "rejectedSupportCandidates": [
+    {
+      "word": "駿馬",
+      "entryIds": [
+        "1580170"
+      ],
+      "reason": "優駿 (1955060) carries news2 and has one reading, so it is the support word for 駿. 駿馬 is untagged and has two readings, しゅんめ and しゅんば, while a word card's reading and typing exercises use the card's one reading; with a tagged single-reading alternative available, 駿馬 stays a recognition example on the 駿 card. Two readings weigh against 駿馬 only beside that better-qualified alternative; they are not a rule on their own: 馨香, for which no written form containing 馨 has a priority tag, keeps its two readings and names the other one."
+    },
+    {
+      "word": "駿足",
+      "entryIds": [
+        "1340940"
+      ],
+      "reason": "駿足 is an alternative spelling in the entry of the existing word card 俊足 (words/俊足.md), restricted to the sense 'swift horse'. A separate card would duplicate that identity, and changing 俊足 is outside this batch; 駿足 stays a common-word note on the 駿 card."
+    },
+    {
+      "word": "魁",
+      "entryIds": [
+        "1593680"
+      ],
+      "reason": "魁 read さきがけ is an alternative spelling of 先駆け, JMdict's first and only tagged spelling (news1). A word card 魁 would teach a secondary spelling as the word's form; it stays a recognition example on the 魁 card."
+    },
+    {
+      "word": "花魁",
+      "entryIds": [
+        "1803450"
+      ],
+      "reason": "花魁 is read おいらん, a special reading of the whole word (gikun) that does not show 魁's カイ, and its first sense is historical."
+    },
+    {
+      "word": "容貌魁偉",
+      "entryIds": [
+        "2032990"
+      ],
+      "reason": "貌 has no kanji card, so the word could not link all its constituents."
+    },
+    {
+      "word": "馨しい",
+      "entryIds": [
+        "1578885",
+        "2073750"
+      ],
+      "reason": "馨しい is a secondary spelling in two entries, read かんばしい (first spelling 芳しい) and かぐわしい (usually written in kana), and the 馨 spelling is untagged in both. It stays a common-word note on the 馨 card."
+    },
+    {
+      "word": "颯と",
+      "entryIds": [
+        "1005200"
+      ],
+      "reason": "颯と is a rarely used kanji form of さっと, which JMdict marks as usually written in kana; it stays a recognition example on the 颯 card."
+    }
+  ],
+  "limits": "Aggregated by the writer from the published replay output, pool-boundary record, word-reading and typed-answer outputs and ledger of the reviewed snapshot, and the kanji and stroke trees of the content commit. Finite seeds and pools on the JVM; not a handset, font or scheduler trial."
+}
