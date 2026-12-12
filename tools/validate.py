@@ -710,6 +710,31 @@ def check_word(path: Path, meta: dict, known_words: set[str] | None = None) -> N
             err(path, f"quiz distractor '{other}' is also listed in 'quiz_exclusions'")
 
 
+def normalized_title(title: str) -> tuple[str, ...]:
+    return tuple(sorted({" ".join(part.split()).casefold() for part in title.split(";") if part.strip()}))
+
+
+def check_word_title_collisions(word_metadata: dict[str, dict]) -> None:
+    """Titles that differ only in case, spacing or segment order escape the app's exact-title deduplication."""
+    def excluded(meta: dict) -> list:
+        value = meta.get("quiz_exclusions")
+        return value if isinstance(value, list) else []
+
+    groups: dict[tuple[str, ...], list[str]] = {}
+    for word, meta in word_metadata.items():
+        if isinstance(meta.get("title"), str):
+            groups.setdefault(normalized_title(meta["title"]), []).append(word)
+    for words in groups.values():
+        words = sorted(words)
+        for index, first in enumerate(words):
+            for second in words[index + 1:]:
+                if word_metadata[first]["title"] == word_metadata[second]["title"]:
+                    continue
+                if second not in excluded(word_metadata[first]) and first not in excluded(word_metadata[second]):
+                    err(ROOT / "words" / f"{first}.md",
+                        f"title matches '{second}'; add 'quiz_exclusions: [{second}]' or sharpen one title")
+
+
 def check_word_image(path: Path, meta: dict) -> None:
     """`image` is a flat images/<name>.webp file within the size budget; `image_scene` documents it."""
     if ("image" in meta) != ("image_scene" in meta):
@@ -814,6 +839,7 @@ def main() -> int:
                 check_word_kanji_links(path, meta, body)
             check_body(path, meta, body)
             check_links(path, body)
+    check_word_title_collisions(word_metadata)
     check_kana_notes(err, articles)
     check_app_entries(err, articles)
     scene_images = check_scenes(err, ROOT, word_metadata, check_image_file)

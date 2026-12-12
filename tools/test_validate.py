@@ -812,6 +812,26 @@ class ValidateTests(unittest.TestCase):
                 self.check_card(self.word_path)
                 self.assertEqual([], validate.errors)
 
+    def test_word_title_collisions_require_a_direct_exclusion(self):
+        base = {"word": "a", "title": "Which one; which way"}
+        cases = {
+            "byte-identical (app deduplicates)": ({"title": "Which one; which way"}, {}, False),
+            "case": ({"title": "which one; which way"}, {}, True),
+            "spacing and order": ({"title": "which  way ; Which one"}, {}, True),
+            "excluded on first": ({"title": "which one; which way"}, {"quiz_exclusions": ["b"]}, False),
+            "excluded on second": ({"title": "which one; which way", "quiz_exclusions": ["a"]}, {}, False),
+            "different title": ({"title": "which one; which direction"}, {}, False),
+        }
+        for name, (second, first_extra, expect_error) in cases.items():
+            with self.subTest(name):
+                validate.errors.clear()
+                validate.check_word_title_collisions({"a": dict(base, **first_extra), "b": dict(second, word="b")})
+                self.assertEqual(expect_error, any("title matches 'b'" in e for e in validate.errors), validate.errors)
+        validate.errors.clear()
+        validate.check_word_title_collisions({"a": dict(base, quiz_exclusions="b"),
+                                              "b": dict(base, word="b", title="which way; which one")})
+        self.assert_error("title matches 'b'")
+
     def test_word_quiz_distractors_are_optional_and_validated(self):
         other_header = WORD_HEADER.replace("土地", "場所").replace("とち", "ばしょ")
         other_header = other_header.replace("[土, 地]", "[場, 所]")
