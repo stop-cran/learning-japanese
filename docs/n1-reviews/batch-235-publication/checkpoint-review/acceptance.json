@@ -1,0 +1,132 @@
+{
+  "approved": true,
+  "snapshot": "2384dd1714d6221edc68c7feff196fd7792efbf9",
+  "contentCommit": "a2953c1951fbfbb692cfed1da1447ec81397830f",
+  "draftSha256": "9df884d38d78b52544fd18fe5e7c148611ad53129f3307265d4807704bc75f5c",
+  "reviews": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b235-checkpoint-v2-reviews/consistency-8c6767eca229-receipt.json",
+      "receiptSha256": "5d923170d0c3a1b4bb0626a5d7a8d516efac1448dd7e3f506ae3d20978c43d62",
+      "boundary": "b235-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "9df884d38d78b52544fd18fe5e7c148611ad53129f3307265d4807704bc75f5c",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 13
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 13
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b235-checkpoint-v2-reviews/comprehensibility-c86a189b7322-receipt.json",
+      "receiptSha256": "4ad2fa94612871095ab03e8f826ef00b37ad3436d564d3a4e7d6caee4dc7679f",
+      "boundary": "b235-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "9df884d38d78b52544fd18fe5e7c148611ad53129f3307265d4807704bc75f5c",
+      "observedResponseModels": {
+        "gemini-4-neon": 13
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 13
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewStages": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b235-checkpoint-v2-reviews/consistency-8c6767eca229-receipt.json",
+      "receiptSha256": "5d923170d0c3a1b4bb0626a5d7a8d516efac1448dd7e3f506ae3d20978c43d62",
+      "boundary": "b235-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "9df884d38d78b52544fd18fe5e7c148611ad53129f3307265d4807704bc75f5c",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 13
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 13
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b235-checkpoint-v2-reviews/comprehensibility-c86a189b7322-receipt.json",
+      "receiptSha256": "4ad2fa94612871095ab03e8f826ef00b37ad3436d564d3a4e7d6caee4dc7679f",
+      "boundary": "b235-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "9df884d38d78b52544fd18fe5e7c148611ad53129f3307265d4807704bc75f5c",
+      "observedResponseModels": {
+        "gemini-4-neon": 13
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 13
+      },
+      "reportArtifacts": 2,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "start": "2026-12-12T10:10:16.693Z",
+      "end": "2026-12-12T10:11:25.879Z"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "start": "2026-12-12T10:14:41.787Z",
+      "end": "2026-12-12T10:17:03.089Z"
+    }
+  ],
+  "openFindings": [],
+  "findings": [
+    {
+      "facet": "consistency",
+      "id": "F1",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "e01d8daecc2964f96df3fff81941f281f160840a35ad03457fe106620d6af542",
+      "issue": "'…is mainly a word to recognize, most often in the phrase 前途遼遠 (ぜんとりょうえん)…': 02-06 support 前途遼遠 as an example phrase and a phrase to recognize, not as the most frequent context of 遼遠; no packet file gives comparative usage frequency.",
+      "decision": "Applied as the reviewer proposed: 'most often in the phrase' became 'for example in the phrase'. No article change or new research; the 遼遠 article already introduces 前途遼遠 with 'for example' (06)."
+    }
+  ],
+  "optional": [
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(1) Give 字通 a reading on its single mention in the kanji-exercise paragraph, as the other named works are identified.",
+      "decision": "Now '字通 (じつう)'. The reading comes from 06, where the 郁郁 Meaning text writes '字通 (じつう)'; no description beyond the reading was added because 02-06 supply none."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(2) The kanji-exercise paragraph says the exercises 'practice' リョウ, イク and セン, while Quiz limits calls them 'the three selected readings'.",
+      "decision": "The paragraph now opens 'The kanji exercises practice three selected readings: …', matching 05's readingSplit.selected (遼 リョウ, 郁 イク, 銑 セン)."
+    }
+  ],
+  "packets": [
+    {
+      "folder": "b235-checkpoint-v2-review-2384dd1714d6",
+      "label": "packet",
+      "inventorySha256": "8592d091315dc5ed2b4d91692c12a229977c88409e96f812fa5a8472105ccc36"
+    }
+  ],
+  "reviewLimits": [
+    "Two independent wording facets reviewed in sequence, each on the first draft and then on the revised draft with the actual first-to-revised edits. These are not new article, package or device reviews.",
+    "The first-round consistency review was NEEDS FIX on one Low support gap; the first-round comprehensibility review was CLEAN with two optional suggestions. Each was written without seeing the other's report. The revised-draft requests told each reviewer which edits came from the other facet; neither saw the other's report.",
+    "In both rounds each reviewer sent its report with send_session_message and then ended its turn with a byte-identical task-completion summary, so each receipt binds two copies of one report.",
+    "06-article-evidence.json is writer-computed from the two public commits; 02-05 come from the published closure, ledger, delivery receipts and replay evidence.",
+    "The writer verified the GitHub signatures, exact-SHA CI and unauthenticated downloads separately; the wording reviewers did not repeat those operations."
+  ],
+  "writerAdjudication": {
+    "source": "b235-checkpoint-adjudication.json",
+    "sha256": "4397a7a76279299cd9024cc8a34f60205ac7fee06ceec3910c3b511730b2112c"
+  }
+}

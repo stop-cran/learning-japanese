@@ -1,0 +1,66 @@
+{
+  "approved": true,
+  "snapshot": "2384dd1714d6221edc68c7feff196fd7792efbf9",
+  "contentCommit": "a2953c1951fbfbb692cfed1da1447ec81397830f",
+  "draftSha256": "9df884d38d78b52544fd18fe5e7c148611ad53129f3307265d4807704bc75f5c",
+  "firstDraftSha256": "e01d8daecc2964f96df3fff81941f281f160840a35ad03457fe106620d6af542",
+  "reviews": [
+    {
+      "facet": "consistency",
+      "actualResponseAndUsageModel": "gpt-6.1-sol",
+      "disposition": "accepted",
+      "receiptSha256": "5d923170d0c3a1b4bb0626a5d7a8d516efac1448dd7e3f506ae3d20978c43d62",
+      "reportSha256": [
+        "99e4b3ac920a19d3669ca7b4f521d5d24e866b8133b0f28b0903dcb0181add2c",
+        "99e4b3ac920a19d3669ca7b4f521d5d24e866b8133b0f28b0903dcb0181add2c"
+      ],
+      "firstRoundReportSha256": "9da4da937634aaf414c55d615e8d3917be88acb1a400ad58906a33e89a0ed82a",
+      "firstRoundReceiptSha256": "9b83dae7f6f9abddf12100671e3f89648dcdf1e4ba4b37c93e57deede7033486"
+    },
+    {
+      "facet": "comprehensibility",
+      "actualResponseAndUsageModel": "gemini-4-neon",
+      "disposition": "accepted",
+      "receiptSha256": "4ad2fa94612871095ab03e8f826ef00b37ad3436d564d3a4e7d6caee4dc7679f",
+      "reportSha256": [
+        "5204759c09dc464883a6c64099799b905f1e28ffc30f65909e5206c308adad76",
+        "5204759c09dc464883a6c64099799b905f1e28ffc30f65909e5206c308adad76"
+      ],
+      "firstRoundReportSha256": "2fa03b0dbb55bd8539b9292643211cf1c1e0d0b08bda4e8a88892f54b93233cb",
+      "firstRoundReceiptSha256": "4ae62b991e42530866063b828409014726842da018e94e8889161848cf4ef6b1"
+    }
+  ],
+  "findings": [
+    {
+      "facet": "consistency",
+      "id": "F1",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "e01d8daecc2964f96df3fff81941f281f160840a35ad03457fe106620d6af542",
+      "issue": "'…is mainly a word to recognize, most often in the phrase 前途遼遠 (ぜんとりょうえん)…': 02-06 support 前途遼遠 as an example phrase and a phrase to recognize, not as the most frequent context of 遼遠; no packet file gives comparative usage frequency.",
+      "decision": "Applied as the reviewer proposed: 'most often in the phrase' became 'for example in the phrase'. No article change or new research; the 遼遠 article already introduces 前途遼遠 with 'for example' (06)."
+    }
+  ],
+  "openFindings": [],
+  "optional": [
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(1) Give 字通 a reading on its single mention in the kanji-exercise paragraph, as the other named works are identified.",
+      "decision": "Now '字通 (じつう)'. The reading comes from 06, where the 郁郁 Meaning text writes '字通 (じつう)'; no description beyond the reading was added because 02-06 supply none."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(2) The kanji-exercise paragraph says the exercises 'practice' リョウ, イク and セン, while Quiz limits calls them 'the three selected readings'.",
+      "decision": "The paragraph now opens 'The kanji exercises practice three selected readings: …', matching 05's readingSplit.selected (遼 リョウ, 郁 イク, 銑 セン)."
+    }
+  ],
+  "reviewLimits": [
+    "Two independent wording facets reviewed in sequence, each on the first draft and then on the revised draft with the actual first-to-revised edits. These are not new article, package or device reviews.",
+    "The first-round consistency review was NEEDS FIX on one Low support gap; the first-round comprehensibility review was CLEAN with two optional suggestions. Each was written without seeing the other's report. The revised-draft requests told each reviewer which edits came from the other facet; neither saw the other's report.",
+    "In both rounds each reviewer sent its report with send_session_message and then ended its turn with a byte-identical task-completion summary, so each receipt binds two copies of one report.",
+    "06-article-evidence.json is writer-computed from the two public commits; 02-05 come from the published closure, ledger, delivery receipts and replay evidence.",
+    "The writer verified the GitHub signatures, exact-SHA CI and unauthenticated downloads separately; the wording reviewers did not repeat those operations."
+  ]
+}
