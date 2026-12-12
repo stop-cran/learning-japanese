@@ -2,9 +2,10 @@
 """Validate kanji/, words/, articles/ and strokes/ of this content repo.
 
 Usage: python tools/validate.py
-Requires: pip install pyyaml
+Requires: pip install pyyaml markdown-it-py==4.3.0
 Exit code 1 when any error is found.
 """
+import functools
 import json
 import math
 import re
@@ -26,6 +27,23 @@ KOTLIN_WHITESPACE = ("\t\n\v\f\r\x1c\x1d\x1e\x1f \u00a0\u1680"
                      "\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
                      "\u2028\u2029\u202f\u205f\u3000")
 LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)")
+ATX_MARKER = re.compile(r"^ {0,3}#{1,6}(?=[ \t]|$)", re.M)
+SCHEME_URL = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*:[^\s()<>\[\]]*")
+# Cheap pre-filter: a "](" whose destination reaches a "(" before any ")".
+APP_PAREN_HINT = re.compile(r"\]\([^)]*\(")
+# Unicode 13 Other_Alphabetic symbols (circled and squared Latin letters): GitHub keeps them in anchors.
+ALPHABETIC_SYMBOLS = ((0x24B6, 0x24E9), (0x1F130, 0x1F149), (0x1F150, 0x1F169), (0x1F170, 0x1F189))
+# The app's Markdown.kt (kanji-cards-android 2919dd40). Java's \s and . differ from Python's.
+JAVA_SPACE = "[ \t\n\x0b\f\r]"
+JAVA_DOT = "[^\n\r\x85\u2028\u2029]"
+APP_HEADING = re.compile(f"(#{{1,6}}){JAVA_SPACE}+({JAVA_DOT}*?){JAVA_SPACE}*#*{JAVA_SPACE}*")
+APP_BULLET = re.compile(f"({JAVA_SPACE}*)[-*+]{JAVA_SPACE}+({JAVA_DOT}*)")
+APP_NUMBERED = re.compile(f"({JAVA_SPACE}*)([0-9]+)[.)]{JAVA_SPACE}+({JAVA_DOT}*)")
+APP_TABLE_SEP = re.compile(f"{JAVA_SPACE}*\\|?{JAVA_SPACE}*:?-{{2,}}:?{JAVA_SPACE}*"
+                           f"(?:\\|{JAVA_SPACE}*:?-{{2,}}:?{JAVA_SPACE}*)*\\|?{JAVA_SPACE}*")
+APP_ESCAPABLE = "\\`*_{}[]()#+-.!|>"
+APP_MAX_DEPTH = 8
+APP_MAX_LABEL = 2_000
 KANA = re.compile(r"^[ぁ-ゟァ-ヿー.\-]+$")
 RAW_HTML = re.compile(r"<\s*/?\s*(script|iframe|style|object|embed|img|a|div|span|svg)\b", re.I)
 
@@ -487,7 +505,6 @@ def check_body(path: Path, meta: dict, body: str) -> None:
 
 def check_links(path: Path, body: str) -> None:
     imported_dirs = {(ROOT / folder).resolve() for folder in ("kanji", "words", "articles")}
-    imported_source = path.parent.resolve() in imported_dirs
     if RAW_HTML.search(body):
         err(path, "raw HTML is not allowed")
     for target in LINK.findall(body):
@@ -496,17 +513,263 @@ def check_links(path: Path, body: str) -> None:
         if re.match(r"[a-z][a-z0-9+.-]*:", target, re.I):
             err(path, f"unsupported link scheme: {target}")
             continue
-        file_part = unquote(target.split("#", 1)[0])
-        if not file_part.endswith(".md"):
-            err(path, f"link must target a .md file: {target}")
-            continue
-        target_path = (path.parent / file_part).resolve()
-        if imported_source and target_path.parent not in imported_dirs:
-            err(path, f"relative link targets non-imported content: {target}; "
+        problem = relative_link_problem(path, target, unquote(target.split("#", 1)[0]), imported_dirs)
+        if problem:
+            err(path, problem)
+    if APP_PAREN_HINT.search(body):
+        for target in app_link_targets(body):
+            if "(" in target:
+                err(path, f"link target contains '(': the app ends a link at the first ')', "
+                    f"so percent-encode parentheses as %28 and %29: {target}")
+    check_link_fragments(path, body, imported_dirs)
+
+
+def relative_link_problem(path: Path, target: str, file_part: str, imported_dirs: set[Path]) -> str | None:
+    if not file_part.endswith(".md"):
+        return f"link must target a .md file: {target}"
+    target_path = (path.parent / file_part).resolve()
+    if path.parent.resolve() in imported_dirs and target_path.parent not in imported_dirs:
+        return (f"relative link targets non-imported content: {target}; "
                 "use a kanji/, words/, or articles/ page, or an HTTPS source")
+    if not target_path.is_file():
+        return f"broken link: {target}"
+    return None
+
+
+def kotlin_trim(text: str) -> str:
+    return text.strip(KOTLIN_WHITESPACE)
+
+
+def app_link_targets(text: str) -> list[str]:
+    """Link destinations as the app's Markdown.kt reads them: outside its ``` fences and code spans, cut at the first ')'."""
+    targets: list[str] = []
+    app_blocks(text.split("\n"), 0, targets)
+    return targets
+
+
+def app_rule(trimmed: str) -> bool:
+    return len(trimmed) >= 3 and set(trimmed) == {"-"}
+
+
+def app_continues_item(line: str) -> bool:
+    trimmed = kotlin_trim(line)
+    return bool(trimmed) and not (APP_BULLET.fullmatch(line) or APP_NUMBERED.fullmatch(line)
+                                  or trimmed.startswith(("|", ">", "```")) or APP_HEADING.fullmatch(trimmed)
+                                  or app_rule(trimmed))
+
+
+def app_cells(row: str) -> list[str]:
+    cells, current, index = [], [], 0
+    text = kotlin_trim(row).removeprefix("|").removesuffix("|")
+    while index < len(text):
+        if text.startswith("\\|", index):
+            current.append("|")
+            index += 2
             continue
-        if not target_path.is_file():
-            err(path, f"broken link: {target}")
+        if text[index] == "|":
+            cells.append(kotlin_trim("".join(current)))
+            current = []
+        else:
+            current.append(text[index])
+        index += 1
+    return cells + [kotlin_trim("".join(current))]
+
+
+def app_blocks(lines: list[str], depth: int, targets: list[str]) -> None:
+    paragraph: list[str] = []
+
+    def flush() -> None:
+        if paragraph:
+            app_inline(" ".join(kotlin_trim(line) for line in paragraph), 0, targets)
+        paragraph.clear()
+
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        trimmed = kotlin_trim(line)
+        heading = APP_HEADING.fullmatch(trimmed)
+        bullet, numbered = APP_BULLET.fullmatch(line), APP_NUMBERED.fullmatch(line)
+        item = bullet.group(2) if bullet else numbered.group(3) if numbered else None
+        if not trimmed:
+            flush()
+            index += 1
+        elif trimmed.startswith("```"):
+            flush()
+            index += 1
+            while index < len(lines) and not kotlin_trim(lines[index]).startswith("```"):
+                index += 1
+            index += 1
+        elif app_rule(trimmed):
+            flush()
+            index += 1
+        elif heading:
+            flush()
+            app_inline(heading.group(2), 0, targets)
+            index += 1
+        elif trimmed.startswith(">") and depth < APP_MAX_DEPTH:
+            flush()
+            inner = []
+            while index < len(lines) and kotlin_trim(lines[index]).startswith(">"):
+                inner.append(kotlin_trim(lines[index]).removeprefix(">").removeprefix(" "))
+                index += 1
+            app_blocks(inner, depth + 1, targets)
+        elif trimmed.startswith("|") and index + 1 < len(lines) and APP_TABLE_SEP.fullmatch(lines[index + 1]):
+            flush()
+            cells = app_cells(trimmed)
+            index += 2
+            while index < len(lines) and kotlin_trim(lines[index]).startswith("|"):
+                cells += app_cells(lines[index])
+                index += 1
+            for cell in cells:
+                app_inline(cell, 0, targets)
+        elif item is not None:
+            flush()
+            parts = [item]
+            index += 1
+            while index < len(lines) and app_continues_item(lines[index]):
+                parts.append(kotlin_trim(lines[index]))
+                index += 1
+            app_inline(" ".join(parts), 0, targets)
+        else:
+            paragraph.append(line)
+            index += 1
+    flush()
+
+
+def app_closing_bracket(text: str, start: int) -> int:
+    depth = 0
+    for index in range(start, min(len(text), start + APP_MAX_LABEL)):
+        if text[index] == "[":
+            depth += 1
+        elif text[index] == "]":
+            depth -= 1
+            if depth == 0:
+                return index
+    return -1
+
+
+def app_inline(text: str, depth: int, targets: list[str]) -> None:
+    index = 0
+    while index < len(text):
+        char = text[index]
+        if char == "\\" and index + 1 < len(text) and text[index + 1] in APP_ESCAPABLE:
+            index += 2
+        elif depth < APP_MAX_DEPTH and text.startswith("**", index):
+            end = text.find("**", index + 2)
+            if end > index + 2:
+                app_inline(text[index + 2:end], depth + 1, targets)
+                index = end + 2
+            else:
+                index += 1
+        elif (depth < APP_MAX_DEPTH and char == "*" and index + 1 < len(text)
+              and text[index + 1] not in KOTLIN_WHITESPACE):
+            end = index + 1
+            while end < len(text) and not (text[end] == "*" and text[end - 1] not in KOTLIN_WHITESPACE
+                                           and not text.startswith("**", end)):
+                end += 1
+            if end < len(text):
+                app_inline(text[index + 1:end], depth + 1, targets)
+                index = end + 1
+            else:
+                index += 1
+        elif char == "`":
+            end = text.find("`", index + 1)
+            index = end + 1 if end > index else index + 1
+        elif depth < APP_MAX_DEPTH and char == "[":
+            close = app_closing_bracket(text, index)
+            end = (text.find(")", close + 2)
+                   if close > 0 and close + 1 < len(text) and text[close + 1] == "(" else -1)
+            if end > 0:
+                targets.append(text[close + 2:end])
+                app_inline(text[index + 1:close], depth + 1, targets)
+                index = end + 1
+            else:
+                index += 1
+        else:
+            index += 1
+
+
+@functools.cache
+def github_markdown():
+    from markdown_it import MarkdownIt
+    return MarkdownIt("commonmark", {"html": True}).enable("table")
+
+
+def slug_keeps(char: str) -> bool:
+    category = unicodedata.category(char)
+    return (char in " -" or category[0] in "LM" or category in ("Nd", "Nl", "Pc")
+            or any(start <= ord(char) <= end for start, end in ALPHABETIC_SYMBOLS))
+
+
+def github_slug(text: str) -> str:
+    """github-slugger's rule, as GitHub derives heading anchors: lower-case, then keep only letters,
+    marks, decimal and letter numbers, connector punctuation, '-' and spaces; spaces become '-'."""
+    return "".join(filter(slug_keeps, text.lower())).replace(" ", "-")
+
+
+@functools.lru_cache(maxsize=None)
+def heading_anchors(body: str) -> frozenset[str]:
+    """GitHub's anchors for every heading (ATX or Setext, at any nesting), with -1, -2, … for repeats."""
+    tokens = github_markdown().parse(body)
+    anchors: set[str] = set()
+    occurrences: dict[str, int] = {}
+    for index, token in enumerate(tokens):
+        if token.type != "heading_open":
+            continue
+        text = "".join(child.content if child.type in ("text", "code_inline")
+                       else "\n" if child.type in ("softbreak", "hardbreak") else ""
+                       for child in tokens[index + 1].children or ())
+        base = anchor = github_slug(text)
+        while anchor in occurrences:
+            occurrences[base] += 1
+            anchor = f"{base}-{occurrences[base]}"
+        occurrences[anchor] = 0
+        anchors.add(anchor)
+    return frozenset(anchors)
+
+
+def github_link_targets(body: str) -> list[str]:
+    """Destinations of the links GitHub renders: not inside code, escaped brackets or image text."""
+    return [child.attrGet("href") for token in github_markdown().parse(body) if token.type == "inline"
+            for child in token.children or () if child.type == "link_open"]
+
+
+def rendered_body(path: Path) -> str:
+    """The Markdown that parse() passes on for path, without reporting its errors again."""
+    count = len(errors)
+    _, body = parse(path)
+    del errors[count:]
+    return body
+
+
+def check_link_fragments(path: Path, body: str, imported_dirs: set[Path]) -> None:
+    """A relative or same-page #fragment in a link GitHub renders must name a heading anchor of its target.
+
+    Raw HTML is not allowed, so headings are the only anchors. The app drops fragments, so this proves the anchor
+    exists for GitHub readers; it does not render anything or show that any reader scrolls there."""
+    # Skip pages without a '#' that could start a relative fragment: one that is not an ATX heading marker or part
+    # of a URL with a scheme. Escapes (\#) and references (&#35;) keep their '#'; &num; is the one that does not.
+    if "&num;" not in body and "#" not in SCHEME_URL.sub("", ATX_MARKER.sub("", body)):
+        return
+    checked = {unquote(target) for target in LINK.findall(body)}
+    for href in github_link_targets(body):
+        file_part, _, fragment = href.partition("#")
+        if not fragment or re.match(r"[a-z][a-z0-9+.-]*:", href, re.I):
+            continue
+        target = unquote(href)
+        if file_part:
+            file_part = unquote(file_part)
+            problem = relative_link_problem(path, target, file_part, imported_dirs)
+            if problem:
+                # The LINK loop above reports the forms it reads; report the rest (nested labels, references).
+                if target not in checked:
+                    err(path, problem)
+                continue
+            anchors = heading_anchors(rendered_body((path.parent / file_part).resolve()))
+        else:
+            anchors = heading_anchors(body)
+        if unquote(fragment) not in anchors:
+            err(path, f"link fragment matches no heading in its target: {target}")
 
 
 def is_int32(value) -> bool:
