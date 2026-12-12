@@ -74,12 +74,14 @@ closed. The app opens the series from its Kana section and starting guide
 ([kanji-cards-android#194](https://github.com/stop-cran/kanji-cards-android/issues/194), closed), using the optional
 `app_entry: writing-system` marker on the overview article (see the
 [content format](docs/content-format.md#article-app-entries)). The acceptance evidence is bounded Android emulator (API 35)
-checks. A physical-phone check and heard-audio acceptance are **not** claimed. The integration record's TalkBack step 7 is
-still marked PARTIAL and deferred (see its *Native evidence*). The deferred list-link fix,
+checks. A physical-phone check and heard-audio acceptance are **not** claimed. The list-link fix,
 [kanji-cards-android#199](https://github.com/stop-cran/kanji-cards-android/issues/199), was closed on 2026-12-12 after
-[kanji-cards-android#201](https://github.com/stop-cran/kanji-cards-android/pull/201) merged, on emulator evidence only:
-TalkBack logs, no audible speech, no physical device. Updating step 7 is a separate owner decision. Whole-article TalkBack
-reading order remains open in [kanji-cards-android#200](https://github.com/stop-cran/kanji-cards-android/issues/200).
+[kanji-cards-android#201](https://github.com/stop-cran/kanji-cards-android/pull/201) merged. The integration record's
+[2026-12-12 entry](docs/writing-system/series-integration.md#2026-12-12-list-fix-landed-step-7-remains-partial) records that
+fix and keeps TalkBack step 7 PARTIAL. Its evidence is API 35 emulator checks only, with speech read from TalkBack logs, not
+heard, and no physical phone. Whole-article TalkBack reading order remains open in
+[kanji-cards-android#200](https://github.com/stop-cran/kanji-cards-android/issues/200), and full-title speech for every
+link is not established.
 
 ### Kana notes
 

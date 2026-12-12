@@ -59,14 +59,15 @@ provenance, so do not compare them as if they came from the same source:
   this reorganization.
 - **Local draft working tree.** `python tools/check_content_budget.py` was run on a Windows worktree of the same commit with
   the reorganized root README, not yet published. That checkout has `core.autocrlf=true`, so text files are measured with
-  CRLF line endings. This is not a downloaded public ZIP.
+  CRLF line endings. This is not a downloaded public ZIP. The draft also merges `a9cf4c0`, which changes only export-ignored
+  `.github/` and `docs/` files, so the measured exportable tree is still `af174fc` plus the new README.
 
 | Measure | Verified public ZIP (`af174fc`, CI run 48991765845) | Local draft working tree (`af174fc` + README reorganization, CRLF) |
 | --- | --- | --- |
 | Files / archive entries | 11,750 / 11,766 | 11,750 / 11,766 |
 | Retained bytes reported by the legacy checker/receipt (excludes `reading/`) | 61,168,253 (about 58.3 MiB) | 61,832,261 (about 59.0 MiB) |
-| Inflated bytes | 61,620,437 | 62,245,290 |
-| ZIP bytes | 39,864,982 (downloaded) | 39,155,176 (local compression estimate) |
+| Inflated bytes | 61,620,437 | 62,245,411 |
+| ZIP bytes | 39,864,982 (downloaded) | 39,155,202 (local compression estimate) |
 | Listening-task media bytes | 5,893,167 | 5,893,167 |
 | Legacy ZIP warnings | none | none |
 
