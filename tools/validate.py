@@ -27,9 +27,9 @@ KOTLIN_WHITESPACE = ("\t\n\v\f\r\x1c\x1d\x1e\x1f \u00a0\u1680"
                      "\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
                      "\u2028\u2029\u202f\u205f\u3000")
 LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)")
-# Cheap pre-filters: a fragment destination ("x.md#", or "#" after "(", "<" or a reference definition's ":"),
-# and a "](" whose destination reaches a "(" before any ")".
-FRAGMENT_HINT = re.compile(r"\.md\\?#|[(<:][ \t]*\n?[ \t]*\\?#")
+ATX_MARKER = re.compile(r"^ {0,3}#{1,6}(?=[ \t]|$)", re.M)
+SCHEME_URL = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*:[^\s()<>\[\]]*")
+# Cheap pre-filter: a "](" whose destination reaches a "(" before any ")".
 APP_PAREN_HINT = re.compile(r"\]\([^)]*\(")
 # Unicode 13 Other_Alphabetic symbols (circled and squared Latin letters): GitHub keeps them in anchors.
 ALPHABETIC_SYMBOLS = ((0x24B6, 0x24E9), (0x1F130, 0x1F149), (0x1F150, 0x1F169), (0x1F170, 0x1F189))
@@ -505,7 +505,6 @@ def check_body(path: Path, meta: dict, body: str) -> None:
 
 def check_links(path: Path, body: str) -> None:
     imported_dirs = {(ROOT / folder).resolve() for folder in ("kanji", "words", "articles")}
-    imported_source = path.parent.resolve() in imported_dirs
     if RAW_HTML.search(body):
         err(path, "raw HTML is not allowed")
     for target in LINK.findall(body):
@@ -514,23 +513,27 @@ def check_links(path: Path, body: str) -> None:
         if re.match(r"[a-z][a-z0-9+.-]*:", target, re.I):
             err(path, f"unsupported link scheme: {target}")
             continue
-        file_part = unquote(target.split("#", 1)[0])
-        if not file_part.endswith(".md"):
-            err(path, f"link must target a .md file: {target}")
-            continue
-        target_path = (path.parent / file_part).resolve()
-        if imported_source and target_path.parent not in imported_dirs:
-            err(path, f"relative link targets non-imported content: {target}; "
-                "use a kanji/, words/, or articles/ page, or an HTTPS source")
-            continue
-        if not target_path.is_file():
-            err(path, f"broken link: {target}")
+        problem = relative_link_problem(path, target, unquote(target.split("#", 1)[0]), imported_dirs)
+        if problem:
+            err(path, problem)
     if APP_PAREN_HINT.search(body):
         for target in app_link_targets(body):
             if "(" in target:
                 err(path, f"link target contains '(': the app ends a link at the first ')', "
                     f"so percent-encode parentheses as %28 and %29: {target}")
-    check_link_fragments(path, body)
+    check_link_fragments(path, body, imported_dirs)
+
+
+def relative_link_problem(path: Path, target: str, file_part: str, imported_dirs: set[Path]) -> str | None:
+    if not file_part.endswith(".md"):
+        return f"link must target a .md file: {target}"
+    target_path = (path.parent / file_part).resolve()
+    if path.parent.resolve() in imported_dirs and target_path.parent not in imported_dirs:
+        return (f"relative link targets non-imported content: {target}; "
+                "use a kanji/, words/, or articles/ page, or an HTTPS source")
+    if not target_path.is_file():
+        return f"broken link: {target}"
+    return None
 
 
 def kotlin_trim(text: str) -> str:
@@ -739,30 +742,34 @@ def rendered_body(path: Path) -> str:
     return body
 
 
-def check_link_fragments(path: Path, body: str) -> None:
+def check_link_fragments(path: Path, body: str, imported_dirs: set[Path]) -> None:
     """A relative or same-page #fragment in a link GitHub renders must name a heading anchor of its target.
 
     Raw HTML is not allowed, so headings are the only anchors. The app drops fragments, so this proves the anchor
     exists for GitHub readers; it does not render anything or show that any reader scrolls there."""
-    if not FRAGMENT_HINT.search(body):
+    # Skip pages without a '#' that could start a relative fragment: one that is not an ATX heading marker or part
+    # of a URL with a scheme. Escapes (\#) and references (&#35;) keep their '#'; &num; is the one that does not.
+    if "&num;" not in body and "#" not in SCHEME_URL.sub("", ATX_MARKER.sub("", body)):
         return
-    imported_dirs = {(ROOT / folder).resolve() for folder in ("kanji", "words", "articles")}
-    imported_source = path.parent.resolve() in imported_dirs
+    checked = {unquote(target) for target in LINK.findall(body)}
     for href in github_link_targets(body):
         file_part, _, fragment = href.partition("#")
         if not fragment or re.match(r"[a-z][a-z0-9+.-]*:", href, re.I):
             continue
+        target = unquote(href)
         if file_part:
             file_part = unquote(file_part)
-            target_path = (path.parent / file_part).resolve()
-            if (not file_part.endswith(".md") or not target_path.is_file()
-                    or imported_source and target_path.parent not in imported_dirs):
+            problem = relative_link_problem(path, target, file_part, imported_dirs)
+            if problem:
+                # The LINK loop above reports the forms it reads; report the rest (nested labels, references).
+                if target not in checked:
+                    err(path, problem)
                 continue
-            anchors = heading_anchors(rendered_body(target_path))
+            anchors = heading_anchors(rendered_body((path.parent / file_part).resolve()))
         else:
             anchors = heading_anchors(body)
         if unquote(fragment) not in anchors:
-            err(path, f"link fragment matches no heading in its target: {unquote(href)}")
+            err(path, f"link fragment matches no heading in its target: {target}")
 
 
 def is_int32(value) -> bool:

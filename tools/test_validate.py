@@ -1543,13 +1543,28 @@ class ValidateTests(unittest.TestCase):
                     f"```markdown\n[Degree]({stale})\n```", f"~~~~\n```\n[Degree]({stale})\n~~~~",
                     f"Example:\n\n    [Degree]({stale})\n", f"Write \\[Degree]({stale}).")
         live = (f"An unmatched ` tick leaves [Degree]({stale}) live.", f"[the [nested] label]({stale})",
-                f"# Heading `\n[Degree]({stale}) `\n")
+                f"# Heading `\n[Degree]({stale}) `\n", "[Degree][s]\n\n[s]: ../articles/degree.md&#35;old-heading",
+                "[Degree][s]\n\n[s]: ../articles/degree.md&num;old-heading",
+                "[Degree](../articles/degree%2Emd#old-heading)", f"https://example.org/a#b[Degree]({stale})")
         for body in examples + live:
             with self.subTest(body=body):
                 validate.errors.clear()
                 validate.check_links(self.word_path, body)
                 self.assertEqual([f"words/土地.md: link fragment matches no heading in its target: {stale}"]
                                  if body in live else [], validate.errors)
+
+    def test_link_fragment_check_reports_missing_targets_of_links_the_legacy_scan_misses(self):
+        for body, target in (("[the [nested] label](missing.md#part)", "missing.md#part"),
+                             ("[Degree][s]\n\n[s]: missing.md#part", "missing.md#part"),
+                             ("[the [nested] label](../docs/x.md#part)", "../docs/x.md#part")):
+            with self.subTest(body=body):
+                validate.errors.clear()
+                validate.check_links(self.word_path, body)
+                self.assertEqual(1, len(validate.errors), validate.errors)
+                self.assertIn(target, validate.errors[0])
+        validate.errors.clear()
+        validate.check_links(self.word_path, "[plain](missing.md#part)")
+        self.assertEqual(["words/土地.md: broken link: missing.md#part"], validate.errors)
 
     def test_link_targets_must_percent_encode_parentheses_where_the_app_reads_a_link(self):
         link = "[を](https://en.wikipedia.org/wiki/Wo_(kana))"
