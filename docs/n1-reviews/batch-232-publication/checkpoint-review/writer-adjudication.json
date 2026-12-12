@@ -1,0 +1,100 @@
+{
+  "approved": true,
+  "snapshot": "ff2aa54997cd3b2b1656d0c8ff477cb42b39dcb4",
+  "contentCommit": "7fc72caf9bc404d9116e328bb8e685ed2dde3318",
+  "draftSha256": "96d44a2b1613b350fc7c949cc1f5a96ed5636367e35cb6e0367408deb69854d9",
+  "firstDraftSha256": "c45d43f67bbd2634363b4ec4bae105ae1dc5cdd5dd81860ca4ebfbc90ff511da",
+  "reviews": [
+    {
+      "facet": "consistency",
+      "actualResponseAndUsageModel": "gpt-6.1-sol",
+      "disposition": "accepted",
+      "receiptSha256": "224f1d18f4216fc13b1845ee5090da97fb4c6b65e95a87894fd3b8c842fc391f",
+      "reportSha256": [
+        "795634cf3dff5a46e2c5be081966015fc64b770cc2cb668bad2a78914140469d"
+      ],
+      "firstRoundReportSha256": "bbf5cf9fc239b3f9018b440235f8702773dde379f67f651ba82ed85aed54ea69"
+    },
+    {
+      "facet": "comprehensibility",
+      "actualResponseAndUsageModel": "gemini-4-neon",
+      "disposition": "accepted",
+      "receiptSha256": "06173963076df45dbaa42da6287ad62d9d52fccb38c2dcaef1c83a6769afc560",
+      "reportSha256": [
+        "fb79a63a64e76b421ad7eb3dea37878de09a80dd3e2c3c9a0294db9d67960908"
+      ],
+      "firstRoundReportSha256": "167debfbd8d0ec496b40997e769cb93c73cc81a3b3498de695caf14e87aa633d"
+    }
+  ],
+  "findings": [
+    {
+      "facet": "consistency",
+      "id": "F1",
+      "severity": "Low (P3)",
+      "status": "resolved",
+      "originalDraftSha256": "c45d43f67bbd2634363b4ec4bae105ae1dc5cdd5dd81860ca4ebfbc90ff511da",
+      "issue": "'It again found ... and withdrew the finding, as in B230 and B231, because ...': 04 supplies no B230 disposition.",
+      "decision": "The sentence now reads 'It found that the old hand-off linter rejects the optional `phonetic` field and `phonetic-compound` tag on the new cards, as it does on the published B231 cards 萌, 萩, 葵, 蒼 and 蓮, and withdrew the finding because the current content format documents both.' 04 (findings, l1-phonetic-lint) records the same lean-linter errors on those published B231 controls; 'again' and 'as in B230 and B231' were removed."
+    },
+    {
+      "facet": "consistency",
+      "id": "F2",
+      "severity": "Low (P3)",
+      "status": "resolved",
+      "originalDraftSha256": "c45d43f67bbd2634363b4ec4bae105ae1dc5cdd5dd81860ca4ebfbc90ff511da",
+      "issue": "'Android font coverage for such characters is tracked in stop-cran/kanji-cards-android#147': no packet file establishes the issue's identity, scope or status.",
+      "decision": "The sentence now reads 'The changed 学 card keeps an inherited rare code point, U+2E8D (⺍), in its look-alike note; these trials do not show whether Android fonts display it.' 04 (limits) records the inherited U+2E8D and 06 quotes kanji/学.md's look-alike line; the issue reference was removed rather than adding an unreviewed external record."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F1",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "c45d43f67bbd2634363b4ec4bae105ae1dc5cdd5dd81860ca4ebfbc90ff511da",
+      "issue": "The same B230/B231 comparison: 04 mentions B231 only as published control cards, not as prior withdrawals.",
+      "decision": "The sentence now reads 'It found that the old hand-off linter rejects the optional `phonetic` field and `phonetic-compound` tag on the new cards, as it does on the published B231 cards 萌, 萩, 葵, 蒼 and 蓮, and withdrew the finding because the current content format documents both.' 04 (findings, l1-phonetic-lint) records the same lean-linter errors on those published B231 controls; 'again' and 'as in B230 and B231' were removed."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F2",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "c45d43f67bbd2634363b4ec4bae105ae1dc5cdd5dd81860ca4ebfbc90ff511da",
+      "issue": "The same unsupported stop-cran/kanji-cards-android#147 reference.",
+      "decision": "The sentence now reads 'The changed 学 card keeps an inherited rare code point, U+2E8D (⺍), in its look-alike note; these trials do not show whether Android fonts display it.' 04 (limits) records the inherited U+2E8D and 06 quotes kanji/学.md's look-alike line; the issue reference was removed rather than adding an unreviewed external record."
+    }
+  ],
+  "openFindings": [],
+  "optional": [
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(1) 'A wrong option ... and a correct answer could be marked wrong' refers to the same option twice.",
+      "decision": "Now '... could then count as a reading of the kanji in those sources, so a choice that is valid there could be marked wrong', matching the 蘭 and 衿 cards' Notes in 06."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(2) Split the dense Review paragraph.",
+      "decision": "Split into three paragraphs, before 'The consistency review found' and before 'The comprehensibility review made suggestions only'; prose kept rather than bullets, like earlier checkpoints."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(3) 'test arms' may be unclear to a general reader.",
+      "decision": "Now '602 test arms, each a combination of deck version, kanji, reading type and test pool, with 128 draws each', from the 05 column definitions."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(4) Add readings/glosses for 半衿 and 石蕗 in the Review summary.",
+      "decision": "Now '半衿 (はんえり, “a decorative collar on a kimono underrobe”)' and '石蕗 (つわぶき, “leopard plant”)', from 06 kanji/衿.md and words/蕗.md."
+    }
+  ],
+  "reviewLimits": [
+    "Two independent wording facets reviewed in sequence, each on the first draft and then on the revised draft with the actual first-to-revised diff. These are not new article, package or device reviews.",
+    "Both first-round reviews were NEEDS FIX on the same two Low support gaps; each reviewer reconciled its own round-1 items and did not see the other's report.",
+    "06-article-evidence.json is writer-computed from the two public commits; 02-05 come from the published closure, ledger, delivery receipts and replay evidence.",
+    "The writer verified the GitHub signatures, exact-SHA CI and unauthenticated downloads separately; the wording reviewers did not repeat those operations."
+  ]
+}

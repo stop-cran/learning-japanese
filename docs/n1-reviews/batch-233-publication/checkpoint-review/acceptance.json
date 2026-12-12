@@ -1,0 +1,121 @@
+{
+  "approved": true,
+  "snapshot": "efb23b69c53f54f9ea589759cf45d4813823c238",
+  "contentCommit": "4661726380520c451899350360e0daaa3ed62264",
+  "draftSha256": "39545bdbddbc2f555862cb9ce9dc8d496b7ef83fef4f1f8567c7e3598ec41185",
+  "reviews": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b233-checkpoint-reviews/consistency-b1f4d612a846-receipt.json",
+      "receiptSha256": "599fc3855fdae1751e0d362b47c08c715edecbac41b8b803c48b31ba47a30d48",
+      "boundary": "b233-checkpoint-launch-consistency.json",
+      "reviewedDraftSha256": "39545bdbddbc2f555862cb9ce9dc8d496b7ef83fef4f1f8567c7e3598ec41185",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 14
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 14
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b233-checkpoint-reviews/comprehensibility-32ae7194adb0-receipt.json",
+      "receiptSha256": "1bef739488aef50fbe1b0862d3af449531df3c810016769663602b19a053a112",
+      "boundary": "b233-checkpoint-launch-comprehensibility.json",
+      "reviewedDraftSha256": "39545bdbddbc2f555862cb9ce9dc8d496b7ef83fef4f1f8567c7e3598ec41185",
+      "observedResponseModels": {
+        "gemini-4-neon": 13
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 13
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewStages": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b233-checkpoint-reviews/consistency-b1f4d612a846-receipt.json",
+      "receiptSha256": "599fc3855fdae1751e0d362b47c08c715edecbac41b8b803c48b31ba47a30d48",
+      "boundary": "b233-checkpoint-launch-consistency.json",
+      "reviewedDraftSha256": "39545bdbddbc2f555862cb9ce9dc8d496b7ef83fef4f1f8567c7e3598ec41185",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 14
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 14
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b233-checkpoint-reviews/comprehensibility-32ae7194adb0-receipt.json",
+      "receiptSha256": "1bef739488aef50fbe1b0862d3af449531df3c810016769663602b19a053a112",
+      "boundary": "b233-checkpoint-launch-comprehensibility.json",
+      "reviewedDraftSha256": "39545bdbddbc2f555862cb9ce9dc8d496b7ef83fef4f1f8567c7e3598ec41185",
+      "observedResponseModels": {
+        "gemini-4-neon": 13
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 13
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "start": "2026-12-12T01:26:35.401Z",
+      "end": "2026-12-12T01:27:50.258Z"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "start": "2026-12-12T01:34:36.614Z",
+      "end": "2026-12-12T01:43:53.973Z"
+    }
+  ],
+  "openFindings": [],
+  "findings": [],
+  "optional": [
+    {
+      "facet": "comprehensibility",
+      "disposition": "not applied",
+      "issue": "(1) Add readings for 友情 (ゆうじょう) and 友好 (ゆうこう) in the 友誼 sentence, as 諮問 has (しもん).",
+      "decision": "Not applied. The sentence contrasts JMdict's common-word marking, and the linked 友誼 article gives both readings and glosses in its Synonyms section. The reviewer called the draft's readings and glosses sufficient; changing the reviewed text would need another wording round for a convenience reading."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "not applied",
+      "issue": "(2) Move 'All six kanji–word pairs link both ways.' to the end of paragraph 2.",
+      "decision": "Not applied. It is a placement preference; the sentence is accurate where it stands, and the reviewer judged the paragraph order suitable. The B232 checkpoint used the same placement after the withdrawal sentence."
+    }
+  ],
+  "packets": [
+    {
+      "folder": "b233-checkpoint-review-efb23b69c53f",
+      "label": "packet",
+      "inventorySha256": "9e969cb560d8252e4ad86af699717894f29442f00134d74e07eb0e9f3bfd7095"
+    }
+  ],
+  "reviewLimits": [
+    "Two independent wording facets reviewed the first draft in sequence (consistency, then comprehensibility), each in its own B233 article-review session with the same model family; neither saw the other's report. These are not new article, package or device reviews.",
+    "Both reports are CLEAN with no actionable findings; the two optional comprehensibility suggestions were not applied, so the posted text is the reviewed draft byte for byte.",
+    "06-article-evidence.json is writer-computed from the two public commits; 02-05 come from the published closure, ledger, delivery receipts and replay evidence. 04-scope.json carries the acceptance's procedureExceptions so the draft's procedure-slip sentence is supported.",
+    "The writer verified the GitHub signatures, exact-SHA CI and unauthenticated downloads separately; the wording reviewers did not repeat those operations."
+  ],
+  "writerAdjudication": {
+    "source": "b233-checkpoint-adjudication.json",
+    "sha256": "3a85e1a7a0e69a43639d760edcd6c4c4cda229181ea6b031bc99929138e30457"
+  }
+}
