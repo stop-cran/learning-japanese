@@ -1,0 +1,42 @@
+{
+  "candidate": "ae359f9bc8ed6960258ee97b8a45def858122e6e",
+  "base": "fa9043600f38145b32d425f23fe720a052e24d87",
+  "manifestSha256": "0ee905aa71f5e9cec6a1beba3a6a784a76615950d8cdbae021dfabedf1dbd031",
+  "exits": {
+    "audit": 0,
+    "quiz_safety": 0,
+    "reading_exposure": 0,
+    "reading_options": 0,
+    "lint": 1,
+    "meta_scan": 0,
+    "word_quiz": 0,
+    "budget": 0,
+    "grammar": 0
+  },
+  "lintSha256": "96239c5eb0178e1bbbb243f69207b5e5d5b82042ee3c2525ec2f6b8bc35529c1",
+  "lintErrors": [
+    "ERROR kanji/袈.md: unknown keys ['phonetic']",
+    "ERROR kanji/袈.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/裟.md: unknown keys ['phonetic']",
+    "ERROR kanji/裟.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/詢.md: unknown keys ['phonetic']",
+    "ERROR kanji/詢.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/誼.md: unknown keys ['phonetic']",
+    "ERROR kanji/誼.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/諮.md: unknown keys ['phonetic']",
+    "ERROR kanji/諮.md: tags ['jlpt-n1', 'grade-8', 'compound', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-8', 'structure-unclassified']"
+  ],
+  "lintWarnings": [
+    "WARN  kanji/友.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/友.md: no quizOnyomi",
+    "WARN  kanji/友.md: no quizKunyomi",
+    "WARN  words/友達.md: no Dictionary: line"
+  ],
+  "sharedSpellingWarnings": [],
+  "retainedReadingRowGaps": {},
+  "legacyQuizSafetySha256": "478e25cfa8ad9aba95a6ca1953a24f4eac11bf00683a8a62259306358335f10a",
+  "legacyQuizSafetyErrors": 0,
+  "legacyQuizSafetyWarnings": 0,
+  "publishedPhoneticCompoundWithoutPhoneticField": 47,
+  "limits": "Legacy lint rejects the allowed phonetic field on the four new cards and expects an unclassified structure on each of them; it reports the same two errors on the retained 諮 card, whose front matter is unchanged from the base. The two retained kanji cards (友 and 諮) keep their front matter and gain only a Common words bullet and Metadata entry IDs; 大 is unchanged from the base in r2. The 4 lint warnings concern the unchanged header of the retained 友 card (not an N1 source-index card, no quiz readings) and one unchanged word article linked from it. 47 published cards at the base carry the phonetic-compound tag without a phonetic field; all four new cards carry both. Legacy quiz_safety reports no errors and no warnings. Current validation, sampled actual choices and external device verification are distinct."
+}
