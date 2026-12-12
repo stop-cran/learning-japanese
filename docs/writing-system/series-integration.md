@@ -248,8 +248,7 @@ A follow-up on its own feature branch, for contract B of
 ## Remaining native-device gate
 
 Content is complete. The seven steps below are the original acceptance checklist, unchanged. A parser run or a browser proves
-none of them; what a device has shown is under *Native evidence* below, where step 7 is PARTIAL and deferred. Whether #82 can
-close with that deferral is for the issue, not this record:
+none of them. See *Native evidence* below for the dated observations and the remaining part of step 7.
 
 1. Reach the overview through the app entry point that #194 adds, and check how the six articles are listed.
 2. Follow each series-navigation link on a device: overview list items 2 to 6, the forward links of articles 2 to 5, the
@@ -264,15 +263,17 @@ close with that deferral is for the issue, not this record:
 
 ## Native evidence
 
-Dated 2026-12-11, from the public records of the app work, [kanji-cards-android#194](https://github.com/stop-cran/kanji-cards-android/issues/194)
+### 2026-12-11: entry and navigation
+
+From the public records of the app work, [kanji-cards-android#194](https://github.com/stop-cran/kanji-cards-android/issues/194)
 and its pull request [kanji-cards-android#197](https://github.com/stop-cran/kanji-cards-android/pull/197); this section adds
 no coverage of its own. It is emulator evidence only (AVD `W194_Pixel_7`, API 35): the records name no physical phone and no
 API 29 device, no APK was delivered, and TalkBack speech was read from logs, not heard. It does not say that the pull request
 has landed or that its checks are green; the issue and the pull request carry that.
 
 Against the checklist above: steps 1 to 6 were reported passed on the earlier, pre-rebase APK tree `dad7b6b3`, and later
-builds re-observed the entry and Back from it. Step 7 is PARTIAL and deferred by the owner to
-[kanji-cards-android#199](https://github.com/stop-cran/kanji-cards-android/issues/199); it is not relabelled here.
+builds re-observed the entry and Back from it. At that time the owner deferred the list portion of step 7 to
+[kanji-cards-android#199](https://github.com/stop-cran/kanji-cards-android/issues/199).
 
 - **APK tree `dad7b6b3` on content `a5cd8b08d53813cf0a7ffaf0833f6d9c334fb06e`** (the head commit of
   [#83](https://github.com/stop-cran/learning-japanese/pull/83), which `main` was fast-forwarded to when the marker was
@@ -326,3 +327,19 @@ builds re-observed the entry and Back from it. Step 7 is PARTIAL and deferred by
 Limits: the records do not report rerunning the series links, backlinks, the overview list at 360 dp or the tables after
 `dad7b6b3`; they rest on that observation. For `30407038c` they report only the four navigation reproductions and the two
 tests above. Article 3's three links to kana notes (`10e306e41`) are not among the links the records report exercising.
+
+### 2026-12-12: list fix landed; step 7 remains PARTIAL
+
+The list fix in
+[stop-cran/kanji-cards-android#201](https://github.com/stop-cran/kanji-cards-android/pull/201) landed at
+`2919dd402cf61c8c5639754a998b5493dfc6a4a2`, closing
+[stop-cran/kanji-cards-android#199](https://github.com/stop-cran/kanji-cards-android/issues/199#issuecomment-7651501303).
+On the API 35 emulator, the tested debug APK (tree `557738c2`, same app code as the merged head) used the offline
+content cache at `c444fdca62d86e4cb1d6ce25cc7a0155ee7f7bc3`. In the [overview walkthrough](https://github.com/stop-cran/kanji-cards-android/issues/199#issuecomment-7649895511),
+the sampled rows were one TalkBack stop each. Double-tapping numbered item 4 opened "Katakana for loanwords"; in the
+unordered list, Actions on the Kanji row opened 朝 and 書く separately. Speech was read from logs, not heard, and no
+physical phone was tested. Ordered-list item 1 was spoken once without its number during forward auto-scroll.
+Both pre-fix and fixed builds skipped some blocks going forward and all four sampled
+standalone linked paragraphs in reverse. Whole-article traversal remains open in
+[stop-cran/kanji-cards-android#200](https://github.com/stop-cran/kanji-cards-android/issues/200); neither that traversal
+nor full-title speech for every link is established by the list checks.
