@@ -512,7 +512,7 @@ The following records historical single-archive adjustments, not current package
 [N4 B](listening-n4.md#media-budgets-and-publication-gates) superseded contract 1's capacities:
 app download/retained caps 48/64 MiB; publishing compressed/retained/
 combined-task-media guards 42/56/20 MiB. Inflation and per-file limits were unchanged.
-The later [archive packaging and N1 capacity adjustment](../README.md#app-archive-packaging) excludes
+The later [archive packaging and N1 capacity adjustment](app-archive-packaging.md) excludes
 contributor-only folders and sets entry limits to 18,000 publishing / 20,000 app. The retained
 publishing guard later became 62 MiB, below the legacy app's 64 MiB cap.
 An older 8,000-entry or 30-MiB app cannot fetch an oversized new archive and keeps its last accepted offline

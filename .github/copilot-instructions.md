@@ -129,7 +129,7 @@ the [content format](../docs/content-format.md) remains canonical.
   Archive hashes establish byte consistency, not comprehension or a fresh linguistic review.
 - Validate the combined current-main tree before publication, not just each expansion branch.
   The N2 merge passed content checks but exceeded archive limits. Follow the
-  [archive packaging contract](../README.md#app-archive-packaging), run the CI budget check and verify
+  [archive packaging contract](../docs/app-archive-packaging.md), run the CI budget check and verify
   the exact GitHub ZIP preserves every runtime manifest entry/hash; keep authoring evidence in Git.
 
 ### N1 kanji batches

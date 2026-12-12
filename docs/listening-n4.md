@@ -194,7 +194,7 @@ ZIP name/hash comparison as an integrity check and record any legacy warnings.
 of **42 MiB compressed / 56 MiB retained / 20 MiB combined task media**.
 The retained legacy guard later became **62 MiB**.
 Inflation was 80 MiB publishing / 100 MiB app. The
-[archive packaging and N1 capacity adjustment](../README.md#app-archive-packaging) excludes contributor-only
+[archive packaging and N1 capacity adjustment](app-archive-packaging.md) excludes contributor-only
 folders and sets entry limits to 18,000 publishing / 20,000 app, including directories and skipped files.
 Per-file audio/image limits, codec/path checks and hash/approval bindings are unchanged.
 

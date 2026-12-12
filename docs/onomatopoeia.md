@@ -281,3 +281,22 @@ An illustration selects one usage, and a still picture cannot prove a sound, rep
 taste or private feeling. Assistant inspection does not guarantee unique randomized quiz
 choices or native-speaker approval. No app-code change is part of this image batch, and its
 review does not certify physical-phone rendering or learning outcomes.
+
+## App use and generated images (summary moved from the README)
+
+The app has an Onomatopoeia stack with the normal word quizzes. Eligible named scenes (`scenes/` and `images/`)
+support both picture-to-word and word-to-picture quizzes; article-only scenes remain visible in the article.
+The stack includes tagged words independently of JLPT level; unlevelled words also remain in All rather than a
+numbered JLPT stack. The earlier 201-word collection had scene catalogs with 397 illustrations. The ぷにぷに scenes pair
+a duck-shaped squishy toy with a cat's soft paw pad, showing the texture in inanimate material and living tissue.
+
+The word-scene pictures in `images/` are AI-generated with Azure OpenAI from original scenes in
+`tools/image_prompts.json` and `tools/onomatopoeia_scene_plan.json`, then compressed to 512 px WebP. Each illustrates one
+selected use, not every sense or a guarantee of unique quiz choices. The original 20-image pilot has owner approval.
+The new 100 received an assistant visual review and were **accepted by the owner for learning use
+on 2026-10-19**; feedback from actual study remains to come.
+The [named-scene provenance and per-picture observations](onomatopoeia-scene-images.json) record
+the actual model, output hashes, corrections and limitations. The images are text-free by design,
+but generated art may still contain small inaccuracies. Earlier batch acceptance does not imply owner
+approval of later additions. The original implementation is tracked in
+[app issue #45](https://github.com/stop-cran/kanji-cards-android/issues/45).

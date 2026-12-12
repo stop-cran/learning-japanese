@@ -1,7 +1,7 @@
 # Content packages (index version 1)
 
 Content packages are an alternative transport for the same runtime content that `manifest.json` lists and the
-legacy monolithic ZIP delivers ([App archive packaging](../README.md#app-archive-packaging)). They split that
+legacy monolithic ZIP delivers ([App archive packaging](app-archive-packaging.md)). They split that
 content into a few bounded ZIP archives plus an `index.json`, published as GitHub Release assets. Packages are
 **transport only**: they have no learner-facing meaning, no section or availability semantics, and a client may
 activate content only when it has the complete package set for one commit.
@@ -35,7 +35,7 @@ Discovery is outside this format: the index carries archive **file names**, not 
 `C` as release `content-C` (full lowercase SHA), so the assets are at
 `https://github.com/stop-cran/learning-japanese/releases/download/content-C/<name>`. The release holds `index.json`
 plus exactly the archives it names. A 404 for `index.json` means the set is not published yet. See
-[Content package releases](../README.md#content-package-releases). The client must still check `source.commit == C`.
+[Publication workflow](#publication-workflow-content-releases). The client must still check `source.commit == C`.
 
 ## Two kinds of hash
 
@@ -177,6 +177,41 @@ A consumer accepts a package set for commit `C` only when all of the following h
 
 There is no partial activation. If any check fails, the consumer keeps its last accepted collection and may fall back to
 the legacy ZIP for `C`. A consumer that does not support `indexVersion` 1 (or a later one) should use the legacy ZIP.
+
+## Publication workflow (content releases)
+
+Indexed clients use the commit-bound packages; the source ZIP remains available to older
+clients within their import limits. After the `validate` job passes on a push to `main`, the `publish-packages`
+job of [`validate.yml`](../.github/workflows/validate.yml) does the following for that exact commit `C`:
+
+1. Downloads GitHub's zipball of `C` and checks it with `tools/verify_legacy_zip.py`, the maintained copy of the
+   batch-112 verifier. Unsafe paths, per-file or media limit violations, and name or hash mismatches stop publication. Aggregate legacy ZIP limits produce warnings.
+2. Builds the [#68](https://github.com/stop-cran/learning-japanese/issues/68) package index and archives
+   from the Git blobs of `C` (`tools/content_packages.py build`).
+3. Runs `tools/publish_content_release.py`. It uploads the assets to a **draft** release tagged `content-C`,
+   downloads them back through the API and verifies them, publishes the release, checks that the tag resolves to `C`,
+   then downloads the public assets anonymously and verifies them again. If that last check fails it returns the
+   release to draft and fails the run. Clients therefore never see a release with missing or unverified assets.
+4. Uploads `publication-receipt.json`, which holds the legacy ZIP receipt keys plus a `packages` record (tag, release,
+   index digest and every asset's name, SHA-256, size and ID), as the workflow artifact
+   `publication-receipt-C`. `tools/n1_record_publication.py` accepts it and still accepts legacy ZIP-only receipts.
+
+Release assets are untrusted transport and the index is not committed. The trust anchor is `manifest.json` at `C`,
+fetched commit-pinned. The index must name `C`, that manifest's SHA-256 and its content version, and each archive must
+match the index and every extracted file must match the manifest. A changed or replaced asset can therefore only be
+rejected. A rerun for a commit whose release is already published downloads and verifies the existing assets and never
+modifies them. A rebuild with different bytes is reported (`bytesEqualLocalBuild: false`) but not uploaded, and an
+invalid published release fails the run for manual repair. A leftover draft from a failed run is deleted and rebuilt.
+
+Only the publishing job has `contents: write`. Its checkout does not keep the token, and pull requests run only the
+read-only `tools/content_packages.py check` (two identical rebuilds, then verification). Every push to `main`, including
+documentation-only commits, gets its own `content-C` release, so a client resolving `main` to `C` always finds
+`releases/download/content-C/index.json`. That release appears only after CI finishes (minutes after the push) and
+not at all if publication fails, so a client must treat a missing release as "not yet available" and keep its current
+content or use the legacy ZIP. Releases are created by `github-actions[bot]` from the owner-signed commit on `main`; nobody
+creates `content-*` tags or releases by hand. Repository settings can additionally enable GitHub's immutable releases.
+Keep reporting the legacy ZIP measurements for clients that still depend on that transport
+(see [App archive packaging](app-archive-packaging.md)).
 
 ## Tools
 
