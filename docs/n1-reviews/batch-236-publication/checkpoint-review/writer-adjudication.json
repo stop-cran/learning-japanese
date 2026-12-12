@@ -1,0 +1,162 @@
+{
+  "approved": true,
+  "snapshot": "8062488968de7ea3018da8b432e75f1843f90003",
+  "contentCommit": "49824a0c1e8d61b38b011b9d8a12d264b5dfd7c2",
+  "draftSha256": "e8dd6584696963ca25db29918c06483aab71ffc4dfeb9523f74826db09a76c5c",
+  "firstDraftSha256": "53df56617bf17c01033505061ac389d17fc0ba5e0bd7c281eba7ccfe18bdca2a",
+  "reviews": [
+    {
+      "facet": "consistency",
+      "actualResponseAndUsageModel": "gpt-6.1-sol",
+      "disposition": "accepted",
+      "receiptSha256": "6301d7337fa072568109bb1744ae5b96645850f694bff9f292e35209ac970ad6",
+      "reportSha256": [
+        "e107f30f3e877123307415e157f6c5dde09eaa056200d77f55b795b45a5e43c7"
+      ],
+      "firstRoundReportSha256": "6bce70d15f9ff5cd3e4137c6f2c2f85d7a606fb80f13a43b9f6cc157e114008f",
+      "firstRoundReceiptSha256": "f0a28a7251d16703077ff7912d1a8dfc6bc4c7e31a87dbf1c20ee504a44188f2"
+    },
+    {
+      "facet": "comprehensibility",
+      "actualResponseAndUsageModel": "gemini-4-neon",
+      "disposition": "accepted",
+      "receiptSha256": "97d0f3a4d0a1a54770e2c7d8ecf840fbed245bc32240d93086ab8a58643beb0a",
+      "reportSha256": [
+        "9c872878ac9453efc860569521767a0697e64b51c5649e311fdd142e3d4023b0"
+      ],
+      "firstRoundReportSha256": "0f58711985ac959ccc8f70eac83c8cd09c99006925b731061ec1102deb6ed375",
+      "firstRoundReceiptSha256": "7be127d1e0a039767ef0c04b372631b601480fa35b524ace73a747aa8bbe8668"
+    }
+  ],
+  "findings": [
+    {
+      "facet": "consistency",
+      "id": "F1",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "53df56617bf17c01033505061ac389d17fc0ba5e0bd7c281eba7ccfe18bdca2a",
+      "issue": "'[Review reconciliation](…/49824a0c…/docs/n1-reviews/batch-236-closure/reconciliation.md)': the only link target bound in 06 was batch-235-closure/reconciliation.md, so the packet did not verify the B236 link. The reviewer called this an evidence-target mismatch, not a broken link.",
+      "decision": "Writer bug: the evidence generator's reconciliation path still named batch-235. Fixed in the generator; the revised 06 binds docs/n1-reviews/batch-236-closure/reconciliation.md at 49824a0c (blob 7e16a9b2216a7ec759b17dbcaecd4f38e23e5521, sha256 b847c7de77290d1883eb95353e33d7c8e85179c5e691d8fa71db62ffb43d882c) and records the same blob at the receipt. The draft URL is unchanged, as the reviewer advised."
+    },
+    {
+      "facet": "consistency",
+      "id": "F2",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "53df56617bf17c01033505061ac389d17fc0ba5e0bd7c281eba7ccfe18bdca2a",
+      "issue": "'They are オ and くま for 阿, which JMdict records only in rarely used spellings': 04 and 06 support the rarely used spellings 阿蘭陀 for オランダ and 阿 for くま, not an exhaustive claim about JMdict, and the オ disposition's source qualifications are lost.",
+      "decision": "The clause now says what the card cites: 'whose card cites the rarely used spellings 阿蘭陀 for オランダ, “the Netherlands”, and 阿 for くま, “a nook”'. No claim about the whole of JMdict remains."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F1",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "53df56617bf17c01033505061ac389d17fc0ba5e0bd7c281eba7ccfe18bdca2a",
+      "issue": "'in the full deck in either order' can be read as question direction rather than the order of cards in the deck (05 arms All and All-reversed).",
+      "decision": "Now 'both in the full deck, tested in forward and in reverse card order, and in a four-card pool'."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F2",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "53df56617bf17c01033505061ac389d17fc0ba5e0bd7c281eba7ccfe18bdca2a",
+      "issue": "Why 靖 and 鞠 have no reading question leaves two links implicit: that やす is missing from the card's source, not omitted by the author, and that a reading on 鞠 also enters other cards' wrong choices, which is why 球 (たま) matters.",
+      "decision": "The paragraph now names KANJIDIC2 as the source of the app's kanji readings, says that 靖国 read せいこく uses 靖's on reading セイ and can also be read やすくに, and explains that a reading question for 鞠 would also add its readings to other cards' wrong choices, with 球 'which asks for たま'. The reviewer's proposed clause about セイ having no word card was not used; the draft states the two readings of 靖国 instead, which is the reason 05 records for not adding 靖国 as a word."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F3",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "53df56617bf17c01033505061ac389d17fc0ba5e0bd7c281eba7ccfe18bdca2a",
+      "issue": "Rare compounds 雲霞, 鞠問, 蹴鞠, 偈頌, 護国神社 and 招魂社 appear without readings or glosses.",
+      "decision": "Each now has a reading and a short gloss taken from 04 and 06; 阿る and 霞む also gained readings, and 蹴鞠 gives its alternative reading けまり and the 手鞠 article's description of the court game (added to 06)."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F4",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "53df56617bf17c01033505061ac389d17fc0ba5e0bd7c281eba7ccfe18bdca2a",
+      "issue": "'All thirteen kanji–word pairs link both ways' stands alone, and a reader counting the linked kanji reaches fourteen with 毬.",
+      "decision": "The separate line was removed. The links paragraph now says that each of the thirteen pairs of a new word and one of its own kanji links both ways, and that 手鞠 also links to 毬, the kanji of its other spelling 手毬, which links back."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F5",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "53df56617bf17c01033505061ac389d17fc0ba5e0bd7c281eba7ccfe18bdca2a",
+      "issue": "'The three selected readings' in Quiz limits is not introduced where the readings are first listed.",
+      "decision": "The readings paragraph now opens 'The kanji exercises practice three selected readings: …', matching 05's readingSplit.selected."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F6",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "53df56617bf17c01033505061ac389d17fc0ba5e0bd7c281eba7ccfe18bdca2a",
+      "issue": "'The closure record says that 手鞠's reading question…' first reads like a contradiction of the previous sentence.",
+      "decision": "Now 'This corrects the batch's closure record, which says … : only a deliberately undersized test pool, 手鞠 with the cards カメラ and ホテル, gave two options, てまり and でまり.'"
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F7",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "53df56617bf17c01033505061ac389d17fc0ba5e0bd7c281eba7ccfe18bdca2a",
+      "issue": "'desktop/mobile browser previews' and 'the index and four packages' are more specific than 04 and 02 state.",
+      "decision": "Now 'the local browser previews' (04) and 'all five package assets, including the index' (02: assetCount 5 and the index hash)."
+    }
+  ],
+  "openFindings": [],
+  "optional": [
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(1) Break up the four long paragraphs.",
+      "decision": "The five words and the recognition readings are now bullet lists, the readings paragraph is split into three, and Quiz limits is split into two paragraphs."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(2) Unpack the insider phrasing about matched terms and hashed source captures.",
+      "decision": "Now 'because its packet held only short matching phrases rather than the full dictionary passages. The writer later found all three in the archived source captures; the reviewers did not see those passages.'"
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(3) Split the long sentence about the correctness reviewer's other suggestions.",
+      "decision": "Now three sentences: the suggestions were not applied; it withdrew two of them after checking the sources; it accepted the 鞠 note and judged the current text acceptable for its two later wording suggestions."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "declined",
+      "issue": "(4) Say why the 28,160 draws were unavailable, e.g. 'too small to supply enough wrong options'.",
+      "decision": "05 groups these draws by cause ('one- or two-card test pools') but records no per-draw mechanism, and 31 of the 251 small-pool arms did form questions. The draft keeps the recorded cause and adds no mechanism."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "declined",
+      "issue": "(5) Note that typing kana-only てまり is graded as kana-only rather than wrong.",
+      "decision": "The bullet describes the spelling decision this batch made (手鞠, not 手毬 or 手まり). Kana-only grading applies to every word card and is not a B236 decision, so it stays out of the comment; the typed-answer rows remain in 05."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "partly applied",
+      "issue": "(6) Give readings for 明けましておめでとうございます and 雲の墓標.",
+      "decision": "明けましておめでとうございます now has its reading. 雲の墓標 no longer appears: the revised sentence describes the second novel's subject (student naval aviators, from 04) instead of naming it."
+    }
+  ],
+  "reviewLimits": [
+    "Two independent wording facets reviewed in sequence, each on the first draft and then on the revised draft with the actual first-to-revised edits. These are not new article, package or device reviews.",
+    "The first-round consistency review was NEEDS FIX with two findings and no optional suggestions; the first-round comprehensibility review was NEEDS FIX with seven wording findings and six optional suggestions. Each was written without seeing the other's report. The revised-draft requests told each reviewer which edits came from the other facet; neither saw the other's report.",
+    "Each reviewer sent each report once with send_session_message, so each receipt binds one report.",
+    "The first-round comprehensibility receipt credits one view of 04-scope.json lines 301-600 made through a path containing '..' that normalizes to the packet file; the returned lines match the file, and the receipt records the normalization.",
+    "The first 06 bound the B235 reconciliation because of a writer bug in the evidence generator; the archived first-round packet keeps that file, and the revised 06 binds the B236 reconciliation.",
+    "06-article-evidence.json is writer-computed from the two public commits; 02-05 come from the published closure, ledger, delivery receipts, replay, word-reading and typed-answer evidence.",
+    "The writer verified the GitHub signatures, exact-SHA CI and unauthenticated downloads separately; the wording reviewers did not repeat those operations."
+  ]
+}
