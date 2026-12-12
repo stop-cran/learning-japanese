@@ -1684,6 +1684,20 @@ The tree, manifest schema and sections do not change.
 - Links between imported pages are relative `.md` paths (`../words/大小.md`) so they also work on GitHub. The app turns them into in-app navigation with a back button.
   Relative links in imported content must target `kanji/`, `words/`, or `articles/`: `docs/` is not included in the content manifest.
 - Other links must be `https://`. Raw HTML is not allowed. Text that names a kanji or word without a card is left as plain text.
+- A `#fragment` on a relative `.md` link, or a same-page `#fragment`, must name a heading of the target as GitHub
+  anchors it: the heading's text, lower-cased, keeping only letters, marks, decimal and letter numbers, `_`, `-` and
+  spaces, with spaces turned into `-` and `-1`, `-2`, … added to repeated headings. So `# 一日 (いちにち・ついたち)` is
+  `#一日-いちにちついたち`, and `# 日 — sun, day` is `#日--sun-day`. Without raw HTML, headings are the only anchors.
+  `tools/validate.py` checks this outside code spans and fenced code, so code examples are not checked. It proves
+  only that the target file exists and that the fragment names one of its headings; it renders nothing, so it does not
+  show that any reader scrolls there. The app's [`Links.resolve`](https://github.com/stop-cran/kanji-cards-android/blob/2919dd402cf61c8c5639754a998b5493dfc6a4a2/core/src/main/kotlin/io/github/stopcran/kanji/core/markdown/Markdown.kt)
+  drops the fragment and opens the target page at the top, and shows a same-page `#` link as plain text, so a fragment
+  helps only readers on GitHub.
+- Link targets must not contain `(` or `)`: the app's parser ends a link at the first `)`. Percent-encode them
+  (`https://en.wikipedia.org/wiki/Wo_%28kana%29`); `tools/validate.py` rejects a target containing `(`.
+- The app's parser joins the lines of a paragraph or list item with one space and has no hard line breaks (two trailing
+  spaces or a trailing `\`). Use a blank line, a new list item or a `>` line inside a quote where a break must show, and
+  never break a source line inside a run of Japanese.
 - A word article must link (e.g. `[冗](../kanji/冗.md)`) every kanji listed in its `kanji:` field that has a card in `kanji/`; kanji without a card are exempt. `tools/validate.py` enforces this.
 - Review state in the app is keyed by the kanji character, so don't rename cards; change `title` and body freely.
 

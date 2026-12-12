@@ -5,6 +5,7 @@ Usage: python tools/validate.py
 Requires: pip install pyyaml
 Exit code 1 when any error is found.
 """
+import html
 import json
 import math
 import re
@@ -26,6 +27,11 @@ KOTLIN_WHITESPACE = ("\t\n\v\f\r\x1c\x1d\x1e\x1f \u00a0\u1680"
                      "\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
                      "\u2028\u2029\u202f\u205f\u3000")
 LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)")
+ATX_HEADING = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$")
+# A CommonMark code span: a backtick run closed by a run of the same length within one paragraph.
+CODE_SPAN = re.compile(r"(?<![`\\])(`+)(?!`)((?:(?!\n[ \t]*\n).)+?)(?<!`)\1(?!`)", re.S)
+# Unicode 13 Other_Alphabetic symbols (circled and squared Latin letters): GitHub keeps them in anchors.
+ALPHABETIC_SYMBOLS = ((0x24B6, 0x24E9), (0x1F130, 0x1F149), (0x1F150, 0x1F169), (0x1F170, 0x1F189))
 KANA = re.compile(r"^[ぁ-ゟァ-ヿー.\-]+$")
 RAW_HTML = re.compile(r"<\s*/?\s*(script|iframe|style|object|embed|img|a|div|span|svg)\b", re.I)
 
@@ -395,7 +401,8 @@ def has_ideographic(text: str) -> bool:
     return any(start <= ord(char) <= end for char in text for start, end in IDEOGRAPHIC_RANGES)
 
 
-def check_body(path: Path, meta: dict, body: str) -> None:
+def visible_lines(body: str) -> list[tuple[int, str]]:
+    """Numbered lines outside fenced code blocks."""
     visible = []
     fence = ""
     for number, line in enumerate(body.splitlines()):
@@ -408,11 +415,81 @@ def check_body(path: Path, meta: dict, body: str) -> None:
             fence = marker.group(1)
             continue
         visible.append((number, line))
+    return visible
+
+
+def atx_headings(body: str) -> list[tuple[int, int, str]]:
     headings = []
-    for number, line in visible:
-        match = re.match(r"^ {0,3}(#{1,6})[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$", line)
+    for number, line in visible_lines(body):
+        match = ATX_HEADING.match(line)
         if match:
             headings.append((number, len(match.group(1)), match.group(2)))
+    return headings
+
+
+def heading_text(raw: str) -> str:
+    """Text content of a heading's inline Markdown, which is what GitHub slugs."""
+    parts, last = [], 0
+    for span in CODE_SPAN.finditer(raw):
+        parts.append(inline_text(raw[last:span.start()]))
+        code = span.group(2).replace("\n", " ")
+        parts.append(code[1:-1] if len(code) > 2 and code[0] == code[-1] == " " and code.strip() else code)
+        last = span.end()
+    parts.append(inline_text(raw[last:]))
+    return "".join(parts)
+
+
+def inline_text(text: str) -> str:
+    text = re.sub(r"(!?)\[([^\]]*)\]\([^)]*\)", lambda m: "" if m.group(1) else m.group(2), text)
+    text = re.sub(r"(?<![\\\w])(_+)(?=[^\s_])(.+?)(?<=[^\s\\_])\1(?!\w)", r"\2", text)
+    text = re.sub(r"</?[A-Za-z][^>]*>", "", text)
+    return html.unescape(re.sub(r"\\([!-/:-@\[-`{-~])", r"\1", text))
+
+
+def slug_keeps(char: str) -> bool:
+    category = unicodedata.category(char)
+    return (char in " -" or category[0] in "LM" or category in ("Nd", "Nl", "Pc")
+            or any(start <= ord(char) <= end for start, end in ALPHABETIC_SYMBOLS))
+
+
+def github_slug(text: str) -> str:
+    """github-slugger's rule, as GitHub derives heading anchors: lower-case, then keep only letters,
+    marks, decimal and letter numbers, connector punctuation, '-' and spaces; spaces become '-'."""
+    return "".join(filter(slug_keeps, text.lower())).replace(" ", "-")
+
+
+def heading_anchors(body: str) -> set[str]:
+    anchors: set[str] = set()
+    occurrences: dict[str, int] = {}
+    for _, _, raw in atx_headings(body):
+        base = anchor = github_slug(heading_text(raw))
+        while anchor in occurrences:
+            occurrences[base] += 1
+            anchor = f"{base}-{occurrences[base]}"
+        occurrences[anchor] = 0
+        anchors.add(anchor)
+    return anchors
+
+
+def markdown_body(path: Path) -> str:
+    """The target's Markdown after the front matter, using the delimiters parse() accepts."""
+    text = path.read_bytes().decode("utf-8", "replace").removeprefix("\ufeff").replace("\r\n", "\n")
+    end = text.find("\n---", 4) if text.startswith("---\n") else -1
+    if end < 0:
+        return text
+    after_marker = text.find("\n", end + 1)
+    return text[after_marker + 1:] if after_marker >= 0 else ""
+
+
+def without_code(body: str) -> str:
+    visible = dict(visible_lines(body))
+    text = "\n".join(visible.get(number, "") for number in range(len(body.splitlines())))
+    return CODE_SPAN.sub(" ", text)
+
+
+def check_body(path: Path, meta: dict, body: str) -> None:
+    visible = visible_lines(body)
+    headings = atx_headings(body)
     language = read_language(ROOT)["baseLanguage"]
     localized = HEADINGS[language]
     sections = localized["kanji"] if path.parent.name == "kanji" else localized["words"]
@@ -491,6 +568,10 @@ def check_links(path: Path, body: str) -> None:
     if RAW_HTML.search(body):
         err(path, "raw HTML is not allowed")
     for target in LINK.findall(body):
+        if "(" in target:
+            err(path, f"link target contains '(': the app ends a link at the first ')', "
+                f"so percent-encode parentheses as %28 and %29: {target}")
+            continue
         if re.match(r"https://", target) or target.startswith("#"):
             continue
         if re.match(r"[a-z][a-z0-9+.-]*:", target, re.I):
@@ -507,6 +588,33 @@ def check_links(path: Path, body: str) -> None:
             continue
         if not target_path.is_file():
             err(path, f"broken link: {target}")
+    check_link_fragments(path, body)
+
+
+def check_link_fragments(path: Path, body: str) -> None:
+    """A relative or same-page #fragment outside code must name a heading anchor of its target, as GitHub makes it.
+
+    Raw HTML is not allowed, so headings are the only anchors. The app drops fragments, so this proves the anchor
+    exists for GitHub readers; it does not render anything or show that any reader scrolls there."""
+    if not any("#" in target for target in LINK.findall(body)):
+        return
+    imported_dirs = {(ROOT / folder).resolve() for folder in ("kanji", "words", "articles")}
+    imported_source = path.parent.resolve() in imported_dirs
+    for target in LINK.findall(without_code(body)):
+        file_part, _, fragment = target.partition("#")
+        if not fragment or "(" in target or re.match(r"[a-z][a-z0-9+.-]*:", target, re.I):
+            continue
+        if file_part:
+            file_part = unquote(file_part)
+            target_path = (path.parent / file_part).resolve()
+            if (not file_part.endswith(".md") or not target_path.is_file()
+                    or imported_source and target_path.parent not in imported_dirs):
+                continue
+            anchors = heading_anchors(markdown_body(target_path))
+        else:
+            anchors = heading_anchors(body)
+        if unquote(fragment) not in anchors:
+            err(path, f"link fragment matches no heading in its target: {target}")
 
 
 def is_int32(value) -> bool:

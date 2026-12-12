@@ -1494,23 +1494,61 @@ class ValidateTests(unittest.TestCase):
 
     def test_imported_pages_allow_navigation_https_and_fragments(self):
         article = self.root / "articles" / "navigation.md"
-        article.touch()
+        article.write_text("# Navigation\n\n## Meaning\n", encoding="utf-8")
+        fragments = {self.kanji_path: "#meaning-and-origin", self.word_path: "#meaning", article: "#meaning"}
         for source in (self.kanji_path, self.word_path, article):
-            for destination in (self.kanji_path, self.word_path, article):
+            for destination, fragment in fragments.items():
                 with self.subTest(source=source.name, destination=destination.name):
-                    target = "../" + destination.relative_to(self.root).as_posix() + "#meaning"
+                    target = "../" + destination.relative_to(self.root).as_posix() + fragment
                     validate.check_links(source, f"[page]({target})")
                     self.assertEqual([], validate.errors)
-            validate.check_links(source, "[encoded](../kanji/%E6%97%A5.md) "
+            validate.check_links(source, "## Meaning\n\n[encoded](../kanji/%E6%97%A5.md) "
                                  "[source](https://example.org/docs/jlpt-levels.md) [section](#meaning)")
         self.assertEqual([], validate.errors)
 
     def test_docs_can_link_to_other_docs_normally(self):
         docs = self.root / "docs"
         docs.mkdir()
-        (docs / "jlpt-levels.md").touch()
+        (docs / "jlpt-levels.md").write_text("# Levels\n\n## Sources\n", encoding="utf-8")
         validate.check_links(docs / "content-format.md", "[policy](jlpt-levels.md#sources)")
         self.assertEqual([], validate.errors)
+
+    def test_link_fragments_must_name_a_github_heading_anchor(self):
+        self.write("articles/degree.md", "title: Degree\n# Front matter comment",
+                   "# くらい・ぐらい（程度）\n\n## [日](../kanji/日.md) and `snake_case` *notes*\n\n"
+                   "## Ⓐ ① option\n\n## Sources\n\n## Sources\n\n```text\n## Fenced example\n```\n")
+        valid = ("../articles/degree.md#くらいぐらい程度",
+                 "../articles/degree.md#%E3%81%8F%E3%82%89%E3%81%84%E3%81%90%E3%82%89%E3%81%84%E7%A8%8B%E5%BA%A6",
+                 "../articles/degree.md#日-and-snake_case-notes", "../articles/degree.md#ⓐ--option",
+                 "../articles/degree.md#sources", "../articles/degree.md#sources-1", "../kanji/日.md#日--sun-day",
+                 "#how-the-kanji-combine")
+        stale = ("../articles/degree.md#old-heading", "../articles/degree.md#sources-2",
+                 "../articles/degree.md#front-matter-comment", "../articles/degree.md#fenced-example",
+                 "../articles/degree.md#くらいぐらい（程度）", "#meaning-and-origin")
+        for target in valid + stale:
+            with self.subTest(target=target):
+                validate.errors.clear()
+                validate.check_links(self.word_path, f"{WORD_BODY}\nSee [the section]({target}).\n")
+                self.assertEqual([f"words/土地.md: link fragment matches no heading in its target: {target}"]
+                                 if target in stale else [], validate.errors)
+
+    def test_link_fragment_check_ignores_code_examples(self):
+        self.write("articles/degree.md", "title: Degree", "# Degree\n")
+        stale = "../articles/degree.md#old-heading"
+        for body in (f"Write `[Degree]({stale})`.", f"Write ``[Degree]({stale}) with a ` tick``.",
+                     f"```markdown\n[Degree]({stale})\n```", f"~~~~\n```\n[Degree]({stale})\n~~~~"):
+            with self.subTest(body=body):
+                validate.check_links(self.word_path, body)
+                self.assertEqual([], validate.errors)
+        validate.check_links(self.word_path, f"An unmatched ` tick leaves [Degree]({stale}) live.")
+        self.assert_error(f"link fragment matches no heading in its target: {stale}")
+
+    def test_link_targets_must_percent_encode_parentheses(self):
+        validate.check_links(self.word_path, "[を](https://en.wikipedia.org/wiki/Wo_%28kana%29) "
+                             "[を](https://en.wikipedia.org/wiki/Wo_(kana))")
+        self.assertEqual(["words/土地.md: link target contains '(': the app ends a link at the first ')', "
+                          "so percent-encode parentheses as %28 and %29: https://en.wikipedia.org/wiki/Wo_(kana"],
+                         validate.errors)
 
     def test_cli_reports_invalid_metadata_without_traceback(self):
         for path in (self.root / "kanji").glob("*.md"):
