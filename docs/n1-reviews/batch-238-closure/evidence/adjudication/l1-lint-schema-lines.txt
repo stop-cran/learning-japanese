@@ -1,0 +1,5 @@
+314cc2cd46f49b45232bf99576754ff68a822d41:docs/content-format.md:107:| `tags` | Free tags, e.g. `jlpt-n5` (must match `jlpt`), `starter` (the original words-driven starter set), `grade-1`, `pictograph`, `indicative`, `compound`, `phonetic-compound`. Use `structure-unclassified` when a historical structural classification has not been established. Stacks will filter on tags. |
+314cc2cd46f49b45232bf99576754ff68a822d41:docs/content-format.md:110:| `phonetic` | Optional; a verified phonetic component. Omission means it is not supplied, not necessarily that the character has none. |
+314cc2cd46f49b45232bf99576754ff68a822d41:tools/validate.py:370:        known = KANJI_REQUIRED + ["phonetic", "distractors", "quizOnyomi", "quizKunyomi", "quiz_exclusions"]
+314cc2cd46f49b45232bf99576754ff68a822d41:tools/validate.py:471:            err(path, "omit the Phonetic item from the facts line when no phonetic component is known")
+314cc2cd46f49b45232bf99576754ff68a822d41:tools/validate.py:850:    if not check_metadata(path, meta, KANJI_REQUIRED, KANJI_LISTS, KANJI_INTS, ("phonetic",)):

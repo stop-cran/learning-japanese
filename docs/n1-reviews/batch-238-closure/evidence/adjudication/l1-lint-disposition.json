@@ -1,0 +1,91 @@
+{
+  "purpose": "Disposition evidence for the hand-off lean lint vs the documented schema on B238 R4; same procedure as B231 V1 and B232-B237 L1",
+  "candidate": "0fd8178ab3f4903f843f7ad8f78c5eb2c6ee7d3c",
+  "base": "314cc2cd46f49b45232bf99576754ff68a822d41",
+  "workingTree": "candidate (clean)",
+  "command": "N1_REPO=<worktree> python -X utf8 -B docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py lint --base 314cc2cd --no-jmdict 萌 萩 葵 蒼 蓮 (the tool adds the current batch membership and the retained cards it changes)",
+  "result": "23 error(s), 4 warning(s), exit 1: the same phonetic-key and tag errors on each published control (B231 萌 萩 葵 蒼 蓮), on the new 黛 card and on the retained 翠 card, which have a phonetic field; the tag error alone on the new 黎 card, tagged phonetic-compound without a phonetic field; and eight retained-card errors in fields B238 does not change: 明's metadata readings ミョウ, ミン, あか.るむ, あか.らむ, -あ.け, あ.く, あ.くる and あ.かす have no Readings row of their own",
+  "errors": [
+    "ERROR kanji/明.md: metadata reading -あ.け has no Readings row",
+    "ERROR kanji/明.md: metadata reading あ.かす has no Readings row",
+    "ERROR kanji/明.md: metadata reading あ.く has no Readings row",
+    "ERROR kanji/明.md: metadata reading あ.くる has no Readings row",
+    "ERROR kanji/明.md: metadata reading あか.らむ has no Readings row",
+    "ERROR kanji/明.md: metadata reading あか.るむ has no Readings row",
+    "ERROR kanji/明.md: metadata reading ミョウ has no Readings row",
+    "ERROR kanji/明.md: metadata reading ミン has no Readings row",
+    "ERROR kanji/翠.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/翠.md: unknown keys ['phonetic']",
+    "ERROR kanji/萌.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/萌.md: unknown keys ['phonetic']",
+    "ERROR kanji/萩.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/萩.md: unknown keys ['phonetic']",
+    "ERROR kanji/葵.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/葵.md: unknown keys ['phonetic']",
+    "ERROR kanji/蒼.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/蒼.md: unknown keys ['phonetic']",
+    "ERROR kanji/蓮.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/蓮.md: unknown keys ['phonetic']",
+    "ERROR kanji/黎.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/黛.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/黛.md: unknown keys ['phonetic']"
+  ],
+  "publishedCardsAtBase": {
+    "phoneticKey": 225,
+    "phoneticKeyN1": 207,
+    "phoneticCompoundTag": 271,
+    "phoneticCompoundTagWithoutKey": 48
+  },
+  "canonicalSchema": [
+    "314cc2cd46f49b45232bf99576754ff68a822d41:docs/content-format.md:107:| `tags` | Free tags, e.g. `jlpt-n5` (must match `jlpt`), `starter` (the original words-driven starter set), `grade-1`, `pictograph`, `indicative`, `compound`, `phonetic-compound`. Use `structure-unclassified` when a historical structural classification has not been established. Stacks will filter on tags. |",
+    "314cc2cd46f49b45232bf99576754ff68a822d41:docs/content-format.md:110:| `phonetic` | Optional; a verified phonetic component. Omission means it is not supplied, not necessarily that the character has none. |",
+    "314cc2cd46f49b45232bf99576754ff68a822d41:tools/validate.py:370:        known = KANJI_REQUIRED + [\"phonetic\", \"distractors\", \"quizOnyomi\", \"quizKunyomi\", \"quiz_exclusions\"]",
+    "314cc2cd46f49b45232bf99576754ff68a822d41:tools/validate.py:471:            err(path, \"omit the Phonetic item from the facts line when no phonetic component is known\")",
+    "314cc2cd46f49b45232bf99576754ff68a822d41:tools/validate.py:850:    if not check_metadata(path, meta, KANJI_REQUIRED, KANJI_LISTS, KANJI_INTS, (\"phonetic\",)):"
+  ],
+  "retainedCards": {
+    "kanji/明.md": {
+      "frontMatterIdenticalAtBase": true,
+      "readingRowsAtBaseAndCandidate": [
+        "あ.かり",
+        "あ.く／あ.くる／あ.かす",
+        "あ.ける",
+        "あか.るい",
+        "あか.るむ／あか.らむ",
+        "あき.らか",
+        "メイ"
+      ],
+      "baseBlob": "46b0ed6dc281170ee19dc87521c3392bc87ccd78",
+      "candidateBlob": "487ab5f93ff7cdcbecdaba5dd9b5e815fb25fb3d"
+    },
+    "kanji/翠.md": {
+      "frontMatterIdenticalAtBase": true,
+      "readingRowsAtBaseAndCandidate": [
+        "かわせみ",
+        "みどり",
+        "スイ"
+      ],
+      "baseBlob": "5c45ec2443e22c6c1feef665efd949d0729e300b",
+      "candidateBlob": "45b41ce8329332b0f835a64d2632080beef52212"
+    }
+  },
+  "staleChecker": [
+    "docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py:18: KANJI_KEYS = [\"kanji\", \"title\", \"jlpt\", \"tags\", \"strokes\", \"radical\", \"radicalNumber\", \"onyomi\", \"kunyomi\",",
+    "docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py:83: required = KANJI_KEYS[:9]",
+    "docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py:87: unknown = [k for k in keys if k not in KANJI_KEYS]",
+    "docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py:89: R.err(rel, \"unknown keys %s\" % unknown)",
+    "docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py:90: order = [k for k in KANJI_KEYS if k in keys]",
+    "docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py:91: if order != [k for k in keys if k in KANJI_KEYS]:",
+    "docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py:105: want = [\"jlpt-n\" + expected_jl, \"grade-%s\" % meta[\"grade\"], \"structure-unclassified\"]",
+    "docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py:189: R.err(rel, \"metadata reading %s has no Readings row\" % r)"
+  ],
+  "currentValidator": "0 error(s)",
+  "warningsDoesNotDeclare": [],
+  "disposition": "Proposed: not a content defect. The hand-off lean checker predates the documented schema (content-format.md lists compound and phonetic-compound tags and an optional phonetic field; validate.py accepts phonetic) and rejects the same fields on already published cards, including B231's five; B231's V1 and the B232-B237 L1 lint findings were withdrawn on this evidence. 明's eight unlisted metadata readings and 翠's phonetic field and tag are unchanged from the base; 明's card already says that its table is selective and its metadata preserves additional dictionary readings, and two of its rows combine readings with ／, which the checker does not split. The repository validator reports 0 errors. Keep the source-backed phonetic data and tags; no checker change in this batch (hand-off code is dated history).",
+  "files": {
+    "base-phonetic-cards.txt": "8ab5187242457020699fc885edb4cc715092a863e3217b2b77d339ab90f9d183",
+    "current-validator.txt": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5",
+    "lean-lint-published-and-candidate.txt": "6a2f19581519d0744db2cbd0070b5a6e0df8a7f2fd524f715245d8f681df0f2e",
+    "schema-lines.txt": "55a823edcd338b11e67bdbd45ea0d3ac348608cbf45908d31742b6c5b822e839"
+  }
+}

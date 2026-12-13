@@ -1,0 +1,61 @@
+{
+  "candidate": "0fd8178ab3f4903f843f7ad8f78c5eb2c6ee7d3c",
+  "base": "314cc2cd46f49b45232bf99576754ff68a822d41",
+  "manifestSha256": "c88447ddd9074c64a702ef67885668d124c4c26887c7ec6ae9e0360923ba64d7",
+  "exits": {
+    "audit": 0,
+    "quiz_safety": 0,
+    "reading_exposure": 0,
+    "reading_options": 0,
+    "lint": 1,
+    "meta_scan": 0,
+    "word_quiz": 0,
+    "budget": 0,
+    "grammar": 0
+  },
+  "lintSha256": "f3972763cfa35a822628f0dbac579f1b09afe183bab8e25a55f48bf3730a1025",
+  "lintErrors": [
+    "ERROR kanji/明.md: metadata reading ミョウ has no Readings row",
+    "ERROR kanji/明.md: metadata reading ミン has no Readings row",
+    "ERROR kanji/明.md: metadata reading あか.るむ has no Readings row",
+    "ERROR kanji/明.md: metadata reading あか.らむ has no Readings row",
+    "ERROR kanji/明.md: metadata reading -あ.け has no Readings row",
+    "ERROR kanji/明.md: metadata reading あ.く has no Readings row",
+    "ERROR kanji/明.md: metadata reading あ.くる has no Readings row",
+    "ERROR kanji/明.md: metadata reading あ.かす has no Readings row",
+    "ERROR kanji/翠.md: unknown keys ['phonetic']",
+    "ERROR kanji/翠.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/黎.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/黛.md: unknown keys ['phonetic']",
+    "ERROR kanji/黛.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']"
+  ],
+  "lintWarnings": [
+    "WARN  kanji/明.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/明.md: no quizOnyomi",
+    "WARN  kanji/明.md: no quizKunyomi",
+    "WARN  words/説明.md: no Dictionary: line",
+    "WARN  words/透明.md: Dictionary: line cites no JMdict entry id"
+  ],
+  "sharedSpellingWarnings": [],
+  "retainedReadingRowGaps": {
+    "kanji/明.md": [
+      "ミョウ",
+      "ミン",
+      "あか.るむ",
+      "あか.らむ",
+      "-あ.け",
+      "あ.く",
+      "あ.くる",
+      "あ.かす"
+    ]
+  },
+  "retainedTagErrors": [
+    "ERROR kanji/翠.md: unknown keys ['phonetic']",
+    "ERROR kanji/翠.md: tags ['jlpt-n1', 'grade-9', 'phonetic-compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']"
+  ],
+  "legacyQuizSafetySha256": "1f0661af7472d74fae13ff96fb31f429f4d3b75daecc26fb8cc3e725e0a9fe6e",
+  "legacyQuizSafetyErrors": 0,
+  "legacyQuizSafetyWarnings": 0,
+  "publishedPhoneticCompoundWithoutPhoneticField": 48,
+  "limits": "Legacy lint rejects the allowed phonetic field and expects an unclassified structure: on the new 黛 card (tagged phonetic-compound, with the phonetic 代) it reports both, and on the new 黎 card (tagged phonetic-compound without a phonetic field, because its sound component is a rare character the cards do not display) the structure prefix only. 48 published cards at the base carry the phonetic-compound tag without a phonetic field. The two retained kanji cards (明 and 翠) keep their front matter and set of reading rows; each gains a link to a new word in an existing reading row, a Common words bullet and a JMdict entry id. 翠's two errors are the same phonetic-field and structure-prefix class on its unchanged front matter. 明's eight reading-row errors concern unchanged front matter and unchanged reading rows, two of which combine readings with ／, and the card already says that its table is selective and its metadata preserves additional dictionary readings. They are recorded as pre-existing limits. Of the five lint warnings, the three on 明 concern its unchanged header (not an N1 source-index card, no quiz readings) and two concern the unchanged word articles 説明 and 透明. Legacy quiz_safety reports no errors and no warnings. Current validation, sampled actual choices and external device verification are distinct."
+}

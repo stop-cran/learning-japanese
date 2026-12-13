@@ -1,0 +1,168 @@
+{
+  "purpose": "Sources for the claims changed between the reviewed r2 candidate d1a4767a8cb91308aa8c3de32746fa8db4d2a09b and r4 0fd8178ab3f4903f843f7ad8f78c5eb2c6ee7d3c; supplements the blind packet without changing it. Both revisions sit on base 314cc2cd46f49b45232bf99576754ff68a822d41. r3 18369ec0f2465c1cdfb34a9a9a747c400dd32c18 was a writer freeze superseded before any recheck.",
+  "claims": {
+    "kanji/黎.md sound element (correctness optional 1)": "Kanjipedia's 角川新字源 text reads 形声。黍と、音符𥝢(リ、レイ)（[image]は省略形）とから成る: the sound element 𥝢 (U+25762) is printed as text and only its shortened form is an image (Kanjipedia naritachi image 3483). The writer's visual reading of that image is 勹 with one stroke inside; 字通 on Kotobank shows 𥝢 itself as gaiji image 119eb7, 禾 with 勿 on the right. The card now says the component is written with 禾 on the left and 勿 on the right, and that in 黎 the 勿 is shortened to 勹 with one stroke inside. It does not print 𥝢, which is outside the app's rare-glyph coverage (U+20000-U+2FFFF).",
+    "ledger glyph-image limit (correctness optional 1)": "r2 said the publishers show these characters only as images. That is wrong for Kanjipedia, which prints 𥝢 as text; the ledger's glyphImages.limits is corrected and glyphImages.correction records the change.",
+    "kanji/黛.md 青黛 gloss (comprehensibility optional 1)": "Digital Daijisen 青黛 sense 1: 青いまゆずみ。また、それでかいた眉; JMdict 2631380 sense 1: blue eyebrow makeup; blue eyebrows (obsolete). The card glosses 青黛 'blue eyebrow ink' where it is cited as an eyebrow-ink example. Both sources were already linked on the card (Weblio 青黛, JMdict 2631380).",
+    "words/黎明.md readings of 夜明け and 明け方 (comprehensibility optional 2)": "JMdict 1537150 夜明け よあけ and 1532300 明け方 あけがた, both already listed on the card's Dictionary line; the published word cards words/夜明け.md and words/明け方.md have the same readings.",
+    "words/翠黛.md 'literary works' and 'the poetry anthology' (correctness optional 3)": "The Seisenban Nihon Kokugo Daijiten's examples for this sense are 新撰朗詠集 and 芥川龍之介's 秋山図 (already in the r2 packet). Digital Daijisen 新撰朗詠集: 平安後期の詩歌集 ... 朗詠用の和歌・漢詩を集め (a late-Heian collection of waka and Chinese poems for recitation), so 'poetry anthology' is a fair English label. r4 links that entry on the Dictionary line; the ledger binds it as a supplementary heading.",
+    "kanji/翠.md Meaning and origin (comprehensibility optional 3)": "r2 said 'Read 翠 as スイ in the gemstone name', when the card now also teaches 翠黛 with スイ. The sentence now names 翠玉 (すいぎょく) and 翠黛 (すいたい), the two linked compounds read スイ; both readings are the published or new word cards' readings."
+  },
+  "declined": {
+    "correctness optional 2, a surname note on 黛 (黛敏郎, 黛まどか)": "Declined. The only surname evidence found is the Wikipedia section that Weblio reproduces (日本人の姓のひとつ, with a list of people). Digital Daijisen's 黛 entry gives the 人名用漢字 status, the on reading タイ and kun まゆずみ, with no name-reading field, and its まゆずみ entry notes only a separate book title. The card makes no claim about names; a surname note would rest on Wikipedia alone.",
+    "correctness optional 4, mention the sunburnt nuance of 黎黒": "Declined. 字通 says only 黎黒の意があり、それで農民をいう語となった (it has the sense of dark, hence a word for farmers); it does not say the farmers were sunburnt. 黎黒 is not a JMdict headword. The card paraphrases 字通 without adding the inference."
+  },
+  "changedLines": {
+    "kanji/黎.md": {
+      "before": [
+        "Kanjipedia's Shinjigen account calls 黎 a sound-and-meaning compound of 黍 (きび), \"millet,\" and an older sound-bearing component read リ or レイ, which is 禾 with a shortened right-hand part. 字通 also takes that component as the sound element. In the modern shape the two share the 禾 at the top left, and the rest of 黍 sits at the bottom."
+      ],
+      "after": [
+        "Kanjipedia's Shinjigen account calls 黎 a sound-and-meaning compound of 黍 (きび), \"millet,\" and an older sound-bearing component read リ or レイ, written with 禾 on the left and 勿 on the right; in 黎 the 勿 is shortened to 勹 with one stroke inside. 字通 also takes that component as the sound element. In the modern shape the two share the 禾 at the top left, and the rest of 黍 sits at the bottom."
+      ]
+    },
+    "kanji/黛.md": {
+      "before": [
+        "黛 is a black ink for painting the eyebrows, and the dark blue-green it was compared to. Digital Daijisen gives eyebrow ink, as in [翠黛](../words/翠黛.md) (すいたい), 青黛 (せいたい) and 粉黛 (ふんたい), \"face powder and eyebrow ink,\" hence makeup; and a blackish blue, as in 黛青 (たいせい) and 翠黛. Kanjipedia's second sense is green mountains and trees, again with 翠黛."
+      ],
+      "after": [
+        "黛 is a black ink for painting the eyebrows, and the dark blue-green it was compared to. Digital Daijisen gives eyebrow ink, as in [翠黛](../words/翠黛.md) (すいたい), 青黛 (せいたい), \"blue eyebrow ink,\" and 粉黛 (ふんたい), \"face powder and eyebrow ink,\" hence makeup; and a blackish blue, as in 黛青 (たいせい) and 翠黛. Kanjipedia's second sense is green mountains and trees, again with 翠黛."
+      ]
+    },
+    "words/黎明.md": {
+      "before": [
+        "黎明 is daybreak, and by extension the dawn of something new. Digital Daijisen gives two senses: 夜明け and 明け方, \"daybreak,\" and something new about to begin, or that time. JMdict glosses it as \"daybreak; dawn; gray of the morning\" and \"dawn (of a new age).\" This article teaches both senses; the examples below are of the second."
+      ],
+      "after": [
+        "黎明 is daybreak, and by extension the dawn of something new. Digital Daijisen gives two senses: 夜明け (よあけ) and 明け方 (あけがた), \"daybreak,\" and something new about to begin, or that time. JMdict glosses it as \"daybreak; dawn; gray of the morning\" and \"dawn (of a new age).\" This article teaches both senses; the examples below are of the second."
+      ]
+    },
+    "words/翠黛.md": {
+      "before": [
+        "The dictionaries' examples of this sense come from written texts: the *Seisenban Nihon Kokugo Daijiten* quotes 新撰朗詠集 (しんせんろうえいしゅう, early twelfth century) as its earliest example, and then 秋山図. It also gives a third sense, willow leaves. JMdict gives 翠黛 no frequency mark.",
+        "Dictionary: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation 2026-12-01, entry 2736090, sense 2; compare entries 1604210 (眉墨, 黛), 1411540 (黛青) and 1555300 (緑); [Digital Daijisen, 翠黛](https://www.weblio.jp/content/翠黛) and [眉墨](https://www.weblio.jp/content/眉墨); [Digital Daijisen and *Seisenban Nihon Kokugo Daijiten*, 翠黛](https://kotobank.jp/word/翠黛-539964) and [眉墨](https://kotobank.jp/word/眉墨-137240); [Kanjipedia, 翠黛](https://www.kanjipedia.jp/kotoba/0003761800) and [黛青](https://www.kanjipedia.jp/kotoba/0004469500); [Aozora Bunko, 秋山図](https://www.aozora.gr.jp/cards/000879/files/162_15131.html)."
+      ],
+      "after": [
+        "The dictionaries' examples of this sense come from literary works: the *Seisenban Nihon Kokugo Daijiten* quotes the poetry anthology 新撰朗詠集 (しんせんろうえいしゅう, early twelfth century) as its earliest example, and then 秋山図. It also gives a third sense, willow leaves. JMdict gives 翠黛 no frequency mark.",
+        "Dictionary: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation 2026-12-01, entry 2736090, sense 2; compare entries 1604210 (眉墨, 黛), 1411540 (黛青) and 1555300 (緑); [Digital Daijisen, 翠黛](https://www.weblio.jp/content/翠黛), [眉墨](https://www.weblio.jp/content/眉墨) and [新撰朗詠集](https://www.weblio.jp/content/新撰朗詠集); [Digital Daijisen and *Seisenban Nihon Kokugo Daijiten*, 翠黛](https://kotobank.jp/word/翠黛-539964) and [眉墨](https://kotobank.jp/word/眉墨-137240); [Kanjipedia, 翠黛](https://www.kanjipedia.jp/kotoba/0003761800) and [黛青](https://www.kanjipedia.jp/kotoba/0004469500); [Aozora Bunko, 秋山図](https://www.aozora.gr.jp/cards/000879/files/162_15131.html)."
+      ]
+    },
+    "kanji/翠.md": {
+      "before": [
+        "At the top is [羽](羽.md), “feather; wing.” Kanjipedia identifies [卒](卒.md) below it as the historical sound element. Read 翠 as スイ in the gemstone name, not as the modern reading ソツ of 卒."
+      ],
+      "after": [
+        "At the top is [羽](羽.md), “feather; wing.” Kanjipedia identifies [卒](卒.md) below it as the historical sound element. Read 翠 as スイ in 翠玉 and 翠黛, not as the modern reading ソツ of 卒."
+      ]
+    }
+  },
+  "frontMatterChanged": [],
+  "partnerWordReadings": {
+    "翠玉": "すいぎょく",
+    "翠黛": "すいたい",
+    "夜明け": "よあけ",
+    "明け方": "あけがた"
+  },
+  "supersededWriterFreeze": {
+    "r3": "18369ec0f2465c1cdfb34a9a9a747c400dd32c18",
+    "reason": "Described 新撰朗詠集 as a poetry anthology without linking a source for that description; r4 adds the Digital Daijisen link and the ledger binding. No other difference between r3 and r4."
+  },
+  "glyphImages": {
+    "ledgerR2Limits": "The publishers show these characters only as images. Each identification is the writer's visual reading of the downloaded image, not text extracted from the page.",
+    "ledgerR4Limits": "Kanjipedia prints the sound element of 黎 as text, 𥝢 (U+25762, 禾 with 勿 on the right), and shows only its shortened form, named in 'は省略形', as an image; 字通 on Kotobank shows the sound element itself as an image. Each identification of an image is the writer's visual reading of the downloaded file, not text extracted from the page.",
+    "correction": "r3: the r2 ledger said that the publishers show these characters only as images. The correctness review found that Kanjipedia prints 𥝢 as text, and the saved page confirms it.",
+    "imageSha256": {
+      "kp-3483.png": "28b735f5ab3f383631cb823c97eeba3badb8ad4ebc64510a1d233acc90475ffc",
+      "kp-3483-big.png": "0a07adfa3dc7b08cb153e2eaeea758aa895e7e4a66db9631143a04d85e5f475f",
+      "jt-119eb7.gif": "d02b861d326606ca5a4b53cdda35368babc3be478e5e7f3effaa69c26b0e972d",
+      "jt-119eb7-big.png": "ec9a5358aed1badc90273075f21a197ebe737ec32f4b23f11cea61765eb1efb4"
+    },
+    "files": {
+      "kp-3483.png": "<writer-files>\\b238-research\\glyph-images\\kp-3483.png",
+      "kp-3483-big.png": "<writer-files>\\b238-research\\glyph-images\\kp-3483-big.png",
+      "jt-119eb7.gif": "<writer-files>\\b238-research\\glyph-images\\jt-119eb7.gif",
+      "jt-119eb7-big.png": "<writer-files>\\b238-research\\glyph-images\\jt-119eb7-big.png"
+    },
+    "note": "The -big.png files are the writer's enlargements of the downloaded images for viewing; the identifications are visual readings, not extracted text."
+  },
+  "supplementaryBinding": {
+    "word": "新撰朗詠集",
+    "url": "https://www.weblio.jp/content/%E6%96%B0%E6%92%B0%E6%9C%97%E8%A9%A0%E9%9B%86",
+    "section": "デジタル大辞泉",
+    "sectionHeadCount": 1,
+    "subentry": 1,
+    "heading": "しんせんろうえいしゅう〔シンセンラウエイシフ〕【新撰朗詠集】",
+    "matchedSourceTerms": [
+      "平安後期の詩歌集",
+      "朗詠用の和歌・漢詩を集め"
+    ],
+    "usedIn": "words/翠黛.md Distinctive meaning (r3/r4): 新撰朗詠集 is a poetry anthology of waka and Chinese poems for recitation (平安後期の詩歌集)",
+    "rawResponseSha256": "d56142be82416ae16b9e6ac68a03dcdabffb49bdcd33aba8623de7184ef484e1"
+  },
+  "shortClauses": [
+    {
+      "url": "https://www.kanjipedia.jp/kanji/0007264200",
+      "capture": "kanjipedia/黎-0007264200.html",
+      "captureSha256": "a306039c2ce7ee270ba7f9e8c00b8a563522c5e2f518a767978ad3918a7775c6",
+      "shortClause": "形声。黍と、音符𥝢(リ、レイ)(は省略形)とから成る。「黎」か"
+    },
+    {
+      "url": "https://kotobank.jp/word/黎-660823",
+      "capture": "kotobank/黎-660823.html",
+      "captureSha256": "6365750d3b4b65836d2ca37c9c71a1477af614251b86fe497a0ff5181d11f3fb",
+      "shortClause": "黎黒の意があり、それで農民をいう語となった"
+    },
+    {
+      "url": "https://www.weblio.jp/content/青黛",
+      "capture": "weblio/青黛.html",
+      "captureSha256": "100f4250ab356c2954426a476f1b7c0cd1e5455a34297310c25fda0cb3b6db82",
+      "shortClause": "読み方:せいたい1青いまゆずみ。また、それでかいた眉"
+    },
+    {
+      "url": "https://www.weblio.jp/content/新撰朗詠集",
+      "capture": "weblio/新撰朗詠集.html",
+      "captureSha256": "d56142be82416ae16b9e6ac68a03dcdabffb49bdcd33aba8623de7184ef484e1",
+      "shortClause": "平安後期の詩歌集。2巻。藤原基俊撰。鳥羽天皇のころ成立か。朗詠用の和歌・漢詩を集め、和漢朗詠集に"
+    },
+    {
+      "url": "https://www.weblio.jp/content/黛",
+      "capture": "weblio/黛.html",
+      "captureSha256": "52c0485295c0bb95019eb2ebeb1cf4e711a43701c556785c37697fdade6039d1",
+      "shortClause": "(2022/12/1803:05UTC版)黛(まゆずみ)眉墨日本人の姓のひとつ"
+    },
+    {
+      "url": "https://www.weblio.jp/content/黛",
+      "capture": "weblio/黛.html",
+      "captureSha256": "52c0485295c0bb95019eb2ebeb1cf4e711a43701c556785c37697fdade6039d1",
+      "shortClause": "[人名用漢字][音]タイ(漢)[訓]まゆずみ1まゆずみ。「翠黛(すいたい)・青黛・粉黛」2黒ずんだ青色。「黛青/翠黛」まゆず"
+    }
+  ],
+  "pinnedJmdictSha256": "b73d8e46647f8183fa92ebe419f016b278223fb4db2b7458edfffc2bb0a86417",
+  "jmdictEntries": {
+    "1537150": {
+      "label": "夜明け",
+      "entrySha256": "8d87277d4db0c0288739b4d8da02e35b769d1e11f6bbd6348a5a47033a8d4f8d"
+    },
+    "1532300": {
+      "label": "明け方",
+      "entrySha256": "595fe63f21b5b482fef5345935a61f80027973b659f0e4d6f3c6a4df4b72bc1d"
+    },
+    "2631380": {
+      "label": "青黛",
+      "entrySha256": "b8a3d7cdb1e494feeb740b25e386a8e9138b3cf61b1d7205708eac3ccdc36d21"
+    },
+    "2736090": {
+      "label": "翠黛",
+      "entrySha256": "4adc6c5ccf9050b7bfff8b9384fdf776430ba545332696fb203a1c3005fd1afe"
+    },
+    "1575330": {
+      "label": "黎明",
+      "entrySha256": "e7f015799946def0030e9fecbee34b4e45cb2dfdc682d9313f4227bac27c387c"
+    }
+  },
+  "jmdictAbsentHeadwords": [
+    "新撰朗詠集",
+    "黎黒"
+  ],
+  "limits": "Short cited clauses only, located in hashed research captures: 新撰朗詠集 was fetched during the revision with the B238 fetcher; the others were already bound at r2. Full entries are not reproduced. Glyph identifications are the writer's visual readings of the publishers' images."
+}
