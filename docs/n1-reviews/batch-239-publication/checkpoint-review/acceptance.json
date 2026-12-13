@@ -1,0 +1,212 @@
+{
+  "approved": true,
+  "snapshot": "1cab47c75f17ddd0c7605660d51109e92cc2093d",
+  "contentCommit": "7a7319aedcd8ef3d00f1fda4096e5cf5545e2bc3",
+  "draftSha256": "c4d8c31bed34c0cc025eadd2604340579dc8ca849af0eb23eec6ce46048e12aa",
+  "reviews": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b239-checkpoint-v2-reviews/consistency-661800b78ead-receipt.json",
+      "receiptSha256": "8b9e1b21b015ce4d9349158d5e139c9d8ea5b5e8d014fcb86502c005f93f0012",
+      "boundary": "b239-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "c4d8c31bed34c0cc025eadd2604340579dc8ca849af0eb23eec6ce46048e12aa",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 25
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 25
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b239-checkpoint-v2-reviews/comprehensibility-3aea97276bf9-receipt.json",
+      "receiptSha256": "f0807594add8a41c873402cd5d7c99beaa4064ce35567203b455c0e612e47289",
+      "boundary": "b239-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "c4d8c31bed34c0cc025eadd2604340579dc8ca849af0eb23eec6ce46048e12aa",
+      "observedResponseModels": {
+        "gemini-4-neon": 23
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 23
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewStages": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "receipt": "b239-checkpoint-v2-reviews/consistency-661800b78ead-receipt.json",
+      "receiptSha256": "8b9e1b21b015ce4d9349158d5e139c9d8ea5b5e8d014fcb86502c005f93f0012",
+      "boundary": "b239-checkpoint-v2-launch-consistency.json",
+      "reviewedDraftSha256": "c4d8c31bed34c0cc025eadd2604340579dc8ca849af0eb23eec6ce46048e12aa",
+      "observedResponseModels": {
+        "gpt-6.1-sol": 25
+      },
+      "observedUsageModels": {
+        "gpt-6.1-sol": 25
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "receipt": "b239-checkpoint-v2-reviews/comprehensibility-3aea97276bf9-receipt.json",
+      "receiptSha256": "f0807594add8a41c873402cd5d7c99beaa4064ce35567203b455c0e612e47289",
+      "boundary": "b239-checkpoint-v2-launch-comprehensibility.json",
+      "reviewedDraftSha256": "c4d8c31bed34c0cc025eadd2604340579dc8ca849af0eb23eec6ce46048e12aa",
+      "observedResponseModels": {
+        "gemini-4-neon": 23
+      },
+      "observedUsageModels": {
+        "gemini-4-neon": 23
+      },
+      "reportArtifacts": 1,
+      "disposition": "accepted"
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "stage": "consistency",
+      "facet": "consistency",
+      "start": "2026-12-13T15:02:26.238Z",
+      "end": "2026-12-13T15:04:25.106Z"
+    },
+    {
+      "stage": "comprehensibility",
+      "facet": "comprehensibility",
+      "start": "2026-12-13T15:05:49.118Z",
+      "end": "2026-12-13T15:08:47.335Z"
+    }
+  ],
+  "openFindings": [],
+  "findings": [
+    {
+      "facet": "consistency",
+      "id": "F1",
+      "status": "resolved",
+      "originalDraftSha256": "8ddf0bf61fe8dbfbcab540657317619bb45a4649ae28e80f976e70643fb879d7",
+      "severity": "Low",
+      "severityAssignedBy": "writer; the reports give no severity",
+      "issue": "'their outputs match the reviewed revision's except in the base commit, the content version, the archive size and the entries for the four upstream cards' reads as an exhaustive exception list, but 04's integration limits (line 1494) also record binding fields, manifest and ledger hashes, preview link bases and screenshot bytes, and budget, package and git-bytes totals.",
+      "decision": "Now 'Their outputs match the reviewed revision's except in the fields that identify the revision, base commit, manifest and progress record; the input records for the four upstream cards in the trials, whose outputs are unchanged; the content version and link base shown in the previews, and so the screenshots; and size totals that change with the upstream edits.' The recheck found it resolved."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F1",
+      "status": "resolved",
+      "originalDraftSha256": "8ddf0bf61fe8dbfbcab540657317619bb45a4649ae28e80f976e70643fb879d7",
+      "severity": "Low",
+      "severityAssignedBy": "writer; the reports give no severity",
+      "issue": "'because Digital Daijisen explains its りん as a later Chinese reading of 綾' does not connect 綾 with 綸子.",
+      "decision": "Now 'because Digital Daijisen also writes the word 綾子 and explains its りん and ず as later Chinese readings of 綾 and 子' (06, 綸 line 43). The proposed reading あや for 綾 is not in 02-07 and was not added."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F2",
+      "status": "resolved",
+      "originalDraftSha256": "8ddf0bf61fe8dbfbcab540657317619bb45a4649ae28e80f976e70643fb879d7",
+      "severity": "Low",
+      "severityAssignedBy": "writer; the reports give no severity",
+      "issue": "'One such case in the final replay is inherited from earlier batches' can be read as implying other, non-inherited cases.",
+      "decision": "Now 'The only such case in the final replay is inherited from earlier batches' (05's attestedWrongOptionRows: every such row is 竜's)."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F3",
+      "status": "resolved",
+      "originalDraftSha256": "8ddf0bf61fe8dbfbcab540657317619bb45a4649ae28e80f976e70643fb879d7",
+      "severity": "Low",
+      "severityAssignedBy": "writer; the reports give no severity",
+      "issue": "The 聡 and 綜 collision bullets omit the quizzed reading そう, unlike the 竜 and 陶 bullets, and 'head' (also 'heads with 栄耀') is dictionary jargon.",
+      "decision": "Both bullets now say 'against そう' (05's collisionReadingProvenance: 聡's and 綜's そう questions); 'head ふ' is now 'each have an entry for ふ', and 栄曜 is now 'which the Seisenban Nihon Kokugo Daijiten gives together with 栄耀 as the title of one entry' (04 line 958: 'heads 栄耀 together with the spelling 栄曜')."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F4",
+      "status": "resolved",
+      "originalDraftSha256": "8ddf0bf61fe8dbfbcab540657317619bb45a4649ae28e80f976e70643fb879d7",
+      "severity": "Low",
+      "severityAssignedBy": "writer; the reports give no severity",
+      "issue": "The short-summary sentence does not say why the summaries are noteworthy.",
+      "decision": "Now 'Each review pass asked for a single report, but in three passes (two correctness rechecks and the first comprehensibility review) the reviewer, whose chat had started in autopilot mode, then also ended its turn with a short task-completion summary restating that report; these summaries are recorded with the reviews and add no finding or verdict' (04's procedureExceptions). This also applies the consistency reviewer's optional suggestion 1."
+    }
+  ],
+  "optional": [
+    {
+      "facet": "consistency",
+      "disposition": "applied",
+      "issue": "(1) Replace 'In three review rounds, two correctness rechecks and the first comprehensibility review' with an explicit enumeration of reviewer passes.",
+      "decision": "Applied in the reworded sentence of comprehensibility F4 ('in three passes (two correctness rechecks and the first comprehensibility review)')."
+    },
+    {
+      "facet": "consistency",
+      "disposition": "declined",
+      "issue": "(2) Write 'The frozen KANJIDIC2 source index records all 27 at grade 9' for precision.",
+      "decision": "The reviewer found the current sentence adequately supported by 07 and not an actionable falsehood; it is the wording the B238 checkpoint reviewers accepted against the same evidence. The recheck kept this optional."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(1) Plain wording for 'source window', '17 pinned JMdict families' and 'support word'.",
+      "decision": "Now 'this batch's part of the source list' and 'none of the 17 entries in the pinned JMdict that contain 耶 gives a usable support word, a word whose article could show one of its readings'. The authoring notes count JMdict lookup records 'for 141 distinct families', one family per entry; 04 lists 耶's words by entry number. The consistency recheck found '17 entries' supported."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "partly applied",
+      "issue": "(2) Readings and glosses for secondary examples, and a gloss for news2.",
+      "decision": "Applied where 02-07 give them: 綜合 (そうごう, 'synthesis'), 黒耀石 (こくようせき, 'obsidian'), 耀う (かがよう, 'to shimmer'), 栄耀栄華を極める (えいようえいがをきわめる, 'to live at the height of wealth and splendor') and きわめる, and news2 as 'a newspaper frequency mark' (06 lines 37, 66, 120, 194, 272 and 276). Not applied for 綜芸, 綜芸種智院, 宣耀殿, 炫耀, 聡哲 and 栄曜, which 02-07 do not give. The revision request also said that 02-07 give no reading for 光耀; that was wrong: 04 line 102 and 06 line 256 give 光耀 こうよう, 'shining; glittering'. The comprehensibility recheck pointed this out as an optional suggestion and found the bare 光耀 acceptable, so it was not added rather than starting a third round."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(3) Put the withdrawn 栄華 card before the owner exception in the typing paragraph.",
+      "decision": "The typing paragraph now gives the withdrawal and its reason right after 'but 栄華 has no word card', then the hint, the preserved NEEDS FIX and the owner exception."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(4) Say why the final replay omits 陶.",
+      "decision": "Added 'because no new card offers a reading' (05 line 418)."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "partly applied",
+      "issue": "(5) Say 'deck version (before or after this batch)', and explain that the katakana cards カメラ and ホテル do not fill the undersized pool's options.",
+      "decision": "The replay sentence now says 'deck version (before or after this batch)'. The katakana explanation was not added: 05 records the option counts, not their cause."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "declined",
+      "issue": "Recheck: add 光耀 (こうよう, 'shining; glittering') from 06 line 256.",
+      "decision": "Not added; the reviewer said that leaving it bare is fine. See the correction in optional suggestion (2) above."
+    }
+  ],
+  "packets": [
+    {
+      "folder": "b239-checkpoint-v2-review-1cab47c75f17",
+      "label": "packet",
+      "inventorySha256": "35522a2dda71bad44c322032f3605b1753e2f789a8d9bfeeaf43f37c0a596065"
+    }
+  ],
+  "reviewLimits": [
+    "Two independent wording facets reviewed in sequence in two rounds: on the first draft, and on the revised draft with the actual first-to-revised diff. These are not new article, package or device reviews.",
+    "The first-round consistency review was NEEDS FIX with one finding and two optional suggestions; the first-round comprehensibility review was NEEDS FIX with four findings and five optional suggestions. Each was written without seeing the other's report. The revision requests told each reviewer which edits came from the other facet; neither saw the other's report.",
+    "The B239 checkpoint reviewers are the same chats that reviewed the B239 cards for the same facets; the checkpoint prompts asked them not to reopen those verdicts, and their reports did not.",
+    "Each reviewer sent each report once with send_session_message, so each receipt binds one report.",
+    "In its second round the comprehensibility reviewer's conversation was compacted in the background: compaction started at 15:06:30Z, after it had read the diff, inventory.json, 01-03 and 04-scope.json lines 1-300, and completed at 15:07:13Z. Its reads of 04 lines 301-1502 and 05 lines 1-600 ran during the compaction, and those of 05 lines 601-1752, 06 and 07 after it. Its report says that the earlier reads were retained in the compaction summary and that the rest was read directly. No compaction ran in either reviewer's first-round segment or in the consistency reviewer's second-round segment.",
+    "Both second-round reports are CLEAN with no new finding; comprehensibility made one optional suggestion (the reading of 光耀), declined above, and consistency none.",
+    "07-remaining-grade.json is writer-computed from the receipt commit and from four KANJIDIC2 release copies kept outside the repository; the frozen 2026-306 release's DTD was not read. 05 and 06 are writer-computed from the published closure, ledger, replay, word-reading and typed-answer evidence and from the public commits; 02-04 come from the published closure, ledger and delivery receipts.",
+    "The writer verified the GitHub signatures, exact-SHA CI and unauthenticated downloads separately; the wording reviewers did not repeat those operations."
+  ],
+  "writerAdjudication": {
+    "source": "b239-checkpoint-adjudication.json",
+    "sha256": "5ef1b15a7aa868b65d52e8afd03d648a460be30955b09fc7aa0558e2ee509c57"
+  }
+}
