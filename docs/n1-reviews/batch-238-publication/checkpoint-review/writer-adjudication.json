@@ -1,0 +1,162 @@
+{
+  "approved": true,
+  "snapshot": "24325acf8d1a172d751cf01cf99166c4e964e5bc",
+  "contentCommit": "b16c361ab313e4e66436d662ff5f78674621a1f8",
+  "draftSha256": "2c087058660a664f999e4d619d7c0e0e3f5d2bd46df166ada87cfe283f13088b",
+  "firstDraftSha256": "7184d55122c8333fc9ef1c9b9b90992d85e01e84a26cd7bc96b2c521e8e01053",
+  "reviews": [
+    {
+      "facet": "consistency",
+      "actualResponseAndUsageModel": "gpt-6.1-sol",
+      "disposition": "accepted",
+      "receiptSha256": "ccbad7f9b68afb069df3c71712e089d502c3690f6fc49f0aca121badb16cc9e2",
+      "reportSha256": [
+        "04158e33180c67219dcdea01a42f682d5f4d8f69440fc88d421f8ebbc1d475b6"
+      ],
+      "firstRoundReportSha256": "9e3a0c6a352a6fe8caf9faf5990955d49549441c20842cd700ffd972da95171c",
+      "firstRoundReceiptSha256": "22b015b7331029f68b43a8edc46634d0c505a30e4dbcd0aabb32d2e190c9d897"
+    },
+    {
+      "facet": "comprehensibility",
+      "actualResponseAndUsageModel": "gemini-4-neon",
+      "disposition": "accepted",
+      "receiptSha256": "c451cb7c976f4c349123edc4ce7aa29d1ef4e394653a24c4d0d91b8285a48967",
+      "reportSha256": [
+        "32707a5f27c19553067e1c09f22c3769f8dc076a1e4093a8de3769b568fea72c"
+      ],
+      "firstRoundReportSha256": "95609d063b88b71b5c374ce7f70b214d94cc5e5cf3567b04dc3593b07c65258d",
+      "firstRoundReceiptSha256": "c69b1aed525a74757278a9febe326c2c66f105de1141d255f157b06eb17b9647"
+    }
+  ],
+  "findings": [
+    {
+      "facet": "consistency",
+      "id": "F1",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "7184d55122c8333fc9ef1c9b9b90992d85e01e84a26cd7bc96b2c521e8e01053",
+      "issue": "'The delivery receipts record GitHub's verification of the stop-cran signatures': 02 records signature valid and author and committer stop-cran for both commits, but neither the signer nor the verifier.",
+      "decision": "Now 'The delivery receipts record valid signatures for both commits, whose author and committer are `stop-cran`, and unauthenticated download of all five package assets, including the index.' The recheck found it resolved."
+    },
+    {
+      "facet": "consistency",
+      "id": "F2",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "7184d55122c8333fc9ef1c9b9b90992d85e01e84a26cd7bc96b2c521e8e01053",
+      "issue": "'repeating on the 黛 card that JMdict marks the eyebrow-ink sense of 翠黛 and 青黛 obsolete, which the 翠黛 article already says' implies that the 翠黛 article covers 青黛; 04's seitai-obsolete-note decision says only that it explains its own obsolete sense.",
+      "decision": "Now 'adding on the 黛 card that JMdict marks the eyebrow-ink senses of 翠黛 and 青黛 obsolete, because the 翠黛 article already explains its own obsolete sense and the 黛 paragraph follows Digital Daijisen's senses', the two reasons in 04."
+    },
+    {
+      "facet": "consistency",
+      "id": "F3",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "7184d55122c8333fc9ef1c9b9b90992d85e01e84a26cd7bc96b2c521e8e01053",
+      "issue": "'31 name-use kanji remain': 03 records only that all remaining additions are grade 9, and no packet file says what grade 9 means.",
+      "decision": "Kept and supported: the revised packet adds 07-remaining-grade.json, listing the 31 frozen additions without cards at the receipt commit (all grade 9 in the frozen source index, whose hash matches 03) and the comment on KANJIDIC2's grade element, which defines grade 9 as Jinmeiyou (for use in names) kanji. The comment is byte-identical in releases 2026-281 and 2026-294, before the frozen 2026-306 release, and 2026-341 and 2026-347, after it; the frozen release's DTD is not in the repository, and 07 says so. The draft adds 'KANJIDIC2 lists all 31 remaining kanji at grade 9, which it defines as name-use (jinmeiyō) kanji.'"
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F1",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "7184d55122c8333fc9ef1c9b9b90992d85e01e84a26cd7bc96b2c521e8e01053",
+      "issue": "The review paragraph puts the consistency reviewer's check-record findings before 'All three original reviewers then compared a revised snapshot', although 04 records them (W2-W4) as raised at that delta-r4 recheck, and packs five topics into one paragraph; 'one check log' understates W2, which names the r3 and r4 logs.",
+      "decision": "The recheck sentence now opens the paragraph after the applied-suggestions list, followed by the three declined suggestions, which the reviewers accepted 'at that recheck', and the compaction note. A separate paragraph begins 'At the recheck, the consistency reviewer also noted gaps…', names 'the check logs of two revisions, including the reviewed one', the wrong revision range in two records and the manifest omitted from the revision diff, and says that the writer afterwards added the check index and manifest record and corrected the revision range in the reconciliation, unreviewed and without changing reviewed files."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F2",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "7184d55122c8333fc9ef1c9b9b90992d85e01e84a26cd7bc96b2c521e8e01053",
+      "issue": "'the trial's protected readings' is undefined; the 霊 sentence nests two relative clauses; '5 and 7 of 128 draws' lacks before and after; the source of the count change is not stated.",
+      "decision": "Quiz limits now opens by defining an attested reading as 'a reading on the trial's list of readings known for that kanji' and uses that term throughout. 霊 now reads '5 of 128 draws before this batch and 7 of 128 after it', then a separate sentence on the five readings batch 199 added (05), and ends 'the counts changed because the deck changed'. The reviewer's 'two-card increase in deck size' was not used, because 05 attributes the change to the changed pool, not to its size."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F3",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "7184d55122c8333fc9ef1c9b9b90992d85e01e84a26cd7bc96b2c521e8e01053",
+      "issue": "The replay paragraph does not explain the 120-card pools 'built around a card read リ' or why one- and two-card pools give so many unavailable draws, and switches between 'valid' and 'attested'.",
+      "decision": "Now 'constructed test pools of only one or two cards: 139 of the 163 arms with such pools formed no question in any draw' (05's unavailableByCause); no cause is stated, because 05 records counts, not causes. The padded pools are now 'pools that each include one of nine cards read リ (利, 吏, 履, 理, 璃, 痢, 莉, 裏 and 離), the source-only reading of 黎' (05, 04), without a purpose the packet does not record. 'valid' no longer appears."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F4",
+      "severity": "Low",
+      "status": "resolved",
+      "originalDraftSha256": "7184d55122c8333fc9ef1c9b9b90992d85e01e84a26cd7bc96b2c521e8e01053",
+      "issue": "'In a deliberately undersized test pool, the word with the cards カメラ and ホテル, …' has no clear antecedent for 'the word', and the one-versus-four contrast is unexplained.",
+      "decision": "Now 'where each new word was joined only by the cards カメラ and ホテル, 黎明's question showed one option, れいめい, and 翠黛's showed four: すいたい and the near-miss variants すいだい, すいったい and ずいたい' (05's newWordReadingQuestions rows). Why 黎明 had no variants is not stated, because 05 does not record it."
+    }
+  ],
+  "openFindings": [],
+  "optional": [
+    {
+      "facet": "consistency",
+      "disposition": "applied",
+      "issue": "(1) Say 'the applicable selected reading' for each larger-pool arm rather than 'the two selected readings … of each of their 17 arms'.",
+      "decision": "Now 'each of the 17 arms that asked for a selected reading formed a question in all 128 draws: 4 for 黛's タイ and 13 for 黎's レイ'."
+    },
+    {
+      "facet": "consistency",
+      "disposition": "applied",
+      "issue": "(2) State the review scope exactly.",
+      "decision": "Now 'read the two new kanji cards and the two new word articles in full, and the changed passages on 明 and 翠'."
+    },
+    {
+      "facet": "consistency",
+      "disposition": "applied",
+      "issue": "(3) Complete the retention sentence with the 黎明期 note in 黎明 and the 黛青 comparison in 翠黛.",
+      "decision": "Added '; 黎明期 is also a note in the 黎明 article, and 黛青 a comparison in the 翠黛 article', from 04's rejected candidates."
+    },
+    {
+      "facet": "consistency",
+      "disposition": "declined",
+      "issue": "Recheck: for precision, define source-only as 'no checked JMdict word example supporting those readings' rather than 'no ordinary word that uses them'.",
+      "decision": "The reviewer found the current wording acceptable, because the next sentences give the source examples and the checked-JMdict limit for each reading; the comprehensibility recheck found the definition clear. The draft was not changed after both rechecks."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "Gloss 黎い, 翠玉 and 衰退.",
+      "decision": "黎い (くろい, 'blue-black; swarthy; dim'), 翠玉 (すいぎょく, 'emerald') and 衰退 ('decline; decay'), from the 06 lines for 黎, 翠 and 衰退."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "Define source-only at first use.",
+      "decision": "Now 'marked source-only, meaning that a source lists them but the card gives no ordinary word that uses them'."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "declined",
+      "issue": "Give readings and glosses for 黔黎, 黎族 and 黎明会.",
+      "decision": "02-07 give no reading for 黔黎 or 黎明会; 黎族's reading リーぞく is already given."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "Tighten the れ sentence.",
+      "decision": "Now 'which KANJIDIC2 lists but which is not on the trial's list for 黎', using the term defined at the start of Quiz limits."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "Cue 'constructed two-card pools' on first mention.",
+      "decision": "Now 'eight constructed two-card test pools'."
+    }
+  ],
+  "reviewLimits": [
+    "Two independent wording facets reviewed in sequence in two rounds: on the first draft, and on the revised draft with the actual first-to-revised diff. These are not new article, package or device reviews.",
+    "The first-round consistency review was NEEDS FIX with three Low findings and three optional suggestions; the first-round comprehensibility review was NEEDS FIX with four findings and optional suggestions. Each was written without seeing the other's report. The revision requests told each reviewer which edits came from the other facet; neither saw the other's report.",
+    "Each reviewer sent each report once with send_session_message, so each receipt binds one report.",
+    "In its first round the comprehensibility reviewer's conversation was compacted (02:42:26Z to 02:43:07Z) after it had read inventory.json and 01-draft.md; it reread 01-draft.md in full and read 02-06 after the compaction, as its report says. No compaction ran in the consistency reviewer's first-round segment or in either reviewer's second-round segment.",
+    "Both second-round reports are CLEAN with no new finding; consistency made one optional suggestion, declined above, and comprehensibility none.",
+    "07-remaining-grade.json is writer-computed from the receipt commit and from four KANJIDIC2 release copies kept outside the repository; the frozen 2026-306 release's DTD was not read. 06 is writer-computed from the two public commits; 02-05 come from the published closure, ledger, delivery receipts, replay, word-reading and typed-answer evidence.",
+    "The writer verified the GitHub signatures, exact-SHA CI and unauthenticated downloads separately; the wording reviewers did not repeat those operations."
+  ]
+}
