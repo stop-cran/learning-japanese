@@ -1,0 +1,837 @@
+diff --git a/docs/n1-sources/batch-239-progress.json b/docs/n1-sources/batch-239-progress.json
+index 03582f3e4..2bf436b24 100644
+--- a/docs/n1-sources/batch-239-progress.json
++++ b/docs/n1-sources/batch-239-progress.json
+@@ -39,7 +39,8 @@
+   "reviewClosed": [],
+   "selectionReason": "Four of the five window rows, 綜 (843), 綸 (847), 耀 (877) and 聡 (882), all as recognition-only cards; 耶 (880) stays held. B226 to B228 held these four because a reading question for each offered a documented reading as a wrong option, and B237 then taught 颯, 馨 and 魁 for that reason without a reading question. Each new card keeps its readings visible, with a recognition example through a support word and a retained partner: ソウ through 錯綜, リン through 経綸, ヨウ through 栄耀 and ソウ through 聡明. The initial native screen, with one on-reading question for each, found two collisions caused by the new cards: 竜's りゅう question offered 綸's りん, and 陶's とう question offered 耀's よう, each in all 128 draws of the two-card pair. 綸's リン also raised 竜's rate in the N1 deck from 7 of 128 draws (1,196 cards, published) to 15 of 128 (1,200 cards, proposed); 陶's question offered よう in 13 of 128 draws in both N1 decks, where other cards read ヨウ already supply it. The expanded screen, which added 字通's 字訓 and 古辞書の訓, also found 聡's そう question offering きく, a reading 字通 gives for 聡 and the reading of 菊, in all 128 draws of the 聡/菊 pair. A subset screen of 綜 alone, which also protected ふ and へる because Digital Daijisen and the Seisenban Nihon Kokugo Daijiten head ふ, written 綜, as the classical form of へる, found 綜's そう question offering ふ in all 128 draws of 21 two-card pairs, the guard B226 recorded. The selected screen withholds all four prompts, and the final screen, with the drafted cards' distractors, gave the same output: the four new cards form no reading question, and the only collisions are the inherited 竜 rows.",
+   "policy": {
+-    "priorityExtension": "https://github.com/stop-cran/learning-japanese/issues/60#issuecomment-7112026459"
++    "priorityExtension": "https://github.com/stop-cran/learning-japanese/issues/60#issuecomment-7112026459",
++    "nearSynonymTypingRule": "https://github.com/stop-cran/learning-japanese/blob/552bab5ec40907b5f043731c5e25b06347e92c80/docs/content-format.md#L235-L238"
+   },
+   "acceptedBaselineAccounting": {
+     "sourceRows": 1232,
+@@ -54,10 +55,12 @@
+   },
+   "draftOnlyAccounting": {
+     "newKanji": 4,
+-    "newWords": 4,
++    "newWords": 6,
++    "newSupportWords": 4,
++    "newNearSynonymRepairWords": 2,
+     "reusedPrimaryWords": 0,
+     "changedRetainedWordArticles": 0,
+-    "changedRetainedKanjiCards": 4,
++    "changedRetainedKanjiCards": 6,
+     "newStrokeFiles": 4,
+     "notYetDelivered": [
+       "綜",
+@@ -164,8 +167,8 @@
+       "senseFlags": {
+         "1": []
+       },
+-      "reason": "No written form containing 耀 in the pinned JMdict carries a priority tag: 栄耀 (1173980), 栄耀栄華 (1794740), 衒耀 (1572340) and 宣耀殿 (2592880) are untagged; 光耀 (2568150) and 耀う (2580130) are marked archaic; 耀き (1224010) is an untagged spelling of 輝き; 耀く (1224020), 耀かす (1224000) and 耀かしい (1223990) are rarely used kanji forms of 輝く, 輝かす and 輝かしい; and 黒耀石 (1288210) is a search-only form of 黒曜石. 栄耀 is headed by Digital Daijisen, the Seisenban Nihon Kokugo Daijiten and Kanjipedia, and Digital Daijisen's 耀 character entry gives it as its first example. It shows 耀's on reading ヨウ with the retained partner 栄; the ヨウ row stays a recognition example, because 耀 has no reading question. JMdict also reads it えよう, marked as an outdated kana usage; the article names えよう and says that its reading and typing exercises use えいよう. No reading question offers えよう as a wrong choice, and the Type exercise, whose pre-answer prompt shows the English title, tags and a spelling hint but not the reading, grades the kana えよう Wrong rather than as a kana-only answer.",
+-      "untaggedJustification": "No written form containing 耀 in the pinned JMdict carries a priority tag: 栄耀 (1173980), 栄耀栄華 (1794740), 衒耀 (1572340) and 宣耀殿 (2592880) are untagged; 光耀 (2568150) and 耀う (2580130) are marked archaic; 耀き (1224010) is an untagged spelling of 輝き; 耀く (1224020), 耀かす (1224000) and 耀かしい (1223990) are rarely used kanji forms of 輝く, 輝かす and 輝かしい; and 黒耀石 (1288210) is a search-only form of 黒曜石. 栄耀 is headed by Digital Daijisen, the Seisenban Nihon Kokugo Daijiten and Kanjipedia, and Digital Daijisen's 耀 character entry gives it as its first example. It shows 耀's on reading ヨウ with the retained partner 栄; the ヨウ row stays a recognition example, because 耀 has no reading question. JMdict also reads it えよう, marked as an outdated kana usage; the article names えよう and says that its reading and typing exercises use えいよう. No reading question offers えよう as a wrong choice, and the Type exercise, whose pre-answer prompt shows the English title, tags and a spelling hint but not the reading, grades the kana えよう Wrong rather than as a kana-only answer."
++      "reason": "No written form containing 耀 in the pinned JMdict carries a priority tag: 栄耀 (1173980), 栄耀栄華 (1794740), 衒耀 (1572340) and 宣耀殿 (2592880) are untagged; 光耀 (2568150) and 耀う (2580130) are marked archaic; 耀き (1224010) is an untagged spelling of 輝き; 耀く (1224020), 耀かす (1224000) and 耀かしい (1223990) are rarely used kanji forms of 輝く, 輝かす and 輝かしい; and 黒耀石 (1288210) is a search-only form of 黒曜石. 栄耀 is headed by Digital Daijisen, the Seisenban Nihon Kokugo Daijiten and Kanjipedia, and Digital Daijisen's 耀 character entry gives it as its first example. It shows 耀's on reading ヨウ with the retained partner 栄; the ヨウ row stays a recognition example, because 耀 has no reading question. JMdict also reads it えよう, marked as an outdated kana usage; the article names えよう and says that its reading and typing exercises use えいよう. No reading question offers えよう as a wrong choice, and the Type exercise, whose pre-answer prompt shows the English title and tags but not the reading, grades the kana えよう Wrong rather than as a kana-only answer.",
++      "untaggedJustification": "No written form containing 耀 in the pinned JMdict carries a priority tag: 栄耀 (1173980), 栄耀栄華 (1794740), 衒耀 (1572340) and 宣耀殿 (2592880) are untagged; 光耀 (2568150) and 耀う (2580130) are marked archaic; 耀き (1224010) is an untagged spelling of 輝き; 耀く (1224020), 耀かす (1224000) and 耀かしい (1223990) are rarely used kanji forms of 輝く, 輝かす and 輝かしい; and 黒耀石 (1288210) is a search-only form of 黒曜石. 栄耀 is headed by Digital Daijisen, the Seisenban Nihon Kokugo Daijiten and Kanjipedia, and Digital Daijisen's 耀 character entry gives it as its first example. It shows 耀's on reading ヨウ with the retained partner 栄; the ヨウ row stays a recognition example, because 耀 has no reading question. JMdict also reads it えよう, marked as an outdated kana usage; the article names えよう and says that its reading and typing exercises use えいよう. No reading question offers えよう as a wrong choice, and the Type exercise, whose pre-answer prompt shows the English title and tags but not the reading, grades the kana えよう Wrong rather than as a kana-only answer."
+     }
+   ],
+   "supplementaryMappings": [
+@@ -266,6 +269,108 @@
+         "1": []
+       },
+       "reason": "Retained partner in this compound; preserve its existing metadata, level and quiz behavior."
++    },
++    {
++      "kanji": "錯",
++      "article": "words/錯雑.md",
++      "newArticle": true,
++      "primaryReading": "さくざつ",
++      "entryIds": [
++        "1298430"
++      ],
++      "senseNumbers": [
++        1
++      ],
++      "senseNumber": 1,
++      "priorityTags": [],
++      "readingPriorityTags": [],
++      "spellingFlags": [],
++      "readingFlags": [],
++      "senseFlags": {
++        "1": []
++      },
++      "editorialRole": "baseline-constituent-of-near-synonym-typing-repair",
++      "reason": "錯雑 read さくざつ (JMdict 1298430, untagged) is added only to repair a Type collision under the near-synonym rule in docs/content-format.md (lines 235 to 238 at the base): 錯綜's title fits 錯雑, the dictionaries define each word through the other (Digital Daijisen and the Seisenban Nihon Kokugo Daijiten end each definition with the other word, and Kanjipedia marks 錯綜 as 錯雑's synonym), and no honest distinction fits the title. The rule asks for typing alternatives rather than a cue, and typing alternatives can name only carded words, so the r5 spelling hint on 錯綜 is replaced by reciprocal typing_alternatives 錯綜 and 錯雑 (consistency delta-r5 finding D1). It is not a support word for a new member, as B210 added 押印. Digital Daijisen, the Seisenban Nihon Kokugo Daijiten, 字通 and Kanjipedia head it. Preserve the retained constituents' metadata and add their reciprocal word links.",
++      "untaggedJustification": "錯雑 read さくざつ (JMdict 1298430, untagged) is added only to repair a Type collision under the near-synonym rule in docs/content-format.md (lines 235 to 238 at the base): 錯綜's title fits 錯雑, the dictionaries define each word through the other (Digital Daijisen and the Seisenban Nihon Kokugo Daijiten end each definition with the other word, and Kanjipedia marks 錯綜 as 錯雑's synonym), and no honest distinction fits the title. The rule asks for typing alternatives rather than a cue, and typing alternatives can name only carded words, so the r5 spelling hint on 錯綜 is replaced by reciprocal typing_alternatives 錯綜 and 錯雑 (consistency delta-r5 finding D1). It is not a support word for a new member, as B210 added 押印. Digital Daijisen, the Seisenban Nihon Kokugo Daijiten, 字通 and Kanjipedia head it. Preserve the retained constituents' metadata and add their reciprocal word links."
++    },
++    {
++      "kanji": "雑",
++      "article": "words/錯雑.md",
++      "newArticle": true,
++      "primaryReading": "さくざつ",
++      "entryIds": [
++        "1298430"
++      ],
++      "senseNumbers": [
++        1
++      ],
++      "senseNumber": 1,
++      "priorityTags": [],
++      "readingPriorityTags": [],
++      "spellingFlags": [],
++      "readingFlags": [],
++      "senseFlags": {
++        "1": []
++      },
++      "editorialRole": "baseline-constituent-of-near-synonym-typing-repair",
++      "reason": "錯雑 read さくざつ (JMdict 1298430, untagged) is added only to repair a Type collision under the near-synonym rule in docs/content-format.md (lines 235 to 238 at the base): 錯綜's title fits 錯雑, the dictionaries define each word through the other (Digital Daijisen and the Seisenban Nihon Kokugo Daijiten end each definition with the other word, and Kanjipedia marks 錯綜 as 錯雑's synonym), and no honest distinction fits the title. The rule asks for typing alternatives rather than a cue, and typing alternatives can name only carded words, so the r5 spelling hint on 錯綜 is replaced by reciprocal typing_alternatives 錯綜 and 錯雑 (consistency delta-r5 finding D1). It is not a support word for a new member, as B210 added 押印. Digital Daijisen, the Seisenban Nihon Kokugo Daijiten, 字通 and Kanjipedia head it. Preserve the retained constituents' metadata and add their reciprocal word links.",
++      "untaggedJustification": "錯雑 read さくざつ (JMdict 1298430, untagged) is added only to repair a Type collision under the near-synonym rule in docs/content-format.md (lines 235 to 238 at the base): 錯綜's title fits 錯雑, the dictionaries define each word through the other (Digital Daijisen and the Seisenban Nihon Kokugo Daijiten end each definition with the other word, and Kanjipedia marks 錯綜 as 錯雑's synonym), and no honest distinction fits the title. The rule asks for typing alternatives rather than a cue, and typing alternatives can name only carded words, so the r5 spelling hint on 錯綜 is replaced by reciprocal typing_alternatives 錯綜 and 錯雑 (consistency delta-r5 finding D1). It is not a support word for a new member, as B210 added 押印. Digital Daijisen, the Seisenban Nihon Kokugo Daijiten, 字通 and Kanjipedia head it. Preserve the retained constituents' metadata and add their reciprocal word links."
++    },
++    {
++      "kanji": "栄",
++      "article": "words/栄華.md",
++      "newArticle": true,
++      "primaryReading": "えいが",
++      "entryIds": [
++        "1173880"
++      ],
++      "senseNumbers": [
++        1
++      ],
++      "senseNumber": 1,
++      "priorityTags": [
++        "news2",
++        "nf34"
++      ],
++      "readingPriorityTags": [
++        "news2",
++        "nf34"
++      ],
++      "spellingFlags": [],
++      "readingFlags": [],
++      "senseFlags": {
++        "1": []
++      },
++      "editorialRole": "baseline-constituent-of-near-synonym-typing-repair",
++      "reason": "栄華 read えいが carries news2 and nf34 on its spelling and reading in JMdict 1173880; news2 qualifies under the owner's priority extension and is not a frequency claim. It is added to repair a Type collision under the near-synonym rule in docs/content-format.md (lines 235 to 238 at the base): 栄耀's title fits 栄華, Digital Daijisen gives both words the senses of prospering and of living in luxury, 字通 glosses 栄耀 as 栄華, and no honest distinction fits the title. The rule asks for typing alternatives rather than a cue, and typing alternatives can name only carded words, so the r5 spelling hint on 栄耀 is replaced by reciprocal typing_alternatives 栄耀 and 栄華 (consistency delta-r5 finding D1). JMdict, Digital Daijisen and the Seisenban Nihon Kokugo Daijiten also list the spelling 栄花 of the same word, so 栄華's typing hint asks for the 華 spelling, as 聡明's asks for the modern form of 聡. It is not a support word for a new member, as B210 added 押印. Digital Daijisen, the Seisenban Nihon Kokugo Daijiten, 字通 and Kanjipedia head it. Preserve the retained constituents' metadata and add their reciprocal word links."
++    },
++    {
++      "kanji": "華",
++      "article": "words/栄華.md",
++      "newArticle": true,
++      "primaryReading": "えいが",
++      "entryIds": [
++        "1173880"
++      ],
++      "senseNumbers": [
++        1
++      ],
++      "senseNumber": 1,
++      "priorityTags": [
++        "news2",
++        "nf34"
++      ],
++      "readingPriorityTags": [
++        "news2",
++        "nf34"
++      ],
++      "spellingFlags": [],
++      "readingFlags": [],
++      "senseFlags": {
++        "1": []
++      },
++      "editorialRole": "baseline-constituent-of-near-synonym-typing-repair",
++      "reason": "栄華 read えいが carries news2 and nf34 on its spelling and reading in JMdict 1173880; news2 qualifies under the owner's priority extension and is not a frequency claim. It is added to repair a Type collision under the near-synonym rule in docs/content-format.md (lines 235 to 238 at the base): 栄耀's title fits 栄華, Digital Daijisen gives both words the senses of prospering and of living in luxury, 字通 glosses 栄耀 as 栄華, and no honest distinction fits the title. The rule asks for typing alternatives rather than a cue, and typing alternatives can name only carded words, so the r5 spelling hint on 栄耀 is replaced by reciprocal typing_alternatives 栄耀 and 栄華 (consistency delta-r5 finding D1). JMdict, Digital Daijisen and the Seisenban Nihon Kokugo Daijiten also list the spelling 栄花 of the same word, so 栄華's typing hint asks for the 華 spelling, as 聡明's asks for the modern form of 聡. It is not a support word for a new member, as B210 added 押印. Digital Daijisen, the Seisenban Nihon Kokugo Daijiten, 字通 and Kanjipedia head it. Preserve the retained constituents' metadata and add their reciprocal word links."
+     }
+   ],
+   "uncardedConstituents": [],
+@@ -301,9 +406,25 @@
+     [
+       "耀",
+       "words/栄耀.md"
++    ],
++    [
++      "錯",
++      "words/錯雑.md"
++    ],
++    [
++      "雑",
++      "words/錯雑.md"
++    ],
++    [
++      "栄",
++      "words/栄華.md"
++    ],
++    [
++      "華",
++      "words/栄華.md"
+     ]
+   ],
+-  "reciprocalPairScope": "Eight: four new-member mappings (綜 in 錯綜, 聡 in 聡明, 綸 in 経綸 and 耀 in 栄耀) and the retained partners 錯 in 錯綜, 明 in 聡明, 経 in 経綸 and 栄 in 栄耀. The new cards also link other retained kanji cards (such as 糸, 宗, 総, 光, 輝, 耳, 菊, 竜 and 陶, and the quiz-exclusion and distractor cards) and the word cards 輝く, 光 and 糸, as navigation outside this scope.",
++  "reciprocalPairScope": "Twelve: four new-member mappings (綜 in 錯綜, 聡 in 聡明, 綸 in 経綸 and 耀 in 栄耀), the retained partners 錯 in 錯綜, 明 in 聡明, 経 in 経綸 and 栄 in 栄耀, and the retained constituents of the two near-synonym repair words, 錯 and 雑 in 錯雑 and 栄 and 華 in 栄華. The new cards also link other retained kanji cards (such as 糸, 宗, 総, 光, 輝, 耳, 菊, 竜 and 陶, and the quiz-exclusion and distractor cards) and the word cards 輝く, 光 and 糸, as navigation outside this scope.",
+   "activatedBaselinePairs": [],
+   "changedReusedPassages": [
+     {
+@@ -327,20 +448,26 @@
+     {
+       "article": "kanji/栄.md",
+       "before": "| エイ | on | [栄養](../words/栄養.md) えいよう - nutrition; nourishment |\n",
+-      "after": "| エイ | on | [栄養](../words/栄養.md) えいよう - nutrition; nourishment; [栄耀](../words/栄耀.md) えいよう - prosperity and splendor; extravagance |\n",
+-      "reason": "Link 栄耀 (えいよう, entry 1173980) in the エイ reading row and in Common words, after the existing entries, and add a Notes bullet, after the one on 栄養, that 栄耀's よう belongs to 耀, not to 栄's separate ヨウ reading; entry 1173980 is already among the card's JMdict word pairs; preserve all existing quiz/level declarations."
++      "after": "| エイ | on | [栄養](../words/栄養.md) えいよう - nutrition; nourishment; [栄耀](../words/栄耀.md) えいよう - prosperity and splendor; extravagance; [栄華](../words/栄華.md) えいが - glory and prosperity; luxury |\n",
++      "reason": "Link 栄耀 (えいよう, entry 1173980) and the near-synonym repair word 栄華 (えいが, entry 1173880) in the エイ reading row and in Common words, after the existing entries, and add a Notes bullet, after the one on 栄養, that 栄耀's よう belongs to 耀, not to 栄's separate ヨウ reading; entry 1173980 is already among the card's JMdict word pairs, and entry 1173880 is added to the existing continuation JMdict word-pair note; preserve all existing quiz/level declarations."
+     },
+     {
+       "article": "kanji/栄.md",
+       "before": "- [繁栄](../words/繁栄.md) はんえい — prosperity; flourishing\n",
+-      "after": "- [繁栄](../words/繁栄.md) はんえい — prosperity; flourishing\n- [栄耀](../words/栄耀.md) えいよう — prosperity and splendor; extravagance\n",
+-      "reason": "Link 栄耀 (えいよう, entry 1173980) in the エイ reading row and in Common words, after the existing entries, and add a Notes bullet, after the one on 栄養, that 栄耀's よう belongs to 耀, not to 栄's separate ヨウ reading; entry 1173980 is already among the card's JMdict word pairs; preserve all existing quiz/level declarations."
++      "after": "- [繁栄](../words/繁栄.md) はんえい — prosperity; flourishing\n- [栄耀](../words/栄耀.md) えいよう — prosperity and splendor; extravagance\n- [栄華](../words/栄華.md) えいが — glory and prosperity; luxury\n",
++      "reason": "Link 栄耀 (えいよう, entry 1173980) and the near-synonym repair word 栄華 (えいが, entry 1173880) in the エイ reading row and in Common words, after the existing entries, and add a Notes bullet, after the one on 栄養, that 栄耀's よう belongs to 耀, not to 栄's separate ヨウ reading; entry 1173980 is already among the card's JMdict word pairs, and entry 1173880 is added to the existing continuation JMdict word-pair note; preserve all existing quiz/level declarations."
+     },
+     {
+       "article": "kanji/栄.md",
+       "before": "- 栄養 えいよう illustrates エイ for 栄. Its final よう belongs to 養; that sound sequence is not evidence for 栄's separate ヨウ reading.\n",
+       "after": "- 栄養 えいよう illustrates エイ for 栄. Its final よう belongs to 養; that sound sequence is not evidence for 栄's separate ヨウ reading.\n- [栄耀](../words/栄耀.md) えいよう also illustrates エイ; its よう belongs to [耀](耀.md), not to 栄's separate ヨウ reading.\n",
+-      "reason": "Link 栄耀 (えいよう, entry 1173980) in the エイ reading row and in Common words, after the existing entries, and add a Notes bullet, after the one on 栄養, that 栄耀's よう belongs to 耀, not to 栄's separate ヨウ reading; entry 1173980 is already among the card's JMdict word pairs; preserve all existing quiz/level declarations."
++      "reason": "Link 栄耀 (えいよう, entry 1173980) and the near-synonym repair word 栄華 (えいが, entry 1173880) in the エイ reading row and in Common words, after the existing entries, and add a Notes bullet, after the one on 栄養, that 栄耀's よう belongs to 耀, not to 栄's separate ヨウ reading; entry 1173980 is already among the card's JMdict word pairs, and entry 1173880 is added to the existing continuation JMdict word-pair note; preserve all existing quiz/level declarations."
++    },
++    {
++      "article": "kanji/栄.md",
++      "before": "Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), 2026-10-21 snapshot. Word pairs: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), entries 1173860, 1173980, 1173990, 1340490, 1578350, 1600610, 1600620. Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1481670.",
++      "after": "Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), 2026-10-21 snapshot. Word pairs: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), entries 1173860, 1173980, 1173990, 1340490, 1578350, 1600610, 1600620. Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1481670, 1173880.",
++      "reason": "Link 栄耀 (えいよう, entry 1173980) and the near-synonym repair word 栄華 (えいが, entry 1173880) in the エイ reading row and in Common words, after the existing entries, and add a Notes bullet, after the one on 栄養, that 栄耀's よう belongs to 耀, not to 栄's separate ヨウ reading; entry 1173980 is already among the card's JMdict word pairs, and entry 1173880 is added to the existing continuation JMdict word-pair note; preserve all existing quiz/level declarations."
+     },
+     {
+       "article": "kanji/経.md",
+@@ -360,23 +487,53 @@
+       "after": "Word evidence: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), entries 1251320, 1251270, 1251110, 2518450. Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entry 1831560.\n",
+       "reason": "Link 経綸 (けいりん, entry 1831560) in the ケイ reading row and in Common words, after the existing entries; append a continuation JMdict note for entry 1831560 to the existing Word evidence line; preserve all existing quiz/level declarations."
+     },
++    {
++      "article": "kanji/華.md",
++      "before": "| カ | on | [豪華](../words/豪華.md) ごうか — lavish; luxurious; splendid. 豪 supplies ゴウ and 華 supplies カ in the whole word. Selected for questions. |\n",
++      "after": "| カ | on | [豪華](../words/豪華.md) ごうか — lavish; luxurious; splendid. 豪 supplies ゴウ and 華 supplies カ in the whole word. Selected for questions. [栄華](../words/栄華.md) えいが — glory and prosperity; luxury. 栄 supplies エイ and 華 supplies カ, voiced to が. |\n",
++      "reason": "Link the near-synonym repair word 栄華 (えいが, entry 1173880) in the カ reading row, after the selected 豪華 example, saying that 華's カ is voiced to が, and in Common words; append a continuation JMdict word-pair note for entry 1173880 to the existing Metadata line; preserve all existing quiz/level declarations."
++    },
++    {
++      "article": "kanji/華.md",
++      "before": "- [豪華](../words/豪華.md) ごうか — lavish; luxurious\n",
++      "after": "- [豪華](../words/豪華.md) ごうか — lavish; luxurious\n- [栄華](../words/栄華.md) えいが — glory and prosperity; luxury\n",
++      "reason": "Link the near-synonym repair word 栄華 (えいが, entry 1173880) in the カ reading row, after the selected 豪華 example, saying that 華's カ is voiced to が, and in Common words; append a continuation JMdict word-pair note for entry 1173880 to the existing Metadata line; preserve all existing quiz/level declarations."
++    },
++    {
++      "article": "kanji/華.md",
++      "before": "Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), 2026-11-02 snapshot. JMdict entries 1285520, 1194500, 2573230, 1559210, 1628600, 1618820, 2842901, 1600990, 2850642. Character readings and senses: [Digital Daijisen, 華](https://www.weblio.jp/content/%E8%8F%AF); [Kanjipedia, 華](https://www.kanjipedia.jp/kanji/0000684000). Usage: [Official Joyo kanji table (2010), PDF p. 21](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/pdf/joyokanjihyo_20101130.pdf#page=21).\n",
++      "after": "Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), 2026-11-02 snapshot. JMdict entries 1285520, 1194500, 2573230, 1559210, 1628600, 1618820, 2842901, 1600990, 2850642. Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1173880. Character readings and senses: [Digital Daijisen, 華](https://www.weblio.jp/content/%E8%8F%AF); [Kanjipedia, 華](https://www.kanjipedia.jp/kanji/0000684000). Usage: [Official Joyo kanji table (2010), PDF p. 21](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/pdf/joyokanjihyo_20101130.pdf#page=21).\n",
++      "reason": "Link the near-synonym repair word 栄華 (えいが, entry 1173880) in the カ reading row, after the selected 豪華 example, saying that 華's カ is voiced to が, and in Common words; append a continuation JMdict word-pair note for entry 1173880 to the existing Metadata line; preserve all existing quiz/level declarations."
++    },
+     {
+       "article": "kanji/錯.md",
+       "before": "| サク | on | [錯覚](../words/錯覚.md) さっかく — illusion; mistaken impression; [錯誤](../words/錯誤.md) さくご — error; mistake; discrepancy |\n",
+-      "after": "| サク | on | [錯覚](../words/錯覚.md) さっかく — illusion; mistaken impression; [錯誤](../words/錯誤.md) さくご — error; mistake; discrepancy; [錯綜](../words/錯綜.md) さくそう — intricate tangle; confused mixture |\n",
+-      "reason": "Link 錯綜 (さくそう, entry 1298440) in the サク reading row and in Common words, after the existing entries; add entry 1298440 to the existing continuation JMdict entry list; preserve all existing quiz/level declarations."
++      "after": "| サク | on | [錯覚](../words/錯覚.md) さっかく — illusion; mistaken impression; [錯誤](../words/錯誤.md) さくご — error; mistake; discrepancy; [錯綜](../words/錯綜.md) さくそう — intricate tangle; confused mixture; [錯雑](../words/錯雑.md) さくざつ — disorderly mixture; intricacy |\n",
++      "reason": "Link 錯綜 (さくそう, entry 1298440) and the near-synonym repair word 錯雑 (さくざつ, entry 1298430) in the サク reading row and in Common words, after the existing entries; add entries 1298440 and 1298430 to the existing continuation JMdict entry list; preserve all existing quiz/level declarations."
+     },
+     {
+       "article": "kanji/錯.md",
+       "before": "- [錯誤](../words/錯誤.md) さくご — error; mistake; discrepancy\n",
+-      "after": "- [錯誤](../words/錯誤.md) さくご — error; mistake; discrepancy\n- [錯綜](../words/錯綜.md) さくそう — intricate tangle; confused mixture\n",
+-      "reason": "Link 錯綜 (さくそう, entry 1298440) in the サク reading row and in Common words, after the existing entries; add entry 1298440 to the existing continuation JMdict entry list; preserve all existing quiz/level declarations."
++      "after": "- [錯誤](../words/錯誤.md) さくご — error; mistake; discrepancy\n- [錯綜](../words/錯綜.md) さくそう — intricate tangle; confused mixture\n- [錯雑](../words/錯雑.md) さくざつ — disorderly mixture; intricacy\n",
++      "reason": "Link 錯綜 (さくそう, entry 1298440) and the near-synonym repair word 錯雑 (さくざつ, entry 1298430) in the サク reading row and in Common words, after the existing entries; add entries 1298440 and 1298430 to the existing continuation JMdict entry list; preserve all existing quiz/level declarations."
+     },
+     {
+       "article": "kanji/錯.md",
+       "before": "Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), frozen 2026-11-02; [Kanjipedia, 錯](https://www.kanjipedia.jp/kanji/0002579100); [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1298400, 1298420, 1298910.\n",
+-      "after": "Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), frozen 2026-11-02; [Kanjipedia, 錯](https://www.kanjipedia.jp/kanji/0002579100); [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1298400, 1298420, 1298910, 1298440.\n",
+-      "reason": "Link 錯綜 (さくそう, entry 1298440) in the サク reading row and in Common words, after the existing entries; add entry 1298440 to the existing continuation JMdict entry list; preserve all existing quiz/level declarations."
++      "after": "Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), frozen 2026-11-02; [Kanjipedia, 錯](https://www.kanjipedia.jp/kanji/0002579100); [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1298400, 1298420, 1298910, 1298440, 1298430.\n",
++      "reason": "Link 錯綜 (さくそう, entry 1298440) and the near-synonym repair word 錯雑 (さくざつ, entry 1298430) in the サク reading row and in Common words, after the existing entries; add entries 1298440 and 1298430 to the existing continuation JMdict entry list; preserve all existing quiz/level declarations."
++    },
++    {
++      "article": "kanji/雑.md",
++      "before": "- [煩雑](../words/煩雑.md) はんざつ — complicated; cumbersome; troublesome\n",
++      "after": "- [煩雑](../words/煩雑.md) はんざつ — complicated; cumbersome; troublesome\n- [錯雑](../words/錯雑.md) さくざつ — disorderly mixture; intricacy\n",
++      "reason": "Link the near-synonym repair word 錯雑 (さくざつ, entry 1298430) in Common words, after 煩雑, as the card already lists 煩雑 there only; add entry 1298430 to the existing continuation JMdict word-pair note; preserve all existing quiz/level declarations."
++    },
++    {
++      "article": "kanji/雑.md",
++      "before": "Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project). Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1481970.",
++      "after": "Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project). Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1481970, 1298430.",
++      "reason": "Link the near-synonym repair word 錯雑 (さくざつ, entry 1298430) in Common words, after 煩雑, as the card already lists 煩雑 there only; add entry 1298430 to the existing continuation JMdict word-pair note; preserve all existing quiz/level declarations."
+     }
+   ],
+   "dictionaryPackets": [
+@@ -658,9 +815,40 @@
+           "高級",
+           "壮大"
+         ]
++      },
++      {
++        "word": "錯雑",
++        "exclude": [
++          "錯綜",
++          "複雑",
++          "煩雑",
++          "紛糾",
++          "混乱",
++          "ごたごた",
++          "ごちゃごちゃ",
++          "紛らわしい"
++        ]
++      },
++      {
++        "word": "栄華",
++        "exclude": [
++          "栄耀",
++          "贅沢",
++          "繁栄",
++          "豪華",
++          "高級",
++          "栄える",
++          "隆盛",
++          "隆昌",
++          "亨通",
++          "豊か",
++          "浪費",
++          "潤う",
++          "壮大"
++        ]
+       }
+     ],
+-    "uniquePairCount": 32
++    "uniquePairCount": 53
+   },
+   "kanjiQuizAudit": {
+     "directExclusions": [
+@@ -2092,6 +2280,208 @@
+         "extraction": "Kotobank renders some characters in these fields as gaiji images; the text extraction omits them."
+       }
+     },
++    "nearSynonymRepairHeadings": {
++      "schemaVersion": 1,
++      "batch": "239",
++      "revision": "r6",
++      "purpose": "Headings and matched terms behind the r6 word cards 錯雑 and 栄華, added under docs/content-format.md's near-synonym rule (consistency delta-r5 D1); the reverse cross-references from 錯綜 are recorded for the Synonyms paragraphs.",
++      "weblio": [
++        {
++          "word": "錯雑",
++          "url": "https://www.weblio.jp/content/%E9%8C%AF%E9%9B%91",
++          "section": "デジタル大辞泉",
++          "sectionHeadCount": 1,
++          "subentry": 1,
++          "heading": "さく‐ざつ【錯雑】",
++          "matchedSourceTerms": [
++            "まとまりがなく入りまじっていること",
++            "錯綜",
++            "「―した国際情勢」"
++          ],
++          "rawResponseSha256": "7746117eaacbd6f46b095ba201731ce40a872939452482b24e4b1b25ca6629bb"
++        },
++        {
++          "word": "栄華",
++          "url": "https://www.weblio.jp/content/%E6%A0%84%E8%8F%AF",
++          "section": "デジタル大辞泉",
++          "sectionHeadCount": 1,
++          "subentry": 1,
++          "heading": "えい‐が〔‐グワ〕【栄華／栄花】",
++          "matchedSourceTerms": [
++            "権力や財力によって世に時めき、栄えること",
++            "ぜいたくをすること",
++            "「―を極める」",
++            "「栄耀―」",
++            "「清華家(せいがけ)」に同じ"
++          ],
++          "rawResponseSha256": "4990f7b24c20dac643c975ba8edf9bee441e71cd42ada0368945b87396fbd504"
++        }
++      ],
++      "kotobank": [
++        {
++          "word": "錯雑",
++          "url": "https://kotobank.jp/word/錯雑-509582",
++          "section": "デジタル大辞泉",
++          "heading": "さく‐ざつ【錯雑】",
++          "matchedSourceTerms": [
++            "まとまりがなく入りまじっていること",
++            "錯綜",
++            "錯雑した国際情勢"
++          ],
++          "rawResponseSha256": "c7aa35b8a8e25d15ae6f36056234cdcd3184b8ba97407cd5ccecca2c63e5ac9d"
++        },
++        {
++          "word": "錯雑",
++          "url": "https://kotobank.jp/word/錯雑-509582",
++          "section": "精選版 日本国語大辞典",
++          "heading": "さく‐ざつ【錯雑】",
++          "matchedSourceTerms": [
++            "いろいろなものが秩序なくまじっていること",
++            "錯綜",
++            "古文真宝桂林抄（1485頃）"
++          ],
++          "rawResponseSha256": "c7aa35b8a8e25d15ae6f36056234cdcd3184b8ba97407cd5ccecca2c63e5ac9d"
++        },
++        {
++          "word": "錯雑",
++          "url": "https://kotobank.jp/word/錯雑-509582",
++          "section": "普及版 字通",
++          "heading": "【錯雑】さくざつ",
++          "matchedSourceTerms": [
++            "複雑に入りまじる",
++            "白居易",
++            "琵琶行"
++          ],
++          "rawResponseSha256": "c7aa35b8a8e25d15ae6f36056234cdcd3184b8ba97407cd5ccecca2c63e5ac9d"
++        },
++        {
++          "word": "栄華",
++          "url": "https://kotobank.jp/word/栄華-442979",
++          "section": "精選版 日本国語大辞典",
++          "heading": "【栄華・栄花】",
++          "matchedSourceTerms": [
++            "権勢や富の力によって、はなやかに時めき栄えること",
++            "続日本紀‐天平宝字元年（757）",
++            "派手な生活。ぜいたく。",
++            "摂関家に次いで、大臣家の上に位する高い家格",
++            "清華"
++          ],
++          "rawResponseSha256": "9df298689478b6e4c09837e875af8dc00df95ed3e6fb3efd6ec9c65ec56a21a2"
++        },
++        {
++          "word": "栄華",
++          "url": "https://kotobank.jp/word/栄華-442979",
++          "section": "普及版 字通",
++          "heading": "【栄華】えいか（くわ）・えいが（ぐわ）",
++          "matchedSourceTerms": [
++            "草木の花。花咲く。さかえ時めく。"
++          ],
++          "rawResponseSha256": "9df298689478b6e4c09837e875af8dc00df95ed3e6fb3efd6ec9c65ec56a21a2"
++        }
++      ],
++      "kanjipedia": [
++        {
++          "word": "錯雑",
++          "url": "https://www.kanjipedia.jp/kotoba/0002579700",
++          "reading": "サクザツ",
++          "matchedSourceTerms": [
++            "複雑に入り混じること。こみ入っていること。"
++          ],
++          "rawResponseSha256": "fc52a9ca5f98779f51a9eae0d8b74701d12d096e9773204a3ff0fc296ce18970",
++          "synonymMarkedByIcon": "錯綜"
++        },
++        {
++          "word": "栄華",
++          "url": "https://www.kanjipedia.jp/kotoba/0000389000",
++          "reading": "エイガ",
++          "matchedSourceTerms": [
++            "権力や財力をわがものとして、はなやかにさかえること。",
++            "「ありし日の―をしのばせる」"
++          ],
++          "rawResponseSha256": "ff90b8e785c4d7b3564d16273508c133a6a1b6cc0f0e44473128258a89614732"
++        }
++      ],
++      "crossReferences": [
++        {
++          "word": "錯綜",
++          "url": "https://kotobank.jp/word/錯綜-509661",
++          "section": "デジタル大辞泉",
++          "heading": "さく‐そう【錯×綜】",
++          "matchedSourceTerms": [
++            "入り交じって混乱すること。錯雑。"
++          ],
++          "rawResponseSha256": "154dd5643cc11c48fd238d52e7be15496ab23f3c4d48f4c23aa6a0553617fffc"
++        },
++        {
++          "word": "錯綜",
++          "url": "https://kotobank.jp/word/錯綜-509661",
++          "section": "精選版 日本国語大辞典",
++          "heading": "さく‐そう【錯綜】",
++          "matchedSourceTerms": [
++            "交錯。錯雑。"
++          ],
++          "rawResponseSha256": "154dd5643cc11c48fd238d52e7be15496ab23f3c4d48f4c23aa6a0553617fffc"
++        }
++      ],
++      "limits": "Short matched terms only, no full entries. The Kotobank and Kanjipedia pages were captured once to the session research cache; Weblio pages were captured during the B239 research."
++    },
++    "variantSpellingEvidence": {
++      "schemaVersion": 1,
++      "batch": "239",
++      "revision": "r7",
++      "purpose": "Evidence for the r7 note on words/栄華.md that JMdict, Digital Daijisen and the Seisenban Nihon Kokugo Daijiten also list the spelling 栄花 and that the Seisenban quotes an example written that way; the card's typing hint asks for the 華 spelling.",
++      "jmdict": {
++        "entry": "1173880",
++        "dictionaryGzipSha256": "b73d8e46647f8183fa92ebe419f016b278223fb4db2b7458edfffc2bb0a86417",
++        "spellings": [
++          {
++            "spelling": "栄華",
++            "priorityTags": [
++              "news2",
++              "nf34"
++            ],
++            "spellingFlags": []
++          },
++          {
++            "spelling": "栄花",
++            "priorityTags": [],
++            "spellingFlags": []
++          }
++        ],
++        "readings": [
++          "えいが"
++        ],
++        "entrySha256": "9135a6a05e3c4d04a4450fe9a47d3a1b6869c19267b4269b3bd1cf6f5827c4bb"
++      },
++      "weblio": [
++        {
++          "word": "栄華",
++          "url": "https://www.weblio.jp/content/%E6%A0%84%E8%8F%AF",
++          "section": "デジタル大辞泉",
++          "sectionHeadCount": 1,
++          "subentry": 1,
++          "heading": "えい‐が〔‐グワ〕【栄華／栄花】",
++          "matchedSourceTerms": [
++            "権力や財力によって世に時めき、栄えること"
++          ],
++          "rawResponseSha256": "4990f7b24c20dac643c975ba8edf9bee441e71cd42ada0368945b87396fbd504"
++        }
++      ],
++      "kotobank": [
++        {
++          "word": "栄華",
++          "url": "https://kotobank.jp/word/栄華-442979",
++          "section": "精選版 日本国語大辞典",
++          "heading": "【栄華・栄花】",
++          "matchedSourceTerms": [
++            "栄花を、すれども",
++            "三体詩素隠抄（1622）"
++          ],
++          "rawResponseSha256": "9df298689478b6e4c09837e875af8dc00df95ed3e6fb3efd6ec9c65ec56a21a2"
++        }
++      ],
++      "limits": "Short matched terms only, from the pages already captured for r6. No claim about how often 栄花 is used."
++    },
+     "collisionReadingProvenance": {
+       "scope": "The initial screen protected KANJIDIC2, Kanjipedia and Digital Daijisen readings and whole-word JMdict readings, with one on-reading question for each new card; the expanded screen added 字通's 字訓 and 古辞書の訓; and the subset screen replayed 綜 alone with Digital Daijisen's ふ and へる also protected. The selected plan withholds all four prompts, and the final screen, with the drafted cards' distractors, gave byte-identical output to the selected screen.",
+       "綸": "竜's protected readings include りん, which Kanjipedia gives for 竜. Offering 綸's リン put りん among the wrong options of 竜's りゅう question in all 128 draws of the new 竜/綸 pair in the initial and expanded screens, and in 15 of 128 draws of the proposed 1,200-card N1 deck against 7 of 128 in the published 1,196-card deck.",
+@@ -2104,32 +2494,23 @@
+   "additionalSourceContexts": {
+     "綜": [
+       "https://www.weblio.jp/content/%E7%B6%9C",
+-      "https://www.weblio.jp/content/%E7%B6%9C",
+-      "https://kotobank.jp/word/%E7%B6%9C-424981",
+-      "https://kotobank.jp/word/%E7%B6%9C-424981",
+-      "https://kotobank.jp/word/%E7%B6%9C-424981",
+-      "https://kotobank.jp/word/%E7%B6%9C-424981",
+       "https://kotobank.jp/word/%E7%B6%9C-424981"
+     ],
+     "綸": [
+       "https://www.weblio.jp/content/%E7%B6%B8",
+-      "https://kotobank.jp/word/%E7%B6%B8-659870",
+       "https://kotobank.jp/word/%E7%B6%B8-659870"
+     ],
+     "耀": [
+       "https://www.weblio.jp/content/%E8%80%80",
+-      "https://kotobank.jp/word/%E8%80%80-652721",
+       "https://kotobank.jp/word/%E8%80%80-652721"
+     ],
+     "聡": [
+       "https://www.weblio.jp/content/%E8%81%A1",
+-      "https://kotobank.jp/word/%E8%81%A1-551730",
+       "https://kotobank.jp/word/%E8%81%A1-551730"
+     ],
+     "錯綜": [
+       "https://www.weblio.jp/content/%E9%8C%AF%E7%B6%9C",
+       "https://kotobank.jp/word/%E9%8C%AF%E7%B6%9C-509661",
+-      "https://kotobank.jp/word/%E9%8C%AF%E7%B6%9C-509661",
+       "https://www.kanjipedia.jp/kotoba/0002579800"
+     ],
+     "聡明": [
+@@ -2140,15 +2521,22 @@
+     "経綸": [
+       "https://www.weblio.jp/content/%E7%B5%8C%E7%B6%B8",
+       "https://kotobank.jp/word/%E7%B5%8C%E7%B6%B8-489388",
+-      "https://kotobank.jp/word/%E7%B5%8C%E7%B6%B8-489388",
+       "https://www.kanjipedia.jp/kotoba/0001784600"
+     ],
+     "栄耀": [
+-      "https://www.weblio.jp/content/%E6%A0%84%E8%80%80",
+       "https://www.weblio.jp/content/%E6%A0%84%E8%80%80",
+       "https://kotobank.jp/word/%E6%A0%84%E8%80%80-443399",
+-      "https://kotobank.jp/word/%E6%A0%84%E8%80%80-443399",
+       "https://www.kanjipedia.jp/kotoba/0000390200"
++    ],
++    "錯雑": [
++      "https://www.weblio.jp/content/%E9%8C%AF%E9%9B%91",
++      "https://kotobank.jp/word/錯雑-509582",
++      "https://www.kanjipedia.jp/kotoba/0002579700"
++    ],
++    "栄華": [
++      "https://www.weblio.jp/content/%E6%A0%84%E8%8F%AF",
++      "https://kotobank.jp/word/栄華-442979",
++      "https://www.kanjipedia.jp/kotoba/0000389000"
+     ]
+   },
+   "preselectionReverseScreen": {
+@@ -5590,8 +5978,10 @@
+     "Preselection reconstructs the literal public parent; proposed declarations use sorted installed order but do not replace the independently parsed signed candidate. Unavailable draws are not successes: 12,544 in the selected and final screens, 8,448 from one- and two-card arms and 4,096 from the 32 larger-pool arms of the four new cards, which ask no reading question.",
+     "Inherited collisions, not fixes: retained 竜's りゅう question offered りん in 7 of 128 draws of both N1 arms in the selected and final screens, and retained 陶's とう question offered よう in 13 of 128 draws of both N1 arms in the initial and expanded screens, which the selected and final screens do not replay.",
+     "Historical kun and dictionary items in protection are not represented as normal modern standalone practice keys. The protection adds Kanjipedia's kun readings (まじえる and おさ for 綜, おさめる for 綸), 字通's 字訓 and 古辞書の訓, Digital Daijisen's ふ and へる for 綜 from the subset screen on, the whole-word reading あぜ of the JMdict spelling 綜, and the readings of JMdict spellings written with the kanji followed only by kana, such as 耀く, 耀かす, 耀かしい, 耀き, 耀う and 聡い.",
+-    "錯綜 and 聡明 carry news2 (nf43 and nf34); 経綸 and 栄耀 are untagged with row-specific untaggedJustifications. 経綸's Charter Oath example follows the Seisenban Nihon Kokugo Daijiten quotation, with the readings of Digital Daijisen's entry for the Charter Oath; 栄耀's えよう note rests on Digital Daijisen, Kanjipedia and JMdict.",
++    "錯綜 and 聡明 carry news2 (nf43 and nf34); 経綸 and 栄耀 are untagged with row-specific untaggedJustifications. Of the two near-synonym repair words, 栄華 carries news2 (nf34) and 錯雑 is untagged; both are added only so that typing_alternatives can name them, and neither supports a new member. 経綸's Charter Oath example follows the Seisenban Nihon Kokugo Daijiten quotation, with the readings of Digital Daijisen's entry for the Charter Oath; 栄耀's えよう note rests on Digital Daijisen, Kanjipedia and JMdict.",
+     "Correction to earlier records: B237's ledger, closure and checkpoint packet describe 馨香's Type exercise as one whose prompt shows けいこう, and B238's Type-boundary limits and review reconciliation say that the Type prompt gives 黎明's reading れいめい. At Android fb79ecd86659, which B237, B238 and B239 all replay, TypeQuestion in WordQuizScreen.kt shows before the answer the English title, tag labels, any spelling hint, 'Type the word’s Japanese spelling.' and, when the spelling differs from the reading, 'Reading alone counts as partial recall.'; it does not show the reading. The recorded grades and the 馨香 and 黎明 articles are unaffected, and the earlier records are left as published.",
++    "Near-synonym repair (consistency delta-r5 D1): docs/content-format.md says that a near-synonym collision, where the shown title and tags fit two words and no honest distinction fits the title, is not a spelling problem and takes typing alternatives, not a cue. r5's cues on 錯綜 and 栄耀 contradicted that rule; r7 removes them, adds the word cards 錯雑 and 栄華 and declares reciprocal typing_alternatives. 聡明 keeps its spelling hint, which separates two spellings of the same word, and 栄華 has one for the same reason: JMdict (unmarked), Digital Daijisen and the Seisenban Nihon Kokugo Daijiten also list the spelling 栄花. An r6 writer freeze without 栄華's hint and spelling note was superseded before any review. B227's cues on 翠玉 and 緋色 use the earlier pattern and are left as published for a separate follow-up.",
++    "栄華's reading quiz can offer the generated look-alike えいか. 字通 heads 栄華 with the readings えいか（くわ） and えいが（ぐわ）, but Digital Daijisen, the Seisenban Nihon Kokugo Daijiten, Kanjipedia and JMdict give only えいが, so the card teaches えいが and does not mention えいか; offering えいか as a wrong reading is recorded here, not changed.",
+     "No native Android, font or handset acceptance. After delivery the accepted accounting would be 1,201 delivered (1,195 N1 + 6 retained N2) and 27 remaining."
+   ]
+ }
+diff --git a/kanji/栄.md b/kanji/栄.md
+index 4e1b9c6df..6ad8bbebb 100644
+--- a/kanji/栄.md
++++ b/kanji/栄.md
+@@ -25,7 +25,7 @@ distractors: [営, 学, 覚]
+ 
+ | Reading | Type | Typical words |
+ | --- | --- | --- |
+-| エイ | on | [栄養](../words/栄養.md) えいよう - nutrition; nourishment; [栄耀](../words/栄耀.md) えいよう - prosperity and splendor; extravagance |
++| エイ | on | [栄養](../words/栄養.md) えいよう - nutrition; nourishment; [栄耀](../words/栄耀.md) えいよう - prosperity and splendor; extravagance; [栄華](../words/栄華.md) えいが - glory and prosperity; luxury |
+ | ヨウ | on | Source-only reading; see the qualification below. |
+ | さか.える | kun | [栄える](../words/栄える.md) さかえる - prosper; flourish |
+ | は.え | kun | 栄え はえ - glory; splendor |
+@@ -41,6 +41,7 @@ KANJIDIC2 also records `ヨウ` and `え`. No suitable ヨウ word example was e
+ - [栄える](../words/栄える.md) さかえる - prosper; flourish
+ - [繁栄](../words/繁栄.md) はんえい — prosperity; flourishing
+ - [栄耀](../words/栄耀.md) えいよう — prosperity and splendor; extravagance
++- [栄華](../words/栄華.md) えいが — glory and prosperity; luxury
+ 
+ ## Notes
+ 
+@@ -50,4 +51,4 @@ KANJIDIC2 also records `ヨウ` and `え`. No suitable ヨウ word example was e
+ - 出来栄え できばえ demonstrates the bound -ばえ form in a word about the result or workmanship. JMdict also lists 出来映え; the spelling list does not rank their frequency.
+ - 栄え はえ also has 映え as a listed spelling. Keep this noun and its reading separate from the verb 栄える さかえる.
+ 
+-Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), 2026-10-21 snapshot. Word pairs: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), entries 1173860, 1173980, 1173990, 1340490, 1578350, 1600610, 1600620. Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1481670.
+\ No newline at end of file
++Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), 2026-10-21 snapshot. Word pairs: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), entries 1173860, 1173980, 1173990, 1340490, 1578350, 1600610, 1600620. Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1481670, 1173880.
+\ No newline at end of file
+diff --git a/kanji/華.md b/kanji/華.md
+index b3c142ea1..955b6447c 100644
+--- a/kanji/華.md
++++ b/kanji/華.md
+@@ -28,7 +28,7 @@ quiz_exclusions: [花, 咲, 栄, 美, 光, 桜, 照, 明, 盛, 魅]
+ 
+ | Reading | Type | Typical words |
+ | --- | --- | --- |
+-| カ | on | [豪華](../words/豪華.md) ごうか — lavish; luxurious; splendid. 豪 supplies ゴウ and 華 supplies カ in the whole word. Selected for questions. |
++| カ | on | [豪華](../words/豪華.md) ごうか — lavish; luxurious; splendid. 豪 supplies ゴウ and 華 supplies カ in the whole word. Selected for questions. [栄華](../words/栄華.md) えいが — glory and prosperity; luxury. 栄 supplies エイ and 華 supplies カ, voiced to が. |
+ | ケ | on | 法華 ほけ／ほっけ — the Nichiren or Tendai sect; the Lotus Sutra; JMdict entry 2573230. Joyo also gives 香華 and 散華, whose 華 is pronounced げ in those compounds. Not selected for questions here. |
+ | はな | kun | 華 はな — flower; blossom; JMdict entry 1194500. This standalone reading is not established by 豪華 and is not selected. |
+ | ゲ | on | [蓮華](../words/蓮華.md) れんげ — lotus flower; Chinese soup spoon; JMdict entry 1559210. [蓮](蓮.md) supplies れん and 華 supplies げ. Kanjipedia marks ゲ outside Joyo; not selected for questions here. |
+@@ -36,6 +36,7 @@ quiz_exclusions: [花, 咲, 栄, 美, 光, 桜, 照, 明, 盛, 魅]
+ ## Common words
+ 
+ - [豪華](../words/豪華.md) ごうか — lavish; luxurious
++- [栄華](../words/栄華.md) えいが — glory and prosperity; luxury
+ - 華やか はなやか — bright and beautiful; gorgeous; showy
+ - [蓮華](../words/蓮華.md) れんげ — lotus flower; Chinese soup spoon
+ 
+@@ -60,4 +61,4 @@ The [艶](艶.md) card (“gloss; luster; allure”) declares the 艶/華 pair,
+ 
+ The meaning-quiz distractors are 月 (“moon, month”), 天 (“heaven, sky”), and 川 (“river”); none means flower or splendor.
+ 
+-Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), 2026-11-02 snapshot. JMdict entries 1285520, 1194500, 2573230, 1559210, 1628600, 1618820, 2842901, 1600990, 2850642. Character readings and senses: [Digital Daijisen, 華](https://www.weblio.jp/content/%E8%8F%AF); [Kanjipedia, 華](https://www.kanjipedia.jp/kanji/0000684000). Usage: [Official Joyo kanji table (2010), PDF p. 21](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/pdf/joyokanjihyo_20101130.pdf#page=21).
++Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), 2026-11-02 snapshot. JMdict entries 1285520, 1194500, 2573230, 1559210, 1628600, 1618820, 2842901, 1600990, 2850642. Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1173880. Character readings and senses: [Digital Daijisen, 華](https://www.weblio.jp/content/%E8%8F%AF); [Kanjipedia, 華](https://www.kanjipedia.jp/kanji/0000684000). Usage: [Official Joyo kanji table (2010), PDF p. 21](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/pdf/joyokanjihyo_20101130.pdf#page=21).
+diff --git a/kanji/錯.md b/kanji/錯.md
+index 6f0879c0e..e4534dfb1 100644
+--- a/kanji/錯.md
++++ b/kanji/錯.md
+@@ -31,7 +31,7 @@ Kanjipedia describes [金](金.md) with [昔](昔.md) as the sound element. Its
+ 
+ | Reading | Type | Typical words |
+ | --- | --- | --- |
+-| サク | on | [錯覚](../words/錯覚.md) さっかく — illusion; mistaken impression; [錯誤](../words/錯誤.md) さくご — error; mistake; discrepancy; [錯綜](../words/錯綜.md) さくそう — intricate tangle; confused mixture |
++| サク | on | [錯覚](../words/錯覚.md) さっかく — illusion; mistaken impression; [錯誤](../words/錯誤.md) さくご — error; mistake; discrepancy; [錯綜](../words/錯綜.md) さくそう — intricate tangle; confused mixture; [錯雑](../words/錯雑.md) さくざつ — disorderly mixture; intricacy |
+ | シャク | on, source-only here | KANJIDIC2 also lists シャク. This is for dictionary recognition only; the practice words use サク, with the regular sound change in 錯覚. |
+ 
+ ## Common words
+@@ -39,6 +39,7 @@ Kanjipedia describes [金](金.md) with [昔](昔.md) as the sound element. Its
+ - [錯覚](../words/錯覚.md) さっかく — illusion; mistaken impression
+ - [錯誤](../words/錯誤.md) さくご — error; mistake; discrepancy
+ - [錯綜](../words/錯綜.md) さくそう — intricate tangle; confused mixture
++- [錯雑](../words/錯雑.md) さくざつ — disorderly mixture; intricacy
+ 
+ ## Notes
+ 
+@@ -48,4 +49,4 @@ Kanjipedia describes [金](金.md) with [昔](昔.md) as the sound element. Its
+ - 錯覚 changes サク + カク to さっかく, with small っ. 錯誤 remains さくご.
+ - Kanjipedia also gives ソ, まじる, あやまる and おく outside the standard-use table. JMdict lists 錯る (こする) as a rare spelling of [擦る](../words/擦る.md); it is not the model spelling for rubbing here.
+ 
+-Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), frozen 2026-11-02; [Kanjipedia, 錯](https://www.kanjipedia.jp/kanji/0002579100); [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1298400, 1298420, 1298910, 1298440.
++Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), frozen 2026-11-02; [Kanjipedia, 錯](https://www.kanjipedia.jp/kanji/0002579100); [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1298400, 1298420, 1298910, 1298440, 1298430.
+diff --git a/kanji/雑.md b/kanji/雑.md
+index 6acafac50..79ad1dfa5 100644
+--- a/kanji/雑.md
++++ b/kanji/雑.md
+@@ -39,6 +39,7 @@ The source's other on and kun readings remain in the metadata.
+ - 雑誌 ざっし — magazine; journal
+ - 雑音 ざつおん — noise; interference
+ - [煩雑](../words/煩雑.md) はんざつ — complicated; cumbersome; troublesome
++- [錯雑](../words/錯雑.md) さくざつ — disorderly mixture; intricacy
+ 
+ ## Notes
+ 
+@@ -47,4 +48,4 @@ The source's other on and kun readings remain in the metadata.
+ [新](新.md) has a different right-hand component, 斤; compare the placement of the wood-like strokes.
+ 
+ Dictionary: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), entries 1299280, 1299400, 1299460.
+-Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project). Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1481970.
+\ No newline at end of file
++Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project). Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1481970, 1298430.
+\ No newline at end of file
+diff --git a/words/栄耀.md b/words/栄耀.md
+index 368d08fc4..492296b49 100644
+--- a/words/栄耀.md
++++ b/words/栄耀.md
+@@ -5,8 +5,8 @@ title: prosperity and splendor; extravagance
+ type: kango
+ kanji: [栄, 耀]
+ tags: [kango, noun, prosperity]
+-typing_hint: Second kanji has 光 on the left.
+ quiz_exclusions: [贅沢, 繁栄, 豪華, 栄える, 隆盛, 隆昌, 亨通, 豊か, 浪費, 潤う, 高級, 壮大]
++typing_alternatives: [栄華]
+ ---
+ 
+ # 栄耀 (えいよう) — prosperity and splendor; extravagance
+@@ -27,7 +27,9 @@ All three examples are Digital Daijisen's; the first two belong to the first sen
+ 
+ ## Synonyms and antonyms
+ 
+-栄華 (えいが), which Digital Daijisen defines as flourishing through power or wealth, and also living in luxury, is the closest synonym; 字通 (じつう) glosses 栄耀 as 栄華. In writing, the two differ in the second kanji: 耀 has 光, "light," on its left, and 華 means "flower; splendor." The typing exercise's spelling hint names 光 to ask for 栄耀. The two are joined in the four-character phrase 栄耀栄華 (えいようえいが), as in Digital Daijisen's 栄耀栄華を極める (えいようえいがをきわめる), "to live at the height of wealth and splendor"; Kanjipedia writes the verb in kana, 栄耀栄華をきわめる. [贅沢](贅沢.md) (ぜいたく), "luxury; extravagance," is the everyday word for the second sense; Digital Daijisen's definition of that sense uses ぜいたく. [繁栄](繁栄.md) (はんえい), "prosperity; flourishing," is the everyday word for prospering, without 栄耀's note of pride and excess that Kanjipedia's definition gives.
++[栄華](栄華.md) (えいが), "glory and prosperity; luxury," which Digital Daijisen defines as flourishing through power or wealth, and also living in luxury, is the closest synonym; 字通 (じつう) glosses 栄耀 as 栄華. In writing, the two differ in the second kanji: 耀 has 光, "light," on its left, and 華 means "flower; splendor." The two are joined in the four-character phrase 栄耀栄華 (えいようえいが), as in Digital Daijisen's 栄耀栄華を極める (えいようえいがをきわめる), "to live at the height of wealth and splendor"; Kanjipedia writes the verb in kana, 栄耀栄華をきわめる. [贅沢](贅沢.md) (ぜいたく), "luxury; extravagance," is the everyday word for the second sense; Digital Daijisen's definition of that sense uses ぜいたく. [繁栄](繁栄.md) (はんえい), "prosperity; flourishing," is the everyday word for prospering, without 栄耀's note of pride and excess that Kanjipedia's definition gives.
++
++**Typing quiz:** for the clue "prosperity and splendor; extravagance," 栄華 also counts as an answer, and 栄耀 counts for 栄華's clue, "glory and prosperity; luxury," because the dictionaries define the two in the same terms. This holds only for the typing exercise; it does not mean that the two words replace each other in every expression. JMdict gives 栄華 a newspaper frequency mark (news2) and 栄耀 none.
+ 
+ There is no single fixed antonym taught here.
+ 
+diff --git a/words/栄華.md b/words/栄華.md
+new file mode 100644
+index 000000000..f42d82c25
+--- /dev/null
++++ b/words/栄華.md
+@@ -0,0 +1,44 @@
++---
++word: 栄華
++reading: えいが
++title: glory and prosperity; luxury
++type: kango
++kanji: [栄, 華]
++tags: [kango, noun, prosperity]
++typing_hint: Use the spelling with 華.
++quiz_exclusions: [栄耀, 贅沢, 繁栄, 豪華, 高級, 栄える, 隆盛, 隆昌, 亨通, 豊か, 浪費, 潤う, 壮大]
++typing_alternatives: [栄耀]
++---
++
++# 栄華 (えいが) — glory and prosperity; luxury
++
++## Meaning
++
++栄華 is flourishing in the world through power or wealth, and also living in luxury. Digital Daijisen defines it as prospering and enjoying influence through power or wealth, and also as living extravagantly; Kanjipedia defines it as taking power and wealth for oneself and prospering splendidly. JMdict glosses it as "prosperity; glory; splendour; splendor; majesty; luxury."
++
++- 栄華を極める (えいがをきわめる) — to reach the height of glory and prosperity
++- ありし日の栄華をしのばせる (ありしひのえいがをしのばせる) — to bring to mind the glory of bygone days
++
++The first example is Digital Daijisen's and the second Kanjipedia's.
++
++## How the kanji combine
++
++[栄](../kanji/栄.md) (エイ), "flourish; glory," and [華](../kanji/華.md) (カ), "flower; splendor; showiness," give えいが: in this word 華's カ is voiced to が. Both are on readings. 字通 (じつう) explains 栄華 first as the flowers of plants and blossoming, and then as prospering and enjoying influence.
++
++JMdict, Digital Daijisen and the *Seisenban Nihon Kokugo Daijiten* also list the spelling 栄花, with [花](../kanji/花.md), "flower," in place of 華, and the *Seisenban* quotes an example written that way. The typing exercise asks for 栄華, and its spelling hint says so.
++
++## Synonyms and antonyms
++
++[栄耀](栄耀.md) (えいよう), "prosperity and splendor; extravagance," is the closest synonym: Digital Daijisen gives both words the senses of prospering and of living in luxury, 字通 (じつう) glosses 栄耀 as 栄華, and the two are joined in the four-character phrase 栄耀栄華 (えいようえいが), which Digital Daijisen gives as an example in its entry for 栄華. In writing, the two share 栄 and differ in the second kanji: 華 means "flower; splendor," and [耀](../kanji/耀.md) means "shine brilliantly; radiance." [繁栄](繁栄.md) (はんえい), "prosperity; flourishing," is the everyday word for prospering, and [贅沢](贅沢.md) (ぜいたく), "luxury; extravagance," the everyday word for living in luxury; Digital Daijisen's definition of 栄華 uses ぜいたく.
++
++**Typing quiz:** for the clue "glory and prosperity; luxury," 栄耀 also counts as an answer, and 栄華 counts for 栄耀's clue, "prosperity and splendor; extravagance," because the dictionaries define the two in the same terms. This holds only for the typing exercise; it does not mean that the two words replace each other in every expression. JMdict gives 栄華 a newspaper frequency mark (news2) and 栄耀 none.
++
++There is no single fixed antonym taught here.
++
++## Distinctive meaning
++
++[映画](映画.md) (えいが), "movie, film," is a different word with the same reading, written with 映, "reflect," and 画, "picture."
++
++The *Seisenban Nihon Kokugo Daijiten*'s earliest example of 栄華 is from the chronicle 続日本紀 (しょくにほんぎ), in an entry dated 757. Digital Daijisen and the *Seisenban* also give a historical sense, the rank of court noble families called 清華 (せいが), just below the regents' houses; it is not taught here.
++
++Dictionary: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation 2026-12-01, entry 1173880; compare entries 1173980 (栄耀), 1794740 (栄耀栄華), 1481670 (繁栄) and 1573150 (贅沢); [Digital Daijisen, 栄華](https://www.weblio.jp/content/栄華) and [栄耀栄華](https://www.weblio.jp/content/栄耀栄華); [Digital Daijisen, *Seisenban Nihon Kokugo Daijiten* and Jitsū, 栄華](https://kotobank.jp/word/栄華-442979); [Kanjipedia, 栄華](https://www.kanjipedia.jp/kotoba/0000389000).
+diff --git a/words/錯綜.md b/words/錯綜.md
+index 76e6930e0..0d69d0e6e 100644
+--- a/words/錯綜.md
++++ b/words/錯綜.md
+@@ -5,8 +5,8 @@ title: intricate tangle; confused mixture
+ type: kango
+ kanji: [錯, 綜]
+ tags: [kango, noun, suru-verb, intransitive, complexity]
+-typing_hint: Second kanji has 糸 beside 宗.
+ quiz_exclusions: [複雑, 煩雑, 紛糾, 混乱, ごたごた, ごちゃごちゃ, 紛らわしい]
++typing_alternatives: [錯雑]
+ ---
+ 
+ # 錯綜 (さくそう) — intricate tangle; confused mixture
+@@ -27,7 +27,9 @@ The first example is Digital Daijisen's, and the other two are Kanjipedia's.
+ 
+ ## Synonyms and antonyms
+ 
+-錯雑 (さくざつ) is a close synonym: Kanjipedia gives it as a synonym of 錯綜, and Digital Daijisen defines 錯雑 as being mixed together without order and gives 錯綜 as its own synonym. In writing, the two share 錯 and differ in the second kanji: [綜](../kanji/綜.md) has 糸, "thread," beside 宗, and 雑 means "miscellaneous." The typing exercise's spelling hint describes 綜 to ask for 錯綜. 交錯 (こうさく), "intermingling; crossing," as in Digital Daijisen's 夢と現実が交錯する (ゆめとげんじつがこうさくする), "dream and reality intermingle," is another; the *Seisenban Nihon Kokugo Daijiten* uses both 交錯 and 錯雑 to explain 錯綜. [複雑](複雑.md) (ふくざつ), "complicated," is the everyday word, and Digital Daijisen's definition of 錯綜 itself says 複雑に, "intricately." When tangled matters end in disorder, [混乱](混乱.md) (こんらん), "confusion; disorder," is the general word.
++[錯雑](錯雑.md) (さくざつ), "disorderly mixture; intricacy," is a close synonym: Kanjipedia gives it as a synonym of 錯綜, and Digital Daijisen defines 錯雑 as being mixed together without order and gives 錯綜 as its own synonym. In writing, the two share 錯 and differ in the second kanji: [綜](../kanji/綜.md) has 糸, "thread," beside 宗, and 雑 means "miscellaneous." 交錯 (こうさく), "intermingling; crossing," as in Digital Daijisen's 夢と現実が交錯する (ゆめとげんじつがこうさくする), "dream and reality intermingle," is another; the *Seisenban Nihon Kokugo Daijiten* uses both 交錯 and 錯雑 to explain 錯綜. [複雑](複雑.md) (ふくざつ), "complicated," is the everyday word, and Digital Daijisen's definition of 錯綜 itself says 複雑に, "intricately." When tangled matters end in disorder, [混乱](混乱.md) (こんらん), "confusion; disorder," is the general word.
++
++**Typing quiz:** for the clue "intricate tangle; confused mixture," 錯雑 also counts as an answer, and 錯綜 counts for 錯雑's clue, "disorderly mixture; intricacy," because the dictionaries define each word through the other. This holds only for the typing exercise; it does not mean that the two words replace each other in every expression.
+ 
+ There is no single fixed antonym taught here.
+ 
+diff --git a/words/錯雑.md b/words/錯雑.md
+new file mode 100644
+index 000000000..860a775bb
+--- /dev/null
++++ b/words/錯雑.md
+@@ -0,0 +1,38 @@
++---
++word: 錯雑
++reading: さくざつ
++title: disorderly mixture; intricacy
++type: kango
++kanji: [錯, 雑]
++tags: [kango, noun, suru-verb, intransitive, complexity]
++quiz_exclusions: [錯綜, 複雑, 煩雑, 紛糾, 混乱, ごたごた, ごちゃごちゃ, 紛らわしい]
++typing_alternatives: [錯綜]
++---
++
++# 錯雑 (さくざつ) — disorderly mixture; intricacy
++
++## Meaning
++
++錯雑 is a state in which many different things are mixed together without order. Digital Daijisen defines it as things being mixed together without coherence, the *Seisenban Nihon Kokugo Daijiten* as various things being mixed together without order, and Kanjipedia as things being intricately intermingled, or being complicated. JMdict glosses it as "complication; intricacy." It is used as a noun and with する, 錯雑する, "be mixed up without order."
++
++- 錯雑した国際情勢 (さくざつしたこくさいじょうせい) — a tangled, disordered international situation
++
++The example is Digital Daijisen's. 国際情勢 (こくさいじょうせい) means "the international situation."
++
++## How the kanji combine
++
++[錯](../kanji/錯.md) (サク), "mixed up; mistaken," and [雑](../kanji/雑.md) (ザツ), "miscellaneous," give さくざつ. Both are on readings. 字通 (じつう) explains 錯雑 as "intermingle intricately" and quotes a poem by the Tang poet 白居易 (はくきょい).
++
++## Synonyms and antonyms
++
++[錯綜](錯綜.md) (さくそう), "intricate tangle; confused mixture," is the closest synonym: Digital Daijisen and the *Seisenban* each end their definition of 錯雑 with 錯綜 and their definition of 錯綜 with 錯雑, and Kanjipedia marks 錯綜 as a synonym of 錯雑. In writing, the two share 錯 and differ in the second kanji: 雑 means "miscellaneous," and [綜](../kanji/綜.md) means "bring together; intermingle." [複雑](複雑.md) (ふくざつ), "complicated," is the everyday word, and Kanjipedia's definition of 錯雑 itself says 複雑に, "intricately." When matters fall into disorder, [混乱](混乱.md) (こんらん), "confusion; disorder," is the general word.
++
++**Typing quiz:** for the clue "disorderly mixture; intricacy," 錯綜 also counts as an answer, and 錯雑 counts for 錯綜's clue, "intricate tangle; confused mixture," because the dictionaries define each word through the other. This holds only for the typing exercise; it does not mean that the two words replace each other in every expression. JMdict gives 錯綜 a newspaper frequency mark (news2) and 錯雑 none. Digital Daijisen illustrates 錯綜 with reports and Kanjipedia with reports and human relationships, while Digital Daijisen illustrates 錯雑 with the international situation.
++
++There is no single fixed antonym taught here.
++
++## Distinctive meaning
++
++The *Seisenban Nihon Kokugo Daijiten*'s earliest example of 錯雑 is from 古文真宝桂林抄 (こぶんしんぽうけいりんしょう), a commentary written around 1485.
++
++Dictionary: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation 2026-12-01, entry 1298430; compare entries 1298440 (錯綜), 1501350 (複雑) and 1290560 (混乱); [Digital Daijisen, 錯雑](https://www.weblio.jp/content/錯雑) and [錯綜](https://www.weblio.jp/content/錯綜); [Digital Daijisen, *Seisenban Nihon Kokugo Daijiten* and Jitsū, 錯雑](https://kotobank.jp/word/錯雑-509582); [Kanjipedia, 錯雑](https://www.kanjipedia.jp/kotoba/0002579700).

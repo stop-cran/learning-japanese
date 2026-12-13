@@ -1,0 +1,535 @@
+{
+  "purpose": "Sources for the claims changed between the reviewed r7 candidate fb4a1be83919c3fa3c5e67fbea9638f9bbcc5a44 and r8 cba1db225e096303244e221f6410727a71c06159; supplements the blind packet without changing it. All revisions sit on base 552bab5ec40907b5f043731c5e25b06347e92c80. r6 (3100e56d4c11f621b6251aa0dc2ac0731d62fee9) was a writer freeze superseded before any review.",
+  "finding": "consistency delta-r7 N1 (Medium/P2): the new 栄華 reading question offers えいか, which 字通 heads as a reading of 栄華, as a wrong option; prose alone would not stop a generic reading question from marking it wrong, and readings cannot go into typing_alternatives.",
+  "claims": {
+    "withdrawal of 栄華 (N1)": "ReadingOptions.build at Android fb79ecd86659 (native-reading-options.kt) always adds the first two shuffled mutations of the target reading before any other card's reading. mutations('えいが') is ['えいか'] (voicing が->か; no long vowel or small っ change applies), so every 栄華 reading question offers えいか as wrong. 字通 (Kotobank) heads the word 【栄華】えいか（くわ）・えいが（ぐわ） with 草木の花。花咲く。さかえ時めく。 Digital Daijisen heads えい‐が〔‐グワ〕, the Seisenban Nihon Kokugo Daijiten えい‐が‥グヮ, Kanjipedia エイガ, and JMdict 1173880 has the single reading えいが; their silence does not make 字通's reading wrong. No word-card field affects the generated reading options (quiz_exclusions, quiz_distractors and typing_alternatives act on other exercises). B188 met the same case with 細胞, whose generated さいほう is a JMdict reading (1295740), and kept the word as recognition text without a word article (batch-188-progress.json line 2120). r8 does the same: words/栄華.md is removed, kanji/華.md returns byte for byte to the base and kanji/栄.md to its r5 text. 栄華 stays as recognition text with its reading in 栄耀's Synonyms paragraph.",
+    "栄耀's typing hint (recorded exception)": "With 栄華 uncarded, typing_alternatives cannot name it, and the near-synonym rule (content-format.md lines 235-238) has no other compliant remedy for 栄耀's clue. r8 restores r5's reviewed hint 'Second kanji has 光 on the left.' and records it in the ledger's typingRuleExceptions as an exception (compliant: false), not as compliance, with the owner follow-up that also covers B227's cues on 翠玉 and 緋色. The article's new 'Typing quiz' paragraph tells the learner that the clue also fits 栄華, that 栄華 has no word card here and so is not accepted, and that this is not a judgment on 栄華. The supporting clause: Digital Daijisen's 栄華 has 権力や財力によって世に時めき、栄えること and ぜいたくをすること, and its 栄耀 has 大いに栄えて、はぶりのよいこと and ぜいたくをすること, the senses of prospering and of living in luxury. r5's inline sentence 'The typing exercise's spelling hint names 光 to ask for 栄耀.' is not restored; the paragraph replaces it.",
+    "錯綜 and 錯雑": "Unchanged from r7: the word card 錯雑 and the reciprocal typing_alternatives 錯綜<->錯雑 stay, with their Typing quiz paragraphs; the generated look-alikes of さくそう and さくざつ include no reading in the captured headings or JMdict (generatedReadingAudit).",
+    "generated-reading audit": "The ledger's generatedReadingAudit compares each new word's generated look-alikes (the Python port in b239_records.mutations, checked here against the ledger values) with its JMdict readings and the kana in its captured dictionary headings. Only the withdrawn 栄華 generates an attested reading. The r8 native reading witness offers none of the five carded words an attested reading of the same word other than the answer; 栄耀's えよう is not offered.",
+    "ledger": "withdrawnRepairWords (栄華), typingRuleExceptions (栄耀) and generatedReadingAudit are new. supplementaryMappings lose 栄 and 華 in 栄華; requiredReciprocalPairs 12 -> 10; draftOnlyAccounting newWords 5 (4 support + 1 repair) and changedRetainedKanjiCards 5; limits updated for the withdrawal and the exception.",
+    "Type grades": "Installed run: 錯雑 is graded Alternative for 錯綜 and 錯綜 for 錯雑. 栄華 has no word card and is graded Wrong for the clues of 栄耀, 贅沢 and 繁栄; 栄耀 shows its hint. With the five targets' declarations removed, the two Alternative rows are Wrong and the 聡明 and 栄耀 hint cells are empty."
+  },
+  "changedLines": {
+    "kanji/栄.md": {
+      "before": [
+        "| エイ | on | [栄養](../words/栄養.md) えいよう - nutrition; nourishment; [栄耀](../words/栄耀.md) えいよう - prosperity and splendor; extravagance; [栄華](../words/栄華.md) えいが - glory and prosperity; luxury |",
+        "- [栄華](../words/栄華.md) えいが — glory and prosperity; luxury",
+        "Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), 2026-10-21 snapshot. Word pairs: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), entries 1173860, 1173980, 1173990, 1340490, 1578350, 1600610, 1600620. Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1481670, 1173880."
+      ],
+      "after": [
+        "| エイ | on | [栄養](../words/栄養.md) えいよう - nutrition; nourishment; [栄耀](../words/栄耀.md) えいよう - prosperity and splendor; extravagance |",
+        "Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), 2026-10-21 snapshot. Word pairs: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), entries 1173860, 1173980, 1173990, 1340490, 1578350, 1600610, 1600620. Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1481670."
+      ]
+    },
+    "kanji/華.md": {
+      "before": [
+        "| カ | on | [豪華](../words/豪華.md) ごうか — lavish; luxurious; splendid. 豪 supplies ゴウ and 華 supplies カ in the whole word. Selected for questions. [栄華](../words/栄華.md) えいが — glory and prosperity; luxury. 栄 supplies エイ and 華 supplies カ, voiced to が. |",
+        "- [栄華](../words/栄華.md) えいが — glory and prosperity; luxury",
+        "Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), 2026-11-02 snapshot. JMdict entries 1285520, 1194500, 2573230, 1559210, 1628600, 1618820, 2842901, 1600990, 2850642. Additional word pair: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation snapshot 2026-12-01, entries 1173880. Character readings and senses: [Digital Daijisen, 華](https://www.weblio.jp/content/%E8%8F%AF); [Kanjipedia, 華](https://www.kanjipedia.jp/kanji/0000684000). Usage: [Official Joyo kanji table (2010), PDF p. 21](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/pdf/joyokanjihyo_20101130.pdf#page=21)."
+      ],
+      "after": [
+        "| カ | on | [豪華](../words/豪華.md) ごうか — lavish; luxurious; splendid. 豪 supplies ゴウ and 華 supplies カ in the whole word. Selected for questions. |",
+        "Metadata: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), 2026-11-02 snapshot. JMdict entries 1285520, 1194500, 2573230, 1559210, 1628600, 1618820, 2842901, 1600990, 2850642. Character readings and senses: [Digital Daijisen, 華](https://www.weblio.jp/content/%E8%8F%AF); [Kanjipedia, 華](https://www.kanjipedia.jp/kanji/0000684000). Usage: [Official Joyo kanji table (2010), PDF p. 21](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/pdf/joyokanjihyo_20101130.pdf#page=21)."
+      ]
+    },
+    "words/栄耀.md": {
+      "before": [
+        "typing_alternatives: [栄華]",
+        "[栄華](栄華.md) (えいが), \"glory and prosperity; luxury,\" which Digital Daijisen defines as flourishing through power or wealth, and also living in luxury, is the closest synonym; 字通 (じつう) glosses 栄耀 as 栄華. In writing, the two differ in the second kanji: 耀 has 光, \"light,\" on its left, and 華 means \"flower; splendor.\" The two are joined in the four-character phrase 栄耀栄華 (えいようえいが), as in Digital Daijisen's 栄耀栄華を極める (えいようえいがをきわめる), \"to live at the height of wealth and splendor\"; Kanjipedia writes the verb in kana, 栄耀栄華をきわめる. [贅沢](贅沢.md) (ぜいたく), \"luxury; extravagance,\" is the everyday word for the second sense; Digital Daijisen's definition of that sense uses ぜいたく. [繁栄](繁栄.md) (はんえい), \"prosperity; flourishing,\" is the everyday word for prospering, without 栄耀's note of pride and excess that Kanjipedia's definition gives.",
+        "**Typing quiz:** for the clue \"prosperity and splendor; extravagance,\" 栄華 also counts as an answer, and 栄耀 counts for 栄華's clue, \"glory and prosperity; luxury,\" because the dictionaries define the two in the same terms. This holds only for the typing exercise; it does not mean that the two words replace each other in every expression. JMdict gives 栄華 a newspaper frequency mark (news2) and 栄耀 none."
+      ],
+      "after": [
+        "typing_hint: Second kanji has 光 on the left.",
+        "栄華 (えいが), which Digital Daijisen defines as flourishing through power or wealth, and also living in luxury, is the closest synonym; 字通 (じつう) glosses 栄耀 as 栄華. In writing, the two differ in the second kanji: 耀 has 光, \"light,\" on its left, and 華 means \"flower; splendor.\" The two are joined in the four-character phrase 栄耀栄華 (えいようえいが), as in Digital Daijisen's 栄耀栄華を極める (えいようえいがをきわめる), \"to live at the height of wealth and splendor\"; Kanjipedia writes the verb in kana, 栄耀栄華をきわめる. [贅沢](贅沢.md) (ぜいたく), \"luxury; extravagance,\" is the everyday word for the second sense; Digital Daijisen's definition of that sense uses ぜいたく. [繁栄](繁栄.md) (はんえい), \"prosperity; flourishing,\" is the everyday word for prospering, without 栄耀's note of pride and excess that Kanjipedia's definition gives.",
+        "**Typing quiz:** the clue \"prosperity and splendor; extravagance\" also fits 栄華, but 栄華 has no word card here, so the typing exercise does not accept it; its spelling hint, which names 光, asks for 栄耀. This is not a judgment on 栄華: Digital Daijisen gives both words the senses of prospering and of living in luxury."
+      ]
+    }
+  },
+  "frontMatter": {
+    "kanji/栄.md": {
+      "removed": [],
+      "added": []
+    },
+    "kanji/華.md": {
+      "removed": [],
+      "added": []
+    },
+    "words/栄耀.md": {
+      "removed": [
+        "typing_alternatives: [栄華]"
+      ],
+      "added": [
+        "typing_hint: Second kanji has 光 on the left."
+      ]
+    }
+  },
+  "withdrawnArticle": "words/栄華.md",
+  "restoredFiles": {
+    "kanji/華.md": {
+      "equalTo": "base",
+      "commit": "552bab5ec40907b5f043731c5e25b06347e92c80",
+      "equal": true
+    },
+    "kanji/栄.md": {
+      "equalTo": "r5",
+      "commit": "bb724476fd9be98366cbc34a4405789103594ebe",
+      "equal": true
+    }
+  },
+  "eiyoChangedLinesFromR5": {
+    "before": [
+      "栄華 (えいが), which Digital Daijisen defines as flourishing through power or wealth, and also living in luxury, is the closest synonym; 字通 (じつう) glosses 栄耀 as 栄華. In writing, the two differ in the second kanji: 耀 has 光, \"light,\" on its left, and 華 means \"flower; splendor.\" The typing exercise's spelling hint names 光 to ask for 栄耀. The two are joined in the four-character phrase 栄耀栄華 (えいようえいが), as in Digital Daijisen's 栄耀栄華を極める (えいようえいがをきわめる), \"to live at the height of wealth and splendor\"; Kanjipedia writes the verb in kana, 栄耀栄華をきわめる. [贅沢](贅沢.md) (ぜいたく), \"luxury; extravagance,\" is the everyday word for the second sense; Digital Daijisen's definition of that sense uses ぜいたく. [繁栄](繁栄.md) (はんえい), \"prosperity; flourishing,\" is the everyday word for prospering, without 栄耀's note of pride and excess that Kanjipedia's definition gives."
+    ],
+    "after": [
+      "栄華 (えいが), which Digital Daijisen defines as flourishing through power or wealth, and also living in luxury, is the closest synonym; 字通 (じつう) glosses 栄耀 as 栄華. In writing, the two differ in the second kanji: 耀 has 光, \"light,\" on its left, and 華 means \"flower; splendor.\" The two are joined in the four-character phrase 栄耀栄華 (えいようえいが), as in Digital Daijisen's 栄耀栄華を極める (えいようえいがをきわめる), \"to live at the height of wealth and splendor\"; Kanjipedia writes the verb in kana, 栄耀栄華をきわめる. [贅沢](贅沢.md) (ぜいたく), \"luxury; extravagance,\" is the everyday word for the second sense; Digital Daijisen's definition of that sense uses ぜいたく. [繁栄](繁栄.md) (はんえい), \"prosperity; flourishing,\" is the everyday word for prospering, without 栄耀's note of pride and excess that Kanjipedia's definition gives.",
+      "**Typing quiz:** the clue \"prosperity and splendor; extravagance\" also fits 栄華, but 栄華 has no word card here, so the typing exercise does not accept it; its spelling hint, which names 光, asks for 栄耀. This is not a judgment on 栄華: Digital Daijisen gives both words the senses of prospering and of living in luxury."
+    ]
+  },
+  "unchangedScopes": [
+    "kanji/綜.md",
+    "kanji/綸.md",
+    "kanji/耀.md",
+    "kanji/聡.md",
+    "words/聡明.md",
+    "words/経綸.md",
+    "words/錯綜.md",
+    "words/錯雑.md",
+    "kanji/明.md",
+    "kanji/経.md",
+    "kanji/錯.md",
+    "kanji/雑.md"
+  ],
+  "declaredTypingFields": {
+    "錯綜": {
+      "typing_hint": null,
+      "typing_alternatives": "[錯雑]",
+      "title": "intricate tangle; confused mixture",
+      "tags": "[kango, noun, suru-verb, intransitive, complexity]"
+    },
+    "錯雑": {
+      "typing_hint": null,
+      "typing_alternatives": "[錯綜]",
+      "title": "disorderly mixture; intricacy",
+      "tags": "[kango, noun, suru-verb, intransitive, complexity]"
+    },
+    "栄耀": {
+      "typing_hint": "Second kanji has 光 on the left.",
+      "typing_alternatives": null,
+      "title": "prosperity and splendor; extravagance",
+      "tags": "[kango, noun, prosperity]"
+    },
+    "聡明": {
+      "typing_hint": "first kanji in 14-stroke form",
+      "typing_alternatives": null,
+      "title": "wise and quick to understand",
+      "tags": "[kango, noun, na-adjective, character]"
+    },
+    "経綸": {
+      "typing_hint": null,
+      "typing_alternatives": null,
+      "title": "statecraft; governing a nation",
+      "tags": "[kango, noun, suru-verb, government, formal]"
+    }
+  },
+  "contract": {
+    "file": "docs/content-format.md",
+    "nearSynonymRule": {
+      "lines": "235-238",
+      "text": [
+        "A near-synonym collision, where the shown `title` and tags fit two words and no honest distinction can be put in the title, is not",
+        "a spelling problem: do not hide it behind a cue, and use [typing alternatives](#typing-alternatives) instead. First sharpen a",
+        "meaning title when a real distinction exists, and use the smallest script cue, such as a first kana, a first character or a",
+        "component, only when the spelling really is the distinction. Do not add hints in bulk."
+      ]
+    },
+    "typingAlternatives": {
+      "startLine": 257,
+      "text": [
+        "### Typing alternatives",
+        "",
+        "`typing_alternatives` names other words whose spelling is also accepted when this card's Words → Type prompt is answered. Use it for",
+        "a confirmed near-synonym collision: the shown English `title` and tags fit both words and no honest distinction can be put in the",
+        "title. ちょっと declares `typing_alternatives: [少し]` and 少し declares `typing_alternatives: [ちょっと]`; each side is declared",
+        "explicitly, not inferred from their similar titles \"a little; somewhat\" and \"a little; a bit\". ちょっと also keeps a",
+        "`quiz_exclusions: [少し]` entry, declared on one card and applied in both directions, for the multiple-choice quizzes;",
+        "alternatives do not replace exclusions. First sharpen a meaning title when a real distinction exists.",
+        "",
+        "Field semantics:",
+        "",
+        "- Values are exact `word` IDs (the file stem under `words/`, such as 少し), not readings, titles, variant spellings such as 一寸,",
+        "  or kanji IDs.",
+        "- A declaration applies only to the declaring card's Type prompt. It changes no other quiz direction, title, tag or word identity.",
+        "- It is explicitly authored and one-directional. It is neither reciprocal nor transitive by inference: A listing B does not make",
+        "  A acceptable for B, and A→B with B→C does not make C acceptable for A. Declare each direction you intend.",
+        "- Nothing is inferred from glosses, tags, word type or shared kanji; an undeclared pair stays unaccepted however close the meanings.",
+        "- The alternative is accepted by its exact written form only. Typing just its reading is still the usual partial recall, not a",
+        "  correct answer.",
+        "- An accepted alternative is graded as a correct answer for the asked card only; the alternative's own card is not credited.",
+        "- Explain in both articles why the alternative is accepted, without implying the words are interchangeable in every context.",
+        "",
+        "Declare `typing_alternatives` once, as a top-level unquoted key with an inline list, the same form as `quiz_exclusions`. Omission or",
+        "`[]` means none. Authoring validation rejects duplicate, quoted, indented or otherwise shadowed declarations, repeated entries, the",
+        "word's own ID and IDs with no word article. An alternatives-aware app",
+        "([stop-cran/kanji-cards-android#155](https://github.com/stop-cran/kanji-cards-android/issues/155)) reads it with the same",
+        "front-matter strictness as the other word-ID lists. A malformed declaration rejects only that file. A reference to a word the",
+        "source does not provide removes only the referring word, with a diagnostic naming its path and the missing IDs. If a removal leaves",
+        "other references dangling, the cleanup repeats until nothing changes; the whole source is not rejected. Authoring rejects",
+        "unknown IDs so that no removal ships. Older apps ignore the field, so there the alternative is accepted only when its title and"
+      ]
+    }
+  },
+  "precedent": {
+    "file": "docs/n1-sources/batch-188-progress.json",
+    "line": 2120,
+    "commit": "552bab5ec40907b5f043731c5e25b06347e92c80",
+    "text": "\"deferredWordQuiz\": \"細胞 is retained as recognition text, not a runtime word article: generatedさいほう is a valid alternate in1295740. This is a current selector limitation, not missing priority or dictionary evidence, and no kanji reading or batch member is dropped.\","
+  },
+  "nativeReadingOptions": {
+    "repository": "stop-cran/kanji-cards-android",
+    "commit": "fb79ecd86659cbb8f6e458aee1acbe6e85cc4f20",
+    "path": "core/src/main/kotlin/io/github/stopcran/kanji/core/words/Words.kt",
+    "lines": [
+      219,
+      271
+    ],
+    "gitBlob": "b5be64fde72a9a4a2408e857d3cc7da027d6ccec",
+    "file": "native-reading-options.kt",
+    "harness": "b239-cba1db225e09-words\\compiler\\Replay.kt",
+    "harnessSha256": "3ac7e9f03c90a6b6f32a4261290b0497fc0519dd804105f247a071b3eb74981f",
+    "harnessFunctionsMatchNative": {
+      "fun mutations(": true,
+      "fun build(target": true
+    }
+  },
+  "readingWitness": {
+    "r7": {
+      "file": "b239-fb4a1be83919-words/reading-r7/stdout.tsv",
+      "eikaInEiga": [
+        [
+          "All",
+          "64",
+          true
+        ],
+        [
+          "All-reversed",
+          "64",
+          true
+        ],
+        [
+          "Small+猫+犬+山",
+          "64",
+          true
+        ],
+        [
+          "Undersized+camera+hotel",
+          "64",
+          true
+        ]
+      ]
+    },
+    "r8": {
+      "file": "b239-cba1db225e09-words/reading-r8/stdout.tsv",
+      "eigaTargetRows": 0,
+      "attestedReadingOffered": {
+        "錯綜": [],
+        "聡明": [],
+        "経綸": [],
+        "栄耀": [],
+        "錯雑": []
+      }
+    }
+  },
+  "generatedReadingAudit": {
+    "finding": "consistency delta-r7 N1",
+    "method": "mutations() ports ReadingOptions.mutations of Android fb79ecd86659, which supplies the generated look-alike options of a word's reading question; the result is compared with the word's JMdict readings (spelling-restricted) and every kana reading printed in the captured Digital Daijisen, Seisenban Nihon Kokugo Daijiten, 字通 and Kanjipedia headings, historical kana in brackets excluded.",
+    "words": [
+      {
+        "word": "錯綜",
+        "entryId": "1298440",
+        "reading": "さくそう",
+        "wordCard": true,
+        "generatedLookAlikes": [
+          "ざくそう",
+          "さぐそう",
+          "さっくそう",
+          "さくぞう",
+          "さくっそう",
+          "さくそ"
+        ],
+        "attestedReadings": [
+          "さくそう"
+        ],
+        "attestedSources": [
+          "https://kotobank.jp/word/%E9%8C%AF%E7%B6%9C-509661 (普及版 字通)",
+          "https://kotobank.jp/word/%E9%8C%AF%E7%B6%9C-509661 (精選版 日本国語大辞典)",
+          "https://www.kanjipedia.jp/kotoba/0002579800 (Kanjipedia)",
+          "https://www.weblio.jp/content/%E9%8C%AF%E7%B6%9C (デジタル大辞泉)"
+        ],
+        "generatedAndAttested": []
+      },
+      {
+        "word": "聡明",
+        "entryId": "1596470",
+        "reading": "そうめい",
+        "wordCard": true,
+        "generatedLookAlikes": [
+          "ぞうめい",
+          "そめい"
+        ],
+        "attestedReadings": [
+          "そうめい"
+        ],
+        "attestedSources": [
+          "https://kotobank.jp/word/%E8%81%A1%E6%98%8E-553260 (デジタル大辞泉)",
+          "https://www.kanjipedia.jp/kotoba/0004286100 (Kanjipedia)",
+          "https://www.weblio.jp/content/%E8%81%A1%E6%98%8E (デジタル大辞泉)"
+        ],
+        "generatedAndAttested": []
+      },
+      {
+        "word": "経綸",
+        "entryId": "1831560",
+        "reading": "けいりん",
+        "wordCard": true,
+        "generatedLookAlikes": [
+          "げいりん"
+        ],
+        "attestedReadings": [
+          "けいりん"
+        ],
+        "attestedSources": [
+          "https://kotobank.jp/word/%E7%B5%8C%E7%B6%B8-489388 (普及版 字通)",
+          "https://kotobank.jp/word/%E7%B5%8C%E7%B6%B8-489388 (精選版 日本国語大辞典)",
+          "https://www.kanjipedia.jp/kotoba/0001784600 (Kanjipedia)",
+          "https://www.weblio.jp/content/%E7%B5%8C%E7%B6%B8 (デジタル大辞泉)"
+        ],
+        "generatedAndAttested": []
+      },
+      {
+        "word": "栄耀",
+        "entryId": "1173980",
+        "reading": "えいよう",
+        "wordCard": true,
+        "generatedLookAlikes": [
+          "えいよ"
+        ],
+        "attestedReadings": [
+          "えいよう",
+          "えよう"
+        ],
+        "attestedSources": [
+          "https://kotobank.jp/word/%E6%A0%84%E8%80%80-443399 (普及版 字通)",
+          "https://kotobank.jp/word/%E6%A0%84%E8%80%80-443399 (精選版 日本国語大辞典)",
+          "https://www.kanjipedia.jp/kotoba/0000390200 (Kanjipedia)",
+          "https://www.weblio.jp/content/%E6%A0%84%E8%80%80 (デジタル大辞泉)"
+        ],
+        "generatedAndAttested": []
+      },
+      {
+        "word": "錯雑",
+        "entryId": "1298430",
+        "reading": "さくざつ",
+        "wordCard": true,
+        "generatedLookAlikes": [
+          "ざくざつ",
+          "さぐざつ",
+          "さっくざつ",
+          "さくさつ",
+          "さくざず"
+        ],
+        "attestedReadings": [
+          "さくざつ"
+        ],
+        "attestedSources": [
+          "https://kotobank.jp/word/錯雑-509582 (デジタル大辞泉)",
+          "https://kotobank.jp/word/錯雑-509582 (普及版 字通)",
+          "https://kotobank.jp/word/錯雑-509582 (精選版 日本国語大辞典)",
+          "https://www.kanjipedia.jp/kotoba/0002579700 (Kanjipedia)",
+          "https://www.weblio.jp/content/%E9%8C%AF%E9%9B%91 (デジタル大辞泉)"
+        ],
+        "generatedAndAttested": []
+      },
+      {
+        "word": "栄華",
+        "entryId": "1173880",
+        "reading": "えいが",
+        "wordCard": false,
+        "generatedLookAlikes": [
+          "えいか"
+        ],
+        "attestedReadings": [
+          "えいか",
+          "えいが"
+        ],
+        "attestedSources": [
+          "https://kotobank.jp/word/栄華-442979 (普及版 字通)",
+          "https://kotobank.jp/word/栄華-442979 (精選版 日本国語大辞典)",
+          "https://www.kanjipedia.jp/kotoba/0000389000 (Kanjipedia)",
+          "https://www.weblio.jp/content/%E6%A0%84%E8%8F%AF (デジタル大辞泉)"
+        ],
+        "generatedAndAttested": [
+          "えいか"
+        ]
+      }
+    ],
+    "limits": "A port, checked against two literal values here and against the native reading witness, not a native run. Readings outside the captured headings are not covered, and a generated option can also coincide with another card's reading; the native reading witness covers those from JMdict."
+  },
+  "withdrawnRepairWords": [
+    {
+      "word": "栄華",
+      "entryId": "1173880",
+      "reading": "えいが",
+      "withdrawnAt": "r8",
+      "reviewedAt": "r7 candidate fb4a1be83919c3fa3c5e67fbea9638f9bbcc5a44",
+      "finding": "consistency delta-r7 N1",
+      "precedent": "https://github.com/stop-cran/learning-japanese/blob/552bab5ec40907b5f043731c5e25b06347e92c80/docs/n1-sources/batch-188-progress.json#L2120",
+      "reason": "The word reading question of 栄華 always offers the generated look-alike えいか, the only generated variant of えいが, and 普及版 字通 heads 栄華 as えいか（くわ）・えいが（ぐわ）. Digital Daijisen, the Seisenban Nihon Kokugo Daijiten, Kanjipedia and JMdict give only えいが, but that does not make a cited dictionary's reading wrong. No word-card field keeps a reading out of the generated options, so, as B188 withdrew 細胞 when its generated さいほう was an attested reading, 栄華 is withdrawn rather than published with that question.",
+      "retained": "words/栄華.md is removed, kanji/華.md is restored byte for byte to the base, and kanji/栄.md to its r5 text. 栄華 stays as recognition text, with its reading, in the 栄耀 article, and 栄耀栄華 stays a common-word note on the 耀 card. No kanji member, frozen reading or support word is dropped."
+    }
+  ],
+  "typingRuleExceptions": [
+    {
+      "word": "栄耀",
+      "typingHint": "Second kanji has 光 on the left.",
+      "rule": "https://github.com/stop-cran/learning-japanese/blob/552bab5ec40907b5f043731c5e25b06347e92c80/docs/content-format.md#L235-L238",
+      "findings": [
+        "consistency initial F3",
+        "consistency delta-r5 D1",
+        "consistency delta-r7 N1"
+      ],
+      "compliant": false,
+      "reason": "docs/content-format.md (lines 235 to 238 at the base) says a near-synonym collision is not to be hidden behind a cue and takes typing alternatives, which can name only carded words. 栄耀's title fits 栄華, the dictionaries define the two in the same terms, and no honest distinction fits the title; the one compliant remedy, carding 栄華, is withdrawn above. Leaving the Type prompt without a cue would grade 栄華 Wrong with nothing before the answer to say which word is asked for. r8 therefore restores the reviewed r5 cue, which names 光, as an explicit exception to that rule, not as compliance. 錯綜 and 錯雑 keep their reciprocal typing alternatives.",
+      "learnerText": "The 栄耀 article's typing-quiz paragraph says that the clue also fits 栄華, that 栄華 has no word card here and so is not accepted, and that this is not a judgment on 栄華.",
+      "ownerFollowUp": "Like B227's cues on 翠玉 and 緋色, this needs an owner decision: an app mechanism that keeps attested readings out of a word's generated reading options, so that 栄華 could be carded and named as a typing alternative, or a documented exception in docs/content-format.md."
+    }
+  ],
+  "typeBoundary": {
+    "file": "b239-r8-type-boundary.json",
+    "alternativeRows": [
+      [
+        "錯綜",
+        "錯雑"
+      ],
+      [
+        "錯雑",
+        "錯綜"
+      ]
+    ],
+    "changedHints": 18,
+    "changedGrades": 2,
+    "casesPerStage": 61
+  },
+  "shortClauses": [
+    {
+      "url": "https://kotobank.jp/word/栄華-442979",
+      "capture": "kotobank/栄華-442979.html",
+      "captureSha256": "9df298689478b6e4c09837e875af8dc00df95ed3e6fb3efd6ec9c65ec56a21a2",
+      "shortClause": "えい‐が〔‐グワ〕【栄華/栄花】"
+    },
+    {
+      "url": "https://kotobank.jp/word/栄華-442979",
+      "capture": "kotobank/栄華-442979.html",
+      "captureSha256": "9df298689478b6e4c09837e875af8dc00df95ed3e6fb3efd6ec9c65ec56a21a2",
+      "shortClause": "えい‐が..グヮ【栄華・栄花】"
+    },
+    {
+      "url": "https://kotobank.jp/word/栄華-442979",
+      "capture": "kotobank/栄華-442979.html",
+      "captureSha256": "9df298689478b6e4c09837e875af8dc00df95ed3e6fb3efd6ec9c65ec56a21a2",
+      "shortClause": "【栄華】えいか(くわ)・えいが(ぐわ)"
+    },
+    {
+      "url": "https://kotobank.jp/word/栄華-442979",
+      "capture": "kotobank/栄華-442979.html",
+      "captureSha256": "9df298689478b6e4c09837e875af8dc00df95ed3e6fb3efd6ec9c65ec56a21a2",
+      "shortClause": "草木の花。花咲く。さかえ時めく。"
+    },
+    {
+      "url": "https://www.kanjipedia.jp/kotoba/0000389000",
+      "capture": "kanjipedia/栄華-0000389000.html",
+      "captureSha256": "ff90b8e785c4d7b3564d16273508c133a6a1b6cc0f0e44473128258a89614732",
+      "shortClause": "栄華エイガ権力や財力をわがものとして"
+    },
+    {
+      "url": "https://www.weblio.jp/content/栄華",
+      "capture": "weblio/栄華.html",
+      "captureSha256": "4990f7b24c20dac643c975ba8edf9bee441e71cd42ada0368945b87396fbd504",
+      "shortClause": "権力や財力によって世に時めき、栄えること"
+    },
+    {
+      "url": "https://www.weblio.jp/content/栄華",
+      "capture": "weblio/栄華.html",
+      "captureSha256": "4990f7b24c20dac643c975ba8edf9bee441e71cd42ada0368945b87396fbd504",
+      "shortClause": "ぜいたくをすること"
+    },
+    {
+      "url": "https://www.weblio.jp/content/栄耀",
+      "capture": "weblio/栄耀.html",
+      "captureSha256": "ed300f2903cd011289aa49d27c676f3f922585be22c9b881bb57341cae38539c",
+      "shortClause": "大いに栄えて、はぶりのよいこと"
+    },
+    {
+      "url": "https://www.weblio.jp/content/栄耀",
+      "capture": "weblio/栄耀.html",
+      "captureSha256": "ed300f2903cd011289aa49d27c676f3f922585be22c9b881bb57341cae38539c",
+      "shortClause": "ぜいたくをすること。えよう"
+    }
+  ],
+  "pinnedJmdictSha256": "b73d8e46647f8183fa92ebe419f016b278223fb4db2b7458edfffc2bb0a86417",
+  "jmdictEntries": {
+    "1173880": {
+      "label": "栄華",
+      "readings": [
+        "えいが"
+      ],
+      "entrySha256": "9135a6a05e3c4d04a4450fe9a47d3a1b6869c19267b4269b3bd1cf6f5827c4bb"
+    },
+    "1173980": {
+      "label": "栄耀",
+      "readings": [
+        "えいよう",
+        "えよう"
+      ],
+      "entrySha256": "980a4e305b6fed20343b81283a8d156c52212f7bff8321dec511d559264ac95e"
+    },
+    "1794740": {
+      "label": "栄耀栄華",
+      "readings": [
+        "えいようえいが",
+        "えようえいが"
+      ],
+      "entrySha256": "450b7319aecdec292df64dc2dad3c0aadf49103b76e2ffcb4c27a286a406cbcc"
+    },
+    "1298430": {
+      "label": "錯雑",
+      "readings": [
+        "さくざつ"
+      ],
+      "entrySha256": "a750f10bf780f85bc1ce277937ab16eea0d822a642ae875afbb2d1a9240e1e6c"
+    },
+    "1298440": {
+      "label": "錯綜",
+      "readings": [
+        "さくそう"
+      ],
+      "entrySha256": "4fd2c79ddc2a062f890495b626d7f50bc3cd66e5ad087cfd4535df0e2fa526cb"
+    },
+    "1295740": {
+      "label": "細胞",
+      "readings": [
+        "さいぼう",
+        "さいほう"
+      ],
+      "entrySha256": "7d339325822523feafe31bdddae24703542f3ed959f11566b0f24e43b1778622"
+    }
+  },
+  "files": {
+    "r7-r8.diff": "git diff r7 r8 -- kanji words docs/n1-sources (for correctness and consistency, who last reviewed r7)",
+    "r4-r8.diff": "git diff r4 r8 -- kanji words (for the comprehensibility reviewer, who last reviewed r4)",
+    "r5-r8-eiyo.diff": "git diff r5 r8 -- words/栄耀.md kanji/栄.md (r8 restores r5's cue; 栄 is identical to r5)",
+    "native-reading-options.kt": "ReadingOptions at the replayed Android revision",
+    "typing-contract.md": "content-format.md typing sections at the base and the ちょっと/少し precedent cards",
+    "jmdict-entries.xml": "the JMdict entries named above"
+  },
+  "limits": "Short cited clauses only, located in hashed research captures. Full entries are not reproduced. Generated options and grades were observed in the JVM harness, whose ReadingOptions functions match the native source line for line, not on a native screen. The audit covers the readings in the captured headings and JMdict, not every dictionary."
+}

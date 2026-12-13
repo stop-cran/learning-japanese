@@ -1,0 +1,193 @@
+{
+  "purpose": "Sources for the claims changed between the reviewed r4 candidate 7319917ece33fd879383b69fce9aab3d56174344 and r5 bb724476fd9be98366cbc34a4405789103594ebe; supplements the blind packet without changing it. Both revisions sit on base 552bab5ec40907b5f043731c5e25b06347e92c80.",
+  "claims": {
+    "kanji/綜.md 綜麻 gloss (correctness F1)": "JMdict 2848510 (巻子, 綜麻; へそ) glosses only 'bobbin; reel; spool' and says nothing of a loom. Kanjipedia's 綜麻 page defines it as 紡いだ糸を環状に巻きとった束. The card now gives JMdict's 'bobbin; reel' and attributes 'a coil of spun thread' to Kanjipedia; 'for the loom' is removed.",
+    "words/栄耀.md 栄耀栄華を極める (correctness F2)": "Digital Daijisen (Weblio) 栄耀栄華 prints 「―を極める」 and Kanjipedia 栄耀栄華 prints 「―をきわめる」. The card now attributes 栄耀栄華を極める to Digital Daijisen and says Kanjipedia writes the verb in kana, 栄耀栄華をきわめる.",
+    "typing hints (consistency F1-F3)": "The Type prompt shows the English title, tag labels, any typing_hint and the instructions, not the reading. Each card teaches a synonym or spelling the prompt did not exclude: 錯雑 for 錯綜, the older spelling 聰明 for 聡明, and 栄華 for 栄耀. 聰明 is a variant spelling of the same word (JMdict 1596470 marks it oK), so a spelling cue is the case content-format.md describes, as in the published 遥拝 and 遥か stroke-form hints. 錯雑 and 栄華 are different words with their own readings, a near-synonym collision. content-format.md lines 235-238 send a collision between two carded words to typing_alternatives after first sharpening the title where a real distinction exists; but typing_alternatives takes only word IDs with an article (authoring validation rejects 'IDs with no word article'), and 錯雑 and 栄華 have none. Both cards describe the pair as close synonyms whose dictionary definitions point to each other, so no honest distinction fits the title. B227 met the same situation with uncarded synonyms: 緋色's '～色' against 緋 and 翠玉's '羽 on the first kanji' against エメラルド, each with an article sentence asking for the card's spelling (B227 reconciliation: 'R1 marked the legitimate scarlet noun 緋 Wrong without asking for the compound. R2 asks for a word ending in 色, and the article explains why.'). r5 follows that precedent rather than adding new 錯雑 or 栄華 word articles, which would widen the batch. Grading is unchanged: 錯雑, 聰明 and 栄華 are still Wrong, and the hint tells the learner which spelling the card asks for. 錯綜: 'Second kanji has 糸 beside 宗.' (綜 is 糸 with the sound element 宗, per Kanjipedia and 字通; 雑 does not fit, nor does 紛糾's 糾, which has 糸 but not 宗). 聡明: 'first kanji in 14-stroke form' (KANJIDIC2 gives 聡 14 strokes; 聰 is not in the frozen selection, so the card states no stroke count for it). 栄耀: 'Second kanji has 光 on the left.' (Kanjipedia's Shinjigen account: 耀 is 光 with the sound element 翟; 華 has no 光). Each article now says, beside the synonym or spelling it teaches, how the spellings differ and that the typing exercise's hint points to that difference. Titles are unchanged.",
+    "words/聡明.md and 賢明 (consistency F2, second part)": "Not changed. 賢明 stays Wrong and gets no cue. It is a different word with a different nuance, and the title 'wise and quick to understand' already carries the distinction Digital Daijisen draws, which the card's Synonyms paragraph teaches with examples: 賢明 is being wise and judging things well (賢明な処置, 早く報告したほうが賢明だ), while 聡明 is understanding things quickly. content-format.md asks first for a meaning title with a real distinction; this title has one. The 14-stroke hint addresses only the same-word spelling 聰明.",
+    "ledger (consistency optional)": "rejectedSupportCandidates 綸子 now says it 'is not selected as evidence of a regular リン allocation for 綸' instead of 'does not show 綸's own on reading'. The 栄耀 support reason now says the pre-answer Type prompt shows the English title, tags and a spelling hint but not the reading."
+  },
+  "declined": {
+    "comprehensibility optional 1, a gloss for 炫耀 on 耀": "Declined. 炫耀 is not a JMdict headword and no captured source glosses it; the card gives it, with its reading, as one of Digital Daijisen's examples of the sense 'shine with light' quoted in the same sentence, and an unsourced English gloss would add a claim the cited sources do not make.",
+    "comprehensibility optional 2, a gloss for 聡哲 on 聡": "Declined for the same reason: 聡哲 is not a JMdict headword and no captured source glosses it; the card gives it, with its reading, as one of Kanjipedia's examples of the definition quoted in the same sentence."
+  },
+  "changedLines": {
+    "kanji/綜.md": {
+      "before": [
+        "Kanjipedia also lists まじ.える, \"to mix,\" and おさ; Digital Daijisen gives へ. JMdict has the noun 綜 read あぜ, \"warp controller (on a loom),\" and 綜麻 read へそ, a coil of spun thread for the loom. These are not readings practised here."
+      ],
+      "after": [
+        "Kanjipedia also lists まじ.える, \"to mix,\" and おさ; Digital Daijisen gives へ. JMdict has the noun 綜 read あぜ, \"warp controller (on a loom),\" and 綜麻 read へそ, \"bobbin; reel,\" which Kanjipedia defines as a coil of spun thread. These are not readings practised here."
+      ]
+    },
+    "words/錯綜.md": {
+      "before": [
+        "錯雑 (さくざつ) is a close synonym: Kanjipedia gives it as a synonym of 錯綜, and Digital Daijisen defines 錯雑 as being mixed together without order and gives 錯綜 as its own synonym. 交錯 (こうさく), \"intermingling; crossing,\" as in Digital Daijisen's 夢と現実が交錯する (ゆめとげんじつがこうさくする), \"dream and reality intermingle,\" is another; the *Seisenban Nihon Kokugo Daijiten* uses both 交錯 and 錯雑 to explain 錯綜. [複雑](複雑.md) (ふくざつ), \"complicated,\" is the everyday word, and Digital Daijisen's definition of 錯綜 itself says 複雑に, \"intricately.\" When tangled matters end in disorder, [混乱](混乱.md) (こんらん), \"confusion; disorder,\" is the general word."
+      ],
+      "after": [
+        "typing_hint: Second kanji has 糸 beside 宗.",
+        "錯雑 (さくざつ) is a close synonym: Kanjipedia gives it as a synonym of 錯綜, and Digital Daijisen defines 錯雑 as being mixed together without order and gives 錯綜 as its own synonym. In writing, the two share 錯 and differ in the second kanji: [綜](../kanji/綜.md) has 糸, \"thread,\" beside 宗, and 雑 means \"miscellaneous.\" The typing exercise's spelling hint describes 綜 to ask for 錯綜. 交錯 (こうさく), \"intermingling; crossing,\" as in Digital Daijisen's 夢と現実が交錯する (ゆめとげんじつがこうさくする), \"dream and reality intermingle,\" is another; the *Seisenban Nihon Kokugo Daijiten* uses both 交錯 and 錯雑 to explain 錯綜. [複雑](複雑.md) (ふくざつ), \"complicated,\" is the everyday word, and Digital Daijisen's definition of 錯綜 itself says 複雑に, \"intricately.\" When tangled matters end in disorder, [混乱](混乱.md) (こんらん), \"confusion; disorder,\" is the general word."
+      ]
+    },
+    "words/聡明.md": {
+      "before": [
+        "Digital Daijisen also gives an old second sense, rice cakes and millet offered to the gods, with an example from *The Pillow Book*; this article teaches only the first sense. JMdict gives 聡明 a newspaper frequency mark (news2) and lists the older spelling 聰明."
+      ],
+      "after": [
+        "typing_hint: first kanji in 14-stroke form",
+        "Digital Daijisen also gives an old second sense, rice cakes and millet offered to the gods, with an example from *The Pillow Book*; this article teaches only the first sense. JMdict gives 聡明 a newspaper frequency mark (news2) and lists the older spelling 聰明, written with the older form of [聡](../kanji/聡.md). The typing exercise asks for the modern spelling, whose first kanji 聡 has 14 strokes, and its spelling hint says so."
+      ]
+    },
+    "words/栄耀.md": {
+      "before": [
+        "栄華 (えいが), which Digital Daijisen defines as flourishing through power or wealth, and also living in luxury, is the closest synonym; 字通 (じつう) glosses 栄耀 as 栄華. The two are joined in the four-character phrase 栄耀栄華 (えいようえいが), as in Digital Daijisen's and Kanjipedia's 栄耀栄華を極める (えいようえいがをきわめる), \"to live at the height of wealth and splendor.\" [贅沢](贅沢.md) (ぜいたく), \"luxury; extravagance,\" is the everyday word for the second sense; Digital Daijisen's definition of that sense uses ぜいたく. [繁栄](繁栄.md) (はんえい), \"prosperity; flourishing,\" is the everyday word for prospering, without 栄耀's note of pride and excess that Kanjipedia's definition gives."
+      ],
+      "after": [
+        "typing_hint: Second kanji has 光 on the left.",
+        "栄華 (えいが), which Digital Daijisen defines as flourishing through power or wealth, and also living in luxury, is the closest synonym; 字通 (じつう) glosses 栄耀 as 栄華. In writing, the two differ in the second kanji: 耀 has 光, \"light,\" on its left, and 華 means \"flower; splendor.\" The typing exercise's spelling hint names 光 to ask for 栄耀. The two are joined in the four-character phrase 栄耀栄華 (えいようえいが), as in Digital Daijisen's 栄耀栄華を極める (えいようえいがをきわめる), \"to live at the height of wealth and splendor\"; Kanjipedia writes the verb in kana, 栄耀栄華をきわめる. [贅沢](贅沢.md) (ぜいたく), \"luxury; extravagance,\" is the everyday word for the second sense; Digital Daijisen's definition of that sense uses ぜいたく. [繁栄](繁栄.md) (はんえい), \"prosperity; flourishing,\" is the everyday word for prospering, without 栄耀's note of pride and excess that Kanjipedia's definition gives."
+      ]
+    }
+  },
+  "frontMatterAdded": {
+    "kanji/綜.md": [],
+    "words/錯綜.md": [
+      "typing_hint: Second kanji has 糸 beside 宗."
+    ],
+    "words/聡明.md": [
+      "typing_hint: first kanji in 14-stroke form"
+    ],
+    "words/栄耀.md": [
+      "typing_hint: Second kanji has 光 on the left."
+    ]
+  },
+  "typingHints": {
+    "words/錯綜.md": "Second kanji has 糸 beside 宗.",
+    "words/聡明.md": "first kanji in 14-stroke form",
+    "words/栄耀.md": "Second kanji has 光 on the left."
+  },
+  "unchangedScopes": [
+    "kanji/綸.md",
+    "kanji/耀.md",
+    "kanji/聡.md",
+    "words/経綸.md",
+    "kanji/明.md",
+    "kanji/栄.md",
+    "kanji/経.md",
+    "kanji/錯.md"
+  ],
+  "hintContract": {
+    "file": "docs/content-format.md",
+    "lines": "231-238",
+    "text": [
+      "Use a hint when the meaning and reading do not identify the expected spelling. For example, 搾る uses `typing_hint: 扌`",
+      "and 絞る uses `typing_hint: 糸`. Explain the two components in the articles too; the cue does not make the words",
+      "interchangeable in every expression. Do not put these cues in shared `tags`, which also appear beside multiple-choice questions.",
+      "",
+      "A near-synonym collision, where the shown `title` and tags fit two words and no honest distinction can be put in the title, is not",
+      "a spelling problem: do not hide it behind a cue, and use [typing alternatives](#typing-alternatives) instead. First sharpen a",
+      "meaning title when a real distinction exists, and use the smallest script cue, such as a first kana, a first character or a",
+      "component, only when the spelling really is the distinction. Do not add hints in bulk."
+    ],
+    "typingAlternativesNoArticleLine": 281
+  },
+  "publishedHintPrecedents": {
+    "遥拝": "first kanji in 12-stroke form",
+    "遥か": "the newer, 12-stroke kanji",
+    "蕗": "路 under 艹; not 苳 or 款冬",
+    "友誼": "second kanji has 言 on the left",
+    "緋色": "～色",
+    "翠玉": "羽 on the first kanji"
+  },
+  "b227Precedent": {
+    "file": "docs/n1-sources/batch-227-review-reconciliation.json",
+    "decision": "R1 marked the legitimate scarlet noun 緋 Wrong without asking for the compound. R2 asks for a word ending in 色, and the article explains why.",
+    "uncardedSynonyms": [
+      "緋",
+      "エメラルド"
+    ]
+  },
+  "kanjidic2Strokes": {
+    "聡": 14,
+    "聰": "not in kanjidic2-selected.xml"
+  },
+  "cardTitles": {
+    "kanji/雑.md": "miscellaneous",
+    "kanji/綜.md": "bring together; intermingle",
+    "kanji/華.md": "flower; splendor; showiness",
+    "words/紛糾.md": "complication; dispute"
+  },
+  "shortClauses": [
+    {
+      "url": "https://www.kanjipedia.jp/kotoba/0004284900",
+      "capture": "kanjipedia/綜麻-0004284900.html",
+      "captureSha256": "4cbec5ffdbb821e0f33d6387476f20aa84b43f6b1f4c40c063cb0717514a3db4",
+      "shortClause": "紡いだ糸を環状に巻きとった束"
+    },
+    {
+      "url": "https://www.weblio.jp/content/栄耀栄華",
+      "capture": "weblio/栄耀栄華.html",
+      "captureSha256": "741404d71dcc7b8ccabbecfbc1823f32cbc0c7b6155b462fefc0e91f5f6fe0c4",
+      "shortClause": "時めくこと。また、非常にぜいたくなこと。「―を極める」"
+    },
+    {
+      "url": "https://www.kanjipedia.jp/kotoba/0000390300",
+      "capture": "kanjipedia/栄耀栄華-0000390300.html",
+      "captureSha256": "b5cdaeed5ef124ddfd81715e44f26086cfd5ac5f52f43c7e6640d025df72ed6e",
+      "shortClause": "を尽くすこと。また、おごりたかぶること。「―をきわめる」"
+    },
+    {
+      "url": "https://www.kanjipedia.jp/kanji/0004284000",
+      "capture": "kanjipedia/綜-0004284000.html",
+      "captureSha256": "429fd6f539a0791507bfdd7b51ea9e187b9b2de5937f637b4ae5dfe5987216a4",
+      "shortClause": "A)形声。糸と、音符宗(ソウ)とか"
+    },
+    {
+      "url": "https://www.kanjipedia.jp/kanji/0006986300",
+      "capture": "kanjipedia/耀-0006986300.html",
+      "captureSha256": "7fe63d24ad70529cfd8e55ef4bea639223dcc136a12d789f86e58b164de5302e",
+      "shortClause": "意符光(ひかり)と、音符翟(テキ)→(エウ"
+    },
+    {
+      "url": "https://www.weblio.jp/content/錯雑",
+      "capture": "weblio/錯雑.html",
+      "captureSha256": "7746117eaacbd6f46b095ba201731ce40a872939452482b24e4b1b25ca6629bb",
+      "shortClause": "つ[名](スル)まとまりがなく入りまじっていること。錯綜"
+    }
+  ],
+  "pinnedJmdictSha256": "b73d8e46647f8183fa92ebe419f016b278223fb4db2b7458edfffc2bb0a86417",
+  "jmdictEntries": {
+    "2848510": {
+      "label": "綜麻",
+      "entrySha256": "a8b90efe5c55a31eaa51065e01279fcadb04ac57ee9f018286bfc5e7b6765af1"
+    },
+    "1298430": {
+      "label": "錯雑",
+      "entrySha256": "a750f10bf780f85bc1ce277937ab16eea0d822a642ae875afbb2d1a9240e1e6c"
+    },
+    "1298440": {
+      "label": "錯綜",
+      "entrySha256": "4fd2c79ddc2a062f890495b626d7f50bc3cd66e5ad087cfd4535df0e2fa526cb"
+    },
+    "1596470": {
+      "label": "聡明",
+      "entrySha256": "91223a67556db41ae80907e92303712656aa4ee3f69b409fd1ea32192f12532f"
+    },
+    "1173880": {
+      "label": "栄華",
+      "entrySha256": "9135a6a05e3c4d04a4450fe9a47d3a1b6869c19267b4269b3bd1cf6f5827c4bb"
+    },
+    "1173980": {
+      "label": "栄耀",
+      "entrySha256": "980a4e305b6fed20343b81283a8d156c52212f7bff8321dec511d559264ac95e"
+    },
+    "1794740": {
+      "label": "栄耀栄華",
+      "entrySha256": "450b7319aecdec292df64dc2dad3c0aadf49103b76e2ffcb4c27a286a406cbcc"
+    }
+  },
+  "jmdictAbsentHeadwords": [
+    "炫耀",
+    "聡哲"
+  ],
+  "limits": "Short cited clauses only, located in hashed research captures already bound at r4. Full entries are not reproduced. The hints' display was observed in the JVM Type harness's parsed-hint column, not on a native screen."
+}

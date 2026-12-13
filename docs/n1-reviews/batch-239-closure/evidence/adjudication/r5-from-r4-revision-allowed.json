@@ -1,0 +1,78 @@
+{
+  "selectors": {
+    "kanji-reading": true,
+    "kanji-meaning": true,
+    "words-reading": true,
+    "words-meaning": true
+  },
+  "witness": {
+    "pool-boundary": [
+      "/candidate",
+      "/kanjiInputSha256",
+      "/manifestSha256"
+    ],
+    "type-boundary": [
+      "/candidate",
+      "/changedHints",
+      "/limits",
+      "/manifestSha256",
+      "/observed[0][3]",
+      "/observed[1][3]",
+      "/observed[2][3]",
+      "/observed[3][3]",
+      "/observed[4][3]",
+      "/observed[5][3]",
+      "/observed[6][3]",
+      "/observed[7][3]",
+      "/observed[8][3]",
+      "/observed[9][3]",
+      "/observed[10][3]",
+      "/observed[11][3]",
+      "/observed[12][3]",
+      "/observed[13][3]",
+      "/observed[14][3]",
+      "/observed[15][3]",
+      "/observed[16][3]",
+      "/observed[17][3]",
+      "/observed[26][3]",
+      "/observed[27][3]",
+      "/observed[28][3]",
+      "/observed[29][3]",
+      "/observed[30][3]",
+      "/observed[31][3]",
+      "/observed[32][3]",
+      "/observed[33][3]",
+      "/observed[34][3]"
+    ],
+    "historical-classification": [
+      "/candidate",
+      "/manifestSha256"
+    ],
+    "metadata-delta": [
+      "/candidate"
+    ],
+    "source-check": [
+      "/candidate",
+      "/manifestSha256"
+    ],
+    "metadata-context": [
+      "/candidate",
+      "/rawReceiptSha256"
+    ],
+    "pairs": [
+      "/deltas[38]/ledgerSha256",
+      "/manifestVersion",
+      "/revision"
+    ]
+  },
+  "reasons": {
+    "/candidate, /revision, /manifestSha256, /manifestVersion": "Each record binds the revision it was produced from; r5 is a new signed freeze with a rebuilt manifest.",
+    "pool-boundary /kanjiInputSha256": "kanji.bin serializes every kanji article in full, front matter and body; 綜.md's Notes line changed (correctness F1), so the serialized input changed. Pool sizes, the signed-front-matter count, the empty quiz declarations and the zero projections are unchanged.",
+    "type-boundary /observed[i][3], /changedHints": "The parsed-hint cell of the 27 observed rows for 錯綜 (9), 聡明 (9) and 栄耀 (9) now shows each card's new typing_hint; changedHints counts those 27 cells between the installed and undeclared runs (0 at r4). No grade or other column changes.",
+    "type-boundary /limits": "The limits text is stage-aware: from r5 it names the three hints and says the prompt shows any spelling hint.",
+    "metadata-context /rawReceiptSha256": "The raw metadata receipt binds the r5 candidate; its five leads and their contextual dispositions are unchanged.",
+    "pairs /deltas[38]/ledgerSha256": "batch-239-progress.json changed (the 綸子 rejection wording and the 栄耀 Type note).",
+    "pairs-summary record hash": "The printed record hash is SHA-256 of the whole pairs record, which contains the revision, manifest version and each ledger hash; every count is unchanged."
+  },
+  "limits": "Comparison of recorded outputs between r4 and r5 on the same base. It shows that only the three hint cells per hinted Type row, the stage bindings and the stated inputs changed; it is not a native-screen or handset observation of the hints."
+}
