@@ -152,7 +152,10 @@ the [content format](../docs/content-format.md) remains canonical.
 
 These apply to the JLPT N1 kanji expansion (issue 60). Take the current state from `origin/main`: the newest
 `docs/n1-sources/batch-N-progress.json` (`status`, `published`, `acceptedBaselineAccounting`) and its
-`docs/n1-reviews/batch-N-publication/` receipts, cross-checked as in "Evidence of delivery" below. The
+`docs/n1-reviews/batch-N-publication/` receipts, cross-checked as in "Evidence of delivery" below. Authoring stopped
+after B240 at the owner's request: the [2026-12-13 hand-off](../docs/n1-handoffs/2026-12-13/README.md) lists the 25 held
+rows, the open items, the preserved unaccepted proposals and the non-Git inputs, and says how to resume on another PC.
+Start no new batch until the owner decides how held rows may move ([#94](https://github.com/stop-cran/learning-japanese/issues/94)). The
 [continuation state after B170](../docs/n1-authoring-notes.md#continuation-state-after-b170-2026-11-25) and the
 [2026-11-25 hand-off](../docs/n1-handoffs/2026-11-25/README.md) are dated history that still explain the batch scripts
 and gates; each rule below comes from a batch that hit it.
@@ -184,11 +187,15 @@ and gates; each rule below comes from a batch that hit it.
 - **Metadata ids on one line.** `meta_scan.py` (under `docs/n1-reviews/batch-137-closure/confirm-packet/gpt/evidence/`)
   counts JMdict ids only on the first `Metadata:` line, so ids on a wrapped continuation or a `Dictionary:` line read as
   missing. B167 閉 and 凡 and B168 縫 collapsed theirs into one line.
-- **Scripts and inputs live on the writer PC.** The batch scripts hard-code the worktree name and base commit, and
-  `n1lib.py` defaults `N1_REPO` to a stale clone: adapt a copy and set `N1_REPO`. The pinned `JMdict_e.gz` (sha256 in
-  `docs/n1-sources/continuation-inputs.json`) is known to exist only on that PC: on 2026-11-25 EDRDG's current file
-  differed from the pin and EDRDG offers no dated copies, so never substitute one silently; add a new pin record as B135
-  did and disclose it. The Joyo table PDF and the KanjiVG stroke inputs can be fetched again.
+- **Scripts and inputs outside Git.** The batch scripts hard-code the worktree name, base commit and writer-PC paths,
+  and `n1lib.py` defaults `N1_REPO` to a stale clone: adapt a copy and set `N1_REPO`. B171 onward use the JMdict pinned in
+  `docs/n1-sources/continuation-20261201-inputs.json`. The prerelease
+  [`n1-handoff-inputs-20261213`](https://github.com/stop-cran/learning-japanese/releases/tag/n1-handoff-inputs-20261213)
+  holds its only known copy, the writer scripts and state, the local-only history bundle and the Android core jar, and
+  the 2026-12-13 hand-off lists their hashes. The older pin in `continuation-inputs.json` is not in that release: the
+  2026-11-25 hand-off names the former writer PC as its only known location. EDRDG offers no dated copies, so never
+  substitute a newer file silently; add a new pin record as B135 and the 2026-12-01 continuation did, and disclose it.
+  The Joyo table PDF and the KanjiVG stroke inputs can be fetched again.
 - **Quoting and rare glyphs.** Quote dictionary text only as short cited clauses, never a full Digital Daijisen entry
   or a scraped page. Avoid glyphs in U+2E80 to U+2FDF and U+3400 to U+4DBF, and check any other code point in Android's
   `RareHan.isRare` ranges (U+F900 to U+FAFF, U+20000 to U+2FFFF) first: `RareHanTest` fails on a rare code point that is
@@ -383,6 +390,11 @@ For each revision of the review rules, add a rule grounded in an observed failur
   explicit warning whenever authored changes remain unmerged or unpushed to the default branch, citing loss and
   merge-conflict risks. The publishing checks now distinguish uncommitted edits, local commits, pushed branches,
   and default-branch delivery at hand-off; this reporting rule grants no publication permission.
+- **2026-12-13 - Stop after B240 (clarify):** The owner asked to finish B240 and stop N1 batches so another PC can
+  take over. The only copy of the JMdict pinned for B171 onward was in one session folder, along with the writer
+  scripts and 268 local-only refs. The N1 subsection now points to the
+  [2026-12-13 hand-off](../docs/n1-handoffs/2026-12-13/README.md) and to the release that holds those inputs, and it
+  replaces "Scripts and inputs live on the writer PC". No learner-facing rule changes.
 - **2026-12-09 - Dictionary fallback (add):** B221's 瑶池 had no Digital Daijisen heading in either spelling on
   Kotobank or Weblio, so its Dictionary line could not meet issue 60 comment 7058679348, point 4, and the consistency
   reviewer kept its coverage UNVERIFIED. The owner accepted the Seisenban Nihon Kokugo Daijiten citation with a dated

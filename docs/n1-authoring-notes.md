@@ -59,6 +59,19 @@ compressed and decompressed hashes. Raw dictionary downloads remain outside
 runtime content and outside Git; selected complete applicable JMdict families
 will be retained in each batch before lexical authoring.
 
+## Stop after B240 (2026-12-13)
+
+At the owner's request, N1 authoring stopped once B240 was published (content `793e507a`, receipt `d40365ae`,
+checkpoint `3b14e83e`). 1,203 of the 1,228 frozen additions have cards: 1,197 N1 and the six N2 placements. The other
+25 are KANJIDIC2 grade-9 rows, each held by a ledger record until the owner decides how it may move
+([#94](https://github.com/stop-cran/learning-japanese/issues/94)). The final whole-set reconciliation is
+[#95](https://github.com/stop-cran/learning-japanese/issues/95), and the preserved maintenance proposals are
+[#96](https://github.com/stop-cran/learning-japanese/issues/96). The
+[2026-12-13 hand-off](n1-handoffs/2026-12-13/README.md) lists those rows, the open items and the preserved unaccepted
+proposals, and gives the steps for another PC. Its non-Git inputs are assets of the
+[`n1-handoff-inputs-20261213`](https://github.com/stop-cran/learning-japanese/releases/tag/n1-handoff-inputs-20261213)
+prerelease.
+
 ## Continuation after the 2026-11-17 PC move
 
 B134 紫 was merged with main and published at `2cdae679`; delivery was
