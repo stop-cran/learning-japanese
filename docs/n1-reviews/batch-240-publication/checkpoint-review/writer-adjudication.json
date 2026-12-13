@@ -1,0 +1,192 @@
+{
+  "approved": true,
+  "snapshot": "d40365ae84a7ec9a5471701597e21306ff92a965",
+  "contentCommit": "793e507aa8212a36f3a60a0db933f03651f1bf93",
+  "draftSha256": "b7f00416f8654e0a31ab721e3cd67a23d076f57840c1b696492cd12badafcb53",
+  "firstDraftSha256": "bf7ab8214891b25abfa9d1cb44efb65f27641668ce9c7b4f82b9ade682e44f2c",
+  "secondDraftSha256": "f788d2979b74a43aacb5456b0f1ca481fcd281e8c5fa1c549f70ca62a86d67b6",
+  "reviews": [
+    {
+      "facet": "consistency",
+      "actualResponseAndUsageModel": "gpt-6.1-sol",
+      "disposition": "accepted",
+      "receiptSha256": "d5e194580cce8e214ff9185f48d4b80a65d10c78e8ade1a8cc216724399bd69c",
+      "reportSha256": [
+        "6d935f35d5a6844bb7271149200f235f0b943c9cd4f69feec30a506842d2e76d"
+      ],
+      "firstRoundReportSha256": "1cf16fae402cd97e35fd7530acc3353efa800e763c2e3f017cf6354ee4146f7b",
+      "firstRoundReceiptSha256": "c0819ce4141acc266799643ec85e3c28923470cfecb5e03f477030df0b8070a4",
+      "secondRoundReceiptSha256": "58756b0028853485223ab5b90575feab203141b7cd8a9ad446594ce5dcc0588a",
+      "secondRoundReportSha256": "2107428c2c04dc949000f855d2d0b65902056151a2d717a915226346f1656739"
+    },
+    {
+      "facet": "comprehensibility",
+      "actualResponseAndUsageModel": "gemini-4-neon",
+      "disposition": "accepted",
+      "receiptSha256": "151bc21484ccc5f82b210603abee82942f17d662272da5fd80b948fed99fd0f3",
+      "reportSha256": [
+        "dca22b2beebaf30f8aa621e264c3c897b2c414bcac7e4e5026a56ca94cfb4977"
+      ],
+      "firstRoundReportSha256": "c1791df903f90391c18e738e8fa77e54eea43431284e96bb5c0c3db253d6fa93",
+      "firstRoundReceiptSha256": "4604176bbe7972527ba7041c1eff6c3e8cd4822610700aa1ff10ba2bb65e2882"
+    }
+  ],
+  "findings": [
+    {
+      "facet": "consistency",
+      "id": "F1",
+      "status": "resolved",
+      "originalDraftSha256": "bf7ab8214891b25abfa9d1cb44efb65f27641668ce9c7b4f82b9ade682e44f2c",
+      "severity": "Low",
+      "severityAssignedBy": "writer; consistency's reports call each finding low, comprehensibility's give no severity",
+      "issue": "'whose いち shortens to いっ before k, s, t and p sounds' states as unconditional what the article (words/一勺.md line 22) and the review disposition qualify with 'often'.",
+      "decision": "Now 'It shows 勺's シャク with the existing card 一; before k, s, t and p sounds, いち often shortens to いっ, as here.' Also comprehensibility F3. Resolved in the consistency recheck."
+    },
+    {
+      "facet": "consistency",
+      "id": "F2",
+      "status": "resolved",
+      "originalDraftSha256": "bf7ab8214891b25abfa9d1cb44efb65f27641668ce9c7b4f82b9ade682e44f2c",
+      "severity": "Low",
+      "severityAssignedBy": "writer; consistency's reports call each finding low, comprehensibility's give no severity",
+      "issue": "'Digital Daijisen has no heading for 一勺' exceeds the bounded search, which the article and 04's supportMappings limit to the checked pages, and 'the owner approved at batch 221' is not reproduced in the packet.",
+      "decision": "Now 'No Digital Daijisen heading for 一勺 was found on the pages checked on Weblio and Kotobank, so the article cites the Seisenban Nihon Kokugo Daijiten with a dated note, under the dictionary fallback recorded for batch 221.' Resolved in the recheck."
+    },
+    {
+      "facet": "consistency",
+      "id": "F3",
+      "status": "resolved",
+      "originalDraftSha256": "bf7ab8214891b25abfa9d1cb44efb65f27641668ce9c7b4f82b9ade682e44f2c",
+      "severity": "Low",
+      "severityAssignedBy": "writer; consistency's reports call each finding low, comprehensibility's give no severity",
+      "issue": "The packet's 06 excerpts did not quote the まもなく and 直 explanation lines behind 'Each of the eight articles gives the reason and says that the two words are not interchangeable.'",
+      "decision": "06-article-evidence.json now also quotes words/まもなく.md lines 45-48 and words/直.md lines 40-41 from both published commits; the draft sentence is unchanged. Also comprehensibility F4(2). Resolved in the recheck."
+    },
+    {
+      "facet": "consistency",
+      "id": "V2-F1",
+      "status": "resolved",
+      "originalDraftSha256": "f788d2979b74a43aacb5456b0f1ca481fcd281e8c5fa1c549f70ca62a86d67b6",
+      "severity": "Low",
+      "severityAssignedBy": "writer; consistency's reports call each finding low, comprehensibility's give no severity",
+      "issue": "Second draft: 'marks wrong every other answer tried for the two words' also covered 只今 and 一勺 typed for their own clues, which 05's typedAnswers grade Exact. The writer introduced this when applying comprehensibility optional 4, which had proposed 'all other non-exact answers tried'; the writer dropped the 'non-exact' qualifier.",
+      "decision": "Third draft: 'grades 只今 and 一勺 as exact answers to their own clues and each new word's reading typed in kana as a kana-only answer, the grade for the right word typed in kana instead of kanji; every other answer tried for those two clues is marked wrong'. 05 lists one Exact, two KanaOnly and the rest Wrong for each word (12 cases for 只今, 10 for 一勺). The third-draft consistency recheck found it resolved; comprehensibility reviewed the third draft."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F1",
+      "status": "resolved",
+      "originalDraftSha256": "bf7ab8214891b25abfa9d1cb44efb65f27641668ce9c7b4f82b9ade682e44f2c",
+      "severity": "Low",
+      "severityAssignedBy": "writer; consistency's reports call each finding low, comprehensibility's give no severity",
+      "issue": "The 竜/錯 bullet appended '錯's readings include シャク, the reading of 勺' in a way that reads as the cause of the increase, and used 'attested readings' before Quiz limits defines it.",
+      "decision": "Now 'The trial also replays two existing cards as controls: 竜, a control inherited from earlier batches, and 錯, whose readings include 勺's シャク.' and 'offered as a wrong option one of the readings the trial lists for that same kanji'. The proposed 'dictionary-attested' was not used, because the trial's list is what 05 records."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F2",
+      "status": "resolved",
+      "originalDraftSha256": "bf7ab8214891b25abfa9d1cb44efb65f27641668ce9c7b4f82b9ade682e44f2c",
+      "severity": "Low",
+      "severityAssignedBy": "writer; consistency's reports call each finding low, comprehensibility's give no severity",
+      "issue": "The 但/徒 note did not say why withholding 只's reading question matters for other cards' questions, and 'both reading questions' was imprecise.",
+      "decision": "Now 'The final cards have no reading questions, so their readings are not offered as wrong choices in other cards' reading questions either. As the 只 card notes, ...' (06's 勺 and 只 Notes lines)."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F3",
+      "status": "resolved",
+      "originalDraftSha256": "bf7ab8214891b25abfa9d1cb44efb65f27641668ce9c7b4f82b9ade682e44f2c",
+      "severity": "Low",
+      "severityAssignedBy": "writer; consistency's reports call each finding low, comprehensibility's give no severity",
+      "issue": "The 一勺 bullet stated the いち/いっ contraction without 'often'.",
+      "decision": "As consistency F1."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F4",
+      "status": "resolved",
+      "originalDraftSha256": "bf7ab8214891b25abfa9d1cb44efb65f27641668ce9c7b4f82b9ade682e44f2c",
+      "severity": "Low",
+      "severityAssignedBy": "writer; consistency's reports call each finding low, comprehensibility's give no severity",
+      "issue": "'直ちに's a reasoning tag' was clipped and unexplained, and 06 did not quote the まもなく and 直 non-interchangeability sentences.",
+      "decision": "Now '直ちに's clue includes a “reasoning” tag, which points to its sense of a direct consequence; もうすぐ's title says “almost”; and 今に's says “even now”' (words/只今.md, quoted in 06); the excerpts as in consistency F3."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F5",
+      "status": "resolved",
+      "originalDraftSha256": "bf7ab8214891b25abfa9d1cb44efb65f27641668ce9c7b4f82b9ade682e44f2c",
+      "severity": "Low",
+      "severityAssignedBy": "writer; consistency's reports call each finding low, comprehensibility's give no severity",
+      "issue": "ろは was unexplained, and 'declarations' was bare in the Review bullet and Quiz limits.",
+      "decision": "ろは is now 'a slang word for “free of charge” made by splitting 只 into katakana ロ over ハ' (06's 只 shape-mnemonic line); 'typing-alternative declarations' in both places (04's typingAlternativeScreen). The proposed 'partial credit' was not added: 02-07 do not describe scoring."
+    },
+    {
+      "facet": "comprehensibility",
+      "id": "F6",
+      "status": "resolved",
+      "originalDraftSha256": "bf7ab8214891b25abfa9d1cb44efb65f27641668ce9c7b4f82b9ade682e44f2c",
+      "severity": "Low",
+      "severityAssignedBy": "writer; consistency's reports call each finding low, comprehensibility's give no severity",
+      "issue": "'as it does on nine published cards' could be read as saying only nine published cards carry those structure tags.",
+      "decision": "Now 'nine published control cards checked alongside them' (04's lintDisposition)."
+    }
+  ],
+  "openFindings": [],
+  "optional": [
+    {
+      "facet": "consistency",
+      "disposition": "applied",
+      "issue": "(1) Disclose the metadata scanner's failing strict check: 15 matches, 13 inherited and two naming 字通.",
+      "decision": "Added 'The metadata citation scanner's strict check still fails on 15 matches, 13 already present at the base and two that name 字通 as a source; the writer's context report classifies each.' The recheck found it accurate."
+    },
+    {
+      "facet": "consistency",
+      "disposition": "declined",
+      "issue": "(2) Note that the replay's 119-card starter pool and the separate signed-front-matter check's 118-card Starter pool are different pools.",
+      "decision": "The draft's 119 is the replay's pool and the draft does not mention the separate check's 118; the reviewer said 119 must not be changed. The recheck agreed."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(1) Split the long Review paragraph before the procedure notes.",
+      "decision": "Paragraph break before 'Each review pass asked for a single report'."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(2) Use 'priority tag' consistently instead of 'untagged'.",
+      "decision": "'none has a priority tag, and JMdict marks half of them as rare, irregular or search-only' (8 of the 16 in 04's rejectedSupportCandidates) and 'have no priority tag'."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied",
+      "issue": "(3) Readings for 只言 and 只今帰りました.",
+      "decision": "只言 (ただごと or ただこと) from 04's rejectedSupportCandidates; 只今帰りました (ただいまかえりました, “I have just come back”) from 06's 只今 lines. 勺水's reading is not in 02-07 and was not added."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "applied, then corrected",
+      "issue": "(4) Say 'all other non-exact answers tried'.",
+      "decision": "The second draft said 'every other answer tried for the two words', without the suggested 'non-exact'; see consistency V2-F1 for the third draft's correction."
+    },
+    {
+      "facet": "comprehensibility",
+      "disposition": "declined",
+      "issue": "Third-draft recheck: put the ろは gloss in parentheses to avoid nested commas inside a list item.",
+      "decision": "Not applied: the reviewer found the sentence clear and supported and offered this as optional; changing the draft would need another review round of both facets."
+    }
+  ],
+  "reviewLimits": [
+    "Two independent wording facets reviewed in sequence. Consistency reviewed three drafts: the first, the second with the first-to-second diff, and the third with the second-to-third diff. Comprehensibility reviewed the first and the third, with the first-to-third diff; it did not review the second draft. These are not new article, package or device reviews.",
+    "The first-round consistency review was NEEDS FIX with three findings and two optional suggestions; the first-round comprehensibility review was NEEDS FIX with six findings and four optional suggestions. Each was written without seeing the other's report. The revision requests told each reviewer which edits came from the other facet; neither saw the other's report.",
+    "The second-round consistency review was NEEDS FIX with one new finding (V2-F1), introduced by the writer's own wording; its third-round recheck was CLEAN with no optional suggestion.",
+    "The B240 checkpoint reviewers are the same chats that reviewed the B240 cards for the same facets; the checkpoint prompts asked them not to reopen those verdicts, and their reports did not.",
+    "Each reviewer sent each report once with send_session_message, so each receipt binds one report.",
+    "07-remaining-grade.json is writer-computed from the receipt commit's source index and from four KANJIDIC2 release copies kept outside the repository (one is only the first 60,001 bytes of the 2026-12-13 download). 05 and 06 are writer-computed from the published closure, ledger, replay, word-reading and typed-answer evidence and from the public commits; 02-04 come from the published closure, ledger and delivery receipts.",
+    "The writer verified the GitHub signatures, exact-SHA CI and unauthenticated downloads separately; the wording reviewers did not repeat those operations.",
+    "Compaction: the first-round comprehensibility reviewer's conversation began compacting at 19:57:01Z, after it had sent its report at 19:56:59Z, and completed at 19:57:41Z, after its segment; its third-draft report says that the earlier context had been compacted and that every third-draft check was made against the packet files it read in that turn. The second-round consistency reviewer's conversation began compacting at 20:02:17Z, after it had read the two diffs, inventory.json, 01-05 in full and 06 lines 1-200; its reads of 06 lines 201-596, 07 and 05 lines 1365-1420 and its report (sent at 20:02:59Z) ran during the compaction, which completed at 20:03:35Z. No compaction ran in the first-round consistency segment or in either third-draft segment.",
+    "Every review pass, although each request asked it not to, ended by calling task_complete with a one-word summary ('Acknowledged.', 'Done.' or 'Sent.') after sending its report; none restates a finding or verdict."
+  ]
+}
