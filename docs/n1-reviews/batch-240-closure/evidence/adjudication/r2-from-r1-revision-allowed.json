@@ -1,0 +1,61 @@
+{
+ "selectors": {
+  "kanji-reading": true,
+  "kanji-meaning": true,
+  "words-reading": true,
+  "words-meaning": true
+ },
+ "witness": {
+  "pool-boundary": [
+   "/candidate",
+   "/kanjiInputSha256",
+   "/manifestSha256"
+  ],
+  "type-boundary": [
+   "/candidate",
+   "/manifestSha256",
+   "/retainedDeclarationAblation/report",
+   "/retainedDeclarationAblation/reportSha256"
+  ],
+  "historical-classification": [
+   "/candidate",
+   "/limits",
+   "/manifestSha256"
+  ],
+  "metadata-delta": [
+   "/candidate"
+  ],
+  "source-check": [
+   "/candidate",
+   "/limits",
+   "/manifestSha256",
+   "/matchedPublisherCitations/words/一勺.md[len]"
+  ],
+  "metadata-context": [
+   "/candidate",
+   "/contextualDispositions[0]/otherOccurrences[0]/text",
+   "/contextualDispositions[0]/text",
+   "/contextualDispositions[1]/otherOccurrences[len]",
+   "/pendingAuthorFixes[0]/text",
+   "/rawReceiptSha256"
+  ],
+  "pairs": [
+   "/deltas[39]/ledgerSha256",
+   "/manifestVersion",
+   "/revision"
+  ]
+ },
+ "reasons": {
+  "pool-boundary": "candidate identity and the kanji input/manifest hashes move with the revision; pool sizes, recognition-only count, projections and prompts are equal",
+  "type-boundary": "candidate identity, manifest hash and the round-labelled ablation report path and its hash; the Type and ablation stdout are byte-identical",
+  "historical-classification": "candidate identity, manifest hash and the stage-labelled limits text",
+  "source-check": "r2 adds the Yamakawa Nihonshi Shojiten 空華集 and Digital Daijisen 雁 title citations to words/一勺.md (comprehensibility C2); the limits text is stage-labelled",
+  "metadata-context": "the reviewed r2 prose edits change the quoted text of 勺 lines 27 and 44 (pictograph wording; JMdict outdated-spelling clause) and add an 只 line-35 occurrence of 字通 (correctness C1 シ row); the 汲む lead stays pending at r2",
+  "metadata-delta": "candidate identity only",
+  "pairs": "the ledger hash of the B240 delta changes (シ disposition, source notes, rejected-candidate reasons and formation text); revision and manifest version"
+ },
+ "limits": [
+  "r1->r2 changes prose on five articles and the ledger only; front matter, Type, ablation, literal reading and selector stdout are byte-identical, so no quiz-visible field moved.",
+  "Witness differences are listed path by path and each is explained in reasons; this is a structural comparison, not a re-review of the prose."
+ ]
+}

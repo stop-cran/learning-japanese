@@ -1,0 +1,66 @@
+{
+ "selectors": {
+  "kanji-reading": true,
+  "kanji-meaning": true,
+  "words-reading": true,
+  "words-meaning": true
+ },
+ "witness": {
+  "pool-boundary": [
+   "/candidate",
+   "/kanjiInputSha256",
+   "/manifestSha256"
+  ],
+  "type-boundary": [
+   "/candidate",
+   "/manifestSha256",
+   "/retainedDeclarationAblation/report",
+   "/retainedDeclarationAblation/reportSha256"
+  ],
+  "historical-classification": [
+   "/candidate",
+   "/limits",
+   "/manifestSha256"
+  ],
+  "metadata-delta": [
+   "/candidate",
+   "/currentOutputSha256",
+   "/currentWholeRuns",
+   "/notOnBaseline[1][0]",
+   "/notOnBaseline[1][1]",
+   "/notOnBaseline[1][2]",
+   "/notOnBaseline[len]"
+  ],
+  "source-check": [
+   "/candidate",
+   "/manifestSha256"
+  ],
+  "metadata-context": [
+   "/candidate",
+   "/limits",
+   "/pendingAuthorFixes[len]",
+   "/rawReceiptSha256",
+   "/rawWholeRunFindings[1][0]",
+   "/rawWholeRunFindings[1][1]",
+   "/rawWholeRunFindings[1][2]",
+   "/rawWholeRunFindings[len]",
+   "/resolvedAuthorFixes[len]"
+  ],
+  "pairs": [
+   "/manifestVersion",
+   "/revision"
+  ]
+ },
+ "reasons": {
+  "pool-boundary": "candidate identity and the kanji input/manifest hashes move with the revision; pool counts equal",
+  "type-boundary": "candidate identity, manifest hash and the round-labelled ablation report path and its hash; Type and ablation stdout are byte-identical",
+  "historical-classification": "candidate identity, manifest hash and stage-labelled limits",
+  "metadata-delta": "the r3 Metadata ID addition removes the 勺.md:44 汲む 1229610 whole-run gap (16 -> 15 whole runs); the scanner output hash and the not-on-baseline list shift accordingly",
+  "source-check": "candidate identity and manifest hash only",
+  "metadata-context": "汲む moves from pendingAuthorFixes to resolvedAuthorFixes; the raw scanner findings lose that row and the receipt hash and stage-labelled limits change; the two 字通 work-title dispositions are unchanged",
+  "pairs": "revision and manifest version only; the ledger is byte-identical"
+ },
+ "limits": [
+  "r2->r3 changes one Metadata line of kanji/勺.md plus manifest.json; the ledger, front matter, Type, ablation, literal reading and selector stdout are byte-identical."
+ ]
+}

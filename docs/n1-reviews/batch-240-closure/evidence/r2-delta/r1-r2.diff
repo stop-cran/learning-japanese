@@ -1,0 +1,176 @@
+diff --git a/docs/n1-sources/batch-240-progress.json b/docs/n1-sources/batch-240-progress.json
+index feb4e0ed6..32997fc36 100644
+--- a/docs/n1-sources/batch-240-progress.json
++++ b/docs/n1-sources/batch-240-progress.json
+@@ -704,8 +704,8 @@
+     {
+       "article": "words/ただ.md",
+       "before": "This card uses kana, the dictionary's usual spelling. The source spellings 只 and 唯 belong to the same entry and are marked rare kanji forms. The dictionary especially associates 只 with the free-of-charge sense when kanji is used; that is not an absolute spelling boundary.\n",
+-      "after": "This card uses kana, the dictionary's usual spelling. The source spellings [只](../kanji/只.md) and 唯 belong to the same entry and are marked rare kanji forms. The dictionary especially associates 只 with the free-of-charge sense when kanji is used; that is not an absolute spelling boundary.\n",
+-      "reason": "Link the new 只 card where the How the kanji combine section names the source spelling 只; the card stays written in kana, and no other text changes; preserve all existing quiz/level declarations."
++      "after": "This card uses kana, the dictionary's usual spelling. The source spellings [只](../kanji/只.md), 唯, 徒 and 但 belong to the same entry and are marked rare kanji forms. When kanji is used, the dictionary especially associates 只 with the free-of-charge sense and 但 with the conjunction; that is not an absolute spelling boundary.\n",
++      "reason": "Link the new 只 card where the How the kanji combine section names the source spelling 只; also name 徒 and 但, which JMdict entry 1538900 lists with 只 and 唯 as rarely used kanji forms, and its note 'esp. 但 if written with kanji' on the conjunction sense (B240 correctness review, optional S1); the card stays written in kana, and no other text changes; preserve all existing quiz/level declarations."
+     },
+     {
+       "article": "words/まもなく.md",
+@@ -852,11 +852,11 @@
+       "selected": false,
+       "entryIds": [
+         "2135780",
+-        "1010530"
++        "1880250"
+       ],
+-      "reason": "source-only: KANJIDIC2, Kanjipedia and Digital Daijisen give シ, but its checked words have no word card here: 只管打坐 しかんたざ, \"single-minded sitting meditation,\" a Sōtō Zen term, and 只管, a rare spelling of the adverb ひたすら, \"single-mindedly.\"",
++      "reason": "source-only: KANJIDIC2, Kanjipedia and Digital Daijisen give シ, but its checked words have no word card here: 只管打坐 しかんたざ, \"single-minded sitting meditation,\" a Sōtō Zen term, and the archaic 只今 しこん, \"now,\" which 字通 gives with a line from a poem by Li Bai; the 只今 word card teaches the reading ただいま instead.",
+       "sourceOnly": true,
+-      "evidenceLimit": "KANJIDIC2, Kanjipedia and Digital Daijisen list シ, but neither checked JMdict word that reads 只 as し has a usable word card: 只管打坐 (2135780) is an untagged Sōtō Zen term that needs 坐, which has no card, and 只管 (1010530) is a rarely used kanji form of ひたすら, a word usually written in kana. B204 recorded the same: the only other captured シ family is the archaic 只今 read しこん (1880250)."
++      "evidenceLimit": "KANJIDIC2, Kanjipedia and Digital Daijisen list シ, but neither checked JMdict word that reads 只 as し has a usable word card: 只管打坐 (2135780) is an untagged Sōtō Zen term that needs 坐, which has no card, and 只今 read しこん (1880250) is a separate, archaic entry, which 字通 also heads, while this batch's 只今 card teaches ただいま. B204 recorded the same two シ families. 只管 (1010530) is not a シ example: JMdict reads it ひたすら as a whole, a rarely used kanji form of a word usually written in kana, so the card glosses it in Meaning and origin instead (r1 comprehensibility finding C1)."
+     },
+     {
+       "kanji": "只",
+@@ -1003,7 +1003,7 @@
+       "entryIds": [
+         "1010530"
+       ],
+-      "reason": "只管 is a rarely used kanji form of ひたすら, a word usually written in kana; it stays a source-only example in the 只 card's シ row."
++      "reason": "只管 is a rarely used kanji form of ひたすら, a word usually written in kana and read as a whole, not with シ; it stays a glossed mention in the 只 card's Meaning and origin."
+     },
+     {
+       "word": "只管打坐",
+@@ -1017,7 +1017,7 @@
+       "entryIds": [
+         "1880250"
+       ],
+-      "reason": "只今 read しこん is a separate, archaic entry; 字通 gives it with a line by Li Bai. It stays a note in the 只今 article, which teaches ただいま."
++      "reason": "只今 read しこん is a separate, archaic entry; 字通 gives it with a line by Li Bai. It stays a source-only example in the 只 card's シ row and a note in the 只今 article, which teaches ただいま."
+     },
+     {
+       "word": "只今帰りました",
+@@ -1220,7 +1220,9 @@
+           "尺貫法の容積の単位。一合の一〇分の一。",
+           "土地の面積の単位。一坪の一〇〇分の一。"
+         ],
+-        "outside": []
++        "outside": [],
++        "formationText": "象形。物（[glyph image 500011.png]）をすくい入れたひしゃくの形にかたどる。「杓(シヤク)・[glyph image 3266.png](シヤク)」の原字。",
++        "formationTextNote": "Complete Shinjigen formation paragraph from the same raw response (rawResponseSha256), added at r2 after the B240 correctness review (F1, F4); formationNote and formationExtra are the matched anchor phrases. Inline glyph images are named by their Kanjipedia file name."
+       },
+       "只": {
+         "url": "https://www.kanjipedia.jp/kanji/0002714400",
+@@ -1241,7 +1243,9 @@
+           "ただ。それだけ。…のみ。限定を示す助字。「只今」「只管」",
+           "無料であること。"
+         ],
+-        "outside": []
++        "outside": [],
++        "formationText": "会意。口と、八（ことばが後を引く）とから成る。句末にそえる助字。また、借りて「ただ」の意に用いる。",
++        "formationTextNote": "Complete Shinjigen formation paragraph from the same raw response (rawResponseSha256), added at r2 after the B240 correctness review (F1, F4); formationNote and formationExtra are the matched anchor phrases. Inline glyph images are named by their Kanjipedia file name."
+       }
+     },
+     "verifiedDictionaryHeadings": [
+diff --git a/kanji/勺.md b/kanji/勺.md
+index f9d264d35..6ede51a35 100644
+--- a/kanji/勺.md
++++ b/kanji/勺.md
+@@ -24,7 +24,7 @@ quiz_exclusions: [斗, 升, 酌, 尺, 坪]
+ 
+ Nipponica says the present value of about 18 milliliters was fixed in the Edo period. Digital Daijisen notes that 勺 was removed from the list of Jōyō kanji in 2010 and added to the kanji approved for personal names.
+ 
+-Kanjipedia's Shinjigen account calls 勺 a pictograph of a ladle scooping something up, and the original form of 杓 (しゃく), "ladle." 字通 (じつう) and Nipponica also explain the shape as a ladle.
++Kanjipedia's Shinjigen account calls 勺 a pictograph of a ladle with something scooped into it, and the original form of 杓 (しゃく), "ladle." 字通 (じつう) and Nipponica also explain the shape as a ladle.
+ 
+ ## Readings
+ 
+@@ -41,7 +41,7 @@ Kanjipedia's Shinjigen account calls 勺 a pictograph of a ladle scooping someth
+ 
+ This card has no reading question, so 勺's reading is not offered as a choice in other cards' reading questions either. Otherwise, in a practice set holding only 勺 and a card read セキ, such as [席](席.md), "seat; place," the reading question for 勺 would offer せき as a wrong choice, although dictionaries also read the unit 勺 as せき. 勺 is still part of the meaning quiz, and its reading stays in the card's data.
+ 
+-Digital Daijisen and 字通 also give the native reading くむ, "to scoop," which KANJIDIC2 does not list, and no checked JMdict word reads 勺 as くむ. The everyday verb is written [汲む](../words/汲む.md). Digital Daijisen and the *Seisenban Nihon Kokugo Daijiten* also write the unit with [夕](夕.md), "evening."
++Digital Daijisen and 字通 also give the native reading くむ, "to scoop," which KANJIDIC2 does not list, and no checked JMdict word reads 勺 as くむ. The everyday verb is written [汲む](../words/汲む.md). Digital Daijisen and the *Seisenban Nihon Kokugo Daijiten* also write the unit with [夕](夕.md), "evening"; JMdict marks that spelling as outdated.
+ 
+ [斗](斗.md), "dipper; volume measure," [升](升.md), "measuring box; shō (volume unit)," and [酌](酌.md), "pour sake; ladle," overlap a ladle or a volume unit; [坪](坪.md), "tsubo; area unit," overlaps the area unit; and [尺](尺.md), "length measure; shaku," shares the name shaku. They are excluded from meaning choices.
+ 
+diff --git a/kanji/只.md b/kanji/只.md
+index 7dd16dba9..6fb9c7627 100644
+--- a/kanji/只.md
++++ b/kanji/只.md
+@@ -20,11 +20,11 @@ quiz_exclusions: [唯, 単, 独, 専]
+ 
+ ## Meaning and origin
+ 
+-只 is the native word ただ, "only; just", and also "free of charge". Kanjipedia gives two senses: "only; just", a particle that limits something, as in [只今](../words/只今.md) (ただいま) and 只管, and "free of charge". Digital Daijisen lists 只 among the spellings of the adverb ただ, "just; only", and of the noun ただ, whose third sense is "free of charge". KANJIDIC2 glosses it as "only; free; in addition."
++只 is the native word ただ, "only; just", and also "free of charge". Kanjipedia gives two senses: "only; just", a particle that limits something, as in [只今](../words/只今.md) (ただいま) and 只管 (ひたすら, "single-mindedly", a rare spelling read as a whole word), and "free of charge". Digital Daijisen lists 只 among the spellings of the adverb ただ, "just; only", and of the noun ただ, whose third sense is "free of charge". KANJIDIC2 glosses it as "only; free; in addition."
+ 
+ Kanjipedia's Shinjigen account calls 只 a meaning compound of [口](口.md), "mouth", and [八](八.md), here words trailing off. It was a particle added at the end of a phrase and was borrowed for ただ, "only". 字通 (じつう) also calls it a meaning compound, but reads the 口 as a vessel for prayers rather than a mouth, and the 八 as a divine presence appearing.
+ 
+-**Shape mnemonic, from a slang word:** Digital Daijisen notes that "free of charge" is jokingly called ろは, by splitting 只 into katakana ロ over ハ. This is wordplay on the modern shape, not the character's history.
++**Shape mnemonic, from a slang word:** Digital Daijisen notes that "free of charge" is colloquially called ろは, by splitting 只 into katakana ロ over ハ. This is wordplay on the modern shape, not the character's history.
+ 
+ ## Readings
+ 
+@@ -32,7 +32,7 @@ Rows marked **source-only** are reference readings, not selected for practice.
+ 
+ | Reading | Type | Typical words |
+ | --- | --- | --- |
+-| シ | on | source-only: KANJIDIC2, Kanjipedia and Digital Daijisen give シ, but its checked words have no word card here: 只管打坐 しかんたざ, "single-minded sitting meditation," a Sōtō Zen term, and 只管, a rare spelling of the adverb ひたすら, "single-mindedly." |
++| シ | on | source-only: KANJIDIC2, Kanjipedia and Digital Daijisen give シ, but its checked words have no word card here: 只管打坐 しかんたざ, "single-minded sitting meditation," a Sōtō Zen term, and the archaic 只今 しこん, "now," which 字通 gives with a line from a poem by Li Bai; the 只今 word card teaches the reading ただいま instead. |
+ | ただ | kun | [只今](../words/只今.md) ただいま — I'm home!; now; just now; right away. 只 supplies ただ; [今](今.md) supplies いま. Recognition example, not a reading question on this card. Also 只者 ただもの, "an ordinary person," and 只中 ただなか, "the very middle." |
+ 
+ ## Common words
+diff --git a/words/ただ.md b/words/ただ.md
+index 25208e003..b2d238d61 100644
+--- a/words/ただ.md
++++ b/words/ただ.md
+@@ -27,7 +27,7 @@ Before a noun, ただの can mean ordinary or mere: ただの箱 (ただのは
+ 
+ ## How the kanji combine
+ 
+-This card uses kana, the dictionary's usual spelling. The source spellings [只](../kanji/只.md) and 唯 belong to the same entry and are marked rare kanji forms. The dictionary especially associates 只 with the free-of-charge sense when kanji is used; that is not an absolute spelling boundary.
++This card uses kana, the dictionary's usual spelling. The source spellings [只](../kanji/只.md), 唯, 徒 and 但 belong to the same entry and are marked rare kanji forms. When kanji is used, the dictionary especially associates 只 with the free-of-charge sense and 但 with the conjunction; that is not an absolute spelling boundary.
+ 
+ ## Synonyms and antonyms
+ 
+diff --git a/words/一勺.md b/words/一勺.md
+index 8383a0c45..2ae4c9795 100644
+--- a/words/一勺.md
++++ b/words/一勺.md
+@@ -19,7 +19,7 @@ quiz_exclusions: [斗, 坪]
+ 
+ ## How the kanji combine
+ 
+-[一](../kanji/一.md) (イチ), "one," and [勺](../kanji/勺.md) (シャク), "ladle; small volume unit," give いっしゃく. Both are on readings; as in 一斗 (いっと), いち shortens to いっ, with a small っ, before the next sound.
++[一](../kanji/一.md) (イチ), "one," and [勺](../kanji/勺.md) (シャク), "ladle; small volume unit," give いっしゃく. Both are on readings. Before k, s, t and p sounds, いち often shortens to いっ, with a small っ, as here and in 一斗 (いっと); compare 一合 (いちごう).
+ 
+ ## Synonyms and antonyms
+ 
+@@ -29,6 +29,6 @@ There is no single fixed antonym taught here.
+ 
+ ## Distinctive meaning
+ 
+-The *Seisenban Nihon Kokugo Daijiten* also gives 一勺 an older sense, one scoop of a ladle, which can also be read いっせき. Its examples are from 空華集, dated 1359–68, and from Mori Ōgai's novel 雁 (1911–13), where the word is written 一杓. Digital Daijisen gives 勺 a third use on mountain trails: a tenth of a 合 of the route, so a hundredth of the whole climb.
++The *Seisenban Nihon Kokugo Daijiten* lists another sense of 一勺 first: one scoop of a ladle or dipper, which can also be read いっせき. Its examples are from 空華集 (くうげしゅう), dated about 1359–68, and from Mori Ōgai's novel 雁 (がん, "wild goose"; 1911–13), where the word is written 一杓 and read いっしゃく. Digital Daijisen gives 勺 a third use on mountain trails: a tenth of a 合 of the route, so a hundredth of the whole climb.
+ 
+-Dictionary: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation 2026-12-01, entry 1627980; compare entries 1324100 (勺), 1444530 (斗) and 1433840 (坪); [*Seisenban Nihon Kokugo Daijiten*, 一勺](https://kotobank.jp/word/一勺-2007273); [Digital Daijisen and *Seisenban Nihon Kokugo Daijiten*, 勺](https://kotobank.jp/word/勺-524746). Digital Daijisen has no heading for this word, written 一勺 or 一杓, on Weblio, and none for 一勺 on Kotobank (checked 2026-12-13). The examples above are not quotations.
++Dictionary: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), continuation 2026-12-01, entry 1627980; compare entries 1324100 (勺), 1444530 (斗) and 1433840 (坪); [*Seisenban Nihon Kokugo Daijiten*, 一勺](https://kotobank.jp/word/一勺-2007273); [Digital Daijisen and *Seisenban Nihon Kokugo Daijiten*, 勺](https://kotobank.jp/word/勺-524746); for the two titles, [Yamakawa *Nihonshi Shōjiten*, 空華集](https://kotobank.jp/word/空華集-3132213) and [Digital Daijisen, 雁](https://www.weblio.jp/content/雁). Digital Daijisen has no heading for this word, written 一勺 or 一杓, on Weblio, and none for 一勺 on Kotobank (checked 2026-12-13). The examples above are not quotations.
+diff --git a/words/只今.md b/words/只今.md
+index fe702c8b5..19f7e6c6f 100644
+--- a/words/只今.md
++++ b/words/只今.md
+@@ -33,7 +33,16 @@ Read しこん, 只今 is also an archaic word for "now"; 字通 (じつう) giv
+ 
+ There is no single fixed antonym taught here.
+ 
+-The Type prompts of eight other cards also accept 只今, because each prompt also fits one of its senses in JMdict or Digital Daijisen: [今](今.md) ("now") and [現在](現在.md) ("the present; currently"); [さっき](さっき.md) ("a moment ago") and [先程](先程.md) ("a short while ago"); [すぐに](すぐに.md) ("immediately; right away") and [早速](早速.md) ("at once; without delay"); and [まもなく](まもなく.md) ("soon; shortly") and [直](直.md) (じき, "soon; before long"). The reverse does not apply: this card's clue also names the greeting "I'm home!", which none of them means. This does not make the words interchangeable. [直ちに](直ちに.md), [もうすぐ](もうすぐ.md) and [今に](今に.md) do not accept it, because each prompt also names something 只今 does not mean: 直ちに's "reasoning" tag points to its sense of a direct consequence, もうすぐ's title says "almost" and 今に's says "even now".
++The Type prompts of eight other cards also accept 只今, because each prompt also fits one of its senses in JMdict or Digital Daijisen:
++
++- now: [今](今.md) (いま, "now") and [現在](現在.md) (げんざい, "the present; currently")
++- just now: [さっき](さっき.md) ("a moment ago") and [先程](先程.md) (さきほど, "a short while ago")
++- right away: [すぐに](すぐに.md) ("immediately; right away") and [早速](早速.md) (さっそく, "at once; without delay")
++- soon: [まもなく](まもなく.md) ("soon; shortly") and [直](直.md) (じき, "soon; before long")
++
++The reverse does not apply: this card's clue also names the greeting "I'm home!", which none of them means. This does not make the words interchangeable.
++
++[直ちに](直ちに.md) (ただちに), [もうすぐ](もうすぐ.md) and [今に](今に.md) (いまに) do not accept 只今, because each prompt also shows something 只今 does not mean: 直ちに's prompt includes a "reasoning" tag, which points to its sense of a direct consequence; もうすぐ's title says "almost"; and 今に's says "even now".
+ 
+ ## Distinctive meaning
+ 

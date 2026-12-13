@@ -1,0 +1,45 @@
+{
+  "purpose": "Disposition evidence for the hand-off lean lint vs the documented schema on B240 R3; same procedure as B231 V1 and B232-B239 L1",
+  "candidate": "c7413dddc70027ccc3cd87da6c906fac3ea5d995",
+  "base": "bd649f2008fc9d48be8883d065ffb434cf2656df",
+  "workingTree": "candidate (clean)",
+  "command": "N1_REPO=<worktree> python -X utf8 -B docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py lint --base bd649f20 --no-jmdict 圭 巴 於 朋 爾 衰 叡 喬 孟 (the tool adds the current batch membership and the retained cards it changes)",
+  "result": "11 error(s), exit 1: the same structure-tag error on each published control (the six published N1 pictograph cards 圭, 巴, 於, 朋, 爾 and 衰 and the compound cards 叡, 喬 and 孟) and on the two new cards, 勺 (pictograph) and 只 (compound); no error on the retained 一 and 今 cards B240 changes.",
+  "errors": [
+    "ERROR kanji/勺.md: tags ['jlpt-n1', 'grade-9', 'pictograph'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/只.md: tags ['jlpt-n1', 'grade-9', 'compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/圭.md: tags ['jlpt-n1', 'grade-9', 'pictograph'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/巴.md: tags ['jlpt-n1', 'grade-9', 'pictograph'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/於.md: tags ['jlpt-n1', 'grade-9', 'pictograph'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/朋.md: tags ['jlpt-n1', 'grade-9', 'pictograph'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/爾.md: tags ['jlpt-n1', 'grade-9', 'pictograph'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/衰.md: tags ['jlpt-n1', 'grade-8', 'pictograph'], expected prefix ['jlpt-n1', 'grade-8', 'structure-unclassified']",
+    "ERROR kanji/叡.md: tags ['jlpt-n1', 'grade-9', 'compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/喬.md: tags ['jlpt-n1', 'grade-9', 'compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/孟.md: tags ['jlpt-n1', 'grade-9', 'compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']"
+  ],
+  "publishedCardsAtBase": {
+    "compound": 69,
+    "compoundN1": 24,
+    "pictograph": 40,
+    "pictographN1": 6
+  },
+  "canonicalSchema": [
+    "bd649f2008fc9d48be8883d065ffb434cf2656df:docs/content-format.md:107:| `tags` | Free tags, e.g. `jlpt-n5` (must match `jlpt`), `starter` (the original words-driven starter set), `grade-1`, `pictograph`, `indicative`, `compound`, `phonetic-compound`. Use `structure-unclassified` when a historical structural classification has not been established. Stacks will filter on tags. |"
+  ],
+  "staleChecker": [
+    "c7413dddc70027ccc3cd87da6c906fac3ea5d995:docs/n1-handoffs/2026-11-25/code/lean/n1_batch_tool.py:105:        want = [\"jlpt-n\" + expected_jl, \"grade-%s\" % meta[\"grade\"], \"structure-unclassified\"]"
+  ],
+  "currentValidator": "0 error(s)",
+  "sourceBacking": {
+    "勺": "字通 classifies 勺 as 象形 (ひしゃくの形), and the card cites Kanjipedia's Shinjigen account of a pictograph of a ladle.",
+    "只": "字通 classifies 只 as 会意 (口＋八), and the card cites Kanjipedia's Shinjigen account of a meaning compound of 口 and 八."
+  },
+  "disposition": "Not a content defect. The hand-off lean checker predates the documented schema (content-format.md lists pictograph and compound tags) and rejects the same tags on already published cards (40 pictograph and 69 compound cards at the base, 6 and 24 of them N1). Both tags follow the cards' cited structure accounts. The repository validator reports 0 errors. Keep the tags; no checker change in this batch (hand-off code is dated history).",
+  "files": {
+    "lean-lint-published-and-candidate.txt": "6fc02df986e82b3d7bdcfd0f8dc953963c2ad0f2688897ae9d63002e6a16dbd8",
+    "current-validator.txt": "df43b219f227d77352500f36b2f4016b1c5bd067633e4276c97e8c7fc2a0d37b",
+    "base-structure-tags.txt": "bf643fa8bf8d4bcb636ec092f445d4181797a5cfba02f52da4089b48149b5327",
+    "schema-lines.txt": "650c67122f1ff4a9e753919307f144a55e702674f9db24ac9779006801c4101b"
+  }
+}

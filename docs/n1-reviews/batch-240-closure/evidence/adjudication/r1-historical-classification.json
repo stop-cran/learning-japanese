@@ -1,0 +1,57 @@
+{
+  "candidate": "48fe19a6a4036a0a7004b32925c8070e9ae2eec9",
+  "base": "bd649f2008fc9d48be8883d065ffb434cf2656df",
+  "manifestSha256": "fdd1ba0c05446c8663b8face33c2daecc6c72eaef5b209e22edb83a7386bc98d",
+  "exits": {
+    "audit": 0,
+    "quiz_safety": 0,
+    "reading_exposure": 0,
+    "reading_options": 0,
+    "lint": 1,
+    "meta_scan": 0,
+    "word_quiz": 0,
+    "budget": 0,
+    "grammar": 0
+  },
+  "lintSha256": "9cb933491a6e668e6d1253d9074c74a9a86ca8717b4c1dd6477e3367b1cfed92",
+  "lintErrors": [
+    "ERROR kanji/勺.md: tags ['jlpt-n1', 'grade-9', 'pictograph'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']",
+    "ERROR kanji/只.md: tags ['jlpt-n1', 'grade-9', 'compound'], expected prefix ['jlpt-n1', 'grade-9', 'structure-unclassified']"
+  ],
+  "lintWarnings": [
+    "WARN  kanji/一.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/一.md: no quizOnyomi",
+    "WARN  kanji/一.md: no quizKunyomi",
+    "WARN  kanji/今.md: not in the N1 source index; source comparison skipped",
+    "WARN  kanji/今.md: no quizOnyomi",
+    "WARN  kanji/今.md: no quizKunyomi",
+    "WARN  words/まもなく.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/一.md: no Dictionary: line",
+    "WARN  words/一万円.md: no Dictionary: line",
+    "WARN  words/一休み.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/一定.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/一応.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/一斉.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/一旦.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/一月.md: no Dictionary: line",
+    "WARN  words/一段.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/一流.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/一緒.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/一通り.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/今年.md: no Dictionary: line",
+    "WARN  words/今晩.md: Dictionary: line cites no JMdict entry id",
+    "WARN  words/今月.md: no Dictionary: line",
+    "WARN  words/第一.md: Dictionary: line cites no JMdict entry id"
+  ],
+  "sharedSpellingWarnings": [],
+  "retainedReadingRowGaps": {},
+  "retainedTagErrors": [],
+  "legacyQuizSafetySha256": "4cfdb7576d923056513a0fe2ce21c5ccb4b99ed88de07b3b67bee768c4348cb0",
+  "legacyQuizSafetyErrors": 0,
+  "legacyQuizSafetyWarnings": 0,
+  "publishedStructureTaggedCards": {
+    "pictograph": 40,
+    "compound": 339
+  },
+  "limits": "Legacy lint expects an unclassified structure tag: it reports the pictograph tag on 勺 and the compound tag on 只, as it does for the 40 pictograph and 339 compound cards already published at the base (the documented schema lists both tags; F/b240-l1-lint-disposition-r1.json). The retained 一 and 今 cards keep their front matter and set of reading rows; each gains a link to a new word in an existing reading row and a Common words bullet, and a JMdict entry id. Of the 23 lint warnings, six concern the unchanged headers of 一 and 今 (not N1 source-index cards, no quiz readings) and seventeen concern word articles whose Dictionary: line has no JMdict entry id or is missing; sixteen of those articles are unchanged, and words/まもなく.md, which B240 changes elsewhere (its typing alternative and an explanatory paragraph), keeps the same Dictionary: line as at the base. They are recorded as pre-existing limits. Legacy quiz_safety reports no errors and no warnings. Current validation, sampled actual choices and external device verification are distinct."
+}
