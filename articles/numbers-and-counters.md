@@ -585,6 +585,22 @@ number of diners or a universal portion size.
 It can describe recipe yield or materials prepared for a group.
 Do not transfer the native one/two readings of 人分 to 人前.
 
+**食（しょく）** counts meals, and meal-sized servings in packaged food:
+一食（いっしょく）, 二食（にしょく）, 三食（さんしょく）and
+五食（ごしょく）. You will mostly meet it in three fixed patterns:
+
+- 一日三食（いちにちさんしょく）: “three meals a day.”
+- 一泊二食付き（いっぱくにしょくつき）, often written 1泊2食付き on
+  booking sites: a lodging plan for one night with two meals included.
+  At a ryokan these are usually that evening's dinner and the next
+  morning's breakfast; the plan details confirm which meals.
+- 5食入り（ごしょくいり） on instant noodles and similar packs: the pack
+  holds five servings. The pack itself is still one item.
+
+食 counts meals, not plates or diners: 一食抜く（いっしょくぬく）
+means “skip a meal.” 回 and 度 can also count meals as occasions.
+A restaurant order of 三人前 is three servings, not three meals.
+
 **点（てん）** counts merchandise items or score points:
 一点（いってん）, 六点（ろくてん）and
 八点（はってん／はちてん）.
@@ -882,6 +898,15 @@ usage and readings, not an official JLPT level assignment:
   [一人分](https://jisho.org/api/v1/search/words?keyword=%E4%B8%80%E4%BA%BA%E5%88%86)
   and [二人分](https://jisho.org/api/v1/search/words?keyword=%E4%BA%8C%E4%BA%BA%E5%88%86):
   exact one/two-person quantity compounds, not a new official JLPT placement.
+- [Daijisen: 食](https://kotobank.jp/word/%E9%A3%9F-161022) (the しょく noun
+  entry, sense 3) and [数え方単位辞典: 食事](https://www.sanabo.com/kazoekata/ct_sa/si/syokuji/):
+  食 as a count of meals, with 回 and 度 for eating occasions; JMdict
+  [一食](https://jisho.org/api/v1/search/words?keyword=%E4%B8%80%E9%A3%9F)
+  for いっしょく. Nissin's [チキンラーメン 5食パック](https://www.nissin.com/jp/product/items/13426/)
+  shows the packaged-serving use (1パック5食入), and a
+  [Rakuten Travel plan](https://hotel.travel.rakuten.co.jp/PLAN/50245/6615549)
+  titled 1泊2食付き…【夕朝食付き】 shows the lodging use. These are usage
+  examples, not a rule that every plan's two meals are the same.
 - [Daijisen: 十数](https://kotobank.jp/word/%E5%8D%81%E6%95%B0-527026)
   and [Seisenban Nihon Kokugo Daijiten: 割引](https://kotobank.jp/word/%E5%89%B2%E5%BC%95-665799):
   uncertain amounts and price deductions.
