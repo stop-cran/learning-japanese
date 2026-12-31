@@ -510,6 +510,10 @@ neither expression alone is the total headcount.
 The exercise states whether it wants a group count, membership label or
 school-class identifier rather than expecting you to guess the sense.
 
+**[連](../kanji/連.md)（れん）** can count strands: 数珠一連（じゅずいちれん）
+is one strand of prayer beads, not a count of the beads. For a matched set
+such as a cup and saucer, use 一組（ひとくみ）, not 一連（いちれん）.
+
 **束（たば）** counts bundles:
 一束（ひとたば）, 二束（ふたたば）and
 十束（じゅったば／じったば）.
@@ -687,6 +691,11 @@ value is seven. **行（ぎょう）** counts lines of text:
 Do not substitute the separate group reading いっこう or the bank-counter
 reading こう in this text-line context.
 
+**[列](../kanji/列.md)（れつ）** counts whole rows or lines of people or things.
+二列に並ぶ（にれつにならぶ）means “line up in two rows”;
+二列目（にれつめ）means “the second row,” a position rather than a quantity.
+In a spreadsheet, **行** means “row” and **列** means “column.”
+
 **字（じ）** and **文字（もじ）** can both count written characters.
 花火 contains 二文字（ふたもじ）, not two words.
 二十文字以内（にじゅうもじいない）sets an inclusive maximum of twenty
@@ -804,6 +813,8 @@ The supplement is deliberately not N3-filtered new intake.
 The examples and explanations here are original. Reference sources establish
 usage and readings, not an official JLPT level assignment:
 
+- Digital Daijisen: the counter senses of [連](https://kotobank.jp/word/%E9%80%A3-140864)
+  and [列](https://kotobank.jp/word/%E5%88%97-9957), and the spreadsheet column sense of 列.
 - Seisenban Nihon Kokugo Daijiten: the relevant numerical suffix senses of
   [台](https://kotobank.jp/word/%E5%8F%B0-90713),
   [代](https://kotobank.jp/word/%E4%BB%A3-81136) and
