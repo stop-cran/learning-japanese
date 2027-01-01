@@ -70,13 +70,24 @@
       "id": "meiji-year-girls",
       "title": "Meiji Yasuda, girls' top ten names by birth year",
       "url": "https://www.meijiyasuda.co.jp/enjoy/ranking/year_men/girl.html",
-      "consulted": "1950 and 2020 rows and survey-method qualification; initially read 2026-12-13 and independently rechecked 2026-12-14.",
+      "consulted": "1950 and 2020 rows and survey-method qualification; initially read 2026-12-13, independently rechecked 2026-12-14, and directly rechecked 2027-01-01.",
       "evidence": [
         "1950: 和子, 洋子, 幸子, 恵子, 節子, 京子, 悦子, 恵美子, 順子, 由美子.",
-        "2020: 莉子 appears in sixth position.",
+        "2020: 莉子 appears in sixth position; the table supplies no reading for that entry.",
         "Pre-1989 birth-year rows retrospectively sample people insured in 1989, not all births."
       ],
       "judgment": "Supports a bounded historical contrast in this company's survey, not a population-wide proportion or personal age/gender inference."
+    },
+    {
+      "id": "riko-name-reading",
+      "title": "JMdict name entries for 莉子, shown through Jisho",
+      "url": "https://jisho.org/search/%E8%8E%89%E5%AD%90%20%23names",
+      "consulted": "Names results for 莉子 fetched 2027-01-01; inspected all three returned entries.",
+      "evidence": [
+        "Lists りこ as a female given-name reading of 莉子, alongside まりこ and れいこ."
+      ],
+      "judgment": "Supports りこ as a possible reading, not as the reading attached to the Meiji Yasuda ranking entry.",
+      "limits": "The dictionary alternatives do not establish which reading the survey's respondents used."
     },
     {
       "id": "miho-nickname",
@@ -148,6 +159,63 @@
         {"facet": "comprehensibility", "result": "Comprehensibility and scoped coverage CLEAN; all four findings resolved. 'Humble' in the お呼びすれば gloss noted as optional jargon, not reopened."}
       ],
       "limits": "Static review only: no APK rendering, physical-phone check or native-speaker review. The primary Meiji Yasuda 2025 PDF was not directly consulted (HTTP 403)."
+    },
+    "postRebaseReview": {
+      "snapshot": {
+        "base": "6aaf87caa7892bc2719036b7b88bf5fb421393dc",
+        "commit": "118f7e1bb4a321bcd252d3be3e684508529c4d0e",
+        "tree": "4680265aac2169df3575470e1c228ea1f7c131d8",
+        "diff": "git diff --binary --full-index --no-ext-diff 6aaf87caa7892bc2719036b7b88bf5fb421393dc 118f7e1bb4a321bcd252d3be3e684508529c4d0e",
+        "patchBytes": 29979,
+        "patchSha256": "349e6af629d440337d78d03f3519e88a7ceb36e790c5e3875f686cc2e4741a87"
+      },
+      "reviewers": [
+        {
+          "facet": "correctness and scoped coverage",
+          "actualModel": "gpt-6-luna",
+          "verdicts": "CLEAN",
+          "notes": "No findings; optional clarity notes on the pronunciation of Maya and the scope of the Bunka publication example. Reviewer disclosed opening the historical review section in this source record, so this pass was not fully blind."
+        },
+        {
+          "facet": "consistency/integration and quiz safety",
+          "actualModel": "mai-code-2-flash",
+          "verdicts": "CLEAN",
+          "notes": "No findings. Reviewer reported no other reviewers' findings read."
+        },
+        {
+          "facet": "beginner comprehensibility and scoped coverage",
+          "actualModel": "mai-code-2-flash",
+          "verdicts": "CLEAN",
+          "notes": "No findings."
+        },
+        {
+          "facet": "correctness",
+          "actualModel": null,
+          "verdicts": "NEEDS FIX",
+          "findings": [
+            "The Meiji Yasuda table gives 莉子 at sixth place but no reading; the text could imply the survey supplied りこ.",
+            "The cited official blog attests まひるん and identifies 胡桃沢まひる, but does not establish the surname reading くるみざわ."
+          ]
+        }
+      ],
+      "modelEvidence": "Local assistant_usage_events recorded gpt-6-luna for the accuracy session and mai-code-2-flash for both consistency and comprehensibility sessions.",
+      "reconciliation": [
+        {
+          "finding": "The Meiji Yasuda table does not establish a reading for 莉子.",
+          "status": "resolved",
+          "change": "The article now says 莉子 appeared in the ranking and identifies りこ separately as one possible reading, supported by the Jisho-displayed JMdict name entries; the source record explicitly separates survey rank from reading."
+        },
+        {
+          "finding": "The official blog source does not establish the performer's surname reading くるみざわ.",
+          "status": "resolved",
+          "change": "Removed the unverified surname furigana. The example now relies on the blog's kana spelling まひる and its attested nickname まひるん."
+        }
+      ],
+      "optional": [
+        "The name Maya can have different pronunciations across languages; the guide already tells learners to follow the person's pronunciation.",
+        "The Bunka guidance directly supports capitalization in official documents; the mention of publications is qualified."
+      ],
+      "limits": "The supplementary sessions used two verified model identifiers, with mai-code-2-flash covering two facets. The correctness session was not fully blind after the reviewer opened the historical review section. Earlier three-family initial and regression reviews are recorded above. Static review only; no native-speaker acceptance or app/device rendering."
     }
   }
 }

@@ -113,15 +113,15 @@ about spacing and order too.
 
 **子（こ）** is a traditional ending in girls' given names such as **和子（かずこ）**.
 All ten entries in Meiji Yasuda's 1950 girls' name ranking, based on its policyholders, ended in 子. The ending
-later became less dominant, but it didn't disappear: **莉子（りこ）** appeared in the
-same survey's 2020 top ten. That's a change in what was popular, not a reliable way
-to tell somebody's gender or age.
+later became less dominant, but it didn't disappear: **莉子** appeared in the
+same survey's 2020 top ten; **りこ** is one possible reading of that name. That's a
+change in what was popular, not a reliable way to tell somebody's gender or age.
 
 Nicknames can shorten a name, but they can also change the sound or add to it.
 The singer and actor **中山美穂（なかやま みほ）** was known as **ミポリン**.
 Compare the sounds: **ほ** corresponds to **ポ（ぽ）**, followed by **リン**.
-The performer **胡桃沢まひる（くるみざわ まひる）** uses **まひるん** on her own blog:
-**ん** is added to the whole given name.
+The performer **胡桃沢まひる** uses **まひるん** on her own blog: the blog writes her
+given name as **まひる**, with **ん** added.
 Both are particular people's nicknames, not forms to make up for a new acquaintance.
 
 ## Quick check
@@ -148,6 +148,7 @@ Both are particular people's nicknames, not forms to make up for a new acquainta
   a romanized name in given-name-first order, so use it for the labels, not as a model order.
 - [*Nippon.com*, 2025 name survey summary](https://www.nippon.com/en/articles/-/19174) for the readings of 翠;
   [the *Hana* entry in a survey-based name index](https://shindan.kosazukari.com/en/japanese-names/hana) for alternate spellings;
-  [Meiji Yasuda's rankings by birth year](https://www.meijiyasuda.co.jp/enjoy/ranking/year_men/girl.html) for the 1950 and 2020 comparison.
+  [Meiji Yasuda's rankings by birth year](https://www.meijiyasuda.co.jp/enjoy/ranking/year_men/girl.html) for the 1950 and 2020 comparison;
+  and [JMdict's name entries for 莉子, shown through Jisho](https://jisho.org/search/%E8%8E%89%E5%AD%90%20%23names) for the possible reading りこ.
 - [*Asahi Shimbun* on 中山美穂](https://www.asahi.com/articles/ASSD63PTGSD6UCVL034M.html) and
   [胡桃沢まひる's official blog](https://ameblo.jp/lunch-mahiru/) for the two nicknames.
