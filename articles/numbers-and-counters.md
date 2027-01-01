@@ -696,12 +696,18 @@ reading こう in this text-line context.
 二列目（にれつめ）means “the second row,” a position rather than a quantity.
 In a spreadsheet, **行** means “row” and **列** means “column.”
 
-**字（じ）** and **文字（もじ）** can both count written characters.
-花火 contains 二文字（ふたもじ）, not two words.
+**[語](../kanji/語.md)（ご）** counts words; **字（じ）** and **文字（もじ）**
+count written characters. 花火（はなび）is **一語（いちご）** (one word)
+but **二文字（ふたもじ）** (two written characters).
 二十文字以内（にじゅうもじいない）sets an inclusive maximum of twenty
 characters: twenty is allowed. 五十字以内（ごじゅうじいない）similarly
 includes fifty. A particular form may define how it counts spaces or other
 symbols; there is no universal rule that only 字 can count punctuation.
+
+In everyday speech, **個（こ）** also works when counting vocabulary items.
+For “I learned ten new words,” both 新しい単語を十個覚えました and
+新しい単語を十語覚えました work. Read 十個 as じゅっこ (or じっこ)
+and 十語 as じゅうご.
 
 **便（びん）** can identify a numbered flight or count scheduled services.
 三便（さんびん）on a timetable can label Flight 3; 二便（にびん）
