@@ -97,6 +97,7 @@ claim.
 | [Kaeru: change, replace, exchange, and return](../articles/kaeru-change-replace-and-return.md) | How do 変える, 替える, 換える, 代える, 帰る, 返る, 還る, and 孵る differ, and why is 交える not read かえる? |
 | [気 expressions: attention, concern, liking, and feelings](../articles/ki-expressions-attention-and-feelings.md) | How do 気になる, 気にする, 気に入る, 気づく, and related 気 expressions differ, and what do common 気 compounds mean? |
 | [Japanese occupation and role endings](../articles/occupation-and-role-endings.md) | What do 者, 家, 師, 士, 手, 員, and 屋 contribute, and how do they relate to prestige and new word formation? |
+| [Japanese names: how to read them and what to call people](../articles/japanese-names.md) | How can you identify, read and use someone's name in introductions, on forms and in conversation? |
 | [Ways, arts, and teachings](../articles/ways-arts-and-teachings.md) | What do 道, 術, 教 and related endings suggest about a practice, body of knowledge, or tradition, and what can they not tell us? |
 | [Sound changes in Japanese compounds](../articles/compound-sound-changes.md) | Why do readings such as はなび, がっこう and しっぱい differ from familiar readings of their parts? |
 

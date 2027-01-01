@@ -21,6 +21,7 @@ Katakana is a clue, not a label saying “from English.” [アルバイト](../
 comes from German *Arbeit*, "work." And a string of katakana need not be a loanword at all:
 
 - **Names.** Foreign place names and people's names are often written in katakana. On a map, パリ（pari）is Paris.
+  See [Japanese names](japanese-names.md#5-try-it-at-a-first-meeting) for introducing yourself with a katakana name.
 - **Emphasis.** A writer might put [だめ](../words/だめ.md)（dame, "no good"）in katakana as ダメ to make it stand out, much as an English writer might use italics. The pronunciation stays the same.
 - **Sounds and impressions.** A **mimetic word** evokes a sound, movement, appearance or feeling. キラキラ（kirakira, "sparkling"）can describe light on water: there needn't be any noise. You can also see it in hiragana as [きらきら](../words/きらきら.md).
 - **Names in science.** Katakana is used for many plant and animal names in field guides and for technical terms. サクラ on a plant label can be the same cherry tree as [桜](../words/桜.md)（さくら, "cherry tree; cherry blossom"）in a story.

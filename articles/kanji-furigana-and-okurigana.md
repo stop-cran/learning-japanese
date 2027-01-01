@@ -96,8 +96,8 @@ say the small reading and then read the kanji all over again. Cover the little ã
 part of the word. That is the difference between furigana and okurigana.
 
 A children's book or a text for learners may help you with many words this way. In a text for adults
-you might see furigana on an unfamiliar kanji or on a name whose reading would otherwise be hard to
-guess. Do not expect every kanji to have a guide. In this series, a kana reading **in parentheses**
+you might see furigana on an unfamiliar kanji or on a [name whose reading would otherwise be hard to
+guess](japanese-names.md#2-check-the-reading-instead-of-guessing). Do not expect every kanji to have a guide. In this series, a kana reading **in parentheses**
 gives you the same help in running text; the parentheses are not part of the spelling either.
 
 In the app's Reading section, a new text starts with furigana hidden. Choose **Show readings**
