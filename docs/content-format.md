@@ -258,14 +258,16 @@ it changes neither answer grading nor word identity. Keep both existing word IDs
 
 `typing_alternatives` names other words whose spelling is also accepted when this card's Words → Type prompt is answered. Use it for
 a confirmed near-synonym collision: the shown English `title` and tags fit both words and no honest distinction can be put in the
-title. ちょっと declares `typing_alternatives: [少し]` and 少し declares `typing_alternatives: [ちょっと]`; each side is declared
+title. It can also accept a spelling of the same word when that spelling has its own card: N5 いちばん accepts N3 一番 even
+when the latter is outside the selected stack. The reverse is not declared, so typing いちばん for the 一番 card is
+still graded by the normal rules for recalling a kanji word in kana. Do not create another card solely to add a rare spelling. ちょっと declares `typing_alternatives: [少し]` and 少し declares `typing_alternatives: [ちょっと]`; each side is declared
 explicitly, not inferred from their similar titles "a little; somewhat" and "a little; a bit". ちょっと also keeps a
 `quiz_exclusions: [少し]` entry, declared on one card and applied in both directions, for the multiple-choice quizzes;
 alternatives do not replace exclusions. First sharpen a meaning title when a real distinction exists.
 
 Field semantics:
 
-- Values are exact `word` IDs (the file stem under `words/`, such as 少し), not readings, titles, variant spellings such as 一寸,
+- Values are exact `word` IDs (the file stem under `words/`, such as 少し), not readings, titles, spellings without a corresponding word card,
   or kanji IDs.
 - A declaration applies only to the declaring card's Type prompt. It changes no other quiz direction, title, tag or word identity.
 - It is explicitly authored and one-directional. It is neither reciprocal nor transitive by inference: A listing B does not make

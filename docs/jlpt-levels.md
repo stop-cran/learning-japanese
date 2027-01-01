@@ -246,7 +246,9 @@ The [source snapshot](n5-n4-vocabulary-snapshot.json) records the exact download
 the [coverage index](n5-n4-vocabulary-sources.tsv) maps individual source rows to articles and selected dictionary senses.
 The same revision's N3 CSV adds **1,730 rows**, for 3,054 source rows across the three levels.
 Its separate [snapshot](n3-vocabulary-snapshot.json) and [coverage index](n3-vocabulary-sources.tsv) cover 1,698 articles,
-including 208 reused articles. The N5/N4 indexes remain unchanged.
+including 207 reused articles. The N5/N4 indexes remain unchanged. The source lists [いちばん](../words/いちばん.md)
+at N5 and the kanji spelling [一番](../words/一番.md) at N3; both cards teach the same word, and the kana card accepts
+the kanji spelling in Words → Type.
 
 The same revision's N2 CSV contains **1,812 additional rows**. Its
 [snapshot](n2-vocabulary-snapshot.json), [source-row index](n2-vocabulary-sources.tsv), and

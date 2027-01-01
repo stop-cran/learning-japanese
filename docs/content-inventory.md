@@ -57,7 +57,7 @@ One article per written word form: native words, Sino-Japanese compounds and loa
 Articles explain meaning, spelling or formation, synonyms, antonyms and usage distinctions.
 The selected community vocabulary list's 684 N5 and 640 additional N4 rows are covered by 1,308 articles:
 924 new articles and 384 reused ones. Multiple source readings can share an article.
-Its 1,730 additional N3 rows are covered by 1,698 articles: 1,490 new and 208 reused from the preceding collection.
+Its 1,730 additional N3 rows are covered by 1,698 articles: 1,491 new and 207 reused from the preceding collection.
 The level indexes overlap where an existing article teaches an additional reading or meaning.
 The [N2 vocabulary expansion](n2-vocabulary-review.md) covers all 1,812 further
 source rows with 1,793 articles: 1,669 new and 124 reused. All 91 batches have sequential
